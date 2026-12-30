@@ -647,40 +647,18 @@ class BaseARXMLWriterR4x(ARXMLWriter):
     def writeEntry(self, element: ET.Element, entry: Entry):
         child_element = ET.SubElement(element, "ENTRY")
         self.writeARObject(child_element, entry)
-        align_value = entry.getAlign()
-        if align_value is not None:
-            child_element.attrib["ALIGN"] = align_value.getValue()
-        bgcolor_value = entry.getBgcolor()
-        if bgcolor_value is not None:
-            child_element.attrib["BGCOLOR"] = bgcolor_value.getValue()
-        colname_value = entry.getColname()
-        if colname_value is not None:
-            child_element.attrib["COLNAME"] = colname_value.getValue()
-        colsep_value = entry.getColsep()
-        if colsep_value is not None:
-            child_element.attrib["COLSEP"] = colsep_value.getValue()
+        self.setElementOptionalAttrib(child_element, "ALIGN", entry.getAlign())
+        self.setElementOptionalAttrib(child_element, "BGCOLOR", entry.getBgcolor())
+        self.setElementOptionalAttrib(child_element, "COLNAME", entry.getColname())
+        self.setElementOptionalAttrib(child_element, "COLSEP", entry.getColsep())
         self.setDocumentationBlock(child_element, "DOCUMENTATION-BLOCK", entry.getEntryContents())
-        morerows_value = entry.getMorerows()
-        if morerows_value is not None:
-            child_element.attrib["MOREROWS"] = morerows_value.getValue()
-        nameend_value = entry.getNameend()
-        if nameend_value is not None:
-            child_element.attrib["NAMEEND"] = nameend_value.getValue()
-        namest_value = entry.getNamest()
-        if namest_value is not None:
-            child_element.attrib["NAMEST"] = namest_value.getValue()
-        rotate_value = entry.getRotate()
-        if rotate_value is not None:
-            child_element.attrib["ROTATE"] = rotate_value.getValue()
-        rowsep_value = entry.getRowsep()
-        if rowsep_value is not None:
-            child_element.attrib["ROWSEP"] = rowsep_value.getValue()
-        spanname_value = entry.getSpanname()
-        if spanname_value is not None:
-            child_element.attrib["SPANNAME"] = spanname_value.getValue()
-        valign_value = entry.getValign()
-        if valign_value is not None:
-            child_element.attrib["VALIGN"] = valign_value.getValue()
+        self.setElementOptionalAttrib(child_element, "MOREROWS", entry.getMorerows())
+        self.setElementOptionalAttrib(child_element, "NAMEEND", entry.getNameend())
+        self.setElementOptionalAttrib(child_element, "NAMEST", entry.getNamest())
+        self.setElementOptionalAttrib(child_element, "ROTATE", entry.getRotate())
+        self.setElementOptionalAttrib(child_element, "ROWSEP", entry.getRowsep())
+        self.setElementOptionalAttrib(child_element, "SPANNAME", entry.getSpanname())
+        self.setElementOptionalAttrib(child_element, "VALIGN", entry.getValign())
 
     def writeISignalMapping(self, element: ET.Element, mapping: ISignalMapping):
         child_element = ET.SubElement(element, "I-SIGNAL-MAPPING")
@@ -1354,45 +1332,27 @@ class BaseARXMLWriterR4x(ARXMLWriter):
     def writeColspec(self, element: ET.Element, colspec: Colspec):
         child_element = ET.SubElement(element, "COLSPEC")
         self.writeARObject(child_element, colspec)
-        align_value = colspec.getAlign()
-        if align_value is not None:
-            child_element.attrib["ALIGN"] = align_value.getValue()
-        colname_value = colspec.getColname()
-        if colname_value is not None:
-            child_element.attrib["COLNAME"] = colname_value.getValue()
-        colnum_value = colspec.getColnum()
-        if colnum_value is not None:
-            child_element.attrib["COLNUM"] = colnum_value.getValue()
-        colsep_value = colspec.getColsep()
-        if colsep_value is not None:
-            child_element.attrib["COLSEP"] = colsep_value.getValue()
-        colwidth_value = colspec.getColwidth()
-        if colwidth_value is not None:
-            child_element.attrib["COLWIDTH"] = colwidth_value.getValue()
-        rowsep_value = colspec.getRowsep()
-        if rowsep_value is not None:
-            child_element.attrib["ROWSEP"] = rowsep_value.getValue()
+        self.setElementOptionalAttrib(child_element, "ALIGN", colspec.getAlign())
+        self.setElementOptionalAttrib(child_element, "COLNAME", colspec.getColname())
+        self.setElementOptionalAttrib(child_element, "COLNUM", colspec.getColnum())
+        self.setElementOptionalAttrib(child_element, "COLSEP", colspec.getColsep())
+        self.setElementOptionalAttrib(child_element, "COLWIDTH", colspec.getColwidth())
+        self.setElementOptionalAttrib(child_element, "ROWSEP", colspec.getRowsep())
 
     def writeRow(self, element: ET.Element, row: Row):
         child_element = ET.SubElement(element, "ROW")
         self.writePaginateable(child_element, row)
         for entry in row.getEntries():
             self.writeEntry(child_element, entry)
-        rowsep_value = row.getRowsep()
-        if rowsep_value is not None:
-            child_element.attrib["ROWSEP"] = rowsep_value.getValue()
-        valign_value = row.getValign()
-        if valign_value is not None:
-            child_element.attrib["VALIGN"] = valign_value.getValue()
+        self.setElementOptionalAttrib(child_element, "ROWSEP", row.getRowsep())
+        self.setElementOptionalAttrib(child_element, "VALIGN", row.getValign())
 
     def writeTbody(self, element: ET.Element, tbody: Optional[Tbody]):
         if tbody is not None:
             self.writeARObject(element, tbody)
             for row in tbody.getRows():
                 self.writeRow(element, row)
-            valign_value = tbody.getValign()
-            if valign_value is not None:
-                element.attrib["VALIGN"] = valign_value.getValue()
+            self.setElementOptionalAttrib(element, "VALIGN", tbody.getValign())
 
     def writeTgroup(self, element: ET.Element, tgroup: Tgroup):
         class_element = ET.SubElement(element, "TGROUP")
@@ -1411,18 +1371,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if tbody_value is not None:
             child_element = ET.SubElement(class_element, "TBODY")
             self.writeTbody(child_element, tbody_value)
-        align_value = tgroup.getAlign()
-        if align_value is not None:
-            class_element.attrib["ALIGN"] = align_value.getValue()
+        self.setElementOptionalAttrib(class_element, "ALIGN", tgroup.getAlign())
         cols_value = tgroup.getCols()
         if cols_value is not None:
             class_element.attrib["COLS"] = str(cols_value.getValue())
-        colsep_value = tgroup.getColsep()
-        if colsep_value is not None:
-            class_element.attrib["COLSEP"] = colsep_value.getValue()
-        rowsep_value = tgroup.getRowsep()
-        if rowsep_value is not None:
-            class_element.attrib["ROWSEP"] = rowsep_value.getValue()
+        self.setElementOptionalAttrib(class_element, "COLSEP", tgroup.getColsep())
+        self.setElementOptionalAttrib(class_element, "ROWSEP", tgroup.getRowsep())
 
     def writeTable(self, element: ET.Element, table: Optional[Table]):
         if table is not None:
@@ -1431,30 +1385,14 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.setCaption(child_element, "TABLE-CAPTION", table.getTableCaption())
             for tgroup in table.getTgroups():
                 self.writeTgroup(child_element, tgroup)
-            colsep_value = table.getColsep()
-            if colsep_value is not None:
-                child_element.attrib["COLSEP"] = colsep_value.getValue()
-            float_value = table.getFloat()
-            if float_value is not None:
-                child_element.attrib["FLOAT"] = float_value.getValue()
-            frame_value = table.getFrame()
-            if frame_value is not None:
-                child_element.attrib["FRAME"] = frame_value.getValue()
-            helpEntry_value = table.getHelpEntry()
-            if helpEntry_value is not None:
-                child_element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
-            orient_value = table.getOrient()
-            if orient_value is not None:
-                child_element.attrib["ORIENT"] = orient_value.getValue()
-            pgwide_value = table.getPgwide()
-            if pgwide_value is not None:
-                child_element.attrib["PGWIDE"] = pgwide_value.getValue()
-            rowsep_value = table.getRowsep()
-            if rowsep_value is not None:
-                child_element.attrib["ROWSEP"] = rowsep_value.getValue()
-            tabstyle_value = table.getTabstyle()
-            if tabstyle_value is not None:
-                child_element.attrib["TABSTYLE"] = tabstyle_value.getValue()
+            self.setElementOptionalAttrib(child_element, "COLSEP", table.getColsep())
+            self.setElementOptionalAttrib(child_element, "FLOAT", table.getFloat())
+            self.setElementOptionalAttrib(child_element, "FRAME", table.getFrame())
+            self.setElementOptionalAttrib(child_element, "HELP-ENTRY", table.getHelpEntry())
+            self.setElementOptionalAttrib(child_element, "ORIENT", table.getOrient())
+            self.setElementOptionalAttrib(child_element, "PGWIDE", table.getPgwide())
+            self.setElementOptionalAttrib(child_element, "ROWSEP", table.getRowsep())
+            self.setElementOptionalAttrib(child_element, "TABSTYLE", table.getTabstyle())
 
     def writeSwPointerTargetProps(self, element: ET.Element, props: Optional[SwPointerTargetProps]):
         if props is not None:
@@ -1777,22 +1715,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
 
     def writeAttributeValueVariationPoint(self, element: ET.Element, avp: AttributeValueVariationPoint):
         self.writeARObject(element, avp)
-        binding_time = avp.getBindingTime()
-        if binding_time is not None:
-            element.attrib["BINDING-TIME"] = binding_time.getValue()
-        blueprint_value = avp.getBlueprintValue()
-        if blueprint_value is not None:
-            element.attrib["BLUEPRINT-VALUE"] = blueprint_value.getValue()
-        sd = avp.getSd()
-        if sd is not None:
-            element.attrib["SD"] = sd.getValue()
-        short_label = avp.getShortLabel()
-        if short_label is not None:
-            element.attrib["SHORT-LABEL"] = short_label.getValue()
+        self.setElementOptionalAttrib(element, "BINDING-TIME", avp.getBindingTime())
+        self.setElementOptionalAttrib(element, "BLUEPRINT-VALUE", avp.getBlueprintValue())
+        self.setElementOptionalAttrib(element, "SD", avp.getSd())
+        self.setElementOptionalAttrib(element, "SHORT-LABEL", avp.getShortLabel())
         if isinstance(avp, LimitValueVariationPoint):
-            interval_type = avp.getIntervalType()
-            if interval_type is not None:
-                element.attrib["INTERVAL-TYPE"] = interval_type.getValue()
+            self.setElementOptionalAttrib(element, "INTERVAL-TYPE", avp.getIntervalType())
         text = avp.getMixedString()
         if text is not None:
             element.text = text

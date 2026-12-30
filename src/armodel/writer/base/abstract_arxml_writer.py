@@ -242,9 +242,7 @@ class AbstractARXMLWriter(ABC):
         if value is not None:
             child_element = ET.SubElement(element, key)
             self.writeARType(child_element, value)
-            name_pattern = value.getNamePattern()
-            if name_pattern is not None:
-                child_element.attrib["NAME-PATTERN"] = name_pattern.getValue()
+            self.setElementOptionalAttrib(child_element, "NAME-PATTERN", value.getNamePattern())
             child_element.text = value.getText()
         return element
 

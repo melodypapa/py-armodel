@@ -1503,9 +1503,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         for sdf in contents.getSdfs():
             sdf_tag = ET.SubElement(parent, "SDF")
             self.writeARObject(sdf_tag, sdf)
-            gid = sdf.getGID()
-            if gid is not None:
-                sdf_tag.attrib["GID"] = gid.getValue()
+            self.setElementOptionalAttrib(sdf_tag, "GID", sdf.getGID())
             value = sdf.getValue()
             if value is not None:
                 sdf_tag.text = cast(str, value.getValue())
@@ -2777,12 +2775,8 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeAbstractEnumerationValueVariationPoint(self, element: ET.Element, obj: AbstractEnumerationValueVariationPoint):
         self.writeARObject(element, obj)
-        base = obj.getBase()
-        if base is not None:
-            element.attrib["BASE"] = base.getValue()
-        enum_table = obj.getEnumTable()
-        if enum_table is not None:
-            element.attrib["ENUM-TABLE"] = enum_table.getValue()
+        self.setElementOptionalAttrib(element, "BASE", obj.getBase())
+        self.setElementOptionalAttrib(element, "ENUM-TABLE", obj.getEnumTable())
 
     def writeTDHeaderIdRange(self, element: ET.Element, header_id_range: "TDHeaderIdRange"):
         child_element = ET.SubElement(element, "TD-HEADER-ID-RANGE")
@@ -3452,12 +3446,8 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeGenericModelReference(self, element: ET.Element, model_reference: GenericModelReference):
         self.writeARObject(element, model_reference)
-        base = model_reference.getBase()
-        if base is not None:
-            element.attrib["BASE"] = base.getValue()
-        dest = model_reference.getDest()
-        if dest is not None:
-            element.attrib["DEST"] = dest.getValue()
+        self.setElementOptionalAttrib(element, "BASE", model_reference.getBase())
+        self.setElementOptionalAttrib(element, "DEST", model_reference.getDest())
         ref = model_reference.getRef()
         if ref is not None:
             ref_element = ET.SubElement(element, "REF")
@@ -10575,9 +10565,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         for sd in contents.getSds():
             sd_tag = ET.SubElement(parent, "SD")
             self.writeARObject(sd_tag, sd)
-            gid = sd.getGID()
-            if gid is not None:
-                sd_tag.attrib["GID"] = gid.getValue()
+            self.setElementOptionalAttrib(sd_tag, "GID", sd.getGID())
             self.writeWhitespaceControlled(sd_tag, sd)
             value = sd.getValue()
             if value is not None:
@@ -10602,9 +10590,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if limit is not None:
             limit_tag = ET.SubElement(element, key)
             self.writeARType(limit_tag, limit)
-            interval_type = limit.getIntervalType()
-            if interval_type is not None:
-                limit_tag.attrib["INTERVAL-TYPE"] = interval_type.getValue()
+            self.setElementOptionalAttrib(limit_tag, "INTERVAL-TYPE", limit.getIntervalType())
             text = limit.getValue()
             if text:
                 limit_tag.text = text
@@ -10884,9 +10870,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         for paragraph in paragraphs:
             child_element = ET.SubElement(element, key)
             self.writePaginateable(child_element, paragraph)
-            helpEntry_value = paragraph.getHelpEntry()
-            if helpEntry_value is not None:
-                child_element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
+            self.setElementOptionalAttrib(child_element, "HELP-ENTRY", paragraph.getHelpEntry())
             self.writeLParagraphs(child_element, paragraph)
         return paragraphs
 
@@ -10949,20 +10933,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             # SI/VIEW (DOCUMENT-VIEW-SELECTABLE) and BREAK/KEEP-WITH-PREVIOUS (PAGINATEABLE) are
             # written as plain attributes: writeDocumentViewSelectable/writePaginateable would
             # re-invoke writeARObject on top of the explicit writeIdentifiable call (Rule 0013.1).
-            si_value = traceable_table.getSi()
-            if si_value is not None:
-                child_element.attrib["SI"] = si_value.getValue()
-            view_value = traceable_table.getView()
-            if view_value is not None:
-                child_element.attrib["VIEW"] = view_value.getValue()
+            self.setElementOptionalAttrib(child_element, "SI", traceable_table.getSi())
+            self.setElementOptionalAttrib(child_element, "VIEW", traceable_table.getView())
             self.writeIdentifiable(child_element, traceable_table)
             self.writeTraceableLevel(child_element, traceable_table)
-            break_value = traceable_table.getBreak()
-            if break_value is not None:
-                child_element.attrib["BREAK"] = break_value.getValue()
-            keepWithPrevious_value = traceable_table.getKeepWithPrevious()
-            if keepWithPrevious_value is not None:
-                child_element.attrib["KEEP-WITH-PREVIOUS"] = keepWithPrevious_value.getValue()
+            self.setElementOptionalAttrib(child_element, "BREAK", traceable_table.getBreak())
+            self.setElementOptionalAttrib(child_element, "KEEP-WITH-PREVIOUS", traceable_table.getKeepWithPrevious())
             table = traceable_table.getTable()
             if table is not None:
                 self.writeTable(child_element, table)
@@ -14867,16 +14843,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         if l_value is not None:
             child_element.attrib["L"] = str(l_value)
         child_element.text = name.getValue()
-        blueprint_value = name.getBlueprintValue()
-        if blueprint_value is not None:
-            child_element.attrib["BLUEPRINT-VALUE"] = blueprint_value.getValue()
+        self.setElementOptionalAttrib(child_element, "BLUEPRINT-VALUE", name.getBlueprintValue())
         self.writeMixedContentForLongName(child_element, name)
 
     def writeLOverviewParagraph(self, element: ET.Element, name: LOverviewParagraph):
         child_element = self.setLanguageSpecific(element, "L-2", name)
-        blueprintValue_value = name.getBlueprintValue()
-        if blueprintValue_value is not None:
-            child_element.attrib["BLUEPRINT-VALUE"] = blueprintValue_value.getValue()
+        self.setElementOptionalAttrib(child_element, "BLUEPRINT-VALUE", name.getBlueprintValue())
         self.writeMixedContentForOverviewParagraph(child_element, name)
 
     def setLPlainText(self, element: ET.Element, key: str, text: LPlainText):
@@ -15008,9 +14980,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if sdg is not None:
             child_element = ET.SubElement(element, "SDG")
             self.writeARObject(child_element, sdg)
-            gid = sdg.getGID()
-            if gid is not None:
-                child_element.attrib["GID"] = gid.getValue()
+            self.setElementOptionalAttrib(child_element, "GID", sdg.getGID())
             self.writeSdgCaption(child_element, sdg)
             contents = sdg.getSdgContentsType()
             if contents is not None:
@@ -15272,9 +15242,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if url is not None:
             child_element = ET.SubElement(element, "URL")
             self.writeARObject(child_element, url)
-            mimeType_value = url.getMimeType()
-            if mimeType_value is not None:
-                child_element.attrib["MIME-TYPE"] = mimeType_value.getValue()
+            self.setElementOptionalAttrib(child_element, "MIME-TYPE", url.getMimeType())
             value_value = url.getValue()
             if value_value is not None:
                 child_element.text = value_value.getText()
@@ -16565,15 +16533,9 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeMlFigure(self, element: ET.Element, figure: MlFigure):
         self.writePaginateable(element, figure)
-        frame_value = figure.getFrame()
-        if frame_value is not None:
-            element.attrib["FRAME"] = frame_value.getValue()
-        helpEntry_value = figure.getHelpEntry()
-        if helpEntry_value is not None:
-            element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
-        pgwide_value = figure.getPgwide()
-        if pgwide_value is not None:
-            element.attrib["PGWIDE"] = pgwide_value.getValue()
+        self.setElementOptionalAttrib(element, "FRAME", figure.getFrame())
+        self.setElementOptionalAttrib(element, "HELP-ENTRY", figure.getHelpEntry())
+        self.setElementOptionalAttrib(element, "PGWIDE", figure.getPgwide())
         self.setCaption(element, "FIGURE-CAPTION", figure.getFigureCaption())
         self.writeMlFigureLGraphics(element, figure)
         self.writeMultiLanguageVerbatim(element, figure.getVerbatim())
@@ -17559,9 +17521,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeConditionByFormulaContent(self, element: ET.Element, condition: ConditionByFormula):
         self.writeARObject(element, condition)
-        binding_time = condition.getBindingTime()
-        if binding_time is not None:
-            element.attrib["BINDING-TIME"] = binding_time.getValue()
+        self.setElementOptionalAttrib(element, "BINDING-TIME", condition.getBindingTime())
         text = condition.getMixedString()
         if text is not None:
             element.text = text
@@ -17613,9 +17573,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         element.text = specific.getValue()
 
     def writeWhitespaceControlled(self, element: ET.Element, specific: Union[Sd, WhitespaceControlled]):
-        xml_space = specific.getXmlSpace()
-        if xml_space is not None:
-            element.attrib["{http://www.w3.org/XML/1998/namespace}space"] = xml_space.getValue()
+        self.setElementOptionalAttrib(element, "{http://www.w3.org/XML/1998/namespace}space", specific.getXmlSpace())
 
     def writeMixedContentForLongName(self, element: ET.Element, content: MixedContentForLongName):
         self.writeARObject(element, content)
@@ -17670,36 +17628,16 @@ class ARXMLWriter(AbstractARXMLWriter):
             if label1_value is not None:
                 self.setSingleLanguageLongName(child_element, "LABEL-1", label1_value)
             self.setChildElementOptionalRefType(child_element, "REFERRABLE-REF", xref.getReferrableRef())
-            resolutionPolicy_value = xref.getResolutionPolicy()
-            if resolutionPolicy_value is not None:
-                child_element.attrib["RESOLUTION-POLICY"] = resolutionPolicy_value.getValue()
-            showContent_value = xref.getShowContent()
-            if showContent_value is not None:
-                child_element.attrib["SHOW-CONTENT"] = showContent_value.getValue()
-            showResourceAliasName_value = xref.getShowResourceAliasName()
-            if showResourceAliasName_value is not None:
-                child_element.attrib["SHOW-RESOURCE-ALIAS-NAME"] = showResourceAliasName_value.getValue()
-            showResourceCategory_value = xref.getShowResourceCategory()
-            if showResourceCategory_value is not None:
-                child_element.attrib["SHOW-RESOURCE-CATEGORY"] = showResourceCategory_value.getValue()
-            showResourceLongName_value = xref.getShowResourceLongName()
-            if showResourceLongName_value is not None:
-                child_element.attrib["SHOW-RESOURCE-LONG-NAME"] = showResourceLongName_value.getValue()
-            showResourceNumber_value = xref.getShowResourceNumber()
-            if showResourceNumber_value is not None:
-                child_element.attrib["SHOW-RESOURCE-NUMBER"] = showResourceNumber_value.getValue()
-            showResourcePage_value = xref.getShowResourcePage()
-            if showResourcePage_value is not None:
-                child_element.attrib["SHOW-RESOURCE-PAGE"] = showResourcePage_value.getValue()
-            showResourceShortName_value = xref.getShowResourceShortName()
-            if showResourceShortName_value is not None:
-                child_element.attrib["SHOW-RESOURCE-SHORT-NAME"] = showResourceShortName_value.getValue()
-            showResourceType_value = xref.getShowResourceType()
-            if showResourceType_value is not None:
-                child_element.attrib["SHOW-RESOURCE-TYPE"] = showResourceType_value.getValue()
-            showSee_value = xref.getShowSee()
-            if showSee_value is not None:
-                child_element.attrib["SHOW-SEE"] = showSee_value.getValue()
+            self.setElementOptionalAttrib(child_element, "RESOLUTION-POLICY", xref.getResolutionPolicy())
+            self.setElementOptionalAttrib(child_element, "SHOW-CONTENT", xref.getShowContent())
+            self.setElementOptionalAttrib(child_element, "SHOW-RESOURCE-ALIAS-NAME", xref.getShowResourceAliasName())
+            self.setElementOptionalAttrib(child_element, "SHOW-RESOURCE-CATEGORY", xref.getShowResourceCategory())
+            self.setElementOptionalAttrib(child_element, "SHOW-RESOURCE-LONG-NAME", xref.getShowResourceLongName())
+            self.setElementOptionalAttrib(child_element, "SHOW-RESOURCE-NUMBER", xref.getShowResourceNumber())
+            self.setElementOptionalAttrib(child_element, "SHOW-RESOURCE-PAGE", xref.getShowResourcePage())
+            self.setElementOptionalAttrib(child_element, "SHOW-RESOURCE-SHORT-NAME", xref.getShowResourceShortName())
+            self.setElementOptionalAttrib(child_element, "SHOW-RESOURCE-TYPE", xref.getShowResourceType())
+            self.setElementOptionalAttrib(child_element, "SHOW-SEE", xref.getShowSee())
 
     def setSingleLanguageLongName(self, element: ET.Element, key: str, name: Optional[SingleLanguageLongName]):
         if name is not None:
@@ -17755,15 +17693,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         if emphasis is not None:
             child_element = ET.SubElement(element, "E")
             self.writeARObject(child_element, emphasis)
-            color_value = emphasis.getColor()
-            if color_value is not None:
-                child_element.attrib["COLOR"] = color_value.getValue()
-            font_value = emphasis.getFont()
-            if font_value is not None:
-                child_element.attrib["FONT"] = font_value.getValue()
-            type_value = emphasis.getType()
-            if type_value is not None:
-                child_element.attrib["TYPE"] = type_value.getValue()
+            self.setElementOptionalAttrib(child_element, "COLOR", emphasis.getColor())
+            self.setElementOptionalAttrib(child_element, "FONT", emphasis.getFont())
+            self.setElementOptionalAttrib(child_element, "TYPE", emphasis.getType())
             self.setSuperscriptText(child_element, "SUP", emphasis.getSup())
             self.setSuperscriptText(child_element, "SUB", emphasis.getSub())
             emphasis_value = emphasis.getValue()
@@ -17785,12 +17717,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         if tt is not None:
             child_element = ET.SubElement(element, "TT")
             self.writeARObject(child_element, tt)
-            type_value = tt.getType()
-            if type_value is not None:
-                child_element.attrib["TYPE"] = type_value.getValue()
-            texRender_value = tt.getTexRender()
-            if texRender_value is not None:
-                child_element.attrib["TEX-RENDER"] = texRender_value.getValue()
+            self.setElementOptionalAttrib(child_element, "TYPE", tt.getType())
+            self.setElementOptionalAttrib(child_element, "TEX-RENDER", tt.getTexRender())
             term = tt.getTerm()
             child_element.text = term.getValue() if term is not None else None
 
@@ -17942,123 +17870,49 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeGraphic(self, element: ET.Element, graphic: Graphic):
         if graphic is not None:
             child_element = ET.SubElement(element, "GRAPHIC")
-            editfit_value = graphic.getEditfit()
-            if editfit_value is not None:
-                child_element.attrib["EDITFIT"] = editfit_value.getValue()
-            editHeight_value = graphic.getEditHeight()
-            if editHeight_value is not None:
-                child_element.attrib["EDIT-HEIGHT"] = editHeight_value.getValue()
-            editscale_value = graphic.getEditscale()
-            if editscale_value is not None:
-                child_element.attrib["EDITSCALE"] = editscale_value.getValue()
-            editWidth_value = graphic.getEditWidth()
-            if editWidth_value is not None:
-                child_element.attrib["EDIT-WIDTH"] = editWidth_value.getValue()
-            filename_value = graphic.getFilename()
-            if filename_value is not None:
-                child_element.attrib["FILENAME"] = filename_value.getValue()
-            fit_value = graphic.getFit()
-            if fit_value is not None:
-                child_element.attrib["FIT"] = fit_value.getValue()
-            generator_value = graphic.getGenerator()
-            if generator_value is not None:
-                child_element.attrib["GENERATOR"] = generator_value.getValue()
-            height_value = graphic.getHeight()
-            if height_value is not None:
-                child_element.attrib["HEIGHT"] = height_value.getValue()
-            htmlFit_value = graphic.getHtmlFit()
-            if htmlFit_value is not None:
-                child_element.attrib["HTML-FIT"] = htmlFit_value.getValue()
-            htmlHeight_value = graphic.getHtmlHeight()
-            if htmlHeight_value is not None:
-                child_element.attrib["HTML-HEIGHT"] = htmlHeight_value.getValue()
-            htmlScale_value = graphic.getHtmlScale()
-            if htmlScale_value is not None:
-                child_element.attrib["HTML-SCALE"] = htmlScale_value.getValue()
-            htmlWidth_value = graphic.getHtmlWidth()
-            if htmlWidth_value is not None:
-                child_element.attrib["HTML-WIDTH"] = htmlWidth_value.getValue()
-            notation_value = graphic.getNotation()
-            if notation_value is not None:
-                child_element.attrib["NOTATION"] = notation_value.getValue()
-            scale_value = graphic.getScale()
-            if scale_value is not None:
-                child_element.attrib["SCALE"] = scale_value.getValue()
-            width_value = graphic.getWidth()
-            if width_value is not None:
-                child_element.attrib["WIDTH"] = width_value.getValue()
+            self.setElementOptionalAttrib(child_element, "EDITFIT", graphic.getEditfit())
+            self.setElementOptionalAttrib(child_element, "EDIT-HEIGHT", graphic.getEditHeight())
+            self.setElementOptionalAttrib(child_element, "EDITSCALE", graphic.getEditscale())
+            self.setElementOptionalAttrib(child_element, "EDIT-WIDTH", graphic.getEditWidth())
+            self.setElementOptionalAttrib(child_element, "FILENAME", graphic.getFilename())
+            self.setElementOptionalAttrib(child_element, "FIT", graphic.getFit())
+            self.setElementOptionalAttrib(child_element, "GENERATOR", graphic.getGenerator())
+            self.setElementOptionalAttrib(child_element, "HEIGHT", graphic.getHeight())
+            self.setElementOptionalAttrib(child_element, "HTML-FIT", graphic.getHtmlFit())
+            self.setElementOptionalAttrib(child_element, "HTML-HEIGHT", graphic.getHtmlHeight())
+            self.setElementOptionalAttrib(child_element, "HTML-SCALE", graphic.getHtmlScale())
+            self.setElementOptionalAttrib(child_element, "HTML-WIDTH", graphic.getHtmlWidth())
+            self.setElementOptionalAttrib(child_element, "NOTATION", graphic.getNotation())
+            self.setElementOptionalAttrib(child_element, "SCALE", graphic.getScale())
+            self.setElementOptionalAttrib(child_element, "WIDTH", graphic.getWidth())
 
     def writeArea(self, element: ET.Element, area: Optional[Area]):
         if area is None:
             return
         element = ET.SubElement(element, "AREA")
         self.writeARObject(element, area)
-        accesskey_value = area.getAccesskey()
-        if accesskey_value is not None:
-            element.attrib["ACCESSKEY"] = accesskey_value.getValue()
-        alt_value = area.getAlt()
-        if alt_value is not None:
-            element.attrib["ALT"] = alt_value.getValue()
-        class_value = area.getClass()
-        if class_value is not None:
-            element.attrib["CLASS"] = class_value.getValue()
-        coords_value = area.getCoords()
-        if coords_value is not None:
-            element.attrib["COORDS"] = coords_value.getValue()
-        href_value = area.getHref()
-        if href_value is not None:
-            element.attrib["HREF"] = href_value.getValue()
-        nohref_value = area.getNohref()
-        if nohref_value is not None:
-            element.attrib["NOHREF"] = nohref_value.getValue()
-        onblur_value = area.getOnblur()
-        if onblur_value is not None:
-            element.attrib["ONBLUR"] = onblur_value.getValue()
-        onclick_value = area.getOnclick()
-        if onclick_value is not None:
-            element.attrib["ONCLICK"] = onclick_value.getValue()
-        ondblclick_value = area.getOndblclick()
-        if ondblclick_value is not None:
-            element.attrib["ONDBLCLICK"] = ondblclick_value.getValue()
-        onfocus_value = area.getOnfocus()
-        if onfocus_value is not None:
-            element.attrib["ONFOCUS"] = onfocus_value.getValue()
-        onkeydown_value = area.getOnkeydown()
-        if onkeydown_value is not None:
-            element.attrib["ONKEYDOWN"] = onkeydown_value.getValue()
-        onkeypress_value = area.getOnkeypress()
-        if onkeypress_value is not None:
-            element.attrib["ONKEYPRESS"] = onkeypress_value.getValue()
-        onkeyup_value = area.getOnkeyup()
-        if onkeyup_value is not None:
-            element.attrib["ONKEYUP"] = onkeyup_value.getValue()
-        onmousedown_value = area.getOnmousedown()
-        if onmousedown_value is not None:
-            element.attrib["ONMOUSEDOWN"] = onmousedown_value.getValue()
-        onmousemove_value = area.getOnmousemove()
-        if onmousemove_value is not None:
-            element.attrib["ONMOUSEMOVE"] = onmousemove_value.getValue()
-        onmouseout_value = area.getOnmouseout()
-        if onmouseout_value is not None:
-            element.attrib["ONMOUSEOUT"] = onmouseout_value.getValue()
-        onmouseover_value = area.getOnmouseover()
-        if onmouseover_value is not None:
-            element.attrib["ONMOUSEOVER"] = onmouseover_value.getValue()
-        onmouseup_value = area.getOnmouseup()
-        if onmouseup_value is not None:
-            element.attrib["ONMOUSEUP"] = onmouseup_value.getValue()
-        shape_value = area.getShape()
-        if shape_value is not None:
-            element.attrib["SHAPE"] = shape_value.getValue()
-        style_value = area.getStyle()
-        if style_value is not None:
-            element.attrib["STYLE"] = style_value.getValue()
-        tabindex_value = area.getTabindex()
-        if tabindex_value is not None:
-            element.attrib["TABINDEX"] = tabindex_value.getValue()
-        title_value = area.getTitle()
-        if title_value is not None:
-            element.attrib["TITLE"] = title_value.getValue()
+        self.setElementOptionalAttrib(element, "ACCESSKEY", area.getAccesskey())
+        self.setElementOptionalAttrib(element, "ALT", area.getAlt())
+        self.setElementOptionalAttrib(element, "CLASS", area.getClass())
+        self.setElementOptionalAttrib(element, "COORDS", area.getCoords())
+        self.setElementOptionalAttrib(element, "HREF", area.getHref())
+        self.setElementOptionalAttrib(element, "NOHREF", area.getNohref())
+        self.setElementOptionalAttrib(element, "ONBLUR", area.getOnblur())
+        self.setElementOptionalAttrib(element, "ONCLICK", area.getOnclick())
+        self.setElementOptionalAttrib(element, "ONDBLCLICK", area.getOndblclick())
+        self.setElementOptionalAttrib(element, "ONFOCUS", area.getOnfocus())
+        self.setElementOptionalAttrib(element, "ONKEYDOWN", area.getOnkeydown())
+        self.setElementOptionalAttrib(element, "ONKEYPRESS", area.getOnkeypress())
+        self.setElementOptionalAttrib(element, "ONKEYUP", area.getOnkeyup())
+        self.setElementOptionalAttrib(element, "ONMOUSEDOWN", area.getOnmousedown())
+        self.setElementOptionalAttrib(element, "ONMOUSEMOVE", area.getOnmousemove())
+        self.setElementOptionalAttrib(element, "ONMOUSEOUT", area.getOnmouseout())
+        self.setElementOptionalAttrib(element, "ONMOUSEOVER", area.getOnmouseover())
+        self.setElementOptionalAttrib(element, "ONMOUSEUP", area.getOnmouseup())
+        self.setElementOptionalAttrib(element, "SHAPE", area.getShape())
+        self.setElementOptionalAttrib(element, "STYLE", area.getStyle())
+        self.setElementOptionalAttrib(element, "TABINDEX", area.getTabindex())
+        self.setElementOptionalAttrib(element, "TITLE", area.getTitle())
 
     def writeMap(self, element: ET.Element, map_obj: Optional[Map]):
         if map_obj is None:
@@ -18067,45 +17921,19 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeARObject(element, map_obj)
         for area in map_obj.getAreas():
             self.writeArea(element, area)
-        class_value = map_obj.getClass()
-        if class_value is not None:
-            element.attrib["CLASS"] = class_value.getValue()
-        name_value = map_obj.getName()
-        if name_value is not None:
-            element.attrib["NAME"] = name_value.getValue()
-        onclick_value = map_obj.getOnclick()
-        if onclick_value is not None:
-            element.attrib["ONCLICK"] = onclick_value.getValue()
-        ondblclick_value = map_obj.getOndblclick()
-        if ondblclick_value is not None:
-            element.attrib["ONDBLCLICK"] = ondblclick_value.getValue()
-        onkeydown_value = map_obj.getOnkeydown()
-        if onkeydown_value is not None:
-            element.attrib["ONKEYDOWN"] = onkeydown_value.getValue()
-        onkeypress_value = map_obj.getOnkeypress()
-        if onkeypress_value is not None:
-            element.attrib["ONKEYPRESS"] = onkeypress_value.getValue()
-        onkeyup_value = map_obj.getOnkeyup()
-        if onkeyup_value is not None:
-            element.attrib["ONKEYUP"] = onkeyup_value.getValue()
-        onmousedown_value = map_obj.getOnmousedown()
-        if onmousedown_value is not None:
-            element.attrib["ONMOUSEDOWN"] = onmousedown_value.getValue()
-        onmousemove_value = map_obj.getOnmousemove()
-        if onmousemove_value is not None:
-            element.attrib["ONMOUSEMOVE"] = onmousemove_value.getValue()
-        onmouseout_value = map_obj.getOnmouseout()
-        if onmouseout_value is not None:
-            element.attrib["ONMOUSEOUT"] = onmouseout_value.getValue()
-        onmouseover_value = map_obj.getOnmouseover()
-        if onmouseover_value is not None:
-            element.attrib["ONMOUSEOVER"] = onmouseover_value.getValue()
-        onmouseup_value = map_obj.getOnmouseup()
-        if onmouseup_value is not None:
-            element.attrib["ONMOUSEUP"] = onmouseup_value.getValue()
-        title_value = map_obj.getTitle()
-        if title_value is not None:
-            element.attrib["TITLE"] = title_value.getValue()
+        self.setElementOptionalAttrib(element, "CLASS", map_obj.getClass())
+        self.setElementOptionalAttrib(element, "NAME", map_obj.getName())
+        self.setElementOptionalAttrib(element, "ONCLICK", map_obj.getOnclick())
+        self.setElementOptionalAttrib(element, "ONDBLCLICK", map_obj.getOndblclick())
+        self.setElementOptionalAttrib(element, "ONKEYDOWN", map_obj.getOnkeydown())
+        self.setElementOptionalAttrib(element, "ONKEYPRESS", map_obj.getOnkeypress())
+        self.setElementOptionalAttrib(element, "ONKEYUP", map_obj.getOnkeyup())
+        self.setElementOptionalAttrib(element, "ONMOUSEDOWN", map_obj.getOnmousedown())
+        self.setElementOptionalAttrib(element, "ONMOUSEMOVE", map_obj.getOnmousemove())
+        self.setElementOptionalAttrib(element, "ONMOUSEOUT", map_obj.getOnmouseout())
+        self.setElementOptionalAttrib(element, "ONMOUSEOVER", map_obj.getOnmouseover())
+        self.setElementOptionalAttrib(element, "ONMOUSEUP", map_obj.getOnmouseup())
+        self.setElementOptionalAttrib(element, "TITLE", map_obj.getTitle())
 
     def writeLGraphic(self, element: ET.Element, graphic: Optional[LGraphic]):
         if graphic is None:
@@ -18120,21 +17948,13 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeDocumentViewSelectable(self, element: ET.Element, selectable: DocumentViewSelectable):
         self.writeARObject(element, selectable)
-        si_value = selectable.getSi()
-        if si_value is not None:
-            element.attrib["SI"] = si_value.getValue()
-        view_value = selectable.getView()
-        if view_value is not None:
-            element.attrib["VIEW"] = view_value.getValue()
+        self.setElementOptionalAttrib(element, "SI", selectable.getSi())
+        self.setElementOptionalAttrib(element, "VIEW", selectable.getView())
 
     def writePaginateable(self, element: ET.Element, paginateable: Paginateable):
         self.writeDocumentViewSelectable(element, paginateable)
-        break_value = paginateable.getBreak()
-        if break_value is not None:
-            element.attrib["BREAK"] = break_value.getValue()
-        keepWithPrevious_value = paginateable.getKeepWithPrevious()
-        if keepWithPrevious_value is not None:
-            element.attrib["KEEP-WITH-PREVIOUS"] = keepWithPrevious_value.getValue()
+        self.setElementOptionalAttrib(element, "BREAK", paginateable.getBreak())
+        self.setElementOptionalAttrib(element, "KEEP-WITH-PREVIOUS", paginateable.getKeepWithPrevious())
 
     def writeDefList(self, element: ET.Element, def_list: Optional[DefList]):
         if def_list is not None:
@@ -18153,21 +17973,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         # SI/VIEW (DOCUMENT-VIEW-SELECTABLE) and BREAK/KEEP-WITH-PREVIOUS (PAGINATEABLE) are
         # written as plain attributes: writePaginateable would re-invoke writeARObject on top
         # of writeMultilanguageReferrable (rules 0013.1/0025).
-        si_value = def_item.getSi()
-        if si_value is not None:
-            child_element.attrib["SI"] = si_value.getValue()
-        view_value = def_item.getView()
-        if view_value is not None:
-            child_element.attrib["VIEW"] = view_value.getValue()
-        break_value = def_item.getBreak()
-        if break_value is not None:
-            child_element.attrib["BREAK"] = break_value.getValue()
-        keepWithPrevious_value = def_item.getKeepWithPrevious()
-        if keepWithPrevious_value is not None:
-            child_element.attrib["KEEP-WITH-PREVIOUS"] = keepWithPrevious_value.getValue()
-        helpEntry_value = def_item.getHelpEntry()
-        if helpEntry_value is not None:
-            child_element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
+        self.setElementOptionalAttrib(child_element, "SI", def_item.getSi())
+        self.setElementOptionalAttrib(child_element, "VIEW", def_item.getView())
+        self.setElementOptionalAttrib(child_element, "BREAK", def_item.getBreak())
+        self.setElementOptionalAttrib(child_element, "KEEP-WITH-PREVIOUS", def_item.getKeepWithPrevious())
+        self.setElementOptionalAttrib(child_element, "HELP-ENTRY", def_item.getHelpEntry())
         self.setDocumentationBlock(child_element, "DEF", def_item.getDef())
         self.writeVariationPointCapable(child_element, def_item)
 
@@ -18198,18 +18008,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         if indent_sample is not None:
             child_element = ET.SubElement(element, "INDENT-SAMPLE")
             self.writeARObject(child_element, indent_sample)
-            itemLabelPos_value = indent_sample.getItemLabelPos()
-            if itemLabelPos_value is not None:
-                child_element.attrib["ITEM-LABEL-POS"] = itemLabelPos_value.getValue()
+            self.setElementOptionalAttrib(child_element, "ITEM-LABEL-POS", indent_sample.getItemLabelPos())
             for l2 in indent_sample.getL2s():
                 self.writeLOverviewParagraph(child_element, l2)
 
     def writeLabeledItem(self, element: ET.Element, labeled_item: LabeledItem):
         child_element = ET.SubElement(element, "LABELED-ITEM")
         self.writePaginateable(child_element, labeled_item)
-        helpEntry_value = labeled_item.getHelpEntry()
-        if helpEntry_value is not None:
-            child_element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
+        self.setElementOptionalAttrib(child_element, "HELP-ENTRY", labeled_item.getHelpEntry())
         self.setMultiLanguageOverviewParagraph(child_element, "ITEM-LABEL", labeled_item.getItemLabel())
         # The XSD LABELED-ITEM group embeds the DOCUMENTATION-BLOCK content INLINE
         # via a choice (no ITEM-CONTENTS wrapper); the block's S/T have no attribute
@@ -18226,9 +18032,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             # VARIATION-POINT; the noteType is the NOTE-TYPE attribute.
             self.setMultilanguageLongName(child_element, "LABEL", note.getLabel())
             self.writeDocumentationBlockContent(child_element, note.getNoteText(), write_ar_object=False)
-            noteType_value = note.getNoteType()
-            if noteType_value is not None:
-                child_element.attrib["NOTE-TYPE"] = noteType_value.getValue()
+            self.setElementOptionalAttrib(child_element, "NOTE-TYPE", note.getNoteType())
             self.writeVariationPointCapable(child_element, note)
 
     def writeTraceableText(self, element: ET.Element, traceable_text: Optional[TraceableText]):
@@ -18241,18 +18045,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         if verbatim is not None:
             child_element = ET.SubElement(element, "VERBATIM")
             self.writePaginateable(child_element, verbatim)
-            allowBreak_value = verbatim.getAllowBreak()
-            if allowBreak_value is not None:
-                child_element.attrib["ALLOW-BREAK"] = allowBreak_value.getValue()
-            float_value = verbatim.getFloat()
-            if float_value is not None:
-                child_element.attrib["FLOAT"] = float_value.getValue()
-            helpEntry_value = verbatim.getHelpEntry()
-            if helpEntry_value is not None:
-                child_element.attrib["HELP-ENTRY"] = helpEntry_value.getValue()
-            pgwide_value = verbatim.getPgwide()
-            if pgwide_value is not None:
-                child_element.attrib["PGWIDE"] = pgwide_value.getValue()
+            self.setElementOptionalAttrib(child_element, "ALLOW-BREAK", verbatim.getAllowBreak())
+            self.setElementOptionalAttrib(child_element, "FLOAT", verbatim.getFloat())
+            self.setElementOptionalAttrib(child_element, "HELP-ENTRY", verbatim.getHelpEntry())
+            self.setElementOptionalAttrib(child_element, "PGWIDE", verbatim.getPgwide())
             for l5 in verbatim.getL5s():
                 self.setLVerbatim(child_element, "L-5", l5)
             self.writeVariationPointCapable(child_element, verbatim)
@@ -18275,9 +18071,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         arg_value = msr_query_arg.getArg()
         if arg_value is not None:
             child_element.text = arg_value.getValue()
-        si_value = msr_query_arg.getSi()
-        if si_value is not None:
-            child_element.attrib["SI"] = si_value.getValue()
+        self.setElementOptionalAttrib(child_element, "SI", msr_query_arg.getSi())
 
     def writeSwVariableRefProxy(self, element: ET.Element, proxy: Optional[SwVariableRefProxy]):
         if proxy is not None:

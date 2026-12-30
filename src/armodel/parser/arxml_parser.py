@@ -2834,8 +2834,9 @@ class ARXMLParser(AbstractARXMLParser):
             l4.setValue(cast(str, child_element.text))
             if "L" in child_element.attrib:
                 l4.setL(cast(Optional[LEnum], child_element.attrib["L"]))  # noqa: E741
-            if "BLUEPRINT-VALUE" in child_element.attrib:
-                l4.setBlueprintValue(String().setValue(child_element.attrib["BLUEPRINT-VALUE"]))
+            blueprint_value_value = self.getElementOptionalAttrib(child_element, "BLUEPRINT-VALUE")
+            if blueprint_value_value is not None:
+                l4.setBlueprintValue(blueprint_value_value)
             self.readMixedContentForLongName(child_element, l4)
             long_name.addL4(l4)
 
@@ -2974,8 +2975,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, emphasis)
         if element.text is not None:
             emphasis.setValue(String().setValue(element.text))
-        if "COLOR" in element.attrib:
-            emphasis.setColor(String().setValue(element.attrib["COLOR"]))
+        color_value = self.getElementOptionalAttrib(element, "COLOR")
+        if color_value is not None:
+            emphasis.setColor(color_value)
         if "FONT" in element.attrib:
             emphasis.setFont(EEnumFont().setValue(element.attrib["FONT"]))
         if "TYPE" in element.attrib:
@@ -3012,8 +3014,9 @@ class ARXMLParser(AbstractARXMLParser):
             tt.setTerm(String().setValue(element.text))
         if "TYPE" in element.attrib:
             tt.setType(NameToken().setValue(element.attrib["TYPE"]))
-        if "TEX-RENDER" in element.attrib:
-            tt.setTexRender(String().setValue(element.attrib["TEX-RENDER"]))
+        tex_render_value = self.getElementOptionalAttrib(element, "TEX-RENDER")
+        if tex_render_value is not None:
+            tt.setTexRender(tex_render_value)
         return tt
 
     def getMultilanguageLongName(self, element: ET.Element, key: str) -> Optional[MultilanguageLongName]:
@@ -3118,8 +3121,9 @@ class ARXMLParser(AbstractARXMLParser):
             l2.setValue(cast(str, child_element.text))
             if "L" in child_element.attrib:
                 l2.setL(cast(Optional[LEnum], child_element.attrib["L"]))  # noqa: E741
-            if "BLUEPRINT-VALUE" in child_element.attrib:
-                l2.setBlueprintValue(String().setValue(child_element.attrib["BLUEPRINT-VALUE"]))
+            blueprint_value_value = self.getElementOptionalAttrib(child_element, "BLUEPRINT-VALUE")
+            if blueprint_value_value is not None:
+                l2.setBlueprintValue(blueprint_value_value)
             self.readMixedContentForOverviewParagraph(child_element, l2)
             paragraph.addL2(l2)
 
@@ -4549,10 +4553,12 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported BINDING-TIME <%s>" % element.attrib["BINDING-TIME"])
             else:
                 avp.setBindingTime(binding_time_enum)
-        if "BLUEPRINT-VALUE" in element.attrib:
-            avp.setBlueprintValue(String().setValue(element.attrib["BLUEPRINT-VALUE"]))
-        if "SD" in element.attrib:
-            avp.setSd(String().setValue(element.attrib["SD"]))
+        blueprint_value_value = self.getElementOptionalAttrib(element, "BLUEPRINT-VALUE")
+        if blueprint_value_value is not None:
+            avp.setBlueprintValue(blueprint_value_value)
+        sd_value = self.getElementOptionalAttrib(element, "SD")
+        if sd_value is not None:
+            avp.setSd(sd_value)
         if "SHORT-LABEL" in element.attrib:
             avp.setShortLabel(PrimitiveIdentifier().setValue(element.attrib["SHORT-LABEL"]))
         if isinstance(avp, LimitValueVariationPoint) and "INTERVAL-TYPE" in element.attrib:
@@ -7558,82 +7564,112 @@ class ARXMLParser(AbstractARXMLParser):
         if child_element is not None:
             if "EDITFIT" in child_element.attrib:
                 graphic.setEditfit(GraphicFitEnum().setValue(child_element.attrib["EDITFIT"]))
-            if "EDIT-HEIGHT" in child_element.attrib:
-                graphic.setEditHeight(String().setValue(child_element.attrib["EDIT-HEIGHT"]))
-            if "EDITSCALE" in child_element.attrib:
-                graphic.setEditscale(String().setValue(child_element.attrib["EDITSCALE"]))
-            if "EDIT-WIDTH" in child_element.attrib:
-                graphic.setEditWidth(String().setValue(child_element.attrib["EDIT-WIDTH"]))
-            if "FILENAME" in child_element.attrib:
-                graphic.setFilename(String().setValue(child_element.attrib["FILENAME"]))
+            edit_height_value = self.getElementOptionalAttrib(child_element, "EDIT-HEIGHT")
+            if edit_height_value is not None:
+                graphic.setEditHeight(edit_height_value)
+            editscale_value = self.getElementOptionalAttrib(child_element, "EDITSCALE")
+            if editscale_value is not None:
+                graphic.setEditscale(editscale_value)
+            edit_width_value = self.getElementOptionalAttrib(child_element, "EDIT-WIDTH")
+            if edit_width_value is not None:
+                graphic.setEditWidth(edit_width_value)
+            filename_value = self.getElementOptionalAttrib(child_element, "FILENAME")
+            if filename_value is not None:
+                graphic.setFilename(filename_value)
             if "FIT" in child_element.attrib:
                 graphic.setFit(GraphicFitEnum().setValue(child_element.attrib["FIT"]))
             if "GENERATOR" in child_element.attrib:
                 graphic.setGenerator(NameToken().setValue(child_element.attrib["GENERATOR"]))
-            if "HEIGHT" in child_element.attrib:
-                graphic.setHeight(String().setValue(child_element.attrib["HEIGHT"]))
+            height_value = self.getElementOptionalAttrib(child_element, "HEIGHT")
+            if height_value is not None:
+                graphic.setHeight(height_value)
             if "HTML-FIT" in child_element.attrib:
                 graphic.setHtmlFit(GraphicFitEnum().setValue(child_element.attrib["HTML-FIT"]))
-            if "HTML-HEIGHT" in child_element.attrib:
-                graphic.setHtmlHeight(String().setValue(child_element.attrib["HTML-HEIGHT"]))
-            if "HTML-SCALE" in child_element.attrib:
-                graphic.setHtmlScale(String().setValue(child_element.attrib["HTML-SCALE"]))
-            if "HTML-WIDTH" in child_element.attrib:
-                graphic.setHtmlWidth(String().setValue(child_element.attrib["HTML-WIDTH"]))
+            html_height_value = self.getElementOptionalAttrib(child_element, "HTML-HEIGHT")
+            if html_height_value is not None:
+                graphic.setHtmlHeight(html_height_value)
+            html_scale_value = self.getElementOptionalAttrib(child_element, "HTML-SCALE")
+            if html_scale_value is not None:
+                graphic.setHtmlScale(html_scale_value)
+            html_width_value = self.getElementOptionalAttrib(child_element, "HTML-WIDTH")
+            if html_width_value is not None:
+                graphic.setHtmlWidth(html_width_value)
             if "NOTATION" in child_element.attrib:
                 graphic.setNotation(GraphicNotationEnum().setValue(child_element.attrib["NOTATION"]))
-            if "SCALE" in child_element.attrib:
-                graphic.setScale(String().setValue(child_element.attrib["SCALE"]))
-            if "WIDTH" in child_element.attrib:
-                graphic.setWidth(String().setValue(child_element.attrib["WIDTH"]))
+            scale_value = self.getElementOptionalAttrib(child_element, "SCALE")
+            if scale_value is not None:
+                graphic.setScale(scale_value)
+            width_value = self.getElementOptionalAttrib(child_element, "WIDTH")
+            if width_value is not None:
+                graphic.setWidth(width_value)
         return graphic
 
     def readArea(self, element: ET.Element, area: Area):
         self.readARObject(element, area)
-        if "ACCESSKEY" in element.attrib:
-            area.setAccesskey(String().setValue(element.attrib["ACCESSKEY"]))
-        if "ALT" in element.attrib:
-            area.setAlt(String().setValue(element.attrib["ALT"]))
-        if "CLASS" in element.attrib:
-            area.setClass(String().setValue(element.attrib["CLASS"]))
-        if "COORDS" in element.attrib:
-            area.setCoords(String().setValue(element.attrib["COORDS"]))
-        if "HREF" in element.attrib:
-            area.setHref(String().setValue(element.attrib["HREF"]))
+        accesskey_value = self.getElementOptionalAttrib(element, "ACCESSKEY")
+        if accesskey_value is not None:
+            area.setAccesskey(accesskey_value)
+        alt_value = self.getElementOptionalAttrib(element, "ALT")
+        if alt_value is not None:
+            area.setAlt(alt_value)
+        class_value = self.getElementOptionalAttrib(element, "CLASS")
+        if class_value is not None:
+            area.setClass(class_value)
+        coords_value = self.getElementOptionalAttrib(element, "COORDS")
+        if coords_value is not None:
+            area.setCoords(coords_value)
+        href_value = self.getElementOptionalAttrib(element, "HREF")
+        if href_value is not None:
+            area.setHref(href_value)
         if "NOHREF" in element.attrib:
             area.setNohref(AreaEnumNohref().setValue(element.attrib["NOHREF"]))
-        if "ONBLUR" in element.attrib:
-            area.setOnblur(String().setValue(element.attrib["ONBLUR"]))
-        if "ONCLICK" in element.attrib:
-            area.setOnclick(String().setValue(element.attrib["ONCLICK"]))
-        if "ONDBLCLICK" in element.attrib:
-            area.setOndblclick(String().setValue(element.attrib["ONDBLCLICK"]))
-        if "ONFOCUS" in element.attrib:
-            area.setOnfocus(String().setValue(element.attrib["ONFOCUS"]))
-        if "ONKEYDOWN" in element.attrib:
-            area.setOnkeydown(String().setValue(element.attrib["ONKEYDOWN"]))
-        if "ONKEYPRESS" in element.attrib:
-            area.setOnkeypress(String().setValue(element.attrib["ONKEYPRESS"]))
-        if "ONKEYUP" in element.attrib:
-            area.setOnkeyup(String().setValue(element.attrib["ONKEYUP"]))
-        if "ONMOUSEDOWN" in element.attrib:
-            area.setOnmousedown(String().setValue(element.attrib["ONMOUSEDOWN"]))
-        if "ONMOUSEMOVE" in element.attrib:
-            area.setOnmousemove(String().setValue(element.attrib["ONMOUSEMOVE"]))
-        if "ONMOUSEOUT" in element.attrib:
-            area.setOnmouseout(String().setValue(element.attrib["ONMOUSEOUT"]))
-        if "ONMOUSEOVER" in element.attrib:
-            area.setOnmouseover(String().setValue(element.attrib["ONMOUSEOVER"]))
-        if "ONMOUSEUP" in element.attrib:
-            area.setOnmouseup(String().setValue(element.attrib["ONMOUSEUP"]))
+        onblur_value = self.getElementOptionalAttrib(element, "ONBLUR")
+        if onblur_value is not None:
+            area.setOnblur(onblur_value)
+        onclick_value = self.getElementOptionalAttrib(element, "ONCLICK")
+        if onclick_value is not None:
+            area.setOnclick(onclick_value)
+        ondblclick_value = self.getElementOptionalAttrib(element, "ONDBLCLICK")
+        if ondblclick_value is not None:
+            area.setOndblclick(ondblclick_value)
+        onfocus_value = self.getElementOptionalAttrib(element, "ONFOCUS")
+        if onfocus_value is not None:
+            area.setOnfocus(onfocus_value)
+        onkeydown_value = self.getElementOptionalAttrib(element, "ONKEYDOWN")
+        if onkeydown_value is not None:
+            area.setOnkeydown(onkeydown_value)
+        onkeypress_value = self.getElementOptionalAttrib(element, "ONKEYPRESS")
+        if onkeypress_value is not None:
+            area.setOnkeypress(onkeypress_value)
+        onkeyup_value = self.getElementOptionalAttrib(element, "ONKEYUP")
+        if onkeyup_value is not None:
+            area.setOnkeyup(onkeyup_value)
+        onmousedown_value = self.getElementOptionalAttrib(element, "ONMOUSEDOWN")
+        if onmousedown_value is not None:
+            area.setOnmousedown(onmousedown_value)
+        onmousemove_value = self.getElementOptionalAttrib(element, "ONMOUSEMOVE")
+        if onmousemove_value is not None:
+            area.setOnmousemove(onmousemove_value)
+        onmouseout_value = self.getElementOptionalAttrib(element, "ONMOUSEOUT")
+        if onmouseout_value is not None:
+            area.setOnmouseout(onmouseout_value)
+        onmouseover_value = self.getElementOptionalAttrib(element, "ONMOUSEOVER")
+        if onmouseover_value is not None:
+            area.setOnmouseover(onmouseover_value)
+        onmouseup_value = self.getElementOptionalAttrib(element, "ONMOUSEUP")
+        if onmouseup_value is not None:
+            area.setOnmouseup(onmouseup_value)
         if "SHAPE" in element.attrib:
             area.setShape(AreaEnumShape().setValue(element.attrib["SHAPE"]))
-        if "STYLE" in element.attrib:
-            area.setStyle(String().setValue(element.attrib["STYLE"]))
-        if "TABINDEX" in element.attrib:
-            area.setTabindex(String().setValue(element.attrib["TABINDEX"]))
-        if "TITLE" in element.attrib:
-            area.setTitle(String().setValue(element.attrib["TITLE"]))
+        style_value = self.getElementOptionalAttrib(element, "STYLE")
+        if style_value is not None:
+            area.setStyle(style_value)
+        tabindex_value = self.getElementOptionalAttrib(element, "TABINDEX")
+        if tabindex_value is not None:
+            area.setTabindex(tabindex_value)
+        title_value = self.getElementOptionalAttrib(element, "TITLE")
+        if title_value is not None:
+            area.setTitle(title_value)
 
     def readMap(self, element: ET.Element, map_obj: Map):
         self.readARObject(element, map_obj)
@@ -7641,32 +7677,44 @@ class ARXMLParser(AbstractARXMLParser):
             area = Area()
             self.readArea(child_element, area)
             map_obj.addArea(area)
-        if "CLASS" in element.attrib:
-            map_obj.setClass(String().setValue(element.attrib["CLASS"]))
+        class_value = self.getElementOptionalAttrib(element, "CLASS")
+        if class_value is not None:
+            map_obj.setClass(class_value)
         if "NAME" in element.attrib:
             map_obj.setName(NameToken().setValue(element.attrib["NAME"]))
-        if "ONCLICK" in element.attrib:
-            map_obj.setOnclick(String().setValue(element.attrib["ONCLICK"]))
-        if "ONDBLCLICK" in element.attrib:
-            map_obj.setOndblclick(String().setValue(element.attrib["ONDBLCLICK"]))
-        if "ONKEYDOWN" in element.attrib:
-            map_obj.setOnkeydown(String().setValue(element.attrib["ONKEYDOWN"]))
-        if "ONKEYPRESS" in element.attrib:
-            map_obj.setOnkeypress(String().setValue(element.attrib["ONKEYPRESS"]))
-        if "ONKEYUP" in element.attrib:
-            map_obj.setOnkeyup(String().setValue(element.attrib["ONKEYUP"]))
-        if "ONMOUSEDOWN" in element.attrib:
-            map_obj.setOnmousedown(String().setValue(element.attrib["ONMOUSEDOWN"]))
-        if "ONMOUSEMOVE" in element.attrib:
-            map_obj.setOnmousemove(String().setValue(element.attrib["ONMOUSEMOVE"]))
-        if "ONMOUSEOUT" in element.attrib:
-            map_obj.setOnmouseout(String().setValue(element.attrib["ONMOUSEOUT"]))
-        if "ONMOUSEOVER" in element.attrib:
-            map_obj.setOnmouseover(String().setValue(element.attrib["ONMOUSEOVER"]))
-        if "ONMOUSEUP" in element.attrib:
-            map_obj.setOnmouseup(String().setValue(element.attrib["ONMOUSEUP"]))
-        if "TITLE" in element.attrib:
-            map_obj.setTitle(String().setValue(element.attrib["TITLE"]))
+        onclick_value = self.getElementOptionalAttrib(element, "ONCLICK")
+        if onclick_value is not None:
+            map_obj.setOnclick(onclick_value)
+        ondblclick_value = self.getElementOptionalAttrib(element, "ONDBLCLICK")
+        if ondblclick_value is not None:
+            map_obj.setOndblclick(ondblclick_value)
+        onkeydown_value = self.getElementOptionalAttrib(element, "ONKEYDOWN")
+        if onkeydown_value is not None:
+            map_obj.setOnkeydown(onkeydown_value)
+        onkeypress_value = self.getElementOptionalAttrib(element, "ONKEYPRESS")
+        if onkeypress_value is not None:
+            map_obj.setOnkeypress(onkeypress_value)
+        onkeyup_value = self.getElementOptionalAttrib(element, "ONKEYUP")
+        if onkeyup_value is not None:
+            map_obj.setOnkeyup(onkeyup_value)
+        onmousedown_value = self.getElementOptionalAttrib(element, "ONMOUSEDOWN")
+        if onmousedown_value is not None:
+            map_obj.setOnmousedown(onmousedown_value)
+        onmousemove_value = self.getElementOptionalAttrib(element, "ONMOUSEMOVE")
+        if onmousemove_value is not None:
+            map_obj.setOnmousemove(onmousemove_value)
+        onmouseout_value = self.getElementOptionalAttrib(element, "ONMOUSEOUT")
+        if onmouseout_value is not None:
+            map_obj.setOnmouseout(onmouseout_value)
+        onmouseover_value = self.getElementOptionalAttrib(element, "ONMOUSEOVER")
+        if onmouseover_value is not None:
+            map_obj.setOnmouseover(onmouseover_value)
+        onmouseup_value = self.getElementOptionalAttrib(element, "ONMOUSEUP")
+        if onmouseup_value is not None:
+            map_obj.setOnmouseup(onmouseup_value)
+        title_value = self.getElementOptionalAttrib(element, "TITLE")
+        if title_value is not None:
+            map_obj.setTitle(title_value)
 
     def readUrl(self, element: ET.Element, url: Url) -> Optional[Url]:
         child_element = self.find(element, "URL")
@@ -7708,14 +7756,17 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, colspec)
         if "ALIGN" in element.attrib:
             colspec.setAlign(AlignEnum().setValue(element.attrib["ALIGN"]))
-        if "COLNAME" in element.attrib:
-            colspec.setColname(String().setValue(element.attrib["COLNAME"]))
-        if "COLNUM" in element.attrib:
-            colspec.setColnum(String().setValue(element.attrib["COLNUM"]))
+        colname_value = self.getElementOptionalAttrib(element, "COLNAME")
+        if colname_value is not None:
+            colspec.setColname(colname_value)
+        colnum_value = self.getElementOptionalAttrib(element, "COLNUM")
+        if colnum_value is not None:
+            colspec.setColnum(colnum_value)
         if "COLSEP" in element.attrib:
             colspec.setColsep(TableSeparatorString().setValue(element.attrib["COLSEP"]))
-        if "COLWIDTH" in element.attrib:
-            colspec.setColwidth(String().setValue(element.attrib["COLWIDTH"]))
+        colwidth_value = self.getElementOptionalAttrib(element, "COLWIDTH")
+        if colwidth_value is not None:
+            colspec.setColwidth(colwidth_value)
         if "ROWSEP" in element.attrib:
             colspec.setRowsep(TableSeparatorString().setValue(element.attrib["ROWSEP"]))
 
@@ -7723,25 +7774,32 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, entry)
         if "ALIGN" in element.attrib:
             entry.setAlign(AlignEnum().setValue(element.attrib["ALIGN"]))
-        if "BGCOLOR" in element.attrib:
-            entry.setBgcolor(String().setValue(element.attrib["BGCOLOR"]))
-        if "COLNAME" in element.attrib:
-            entry.setColname(String().setValue(element.attrib["COLNAME"]))
+        bgcolor_value = self.getElementOptionalAttrib(element, "BGCOLOR")
+        if bgcolor_value is not None:
+            entry.setBgcolor(bgcolor_value)
+        colname_value = self.getElementOptionalAttrib(element, "COLNAME")
+        if colname_value is not None:
+            entry.setColname(colname_value)
         if "COLSEP" in element.attrib:
             entry.setColsep(TableSeparatorString().setValue(element.attrib["COLSEP"]))
         entry.setEntryContents(self.getDocumentationBlock(element, "DOCUMENTATION-BLOCK"))
-        if "MOREROWS" in element.attrib:
-            entry.setMorerows(String().setValue(element.attrib["MOREROWS"]))
-        if "NAMEEND" in element.attrib:
-            entry.setNameend(String().setValue(element.attrib["NAMEEND"]))
-        if "NAMEST" in element.attrib:
-            entry.setNamest(String().setValue(element.attrib["NAMEST"]))
-        if "ROTATE" in element.attrib:
-            entry.setRotate(String().setValue(element.attrib["ROTATE"]))
+        morerows_value = self.getElementOptionalAttrib(element, "MOREROWS")
+        if morerows_value is not None:
+            entry.setMorerows(morerows_value)
+        nameend_value = self.getElementOptionalAttrib(element, "NAMEEND")
+        if nameend_value is not None:
+            entry.setNameend(nameend_value)
+        namest_value = self.getElementOptionalAttrib(element, "NAMEST")
+        if namest_value is not None:
+            entry.setNamest(namest_value)
+        rotate_value = self.getElementOptionalAttrib(element, "ROTATE")
+        if rotate_value is not None:
+            entry.setRotate(rotate_value)
         if "ROWSEP" in element.attrib:
             entry.setRowsep(TableSeparatorString().setValue(element.attrib["ROWSEP"]))
-        if "SPANNAME" in element.attrib:
-            entry.setSpanname(String().setValue(element.attrib["SPANNAME"]))
+        spanname_value = self.getElementOptionalAttrib(element, "SPANNAME")
+        if spanname_value is not None:
+            entry.setSpanname(spanname_value)
         if "VALIGN" in element.attrib:
             entry.setValign(ValignEnum().setValue(element.attrib["VALIGN"]))
 
@@ -7810,8 +7868,9 @@ class ARXMLParser(AbstractARXMLParser):
             table.setFloat(FloatEnum().setValue(element.attrib["FLOAT"]))
         if "FRAME" in element.attrib:
             table.setFrame(FrameEnum().setValue(element.attrib["FRAME"]))
-        if "HELP-ENTRY" in element.attrib:
-            table.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
+        help_entry_value = self.getElementOptionalAttrib(element, "HELP-ENTRY")
+        if help_entry_value is not None:
+            table.setHelpEntry(help_entry_value)
         if "ORIENT" in element.attrib:
             table.setOrient(OrientEnum().setValue(element.attrib["ORIENT"]))
         if "PGWIDE" in element.attrib:
@@ -7832,8 +7891,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readPaginateable(element, figure)
         if "FRAME" in element.attrib:
             figure.setFrame(FrameEnum().setValue(element.attrib["FRAME"]))
-        if "HELP-ENTRY" in element.attrib:
-            figure.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
+        help_entry_value = self.getElementOptionalAttrib(element, "HELP-ENTRY")
+        if help_entry_value is not None:
+            figure.setHelpEntry(help_entry_value)
         if "PGWIDE" in element.attrib:
             figure.setPgwide(PgwideEnum().setValue(element.attrib["PGWIDE"]))
         caption_element = self.find(element, "FIGURE-CAPTION")
@@ -7947,8 +8007,9 @@ class ARXMLParser(AbstractARXMLParser):
         if "KEEP-WITH-PREVIOUS" in element.attrib:
             def_item.setKeepWithPrevious(KeepWithPreviousEnum().setValue(element.attrib["KEEP-WITH-PREVIOUS"]))
         def_item.setDef(self.getDocumentationBlock(element, "DEF"))
-        if "HELP-ENTRY" in element.attrib:
-            def_item.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
+        help_entry_value = self.getElementOptionalAttrib(element, "HELP-ENTRY")
+        if help_entry_value is not None:
+            def_item.setHelpEntry(help_entry_value)
         self.readVariationPointCapable(element, def_item)
 
     def readDefList(self, element: ET.Element, def_list: DefList):
@@ -7967,8 +8028,9 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readLabeledItem(self, element: ET.Element, labeled_item: LabeledItem):
         self.readPaginateable(element, labeled_item)
-        if "HELP-ENTRY" in element.attrib:
-            labeled_item.setHelpEntry(String().setValue(element.attrib["HELP-ENTRY"]))
+        help_entry_value = self.getElementOptionalAttrib(element, "HELP-ENTRY")
+        if help_entry_value is not None:
+            labeled_item.setHelpEntry(help_entry_value)
         # The XSD LABELED-ITEM group embeds the DOCUMENTATION-BLOCK content INLINE
         # via a choice (no ITEM-CONTENTS wrapper) — Rule 0027.
         item_contents = DocumentationBlock()
@@ -7995,8 +8057,9 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, key):
             l2 = LOverviewParagraph()
             self.readLanguageSpecificContent(child_element, l2)
-            if "BLUEPRINT-VALUE" in child_element.attrib:
-                l2.setBlueprintValue(String().setValue(child_element.attrib["BLUEPRINT-VALUE"]))
+            blueprint_value_value = self.getElementOptionalAttrib(child_element, "BLUEPRINT-VALUE")
+            if blueprint_value_value is not None:
+                l2.setBlueprintValue(blueprint_value_value)
             self.readMixedContentForOverviewParagraph(child_element, l2)
             results.append(l2)
         return results
@@ -8011,8 +8074,9 @@ class ARXMLParser(AbstractARXMLParser):
                 verbatim.setAllowBreak(NameToken().setValue(child_element.attrib["ALLOW-BREAK"]))
             if "FLOAT" in child_element.attrib:
                 verbatim.setFloat(FloatEnum().setValue(child_element.attrib["FLOAT"]))
-            if "HELP-ENTRY" in child_element.attrib:
-                verbatim.setHelpEntry(String().setValue(child_element.attrib["HELP-ENTRY"]))
+            help_entry_value = self.getElementOptionalAttrib(child_element, "HELP-ENTRY")
+            if help_entry_value is not None:
+                verbatim.setHelpEntry(help_entry_value)
             if "PGWIDE" in child_element.attrib:
                 verbatim.setPgwide(PgwideEnum().setValue(child_element.attrib["PGWIDE"]))
             for l5 in self.findall(child_element, "L-5"):
