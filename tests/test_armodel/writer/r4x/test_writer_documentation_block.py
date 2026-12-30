@@ -290,3 +290,46 @@ class TestSetNote:
         parent = ET.Element("ROOT")
         ARXMLWriterR4_0_3().writeNote(parent, None)
         assert len(parent) == 0
+
+    def test_structured_req_removed_standard_name_tokens_round_trip(self):
+        """R24-11-R26-11 removed TA/TC XSD tokens parse and re-emit verbatim (Rule 0011 compatibility path)."""
+        from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq
+        from armodel.validation.validator import ARXMLValidator
+
+        AUTOSAR.getInstance().new()
+        pkg = AUTOSAR.getInstance().createARPackage("P")
+        xml = (
+            '<STRUCTURED-REQ xmlns="http://autosar.org/schema/r4.0">'
+            "<SHORT-NAME>R</SHORT-NAME>"
+            "<APPLIES-TO-DEPENDENCIES><APPLIES-TO>TA</APPLIES-TO><APPLIES-TO>TC</APPLIES-TO></APPLIES-TO-DEPENDENCIES>"
+            "</STRUCTURED-REQ>"
+        )
+        req = StructuredReq(pkg, "R")
+        ARXMLParser().readStructuredReq(ET.fromstring(xml), req)
+        assert [v.getValue() for v in req.getAppliesTos()] == [StandardNameEnum.TA, StandardNameEnum.TC]
+        assert req.getAppliesTos()[0].getEnumValues() == (StandardNameEnum.AP, StandardNameEnum.CP, StandardNameEnum.FO)
+
+        parent = ET.Element("ROOT")
+        ARXMLWriterR4_0_3().writeStructuredReq(parent, req)
+        written = parent.find("STRUCTURED-REQ")
+        assert [e.text for e in written.findall("APPLIES-TO-DEPENDENCIES/APPLIES-TO")] == ["TA", "TC"]
+
+        # The XSD still declares TA/TC as enumeration facets (atp.Status=removed is only an appinfo tag),
+        # so both R23-11 and R26-11 schema validation accept them while rejecting bogus tokens.
+        doc_template = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<AUTOSAR xmlns="http://autosar.org/schema/r4.0" '
+            'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
+            'xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00055.xsd">'
+            "<AR-PACKAGES><AR-PACKAGE><SHORT-NAME>P</SHORT-NAME><ELEMENTS>"
+            "<APPLICATION-SW-COMPONENT-TYPE><SHORT-NAME>A</SHORT-NAME><INTRODUCTION>"
+            "<STRUCTURED-REQ><SHORT-NAME>R</SHORT-NAME><APPLIES-TO-DEPENDENCIES><APPLIES-TO>%s</APPLIES-TO>"
+            "</APPLIES-TO-DEPENDENCIES></STRUCTURED-REQ>"
+            "</INTRODUCTION></APPLICATION-SW-COMPONENT-TYPE>"
+            "</ELEMENTS></AR-PACKAGE></AR-PACKAGES></AUTOSAR>"
+        )
+        for schema in ("R23-11/AUTOSAR_00052.xsd", "R26-11/AUTOSAR_00055.xsd"):
+            validator = ARXMLValidator("src/armodel/validation/schemas/" + schema)
+            for token in ("TA", "TC"):
+                assert validator.validate_string(doc_template % token) == [], (schema, token)
+            assert validator.validate_string(doc_template % "BOGUS") != [], schema
