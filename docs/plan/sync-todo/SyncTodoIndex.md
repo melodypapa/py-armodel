@@ -24,7 +24,7 @@ Status: **90/90** completed
 | `FirewallRule`                          | R26-11         | [x] Done | 9c0a9860a8 |
 | `PortInterfaceBlueprintMapping`         | R4.1.3         | [x] Done | aec046b9cc |
 | `PortPrototypeBlueprintMapping`         | R4.1.3         | [x] Done | f87babf31b |
-| `BlueprintMappingSet`                   | R23-11         | [x] Done | aec046b9cc |
+| `BlueprintMappingSet`                   | R26-11         | [x] Done | aec046b9cc |
 | `ConstantSpecificationMappingSet`       | R23-11         | [x] Done | 8e5acbb2b1 |
 | `StandardNameEnum`                      | R23-11         | [x] Done | 9a9ffdae8d |
 | `StructuredReq`                         | R23-11         | [x] Done | d311fc7ce0 |

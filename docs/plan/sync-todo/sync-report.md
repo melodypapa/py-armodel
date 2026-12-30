@@ -152,7 +152,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BlueprintFormula`                                      | R23-11               | [x] Done    | 6d8ace0288                               | Group8           |
 | `BlueprintGenerator`                                    | R23-11               | [x] Done    | 246fc98452                               | Group8           |
 | `BlueprintMapping`                                      | R23-11               | [x] Done    | a6fa7b8c18                               | Group8           |
-| `BlueprintMappingSet`                                   | R23-11               | [x] Done    | aec046b9cc                               | Group1           |
+| `BlueprintMappingSet`                                   | R26-11               | [x] Done    | aec046b9cc                               | Group1           |
 | `BlueprintPolicy`                                       | R23-11               | [x] Done    | f5f5084e36                               | Group1           |
 | `BooleanValueVariationPoint`                            | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `Br`                                                    | R23-11               | [x] Done    | c2a85e6f8f                               | Group3           |
