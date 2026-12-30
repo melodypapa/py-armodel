@@ -47,3 +47,30 @@ class TestConstantSpecificationMapping:
         assert not hasattr(mapping, "targetRef")
         assert not hasattr(mapping, "getTargetRef")
         assert not hasattr(mapping, "setTargetRef")
+
+    def test_docstrings_verbatim_r26_11(self):
+        """R26-11 Table 5.119 Notes + Tags tails copied verbatim into class and accessor docstrings."""
+        class_note = (
+            "This meta-class is used to create an association of two ConstantSpecifications. "
+            "One Constant Specification is supposed to be defined in the application domain while the other "
+            "should be defined in the implementation domain. Hence the ConstantSpecificationMapping needs to be "
+            "used where a ConstantSpecification defined in one domain needs to be associated to a "
+            "ConstantSpecification in the other domain. This information is crucial for the RTE generator."
+        )
+        assert ConstantSpecificationMapping.__doc__.strip() == class_note
+
+        notes = [
+            (
+                ConstantSpecificationMapping.getApplConstantRef,
+                ConstantSpecificationMapping.setApplConstantRef,
+                "A ConstantSpecification defined in the application domain. Tags: atp.Splitkey=applConstant",
+            ),
+            (
+                ConstantSpecificationMapping.getImplConstantRef,
+                ConstantSpecificationMapping.setImplConstantRef,
+                "A ConstantSpecification defined in the implementation domain. Tags: atp.Splitkey=implConstant",
+            ),
+        ]
+        for getter, setter, note in notes:
+            assert getter.__doc__.strip().splitlines()[0] == note
+            assert setter.__doc__.strip().splitlines()[0] == note
