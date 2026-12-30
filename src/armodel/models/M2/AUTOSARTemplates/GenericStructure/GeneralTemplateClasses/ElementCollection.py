@@ -23,7 +23,6 @@ class AutoCollectEnum(AREnum):
 
     # AutoCollectEnum method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 13.2, p.399
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on Collection.autoCollect
     # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -46,7 +45,6 @@ class CollectableElement(Identifiable, ABC):
 
     # CollectableElement method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 13.3, p.399
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -68,7 +66,6 @@ class Collection(Identifiable):
 
     # Collection method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 13.1, p.399
-    # Spec verified: R23-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11

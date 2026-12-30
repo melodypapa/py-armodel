@@ -209,7 +209,6 @@ class NetworkLayerRule(ARObject):
 
     # NetworkLayerRule method parity checklist:
     # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.105, p.718
-    # Spec verified: R26-11
     # Releases: R22-11 - R26-11
     # (abstract class: the NETWORK-LAYER-RULE group is an empty sequence with no
     #  complexType; the FirewallRule.networkLayerRule element carries a choice of
@@ -228,7 +227,6 @@ class IcmpRule(ARObject):
 
     # IcmpRule method parity checklist:
     # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.108, p.720
-    # Spec verified: R26-11
     # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
@@ -296,7 +294,6 @@ class Ipv4Rule(NetworkLayerRule):
 
     # Ipv4Rule method parity checklist:
     # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.106, p.719
-    # Spec verified: R26-11
     # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
@@ -562,7 +559,6 @@ class Ipv6Rule(NetworkLayerRule):
 
     # Ipv6Rule method parity checklist:
     # Spec: R26-11/AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 12.107, p.719
-    # Spec verified: R26-11
     # Releases: R22-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11

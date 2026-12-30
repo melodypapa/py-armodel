@@ -66,7 +66,6 @@ class TraceableText(Traceable, Identifiable, VariationPointCapable):
 
     # TraceableText method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.30, p.313
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getText          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -108,7 +107,6 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     # StructuredReq method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.31, p.314
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAppliesTos          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

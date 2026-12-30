@@ -146,7 +146,6 @@ class AtpType(AtpClassifier, ABC):
 
     # AtpType method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 5.6, p.175
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -161,7 +160,6 @@ class AtpPrototype(AtpFeature, ABC):
 
     # AtpPrototype method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 5.4, p.175
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAtpTypeRef               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -196,7 +194,6 @@ class AtpStructureElement(AtpClassifier, AtpFeature, ABC):
 
     # AtpStructureElement method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 5.5, p.175 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     #

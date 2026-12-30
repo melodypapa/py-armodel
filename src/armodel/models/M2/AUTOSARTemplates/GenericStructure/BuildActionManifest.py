@@ -16,7 +16,6 @@ class BuildActionInvocator(ARObject):
 
     # BuildActionInvocator method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.6, p.372 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getCommand   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -61,7 +60,6 @@ class BuildActionEntity(Identifiable, ABC):
 
     # BuildActionEntity method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.5, p.371 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addDeliveryArtifact [x] impl  [x] docstring  [x] test  [x] reader  [ ] writer  R23-11
@@ -109,7 +107,6 @@ class BuildEngineeringObject(EngineeringObject):
 
     # BuildEngineeringObject method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.7, p.373 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getFileType           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -214,7 +211,6 @@ class GenericModelReference(ARObject):
 
     # GenericModelReference method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.46, p.449
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getBase     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -275,7 +271,6 @@ class BuildActionIoElement(ARObject):
     # BuildActionIoElement method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.3, p.369 (R23-11)
     # Spec: R4.1.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 9.3, p.295 (R4.1.3)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getCategory         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -382,7 +377,6 @@ class BuildActionEnvironment(Identifiable, VariationPointCapable):
 
     # BuildActionEnvironment method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.4, p.370
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getSdgs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -432,7 +426,6 @@ class BuildAction(BuildActionEntity):
 
     # BuildAction method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.2, p.366 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addCreatedData             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -537,7 +530,6 @@ class BuildActionManifest(Identifiable):
 
     # BuildActionManifest method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 10.1, p.365
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createBuildAction           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11

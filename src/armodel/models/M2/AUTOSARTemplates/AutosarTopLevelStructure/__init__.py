@@ -34,7 +34,6 @@ class FileInfoComment(ARObject):
 
     # FileInfoComment method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 2.1, p.29 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getSdgs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -490,7 +489,6 @@ class AUTOSAR(AbstractAUTOSAR):
 
     # AUTOSAR method parity checklist (framework layer; extends AbstractAUTOSAR):
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.421 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] getInstance  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] new          [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11

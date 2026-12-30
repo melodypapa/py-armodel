@@ -19,7 +19,6 @@ class Trigger(AtpStructureElement, VariationPointCapable):
 
     # Trigger method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.13, p.109 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getSwImplPolicy   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -70,7 +69,6 @@ class TriggerMapping(ARObject):
 
     # TriggerMapping method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.31, p.134 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # Reader/writer note: dedicated readTriggerMapping/writeTriggerMapping (matched name
     # pair, Rule 0013.2) read/write FIRST-TRIGGER-REF → SECOND-TRIGGER-REF in XSD order;

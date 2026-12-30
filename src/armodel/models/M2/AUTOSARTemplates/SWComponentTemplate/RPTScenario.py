@@ -23,7 +23,6 @@ class IdentCaption(AtpStructureElement, ABC):
 
     # IdentCaption method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.4, p.851 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -41,7 +40,6 @@ class ModeAccessPointIdent(IdentCaption):
 
     # ModeAccessPointIdent method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.5, p.852 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # reader/writer: dedicated helpers readModeAccessPointIdent/writeModeAccessPointIdent
