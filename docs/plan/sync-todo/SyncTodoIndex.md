@@ -28,7 +28,7 @@ Status: **90/90** completed
 | `ConstantSpecificationMappingSet`       | R26-11         | [x] Done  | 8e5acbb2b1 |
 | `StandardNameEnum`                      | R26-11         | [x] Done  | 9a9ffdae8d |
 | `StructuredReq`                         | R26-11         | [x] Done  | ebea0451f3 |
-| `TraceableText`                         | R23-11         | [x] Done* | 9e80479bda |
+| `TraceableText`                         | R26-11         | [x] Done  | 1adb8c6da6 |
 | `Identifiable`                          | R23-11         | [x] Done* | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done* | 3b31b7c402 |
 | `PackageableElement`                    | R23-11         | [x] Done* | bb032ddd55 |

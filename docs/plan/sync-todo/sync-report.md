@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 877 | 44.3% |
-| [x] Deferred | 81 | 4.1% |
+| [x] Done | 878 | 44.4% |
+| [x] Deferred | 80 | 4.0% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -1899,7 +1899,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TpPort`                                                | R23-11               | [x] Done    | 0f6b1c9bfd                               | Group16          |
 | `Traceable`                                             | R23-11               | [x] Done    | 842b840835                               | Group21          |
 | `TraceableTable`                                        | R26-11               | [x] Done    | fa79c73df5                               | Group3           |
-| `TraceableText`                                         | R23-11               | [x] Deferred| 9e80479bda                               | Group1           |
+| `TraceableText`                                         | R26-11               | [x] Done    | 1adb8c6da6                               | Group1           |
 | `TracedFailure`                                         | R23-11               | [x] Done    | 8d3c14f9ce                               | Group23          |
 | `TransferPropertyEnum`                                  | R23-11               | [x] Done    | f3a9dc08dd                               | Group15          |
 | `TransformationComSpecProps`                            | R23-11               | [ ] Deferred| 720b97ba6d                               | Group27          |
