@@ -75,27 +75,27 @@ class BlueprintMapping(AtpBlueprintMapping):
 
 class BlueprintMappingSet(ARElement):
     """
-    This represents a container of mappings between "actual" model elements and the "blueprint" that has been taken for their creation.
+    This represents a container of mappings between "actual" model elements and the "blueprint" that has been taken for their creation. Tags: atp.recommendedPackage=BlueprintMappingSets
     """
 
     # BlueprintMappingSet method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 3.1, p.48
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 3.1, p.51
+    # Spec verified: R26-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addBlueprintMap      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getBlueprintMaps     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addBlueprintMap      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getBlueprintMaps     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # This represents a particular blueprint map in the set.
+        # This represents a particular blueprint map in the set. Tags: atp.Splitkey=blueprintMap, blueprintMap.blueprint, blueprintMap.derivedObject, blueprintMap.portInterfaceBlueprint, blueprintMap.portPrototypeBlueprint, blueprintMap.derivedPortInterface, blueprintMap.derivedPortPrototype
         self.blueprintMaps: List[AtpBlueprintMapping] = []
 
     def addBlueprintMap(self, value: Optional[AtpBlueprintMapping]) -> "BlueprintMappingSet":
         """
-        This represents a particular blueprint map in the set. A None value is a no-op and is not added.
+        This represents a particular blueprint map in the set. Tags: atp.Splitkey=blueprintMap, blueprintMap.blueprint, blueprintMap.derivedObject, blueprintMap.portInterfaceBlueprint, blueprintMap.portPrototypeBlueprint, blueprintMap.derivedPortInterface, blueprintMap.derivedPortPrototype A None value is a no-op and is not added.
         """
         if value is not None:
             self.blueprintMaps.append(value)
@@ -103,6 +103,6 @@ class BlueprintMappingSet(ARElement):
 
     def getBlueprintMaps(self) -> List[AtpBlueprintMapping]:
         """
-        This represents a particular blueprint map in the set.
+        This represents a particular blueprint map in the set. Tags: atp.Splitkey=blueprintMap, blueprintMap.blueprint, blueprintMap.derivedObject, blueprintMap.portInterfaceBlueprint, blueprintMap.portPrototypeBlueprint, blueprintMap.derivedPortInterface, blueprintMap.derivedPortPrototype
         """
         return self.blueprintMaps

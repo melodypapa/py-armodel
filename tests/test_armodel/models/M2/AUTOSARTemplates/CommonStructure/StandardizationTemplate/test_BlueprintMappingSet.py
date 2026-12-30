@@ -43,3 +43,19 @@ class TestBlueprintMappingSet:
     def test_blueprint_mapping_is_concrete(self):
         mapping = BlueprintMapping()
         assert isinstance(mapping, AtpBlueprintMapping)
+
+    def test_docstrings_verbatim_from_r26_11_table_3_1(self):
+        class_note = (
+            'This represents a container of mappings between "actual" model elements and the ' '"blueprint" that has been taken for their creation. Tags: atp.recommendedPackage=BlueprintMappingSets'
+        )
+        member_note = (
+            "This represents a particular blueprint map in the set. "
+            "Tags: atp.Splitkey=blueprintMap, blueprintMap.blueprint, blueprintMap.derivedObject, "
+            "blueprintMap.portInterfaceBlueprint, blueprintMap.portPrototypeBlueprint, "
+            "blueprintMap.derivedPortInterface, blueprintMap.derivedPortPrototype"
+        )
+        assert BlueprintMappingSet.__doc__.strip() == class_note
+        assert BlueprintMappingSet.__init__.__doc__ is None
+        assert BlueprintMappingSet.getBlueprintMaps.__doc__.strip() == member_note
+        assert BlueprintMappingSet.addBlueprintMap.__doc__.strip().startswith(member_note)
+        assert "A None value is a no-op" in BlueprintMappingSet.addBlueprintMap.__doc__
