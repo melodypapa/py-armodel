@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 876 | 44.3% |
-| [x] Deferred | 82 | 4.1% |
+| [x] Done | 877 | 44.3% |
+| [x] Deferred | 81 | 4.1% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -1720,7 +1720,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `StreamFilterRuleDataLinkLayer`                         | R23-11               | [ ] Deferred| 65ab0bd89a                               | Group30          |
 | `StreamFilterRuleIpTp`                                  | R23-11               | [ ] Deferred| 8989307d08                               | Group30          |
 | `StrongRevisionLabelString`                             | R23-11               | [x] Done    | 953a92b70d                               | Group21          |
-| `StructuredReq`                                         | R23-11               | [x] Deferred| d311fc7ce0                               | Group1           |
+| `StructuredReq`                                         | R26-11               | [x] Done    | ebea0451f3                               | Group1           |
 | `SubElementMapping`                                     | R23-11               | [x] Deferred| 5eadca7853                               | Group1           |
 | `SubElementRef`                                         | R23-11               | [x] Deferred| 47b3052188                               | Group1           |
 | `Superscript`                                           | R23-11               | [x] Done    | 150aff5acf                               | Group21          |

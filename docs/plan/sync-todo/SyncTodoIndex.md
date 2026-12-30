@@ -27,7 +27,7 @@ Status: **90/90** completed
 | `BlueprintMappingSet`                   | R26-11         | [x] Done  | aec046b9cc |
 | `ConstantSpecificationMappingSet`       | R26-11         | [x] Done  | 8e5acbb2b1 |
 | `StandardNameEnum`                      | R26-11         | [x] Done  | 9a9ffdae8d |
-| `StructuredReq`                         | R23-11         | [x] Done* | d311fc7ce0 |
+| `StructuredReq`                         | R26-11         | [x] Done  | ebea0451f3 |
 | `TraceableText`                         | R23-11         | [x] Done* | 9e80479bda |
 | `Identifiable`                          | R23-11         | [x] Done* | c17bfbf60f |
 | `CollectableElement`                    | R23-11         | [x] Done* | 3b31b7c402 |
