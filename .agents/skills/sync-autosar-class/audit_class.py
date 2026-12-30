@@ -1528,16 +1528,22 @@ def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
 _CITATION_RE = re.compile(r"AUTOSAR_(?:(CP|FO|AP)_TPS_|TPS_)?(\w+)\.pdf.*?Table\s+([0-9A-Z]+\.[0-9]+)")
 
 
+@_cached("caption_index", domain="corpus")
+def _caption_index() -> Dict[str, List[Tuple[str, str, str]]]:
+    """Normalized caption -> [(corpus, document, table id)] over the whole corpus."""
+    out: Dict[str, List[Tuple[str, str, str]]] = {}
+    for corpus, docs in _spec_tables().items():
+        for doc, tables in docs.items():
+            for tid, captions in tables.items():
+                key = (corpus, doc, tid)
+                for norm in {_norm_caption(caption) for caption in captions}:
+                    out.setdefault(norm, []).append(key)
+    return out
+
+
 def _class_table_corpora(cls: str) -> List[Tuple[str, str, str]]:
     """(corpus, document, table id) for every corpus whose spec tables caption `cls`."""
-    target = _norm_caption(cls)
-    return [
-        (corpus, doc, tid)
-        for corpus in _corpora()
-        for doc, tables in (_spec_tables().get(corpus) or {}).items()
-        for tid, captions in tables.items()
-        if any(_norm_caption(caption) == target for caption in captions)
-    ]
+    return list(_caption_index().get(_norm_caption(cls), ()))
 
 
 def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
@@ -3653,7 +3659,13 @@ def _camel_to_xml_tag(name: str) -> str:
 
 def _element_owner_subelement_events(fn: ast.FunctionDef) -> List[Tuple[int, str, str, str]]:
     """Literal `ET.SubElement(parent, "TAG")` assignments in source order: (line, var, parent, tag)."""
+    return _element_owner_scan_fn(fn)[0]
+
+
+def _element_owner_scan_fn(fn: ast.FunctionDef) -> Tuple[List[Tuple[int, str, str, str]], List[Tuple[int, str, ast.expr]]]:
+    """One `ast.walk` per function: (subelement events, self.write* calls)."""
     events: List[Tuple[int, str, str, str]] = []
+    calls: List[Tuple[int, str, ast.expr]] = []
     for node in ast.walk(fn):
         if isinstance(node, ast.Assign) and isinstance(node.value, ast.Call):
             call = node.value
@@ -3671,35 +3683,42 @@ def _element_owner_subelement_events(fn: ast.FunctionDef) -> List[Tuple[int, str
                 for target in node.targets:
                     if isinstance(target, ast.Name):
                         events.append((node.lineno, target.id, parent, tag))
-    return sorted(events)
+        elif (
+            isinstance(node, ast.Call)
+            and isinstance(node.func, ast.Attribute)
+            and isinstance(node.func.value, ast.Name)
+            and node.func.value.id == "self"
+            and node.func.attr.startswith("write")
+            and node.args
+        ):
+            calls.append((node.lineno, node.func.attr, node.args[0]))
+    return sorted(events), calls
 
 
-def _element_owner_own_tags(fn: ast.FunctionDef) -> Set[str]:
+def _element_owner_own_tags(fn: ast.FunctionDef, events: Optional[List[Tuple[int, str, str, str]]] = None) -> Set[str]:
     """Literal tags the writer creates on its own first XML parameter (after `self`)."""
     if len(fn.args.args) < 2:
         return set()
     param0 = fn.args.args[1].arg
+    if events is None:
+        events = _element_owner_subelement_events(fn)
     tags: Set[str] = set()
-    for _line, _var, parent, tag in _element_owner_subelement_events(fn):
+    for _line, _var, parent, tag in events:
         if parent == param0:
             tags.add(tag)
     return tags
 
 
-def _element_owner_arg0_creation(fn: ast.FunctionDef, line: int, arg0: ast.expr) -> Optional[Tuple[str, str]]:
+def _element_owner_arg0_creation(fn: Optional[ast.FunctionDef], line: int, arg0: ast.expr, events: Optional[List[Tuple[int, str, str, str]]] = None) -> Optional[Tuple[str, str]]:
     """If `arg0` is a freshly created literal-tag element, return (parent_expr, tag)."""
     if isinstance(arg0, ast.Call) and isinstance(arg0.func, ast.Attribute) and arg0.func.attr == "SubElement":
         call = arg0
-        if (
-            isinstance(call.func.value, ast.Name)
-            and call.func.value.id == "ET"
-            and len(call.args) > 1
-            and isinstance(call.args[1], ast.Constant)
-            and isinstance(call.args[1].value, str)
-        ):
+        if isinstance(call.func.value, ast.Name) and call.func.value.id == "ET" and len(call.args) > 1 and isinstance(call.args[1], ast.Constant) and isinstance(call.args[1].value, str):
             return ast.unparse(call.args[0]), call.args[1].value
     if isinstance(arg0, ast.Name):
-        prior = [e for e in _element_owner_subelement_events(fn) if e[0] < line and e[1] == arg0.id]
+        if events is None:
+            events = _element_owner_subelement_events(fn)
+        prior = [e for e in events if e[0] < line and e[1] == arg0.id]
         if prior:
             return prior[-1][2], prior[-1][3]
     return None
@@ -3708,43 +3727,39 @@ def _element_owner_arg0_creation(fn: ast.FunctionDef, line: int, arg0: ast.expr)
 @_cached("element_owner_hits")
 def _element_owner_hits() -> Dict[str, List[str]]:
     """Rule 0046 / ELEMENT-OWNER: hoisted or double-created class tags, by class name."""
-    defs: Dict[str, List[Tuple[str, ast.FunctionDef]]] = {}
-    calls: List[Tuple[str, int, str, str, ast.FunctionDef, ast.expr]] = []
+    defs: Dict[str, List[Tuple[str, ast.FunctionDef, List[Tuple[int, str, str, str]]]]] = {}
+    calls: List[Tuple[str, int, str, str, List[Tuple[int, str, str, str]], ast.expr]] = []
+    lines_by_rel: Dict[str, Tuple[str, ...]] = {}
     for path in sorted((_REPO_ROOT / "src/armodel/writer").rglob("*.py")):
         rel = path.relative_to(_REPO_ROOT).as_posix()
         try:
-            tree = ast.parse(read(path))
+            source = read(path)
+            tree = ast.parse(source)
         except SyntaxError:
             continue
+        lines_by_rel[rel] = tuple(source.splitlines())
         for node in ast.walk(tree):
             if isinstance(node, ast.ClassDef):
                 for fn in node.body:
                     if not isinstance(fn, ast.FunctionDef):
                         continue
+                    events, fn_calls = _element_owner_scan_fn(fn)
                     if fn.name.startswith("write"):
-                        defs.setdefault(fn.name, []).append((rel, fn))
-                    for call in ast.walk(fn):
-                        if (
-                            isinstance(call, ast.Call)
-                            and isinstance(call.func, ast.Attribute)
-                            and isinstance(call.func.value, ast.Name)
-                            and call.func.value.id == "self"
-                            and call.func.attr.startswith("write")
-                            and call.args
-                        ):
-                            calls.append((rel, call.lineno, fn.name, call.func.attr, fn, call.args[0]))
+                        defs.setdefault(fn.name, []).append((rel, fn, events))
+                    for line, callee, arg0 in fn_calls:
+                        calls.append((rel, line, fn.name, callee, events, arg0))
     own_tags: Dict[str, Set[str]] = {}
     for name, places in defs.items():
         tags: Set[str] = set()
-        for p, fn in places:
-            if not _is_writer_suppression("\n".join(_file_lines(Path(p))[fn.lineno - 1 : fn.end_lineno])):
-                tags |= _element_owner_own_tags(fn)
+        for p, fn, events in places:
+            if not _is_writer_suppression("\n".join(lines_by_rel[p][fn.lineno - 1 : fn.end_lineno])):
+                tags |= _element_owner_own_tags(fn, events)
         own_tags[name] = tags
     hoisted: Dict[str, List[Tuple[str, int, str, str]]] = {}
     polymorphic: Set[str] = set()
-    for rel, line, caller, callee, fn, arg0 in calls:
-        canonical = _camel_to_xml_tag(callee[len("write"):])
-        creation = _element_owner_arg0_creation(fn, line, arg0)
+    for rel, line, caller, callee, events, arg0 in calls:
+        canonical = _camel_to_xml_tag(callee[len("write") :])
+        creation = _element_owner_arg0_creation(None, line, arg0, events)
         if creation is None or creation[1] != canonical:
             polymorphic.add(callee)
             continue
@@ -3756,9 +3771,7 @@ def _element_owner_hits() -> Dict[str, List[str]]:
         for rel, line, caller, tag in sites:
             double = tag in own_tags.get(callee, set())
             kind = "both caller and %s create <%s>" % (callee, tag) if double else "caller creates <%s> but %s does not" % (tag, callee)
-            hits.setdefault(callee[len("write"):], []).append(
-                "%s:%d (%s) — %s; %s must own its class-named ET.SubElement (Rule 0046)" % (rel, line, caller, kind, callee)
-            )
+            hits.setdefault(callee[len("write") :], []).append("%s:%d (%s) — %s; %s must own its class-named ET.SubElement (Rule 0046)" % (rel, line, caller, kind, callee))
     return hits
 
 
