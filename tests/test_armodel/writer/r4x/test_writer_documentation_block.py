@@ -20,6 +20,8 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import LLon
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguageVerbatim
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
+from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
 
 
 class TestDocumentationBlockRoundTrip:
@@ -129,7 +131,7 @@ class TestDocumentationBlockRoundTrip:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriterR4_0_3().save(file_path, document)
+            ARXMLWriterR23_11().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -310,7 +312,7 @@ class TestSetNote:
         assert req.getAppliesTos()[0].getEnumValues() == (StandardNameEnum.AP, StandardNameEnum.CP, StandardNameEnum.FO)
 
         parent = ET.Element("ROOT")
-        ARXMLWriterR4_0_3().writeStructuredReq(parent, req)
+        ARXMLWriterR26_11().writeStructuredReq(parent, req)
         written = parent.find("STRUCTURED-REQ")
         assert [e.text for e in written.findall("APPLIES-TO-DEPENDENCIES/APPLIES-TO")] == ["TA", "TC"]
 

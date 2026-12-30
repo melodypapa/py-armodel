@@ -19004,37 +19004,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeDocumentationBlockContent(child_element, traceable_text.getText(), write_ar_object=False)
 
     def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
-        if structured_req is not None:
-            child_element = ET.SubElement(element, "STRUCTURED-REQ")
-            self.writeIdentifiable(child_element, structured_req)
-            self.writeTraceableLevel(child_element, structured_req)
-            self.setChildElementOptionalLiteral(child_element, "DATE", structured_req.getDate())
-            self.setChildElementOptionalLiteral(child_element, "ISSUED-BY", structured_req.getIssuedBy())
-            self.setChildElementOptionalLiteral(child_element, "TYPE", structured_req.getType())
-            self.setChildElementOptionalLiteral(child_element, "IMPORTANCE", structured_req.getImportance())
-            self.setDocumentationBlock(child_element, "DESCRIPTION", structured_req.getDescription())
-            self.setDocumentationBlock(child_element, "RATIONALE", structured_req.getRationale())
-            applies_to = structured_req.getAppliesTos()
-            if len(applies_to) > 0:
-                applies_to_tag = ET.SubElement(child_element, "APPLIES-TO-DEPENDENCIES")
-                for value in applies_to:
-                    applies_to_element = ET.SubElement(applies_to_tag, "APPLIES-TO")
-                    applies_to_element.text = value.getValue()
-            self.setDocumentationBlock(child_element, "DEPENDENCIES", structured_req.getDependencies())
-            self.setDocumentationBlock(child_element, "USE-CASE", structured_req.getUseCase())
-            self.setDocumentationBlock(child_element, "CONFLICTS", structured_req.getConflicts())
-            self.setDocumentationBlock(child_element, "SUPPORTING-MATERIAL", structured_req.getSupportingMaterial())
-            self.setDocumentationBlock(child_element, "REMARK", structured_req.getRemark())
-            tested_item_refs = structured_req.getTestedItemRefs()
-            if len(tested_item_refs) > 0:
-                refs_tag = ET.SubElement(child_element, "TESTED-ITEM-REFS")
-                for tested_item_ref in tested_item_refs:
-                    ref_tag = ET.SubElement(refs_tag, "TESTED-ITEM-REF")
-                    dest = tested_item_ref.getDest()
-                    if dest is not None:
-                        ref_tag.attrib["DEST"] = dest
-                    ref_tag.text = tested_item_ref.getValue()
-            self.writeVariationPoint(child_element, structured_req.getVariationPoint())
+        self.notImplemented("Unsupported StructuredReq in release <%s>" % self._release_label())
 
     def writeMultiLanguageVerbatim(self, element: ET.Element, verbatim: Optional[MultiLanguageVerbatim]):
         if verbatim is not None:

@@ -271,6 +271,12 @@ class AbstractARXMLWriter(ABC):
             if ref.value is not None:
                 child_tag.text = ref.value
 
+    def setChildElementOptionalRefTypeList(self, element: ET.Element, key: str, refs: Optional[List[RefType]]):
+        if refs:
+            wrapper_tag_element = ET.SubElement(element, key + "S")
+            for ref in refs:
+                self.setChildElementOptionalRefType(wrapper_tag_element, key, ref)
+
     def setChildElementOptionalFloatValue(self, element: ET.Element, key: str, value: Optional[Numerical]):
         if value is not None:
             child_element = ET.SubElement(element, key)

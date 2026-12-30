@@ -661,6 +661,12 @@ class AbstractARXMLParser(ABC):
             results.append(ref)
         return results
 
+    def getChildElementOptionalRefTypeList(self, element: ET.Element, key: str) -> List[RefType]:
+        wrapper = self.find(element, key + "S")
+        if wrapper is None:
+            return []
+        return self.getChildElementRefTypeList(wrapper, key)
+
     def readElementOptionalAttrib(self, element: ET.Element, key: str) -> Optional[str]:
         if key in element.attrib:
             return element.attrib[key]

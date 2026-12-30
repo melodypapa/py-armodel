@@ -7953,11 +7953,8 @@ class ARXMLParser(AbstractARXMLParser):
         structured_req.setConflicts(self.getDocumentationBlock(element, "CONFLICTS"))
         structured_req.setSupportingMaterial(self.getDocumentationBlock(element, "SUPPORTING-MATERIAL"))
         structured_req.setRemark(self.getDocumentationBlock(element, "REMARK"))
-        for tested_item_ref in self.findall(element, "TESTED-ITEM-REFS/TESTED-ITEM-REF"):
-            ref = RefType().setValue(cast(str, tested_item_ref.text))
-            if "DEST" in tested_item_ref.attrib:
-                ref.setDest(tested_item_ref.attrib["DEST"])
-            structured_req.addTestedItemRef(ref)
+        for tested_item_ref in self.getChildElementOptionalRefTypeList(element, "TESTED-ITEM-REF"):
+            structured_req.addTestedItemRef(tested_item_ref)
 
     def readDefItem(self, element: ET.Element, def_item: DefItem):
         self.readMultilanguageReferrable(element, def_item)

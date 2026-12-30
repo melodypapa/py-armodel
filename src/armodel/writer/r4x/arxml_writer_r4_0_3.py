@@ -13,6 +13,7 @@ from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicat
     PortInterfaceBlueprintMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
+from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
@@ -61,6 +62,28 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
             self.writeHwDescriptionEntity(child_element, hw_pin)
             self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
             self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
+
+    def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.1.3
+        """
+        if structured_req is not None:
+            child_element = ET.SubElement(element, "STRUCTURED-REQ")
+            self.writeIdentifiable(child_element, structured_req)
+            self.writeTraceableLevel(child_element, structured_req)
+            self.setChildElementOptionalLiteral(child_element, "DATE", structured_req.getDate())
+            self.setChildElementOptionalLiteral(child_element, "ISSUED-BY", structured_req.getIssuedBy())
+            self.setChildElementOptionalLiteral(child_element, "TYPE", structured_req.getType())
+            self.setChildElementOptionalLiteral(child_element, "IMPORTANCE", structured_req.getImportance())
+            self.setDocumentationBlock(child_element, "DESCRIPTION", structured_req.getDescription())
+            self.setDocumentationBlock(child_element, "RATIONALE", structured_req.getRationale())
+            self.setDocumentationBlock(child_element, "DEPENDENCIES", structured_req.getDependencies())
+            self.setDocumentationBlock(child_element, "USE-CASE", structured_req.getUseCase())
+            self.setDocumentationBlock(child_element, "CONFLICTS", structured_req.getConflicts())
+            self.setDocumentationBlock(child_element, "SUPPORTING-MATERIAL", structured_req.getSupportingMaterial())
+            self.setDocumentationBlock(child_element, "REMARK", structured_req.getRemark())
+            self.writeVariationPoint(child_element, structured_req.getVariationPoint())
 
     def writeMultilanguageReferrable(self, element: ET.Element, referrable: MultilanguageReferrable):
         """
