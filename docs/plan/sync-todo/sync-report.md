@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 941 | 47.6% |
+| [x] Done | 942 | 47.6% |
 | [x] Deferred | 16 | 0.8% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 931 | 47.1% |
+| [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -356,8 +356,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ConsistencyNeeds`                                      | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `ConstantReference`                                     | R23-11               | [x] Done    | 4853348ea0                               | Group9           |
 | `ConstantSpecification`                                 | R23-11               | [x] Done    | 265721a764                               | Group9           |
-| `ConstantSpecificationMapping`                          | R23-11               | [ ] Deferred| 3c11d90872                               | Group28          |
-| `ConstantSpecificationMappingSet`                       | R23-11               | [x] Done    | 8e5acbb2b1                               | Group1           |
+| `ConstantSpecificationMapping`                          | R26-11               | [x] Done    | 3c11d90872                               | Group28          |
+| `ConstantSpecificationMappingSet`                       | R26-11               | [x] Done    | 8e5acbb2b1                               | Group1           |
 | `ConstraintTailoring`                                   | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `ConsumedEventGroup`                                    | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `ConsumedProvidedServiceInstanceGroup`                  | R23-11               | [x] Done    | fce66955f5                               | Group5           |

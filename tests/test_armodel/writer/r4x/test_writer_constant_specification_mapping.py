@@ -1,4 +1,4 @@
-"""Writer round-trip tests for ConstantSpecificationMapping (Table 5.118)."""
+"""Writer round-trip tests for ConstantSpecificationMapping (R26-11 Table 5.119)."""
 
 import os
 import tempfile
@@ -49,6 +49,16 @@ def test_write_constant_specification_mapping(writer):
     impl = tag.find("IMPL-CONSTANT-REF")
     assert impl is not None
     assert impl.text == "/Impl/Const"
+
+
+def test_write_constant_specification_mapping_release_docstrings(writer):
+    """R26-11 Rule 0030.6: every write<Cls> documents the full XSD-active release span."""
+    from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
+
+    releases = "R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11"
+    for name in ("writeConstantSpecificationMapping", "writeConstantSpecificationMappingSet"):
+        doc = getattr(BaseARXMLWriterR4x, name).__doc__ or ""
+        assert releases in doc, name
 
 
 def test_write_constant_specification_mapping_empty(writer):

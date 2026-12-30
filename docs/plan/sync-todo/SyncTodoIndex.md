@@ -25,7 +25,7 @@ Status: **90/90** completed
 | `PortInterfaceBlueprintMapping`         | R4.1.3         | [x] Done | aec046b9cc |
 | `PortPrototypeBlueprintMapping`         | R4.1.3         | [x] Done | f87babf31b |
 | `BlueprintMappingSet`                   | R26-11         | [x] Done | aec046b9cc |
-| `ConstantSpecificationMappingSet`       | R23-11         | [x] Done | 8e5acbb2b1 |
+| `ConstantSpecificationMappingSet`       | R26-11         | [x] Done | 8e5acbb2b1 |
 | `StandardNameEnum`                      | R26-11         | [x] Done | 9a9ffdae8d |
 | `StructuredReq`                         | R23-11         | [x] Done | d311fc7ce0 |
 | `TraceableText`                         | R23-11         | [x] Done | 9e80479bda |
@@ -1437,7 +1437,7 @@ Status: **6/75** completed
 
 ## Group28
 
-Status: **0/75** completed
+Status: **1/75** completed
 
 | Class Name                                   | Standard / XSD | Status       | Commit ID  |
 | -------------------------------------------- | -------------- | ------------ | ---------- |
@@ -1490,7 +1490,7 @@ Status: **0/75** completed
 | `ValueSpecification`                         | R23-11         | [ ] Pending* | ac709a6d45 |
 | `ReferenceValueSpecification`                | R23-11         | [ ] Pending* | 8186029562 |
 | `NotAvailableValueSpecification`             | R23-11         | [ ] Pending* | 83ab0d13f3 |
-| `ConstantSpecificationMapping`               | R23-11         | [ ] Pending* | 3c11d90872 |
+| `ConstantSpecificationMapping`               | R26-11         | [x] Done     | 3c11d90872 |
 | `ApplicationValueSpecification`              | R23-11         | [ ] Pending* | a53eb77d97 |
 | `NumericalOrText`                            | R23-11         | [ ] Pending* | 0388290c04 |
 | `SwAxisCont`                                 | R23-11         | [ ] Pending* | ea8b13a1bf |
