@@ -765,6 +765,50 @@ class TestIdentifiable:
         obj.setUuid(None)
         assert obj.getUuid() is uuid
 
+    R26_11_CLASS_NOTE = (
+        "Instances of this class can be referred to by their identifier (within the namespace borders). "
+        "In addition to this, Identifiables are objects which contribute significantly to the overall structure of an AUTOSAR description. "
+        "In particular, Identifiables might contain Identifiables."
+    )
+    R26_11_FIELD_NOTES = {
+        "adminData": "This represents the administrative data for the identifiable object. Tags: atp.Splitkey=adminData xml.sequenceOffset=-40",
+        "annotations": "Possibility to provide additional notes while defining a model element (e.g. the ECU Configuration Parameter Values). These are not intended as documentation but are mere design notes. Tags: atp.Splitkey=annotation xml.sequenceOffset=-25",
+        "category": "The category is a keyword that specializes the semantics of the Identifiable. It affects the expected existence of attributes and the applicability of constraints. Tags: xml.sequenceOffset=-50",
+        "desc": 'This represents a general but brief (one paragraph) description what the object in question is about. It is only one paragraph! Desc is intended to be collected into overview tables. This property helps a human reader to identify the object in question. More elaborate documentation, (in particular how the object is built or used) should go to "introduction". Tags: atp.Splitkey=desc xml.sequenceOffset=-60',
+        "introduction": "This represents more information about how the object in question is built or is used. Therefore it is a DocumentationBlock. Tags: atp.Splitkey=introduction xml.sequenceOffset=-30",
+        "uuid": 'The purpose of this attribute is to provide a globally unique identifier for an instance of a meta-class. The values of this attribute should be globally unique strings prefixed by the type of identifier. For example, to include a DCE UUID as defined by The Open Group, the UUID would be preceded by "DCE:". The values of this attribute may be used to support merging of different AUTOSAR models. The form of the UUID (Universally Unique Identifier) is taken from a standard defined by the Open Group (was Open Software Foundation). This standard is widely used, including by Microsoft for COM (GUIDs) and by many companies for DCE, which is based on CORBA. The method for generating these 128-bit IDs is published in the standard and the effectiveness and uniqueness of the IDs is not in practice disputed. If the id namespace is omitted, DCE is assumed. An example is "DCE:2fac1234-31f8-11b4-a222-08002b34c003". The uuid attribute has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the timestamp. Tags: xml.attribute=true',
+    }
+
+    def test_r26_11_class_note_verbatim(self):
+        """R26-11 Table 4.4 class Note verbatim; __init__ carries no docstring."""
+        assert Identifiable.__doc__.strip() == self.R26_11_CLASS_NOTE
+        assert Identifiable.__init__.__doc__ is None
+
+    def test_r26_11_member_inline_comments_verbatim(self):
+        """R26-11 Table 4.4 member Notes incl. Tags tails verbatim on __init__ comments (Rule 0012.2.5.3)."""
+        lines = inspect.getsource(Identifiable.__init__).splitlines()
+        for field, note in self.R26_11_FIELD_NOTES.items():
+            idx = next(i for i, line in enumerate(lines) if line.strip().startswith(f"self.{field}:"))
+            assert lines[idx - 1].strip() == f"# {note}"
+
+    def test_r26_11_member_accessor_docstrings_verbatim(self):
+        """R26-11 Table 4.4 member Notes incl. Tags tails verbatim on getter/setter docstrings."""
+        pairs = {
+            "adminData": (Identifiable.getAdminData, Identifiable.setAdminData),
+            "category": (Identifiable.getCategory, Identifiable.setCategory),
+            "desc": (Identifiable.getDesc, Identifiable.setDesc),
+            "introduction": (Identifiable.getIntroduction, Identifiable.setIntroduction),
+            "uuid": (Identifiable.getUuid, Identifiable.setUuid),
+        }
+        for field, (getter, setter) in pairs.items():
+            note = self.R26_11_FIELD_NOTES[field]
+            assert getter.__doc__.strip() == note
+            assert setter.__doc__.strip() == f"{note} A None value is a no-op and does not overwrite an existing {field}."
+
+        annotation_note = self.R26_11_FIELD_NOTES["annotations"]
+        assert Identifiable.getAnnotations.__doc__.strip() == annotation_note
+        assert Identifiable.addAnnotation.__doc__.strip() == f"{annotation_note} A None value is a no-op and is not appended."
+
     def test_element_registry_round_trip(self):
         """
         The element-collection registry owned by Identifiable (framework infra, not a
