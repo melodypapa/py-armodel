@@ -9,7 +9,7 @@ import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import DiagnosticIndicatorTypeEnum
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonDiagnostics import DiagnosticCommonElement, DiagnosticParameter
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.CommonService import DiagnosticServiceInstance
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dem.DiagnosticTroubleCode import DiagnosticTypeOfDtcSupportedEnum
@@ -345,14 +345,40 @@ class TestARPackage:
     Test class for ARPackage functionality.
     """
 
+    R26_11_CLASS_NOTE = "AUTOSAR package, allowing to create top level packages to structure the contained ARElements."
+    R26_11_AR_PACKAGE_NOTE = "This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30"
+    R26_11_ELEMENT_NOTE = "Elements that are part of this package Stereotypes: atpVariation Tags: atp.Splitkey=element, element.shortName, element.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=20"
+    R26_11_REFERENCE_BASE_NOTE = "This denotes the reference bases for the package. This is the basis for all relative references within the package. The base needs to be selected according to the base attribute within the references. Tags: atp.Splitkey=referenceBase, referenceBase.shortLabel xml.sequenceOffset=10"
+
+    def test_r26_11_class_note_verbatim(self):
+        """R26-11 Table 4.1 (p.57) class Note verbatim."""
+        assert ARPackage.__doc__.strip() == self.R26_11_CLASS_NOTE
+
+    def test_r26_11_attribute_notes_verbatim(self):
+        """R26-11 Table 4.1 (p.57) attribute Notes verbatim on the spec accessors."""
+        for method in (ARPackage.getARPackages, ARPackage.createARPackage):
+            assert self.R26_11_AR_PACKAGE_NOTE in method.__doc__
+        for method in (ARPackage.getElements, ARPackage.addElement):
+            assert self.R26_11_ELEMENT_NOTE in method.__doc__
+        for method in (ARPackage.getReferenceBases, ARPackage.addReferenceBase):
+            assert self.R26_11_REFERENCE_BASE_NOTE in method.__doc__
+
     def test_heritage_schema_parent_leads(self):
         mro = ARPackage.__mro__
-        assert mro[1] is AtpBlueprintable
+        assert mro[1] is AtpBlueprint
         assert mro[2] is CollectableElement
         assert mro[3] is Identifiable
-        assert issubclass(ARPackage, AtpBlueprintable)
+        assert issubclass(ARPackage, AtpBlueprint)
         assert issubclass(ARPackage, CollectableElement)
         assert issubclass(ARPackage, Identifiable)
+
+    def test_r26_11_atp_blueprint_members_inherited(self):
+        """R26-11 schema parent AtpBlueprint contributes its fields to ARPackage."""
+        obj = ARPackage(AUTOSAR.getInstance(), "BlueprintPkg")
+        assert obj.getBlueprintPolicys() == []
+        assert obj.getShortNamePattern() is None
+        assert obj.addBlueprintPolicy(None) is obj
+        assert obj.setShortNamePattern(None) is obj
 
     def test_initialization(self):
         """

@@ -91,7 +91,8 @@ class AtpBlueprint(Identifiable, ABC):
     # complexType: SHORT-NAME-PATTERN is read/written by the concrete in-model subclass
     # readers/writers (LifeCycleState.read/writeLifeCycleState and
     # ConsistencyNeeds.read/writeConsistencyNeeds), keeping the IDENTIFIABLE-then-
-    # ATP-BLUEPRINT sequence. ARPackage keeps its documented parallel-chain choice.
+    # ATP-BLUEPRINT sequence. ARPackage derives AtpBlueprint directly per the
+    # R26-11 AR-PACKAGE complexType parent group (AUTOSAR_00055.xsd L8281).
     # Accepted Rule 0001.10 deviation carried from the 2026-09-26 9b: the
     # blueprintPolicy aggregation's reader/writer rows stay [ ] because the concrete
     # XML-bearing BlueprintPolicy subclasses (BlueprintPolicyList,

@@ -14608,11 +14608,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeARPackages(self, element: ET.Element, pkgs: List[ARPackage]):
         if len(pkgs) > 0:
-            if self._legacy_namespace:
-                # Legacy R3.x: packages nested in an AR-PACKAGE are wrapped in SUB-PACKAGES
-                child_element = ET.SubElement(element, "SUB-PACKAGES")
-            else:
-                child_element = ET.SubElement(element, "AR-PACKAGES")
+            child_element = ET.SubElement(element, "AR-PACKAGES")
             for pkg in pkgs:
                 if isinstance(pkg, ARPackage):
                     self.writeARPackage(child_element, pkg)
@@ -15205,6 +15201,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalString(child_element, "TOOL-VERSION", xfile.getToolVersion())
 
     def writeARPackage(self, element: ET.Element, pkg: ARPackage):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         self.logger.debug("Write ARPackage %s", pkg.getFullName())
         child_element = ET.SubElement(element, "AR-PACKAGE")
 

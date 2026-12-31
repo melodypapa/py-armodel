@@ -658,45 +658,55 @@ class ReferenceBase(ARObject):
         return self
 
 
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable  # noqa: E402
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, AtpBlueprintable  # noqa: E402
 
 
-class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
+class ARPackage(AtpBlueprint, CollectableElement, VariationPointCapable):
     """
-    AUTOSAR package, allowing to create top level packages to structure the contained ARElements. ARPackages are open sets. This means that in a file based description system multiple files can be used to partially describe the contents of a package. This is an extended version of MSR's SW-SYSTEM.
+    AUTOSAR package, allowing to create top level packages to structure the contained ARElements.
     """
 
     # ARPackage method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.1, p.54
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.1, p.57
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getARPackages         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createARPackage       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getReferrableElement  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getElements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addElement            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getReferenceBases     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addReferenceBase      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getARPackages         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createARPackage       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getReferrableElement  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getElements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addElement            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getReferenceBases     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addReferenceBase      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     #
-    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-15 re-sync): the R23-11
-    # AR-PACKAGE complexType (AUTOSAR_00052.xsd L5547) sequences AR-OBJECT ->
-    # REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE -> COLLECTABLE-ELEMENT
-    # -> ATP-BLUEPRINT -> ATP-BLUEPRINTABLE -> AR-PACKAGE, so the schema parent
-    # group leads: ARPackage(AtpBlueprintable, CollectableElement,
-    # VariationPointCapable). Both are named in Table 4.1's Base row (a diamond,
-    # not two parallel chains). AtpBlueprintable is an empty R23-11 Table C.14
-    # marker with no own attributes, so no members move; CollectableElement stays
+    # Base chain (Rule 0001.2 / XSD-BASE, 2026-12-15 re-sync; R26-11 re-parent 2026-12-31):
+    # the R23-11 AR-PACKAGE complexType (AUTOSAR_00052.xsd L5547) sequences
+    # AR-OBJECT -> REFERRABLE -> MULTILANGUAGE-REFERRABLE -> IDENTIFIABLE ->
+    # COLLECTABLE-ELEMENT -> ATP-BLUEPRINT -> ATP-BLUEPRINTABLE -> AR-PACKAGE,
+    # while R26-11 (AUTOSAR_00055.xsd L8281) ends ... -> COLLECTABLE-ELEMENT ->
+    # ATP-BLUEPRINT -> AR-PACKAGE. R26-11 Table 4.1's Base row names ARObject,
+    # AtpBlueprint, CollectableElement, Identifiable, MultilanguageReferrable.
+    # The R26-11 schema parent group leads, so the re-parent settles the diamond as
+    # ARPackage(AtpBlueprint, CollectableElement, VariationPointCapable): both
+    # CollectableElement and AtpBlueprint are named in the Base row, no parallel
+    # chains remain, and XSD-BASE / SPEC-BASE agree on the most-derived base.
+    # MRO = ARPackage -> AtpBlueprint -> CollectableElement -> Identifiable -> ...
+    # -> ARObject -> VariationPointCapable -> ABC; every field initializes once via
+    # cooperative super(). AtpBlueprint contributes blueprintPolicys and the
+    # obsolete shortNamePattern from its own checklist, and CollectableElement stays
     # direct so the element-collection registry and Identifiable levels remain.
-    # MRO = ARPackage -> AtpBlueprintable -> CollectableElement -> Identifiable ->
-    # ... -> ARObject -> VariationPointCapable -> ABC; every field initializes
-    # once via cooperative super(). AtpBlueprint is not added: its blueprintPolicy
-    # /shortNamePattern belong to its own hierarchy, not ARPackage's attributes.
     # Referrable/Identifiable members (parent, short_name, longName, annotations,
     # adminData, category, introduction, desc, uuid, variationPoint) are inherited
     # from the CollectableElement -> Identifiable -> ... -> ARObject chain; they
     # belong to the Identifiable/Referrable checklists, not to ARPackage.
     # ARPackage.__init__ adds only arPackages + elements + referenceBases and calls
     # super().__init__.
+    # XSD group evolution (Rule 0030.5 / VERSION-ALL): R2.0 - R3.2.3 declares
+    # ELEMENTS, SUB-PACKAGES; R4.0.3 - R26-11 declares REFERENCE-BASES, ELEMENTS,
+    # AR-PACKAGES, VARIATION-POINT. BaseARXMLWriterLegacy.writeARPackage emits
+    # only the legacy group; ARXMLWriter.writeARPackage emits the modern group
+    # (release-static override, no runtime namespace judgment).
     # `element` (PackageableElement, *, aggr) is a dedicated typed list (Rule 0004):
     # addElement() appends through the shared `referrableElements` infrastructure, and the
     # addReferrableElement() override mirrors every aggregated element into self.elements,
@@ -714,25 +724,25 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
         # element-collection registry are inherited from CollectableElement -> Identifiable.
         super().__init__(parent, short_name)
 
-        # This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=arPackage.shortName, arPackage.variation Point.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
+        # This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
         self.arPackages: List[ARPackage] = []
 
-        # Elements that are part of this package Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=element.shortName, element.variation Point.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=20
+        # Elements that are part of this package Stereotypes: atpVariation Tags: atp.Splitkey=element, element.shortName, element.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=20
         self.elements: List[PackageableElement] = []
 
-        # This denotes the reference bases for the package. This is the basis for all relative references within the package. The base needs to be selected according to the base attribute within the references. Stereotypes: atpSplitable Tags: atp.Splitkey=referenceBase.shortLabel xml.sequenceOffset=10
+        # This denotes the reference bases for the package. This is the basis for all relative references within the package. The base needs to be selected according to the base attribute within the references. Tags: atp.Splitkey=referenceBase, referenceBase.shortLabel xml.sequenceOffset=10
         self.referenceBases: List[ReferenceBase] = []
 
     def getARPackages(self) -> List[ARPackage]:
         """
-        This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=arPackage.shortName, arPackage.variation Point.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
+        This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
         """
         return list(self.arPackages)
         # return list(filter(lambda e: isinstance(e, ARPackage), self.referrableElements))
 
     def createARPackage(self, short_name: str) -> ARPackage:
         """
-        This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=arPackage.shortName, arPackage.variation Point.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
+        This represents a sub package within an ARPackage, thus allowing for an unlimited package hierarchy. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
         """
         for ar_package in self.arPackages:
             if ar_package.shortName == short_name:
@@ -760,13 +770,13 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
 
     def getElements(self) -> List[PackageableElement]:
         """
-        Elements that are part of this package Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=element.shortName, element.variation Point.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=20
+        Elements that are part of this package Stereotypes: atpVariation Tags: atp.Splitkey=element, element.shortName, element.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=20
         """
         return self.elements
 
     def addElement(self, value: Optional[PackageableElement]) -> ARPackage:
         """
-        Elements that are part of this package Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=element.shortName, element.variation Point.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=20
+        Elements that are part of this package Stereotypes: atpVariation Tags: atp.Splitkey=element, element.shortName, element.variationPoint.shortLabel vh.latestBindingTime=systemDesignTime xml.sequenceOffset=20
         A None value is a no-op and does not append an element.
         """
         if value is not None:
@@ -5412,13 +5422,13 @@ class ARPackage(AtpBlueprintable, CollectableElement, VariationPointCapable):
 
     def getReferenceBases(self) -> List[ReferenceBase]:
         """
-        This denotes the reference bases for the package. This is the basis for all relative references within the package. The base needs to be selected according to the base attribute within the references. Stereotypes: atpSplitable Tags: atp.Splitkey=referenceBase.shortLabel xml.sequenceOffset=10
+        This denotes the reference bases for the package. This is the basis for all relative references within the package. The base needs to be selected according to the base attribute within the references. Tags: atp.Splitkey=referenceBase, referenceBase.shortLabel xml.sequenceOffset=10
         """
         return self.referenceBases
 
     def addReferenceBase(self, value: Optional[ReferenceBase]) -> ARPackage:
         """
-        This denotes the reference bases for the package. This is the basis for all relative references within the package. The base needs to be selected according to the base attribute within the references. Stereotypes: atpSplitable Tags: atp.Splitkey=referenceBase.shortLabel xml.sequenceOffset=10
+        This denotes the reference bases for the package. This is the basis for all relative references within the package. The base needs to be selected according to the base attribute within the references. Tags: atp.Splitkey=referenceBase, referenceBase.shortLabel xml.sequenceOffset=10
         A None value is a no-op and does not append to referenceBases.
         """
         if value is not None:

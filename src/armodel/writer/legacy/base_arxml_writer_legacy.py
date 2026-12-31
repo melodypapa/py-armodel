@@ -17,6 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     ReferenceValue,
     StringValue,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
@@ -246,3 +247,24 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
         """
         if hw_element is not None:
             ET.SubElement(element, "HW-ELEMENT")
+
+    def writeARPackages(self, element: ET.Element, pkgs):
+        if len(pkgs) > 0:
+            child_element = ET.SubElement(element, "SUB-PACKAGES")
+            for pkg in pkgs:
+                if isinstance(pkg, ARPackage):
+                    self.writeARPackage(child_element, pkg)
+                else:
+                    self.notImplemented("Unsupported ARPackage <%s>" % type(pkg))
+
+    def writeARPackage(self, element: ET.Element, pkg: ARPackage):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0 - R3.2.3
+        """
+        self.logger.debug("Write ARPackage %s", pkg.getFullName())
+        child_element = ET.SubElement(element, "AR-PACKAGE")
+
+        self.writeIdentifiable(child_element, pkg)
+        self.writeARPackageElements(child_element, pkg)
+        self.writeARPackages(child_element, pkg.getARPackages())
