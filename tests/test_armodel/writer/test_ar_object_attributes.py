@@ -10,7 +10,10 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     ARObject,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
+    Boolean,
     DateTime,
+    Integer,
+    Numerical,
     String,
 )
 from armodel.writer.base.abstract_arxml_writer import AbstractARXMLWriter
@@ -105,3 +108,107 @@ class TestSetElementOptionalAttrib:
         writer.setElementOptionalAttrib(element, "S", String())
 
         assert "S" not in element.attrib
+
+    def test_sets_boolean_and_numerical_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+        flag = Boolean()
+        flag.setValue("true")
+        limit = Numerical()
+        limit.setValue("1.5")
+
+        writer.setElementOptionalBooleanAttrib(element, "FLAG", flag)
+        writer.setElementOptionalNumericalAttrib(element, "LIMIT", limit)
+
+        assert element.attrib["FLAG"] == "true"
+        assert element.attrib["LIMIT"] == "1.5"
+
+    def test_ignores_unset_boolean_and_numerical_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+
+        writer.setElementOptionalBooleanAttrib(element, "FLAG", Boolean())
+        writer.setElementOptionalNumericalAttrib(element, "LIMIT", Numerical())
+
+        assert "FLAG" not in element.attrib
+        assert "LIMIT" not in element.attrib
+
+    def test_sets_string_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+        value = String()
+        value.setValue("text")
+
+        writer.setElementOptionalStringAttrib(element, "NAME", value)
+
+        assert element.attrib["NAME"] == "text"
+
+    def test_sets_str_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+
+        writer.setElementOptionalStrAttrib(element, "BASE", "pkg/type")
+        writer.setElementOptionalStrAttrib(element, "DEST", None)
+        writer.setElementOptionalStrAttrib(element, "EMPTY", "")
+
+        assert element.attrib["BASE"] == "pkg/type"
+        assert "DEST" not in element.attrib
+        assert "EMPTY" not in element.attrib
+
+    def test_sets_boolean_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+        value = Boolean()
+        value.setValue("true")
+
+        writer.setElementOptionalBooleanAttrib(element, "FLAG", value)
+
+        assert element.attrib["FLAG"] == "true"
+
+    def test_ignores_unset_boolean_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+
+        writer.setElementOptionalBooleanAttrib(element, "FLAG", Boolean())
+
+        assert "FLAG" not in element.attrib
+
+    def test_sets_integer_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+        value = Integer()
+        value.setValue("3")
+
+        writer.setElementOptionalIntegerAttrib(element, "COLS", value)
+
+        assert element.attrib["COLS"] == "3"
+
+    def test_sets_numerical_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+        value = Numerical()
+        value.setValue("1.5")
+
+        writer.setElementOptionalNumericalAttrib(element, "LIMIT", value)
+
+        assert element.attrib["LIMIT"] == "1.5"
+
+    def test_ignores_unset_numerical_attrib(self):
+        writer = _make_writer()
+        element = ET.Element("SHORT-NAME")
+
+        writer.setElementOptionalNumericalAttrib(element, "LIMIT", Numerical())
+
+        assert "LIMIT" not in element.attrib
+
+    def test_sets_typed_resolution_policy_attrib(self):
+        from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
+
+        writer = _make_writer()
+        element = ET.Element("XREF")
+        value = ResolutionPolicyEnum()
+        value.setValue("SLOPPY")
+
+        writer.setElementOptionalResolutionPolicyEnumAttrib(element, "RESOLUTION-POLICY", value)
+
+        assert element.attrib["RESOLUTION-POLICY"] == "SLOPPY"

@@ -94,12 +94,8 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
             for affected_ref in affected_refs:
                 ref_element = ET.SubElement(refs_element, "AFFECTED-REF")
                 self.writeARObject(ref_element, affected_ref)
-                base = affected_ref.getBase()
-                if base is not None:
-                    ref_element.attrib["BASE"] = base
-                dest = affected_ref.getDest()
-                if dest is not None:
-                    ref_element.attrib["DEST"] = dest
+                self.setElementOptionalStrAttrib(ref_element, "BASE", affected_ref.getBase())
+                self.setElementOptionalStrAttrib(ref_element, "DEST", affected_ref.getDest())
                 if affected_ref.value is not None:
                     ref_element.text = affected_ref.value
 

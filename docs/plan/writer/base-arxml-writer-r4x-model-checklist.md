@@ -1151,7 +1151,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRANSFORMATION-I-SIGNAL-PROPSS` | `writeISignalTransformationISignalProps()` | `ISignal` | — | 4.2.1 | correct |
 | `I-SIGNAL-TRIGGERING` | `writeISignalTriggering()` | `ISignalTriggering` | R23-11 | 3.0.1 | correct |
 | `ICMP-RULE` | `writeIcmpRule()` | `IcmpRule` | R26-11 | R22-11 | correct |
-| `CATEGORY`, `DESC`, `LONG-NAME`, `SHORT-NAME-FRAGMENTS` | `writeIdentifiable()` | `Identifiable` | R23-11 | 2.0 | other |
+| `CATEGORY`, `DESC`, `LONG-NAME`, `SHORT-NAME-FRAGMENTS` | `writeIdentifiable()` | `Identifiable` | R26-11 | 2.0 | other |
 | `IDS-DESIGN` | `writeIdsDesign()` | `IdsDesign` | R23-11 | R20-11 | correct |
 | `IDS-MGR-CUSTOM-TIMESTAMP-NEEDS` | `writeIdsMgrCustomTimestampNeeds()` | `IdsMgrCustomTimestampNeeds` | R23-11 | R20-11 | correct |
 | `IDS-MGR-NEEDS` | `writeIdsMgrNeeds()` | `IdsMgrNeeds` | R23-11 | R20-11 | correct |
@@ -1938,7 +1938,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRACEABLE` (group) | `writeTraceable()` | `Traceable` | R23-11 | 4.0.3 | correct |
 | `TRACE-REFS` | `writeTraceableLevel()` | `Traceable` | — | 4.0.3 | correct |
 | `TRACEABLE-TABLE` | `writeTraceableTable()` | `TraceableTable` | R26-11 | R19-11 | correct |
-| `TRACE` | `writeTraceableText()` | `TraceableText` | R23-11 | 4.0.3 | correct |
+| `TRACE` | `writeTraceableText()` | `TraceableText` | R26-11 | 4.0.3 | correct |
 | `ID` | `writeTracedFailure()` | `TracedFailure` | R23-11 | 4.0.3 | correct |
 | — | `writeTransformationComSpecProps()` | `TransformationComSpecProps` | R23-11 | — | correct |
 | `TRANSFORMATION-COM-SPEC-PROPSS` | `writeTransformationComSpecPropss()` | `TransformationComSpecPropss` | — | 4.2.1 | correct |

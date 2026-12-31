@@ -2,12 +2,13 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import List, Optional, Type, TypeVar
+from typing import Any, List, Optional, Type, TypeVar, cast
 
 from colorama import Fore
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import BindingTimeEnum, XmlSpaceEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Address,
     AlignmentType,
@@ -29,11 +30,14 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     MacAddressString,
     McdIdentifier,
     MetaClassName,
+    MimeTypeString,
     NameToken,
     NameTokens,
     Numerical,
     PositiveInteger,
     PositiveUnlimitedInteger,
+    PrimitiveIdentifier,
+    Ref,
     RefType,
     RegularExpression,
     RevisionLabelString,
@@ -44,10 +48,31 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UnlimitedInteger,
     UriString,
     VerbatimString,
+    ViewTokens,
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
+from armodel.models.M2.MSR.Documentation.BlockElements.Figure import AreaEnumNohref, AreaEnumShape, GraphicFitEnum, GraphicNotationEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ItemLabelPosEnum, ListEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.Note import NoteTypeEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum, FloatEnum, FrameEnum, OrientEnum, PgwideEnum, TableSeparatorString, ValignEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
+from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import (
+    EEnum,
+    EEnumFont,
+    ResolutionPolicyEnum,
+    ShowContentEnum,
+    ShowResourceAliasNameEnum,
+    ShowResourceCategoryEnum,
+    ShowResourceLongNameEnum,
+    ShowResourceNumberEnum,
+    ShowResourcePageEnum,
+    ShowResourceShortNameEnum,
+    ShowResourceTypeEnum,
+    ShowSeeEnum,
+)
 
 _EnumT = TypeVar("_EnumT", bound=ARLiteral)
+_AttribT = TypeVar("_AttribT", bound=ARType)
 
 
 class AbstractARXMLParser(ABC):
@@ -333,9 +358,9 @@ class AbstractARXMLParser(ABC):
         if child_element is not None:
             symbol = SymbolString()
             self.readARType(child_element, symbol)
-            name_pattern = child_element.attrib.get("NAME-PATTERN")
+            name_pattern = self.getElementOptionalStringAttrib(child_element, "NAME-PATTERN")
             if name_pattern is not None:
-                symbol.setNamePattern(String().setValue(name_pattern))
+                symbol.setNamePattern(name_pattern)
             symbol.setValue("" if child_element.text is None else child_element.text)
         return symbol
 
@@ -523,8 +548,9 @@ class AbstractARXMLParser(ABC):
             return None
         numerical = Numerical()
         self.readARType(child_element, numerical)
-        if "SHORT-LABEL" in child_element.attrib:
-            numerical.setShortLabel(child_element.attrib["SHORT-LABEL"])
+        short_label_value = self.getElementOptionalStrAttrib(child_element, "SHORT-LABEL")
+        if short_label_value is not None:
+            numerical.setShortLabel(short_label_value)
         numerical.setValue(child_element.text)
         return numerical
 
@@ -626,10 +652,12 @@ class AbstractARXMLParser(ABC):
 
     def _getChildElementRefTypeDestAndValue(self, element: ET.Element) -> RefType:
         ref = RefType()
-        if "BASE" in element.attrib:
-            ref.setBase(element.attrib["BASE"])
-        if "DEST" in element.attrib:
-            ref.setDest(element.attrib["DEST"])
+        base_value = self.getElementOptionalStrAttrib(element, "BASE")
+        if base_value is not None:
+            ref.setBase(base_value)
+        dest_value = self.getElementOptionalStrAttrib(element, "DEST")
+        if dest_value is not None:
+            ref.setDest(dest_value)
         if element.text is not None:
             ref.setValue(element.text)
         return ref
@@ -652,10 +680,12 @@ class AbstractARXMLParser(ABC):
         results = []
         for child_element in child_elements:
             ref = RefType()
-            if "BASE" in child_element.attrib:
-                ref.setBase(child_element.attrib["BASE"])
-            if "DEST" in child_element.attrib:
-                ref.setDest(child_element.attrib["DEST"])
+            base_value = self.getElementOptionalStrAttrib(child_element, "BASE")
+            if base_value is not None:
+                ref.setBase(base_value)
+            dest_value = self.getElementOptionalStrAttrib(child_element, "DEST")
+            if dest_value is not None:
+                ref.setDest(dest_value)
             if child_element.text is not None:
                 ref.setValue(child_element.text)
             results.append(ref)
@@ -667,22 +697,155 @@ class AbstractARXMLParser(ABC):
             return []
         return self.getChildElementRefTypeList(wrapper, key)
 
+    def _getElementOptionalAttribValue(self, element: ET.Element, key: str, attrib_type: Type[_AttribT]) -> Optional[_AttribT]:
+        if key not in element.attrib:
+            return None
+        value = attrib_type()
+        cast(Any, value).setValue(element.attrib[key])
+        return value
+
     def getElementOptionalAttrib(self, element: ET.Element, key: str) -> Optional[String]:
-        if key in element.attrib:
-            value = String()
-            value.setValue(element.attrib[key])
-            return value
-        return None
+        return self._getElementOptionalAttribValue(element, key, String)
+
+    def getElementOptionalStringAttrib(self, element: ET.Element, key: str) -> Optional[String]:
+        return self._getElementOptionalAttribValue(element, key, String)
+
+    def getElementOptionalStrAttrib(self, element: ET.Element, key: str) -> Optional[str]:
+        return element.attrib.get(key)
+
+    def getElementOptionalBooleanAttrib(self, element: ET.Element, key: str) -> Optional[Boolean]:
+        return self._getElementOptionalAttribValue(element, key, Boolean)
+
+    def getElementOptionalIntegerAttrib(self, element: ET.Element, key: str) -> Optional[Integer]:
+        return self._getElementOptionalAttribValue(element, key, Integer)
+
+    def getElementOptionalNumericalAttrib(self, element: ET.Element, key: str) -> Optional[Numerical]:
+        return self._getElementOptionalAttribValue(element, key, Numerical)
+
+    def getElementOptionalAlignEnumAttrib(self, element: ET.Element, key: str) -> Optional[AlignEnum]:
+        return self._getElementOptionalAttribValue(element, key, AlignEnum)
+
+    def getElementOptionalAreaEnumNohrefAttrib(self, element: ET.Element, key: str) -> Optional[AreaEnumNohref]:
+        return self._getElementOptionalAttribValue(element, key, AreaEnumNohref)
+
+    def getElementOptionalAreaEnumShapeAttrib(self, element: ET.Element, key: str) -> Optional[AreaEnumShape]:
+        return self._getElementOptionalAttribValue(element, key, AreaEnumShape)
+
+    def getElementOptionalBindingTimeEnumAttrib(self, element: ET.Element, key: str) -> Optional[BindingTimeEnum]:
+        return self._getElementOptionalAttribValue(element, key, BindingTimeEnum)
+
+    def getElementOptionalChapterEnumBreakAttrib(self, element: ET.Element, key: str) -> Optional[ChapterEnumBreak]:
+        return self._getElementOptionalAttribValue(element, key, ChapterEnumBreak)
+
+    def getElementOptionalDateTimeAttrib(self, element: ET.Element, key: str) -> Optional[DateTime]:
+        return self._getElementOptionalAttribValue(element, key, DateTime)
+
+    def getElementOptionalEEnumAttrib(self, element: ET.Element, key: str) -> Optional[EEnum]:
+        return self._getElementOptionalAttribValue(element, key, EEnum)
+
+    def getElementOptionalEEnumFontAttrib(self, element: ET.Element, key: str) -> Optional[EEnumFont]:
+        return self._getElementOptionalAttribValue(element, key, EEnumFont)
+
+    def getElementOptionalFloatEnumAttrib(self, element: ET.Element, key: str) -> Optional[FloatEnum]:
+        return self._getElementOptionalAttribValue(element, key, FloatEnum)
+
+    def getElementOptionalFrameEnumAttrib(self, element: ET.Element, key: str) -> Optional[FrameEnum]:
+        return self._getElementOptionalAttribValue(element, key, FrameEnum)
+
+    def getElementOptionalGraphicFitEnumAttrib(self, element: ET.Element, key: str) -> Optional[GraphicFitEnum]:
+        return self._getElementOptionalAttribValue(element, key, GraphicFitEnum)
+
+    def getElementOptionalGraphicNotationEnumAttrib(self, element: ET.Element, key: str) -> Optional[GraphicNotationEnum]:
+        return self._getElementOptionalAttribValue(element, key, GraphicNotationEnum)
+
+    def getElementOptionalIdentifierAttrib(self, element: ET.Element, key: str) -> Optional[Identifier]:
+        return self._getElementOptionalAttribValue(element, key, Identifier)
+
+    def getElementOptionalIntervalTypeEnumAttrib(self, element: ET.Element, key: str) -> Optional[IntervalTypeEnum]:
+        return self._getElementOptionalAttribValue(element, key, IntervalTypeEnum)
+
+    def getElementOptionalItemLabelPosEnumAttrib(self, element: ET.Element, key: str) -> Optional[ItemLabelPosEnum]:
+        return self._getElementOptionalAttribValue(element, key, ItemLabelPosEnum)
+
+    def getElementOptionalKeepWithPreviousEnumAttrib(self, element: ET.Element, key: str) -> Optional[KeepWithPreviousEnum]:
+        return self._getElementOptionalAttribValue(element, key, KeepWithPreviousEnum)
+
+    def getElementOptionalListEnumAttrib(self, element: ET.Element, key: str) -> Optional[ListEnum]:
+        return self._getElementOptionalAttribValue(element, key, ListEnum)
+
+    def getElementOptionalMimeTypeStringAttrib(self, element: ET.Element, key: str) -> Optional[MimeTypeString]:
+        return self._getElementOptionalAttribValue(element, key, MimeTypeString)
+
+    def getElementOptionalNameTokenAttrib(self, element: ET.Element, key: str) -> Optional[NameToken]:
+        return self._getElementOptionalAttribValue(element, key, NameToken)
+
+    def getElementOptionalNameTokensAttrib(self, element: ET.Element, key: str) -> Optional[NameTokens]:
+        return self._getElementOptionalAttribValue(element, key, NameTokens)
+
+    def getElementOptionalNoteTypeEnumAttrib(self, element: ET.Element, key: str) -> Optional[NoteTypeEnum]:
+        return self._getElementOptionalAttribValue(element, key, NoteTypeEnum)
+
+    def getElementOptionalOrientEnumAttrib(self, element: ET.Element, key: str) -> Optional[OrientEnum]:
+        return self._getElementOptionalAttribValue(element, key, OrientEnum)
+
+    def getElementOptionalPgwideEnumAttrib(self, element: ET.Element, key: str) -> Optional[PgwideEnum]:
+        return self._getElementOptionalAttribValue(element, key, PgwideEnum)
+
+    def getElementOptionalPrimitiveIdentifierAttrib(self, element: ET.Element, key: str) -> Optional[PrimitiveIdentifier]:
+        return self._getElementOptionalAttribValue(element, key, PrimitiveIdentifier)
+
+    def getElementOptionalRefAttrib(self, element: ET.Element, key: str) -> Optional[Ref]:
+        return self._getElementOptionalAttribValue(element, key, Ref)
+
+    def getElementOptionalResolutionPolicyEnumAttrib(self, element: ET.Element, key: str) -> Optional[ResolutionPolicyEnum]:
+        return self._getElementOptionalAttribValue(element, key, ResolutionPolicyEnum)
+
+    def getElementOptionalShowContentEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowContentEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowContentEnum)
+
+    def getElementOptionalShowResourceAliasNameEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceAliasNameEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowResourceAliasNameEnum)
+
+    def getElementOptionalShowResourceCategoryEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceCategoryEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowResourceCategoryEnum)
+
+    def getElementOptionalShowResourceLongNameEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceLongNameEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowResourceLongNameEnum)
+
+    def getElementOptionalShowResourceNumberEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceNumberEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowResourceNumberEnum)
+
+    def getElementOptionalShowResourcePageEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourcePageEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowResourcePageEnum)
+
+    def getElementOptionalShowResourceShortNameEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceShortNameEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowResourceShortNameEnum)
+
+    def getElementOptionalShowResourceTypeEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceTypeEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowResourceTypeEnum)
+
+    def getElementOptionalShowSeeEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowSeeEnum]:
+        return self._getElementOptionalAttribValue(element, key, ShowSeeEnum)
+
+    def getElementOptionalTableSeparatorStringAttrib(self, element: ET.Element, key: str) -> Optional[TableSeparatorString]:
+        return self._getElementOptionalAttribValue(element, key, TableSeparatorString)
+
+    def getElementOptionalValignEnumAttrib(self, element: ET.Element, key: str) -> Optional[ValignEnum]:
+        return self._getElementOptionalAttribValue(element, key, ValignEnum)
+
+    def getElementOptionalViewTokensAttrib(self, element: ET.Element, key: str) -> Optional[ViewTokens]:
+        return self._getElementOptionalAttribValue(element, key, ViewTokens)
+
+    def getElementOptionalXmlSpaceEnumAttrib(self, element: ET.Element, key: str) -> Optional[XmlSpaceEnum]:
+        return self._getElementOptionalAttribValue(element, key, XmlSpaceEnum)
 
     def readARObject(self, element: ET.Element, ar_object: ARObject):
-        checksum = self.getElementOptionalAttrib(element, "S")
+        checksum = self.getElementOptionalStringAttrib(element, "S")
         if checksum is not None:
             ar_object.setChecksum(checksum)
-        timestamp = self.getElementOptionalAttrib(element, "T")
+        timestamp = self.getElementOptionalDateTimeAttrib(element, "T")
         if timestamp is not None:
-            timestamp_value = DateTime()
-            timestamp_value.setValue(timestamp.getValue())
-            ar_object.setTimestamp(timestamp_value)
+            ar_object.setTimestamp(timestamp)
 
     def readARType(self, element: ET.Element, ar_type: ARType):
         # The ARType hierarchy (AUTOSAR primitive types) carries the timestamp as a
@@ -690,13 +853,13 @@ class AbstractARXMLParser(ABC):
         # primitives carry only S/T — the uuid attribute lives in the IDENTIFIABLE
         # attributeGroup and is read by readIdentifiable (see the uuid move in
         # docs/plan/sync-todo/Group1.md).
-        timestamp = self.getElementOptionalAttrib(element, "T")
-        ar_type.timestamp = timestamp.getValue() if timestamp is not None else None
+        ar_type.timestamp = self.getElementOptionalStrAttrib(element, "T")
 
     def getAUTOSARInfo(self, element: ET.Element, document: AUTOSAR):
         key = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
-        if key in element.attrib:
-            document.setSchemaLocation(element.attrib[key])
+        schema_location = self.getElementOptionalStrAttrib(element, key)
+        if schema_location is not None:
+            document.setSchemaLocation(schema_location)
 
         self.logger.debug("schemaLocation %s" % document.schema_location)
 

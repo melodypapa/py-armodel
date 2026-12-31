@@ -372,6 +372,82 @@ class TestUtilityMethods:
         element = _snip("<X/>")
         assert parser.getElementOptionalAttrib(element, "MISSING") is None
 
+    def test_getElementOptionalStrAttrib_present_and_absent(self, parser):
+        root = _snip('<X T="t1"/>')
+        element = parser.find(root, "X")
+        assert parser.getElementOptionalStrAttrib(element, "T") == "t1"
+        assert parser.getElementOptionalStrAttrib(element, "MISSING") is None
+
+    def test_getElementOptionalStringAttrib_returns_String(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
+
+        root = _snip('<X T="t1"/>')
+        element = parser.find(root, "X")
+        value = parser.getElementOptionalStringAttrib(element, "T")
+        assert isinstance(value, String)
+        assert value.getValue() == "t1"
+        assert parser.getElementOptionalStringAttrib(element, "MISSING") is None
+
+    def test_getElementOptionalIntegerAttrib(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
+
+        root = _snip('<X COLS="3"/>')
+        element = parser.find(root, "X")
+        value = parser.getElementOptionalIntegerAttrib(element, "COLS")
+        assert isinstance(value, Integer)
+        assert value.getValue() == 3
+        assert parser.getElementOptionalIntegerAttrib(element, "MISSING") is None
+
+    def test_getElementOptionalBooleanAttrib(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean
+
+        root = _snip('<X FLAG="true"/>')
+        element = parser.find(root, "X")
+        value = parser.getElementOptionalBooleanAttrib(element, "FLAG")
+        assert isinstance(value, Boolean)
+        assert value.getValue() is True
+        assert parser.getElementOptionalBooleanAttrib(element, "MISSING") is None
+
+    def test_getElementOptionalNumericalAttrib(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Numerical
+
+        root = _snip('<X LIMIT="1.5"/>')
+        element = parser.find(root, "X")
+        value = parser.getElementOptionalNumericalAttrib(element, "LIMIT")
+        assert isinstance(value, Numerical)
+        assert value.getValue() == 1.5
+        assert parser.getElementOptionalNumericalAttrib(element, "MISSING") is None
+
+    def test_getElementOptionalAlignEnumAttrib(self, parser):
+        from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum
+
+        root = _snip('<X ALIGN="LEFT"/>')
+        element = parser.find(root, "X")
+        value = parser.getElementOptionalAlignEnumAttrib(element, "ALIGN")
+        assert isinstance(value, AlignEnum)
+        assert value.getValue() == "LEFT"
+        assert parser.getElementOptionalAlignEnumAttrib(element, "MISSING") is None
+
+    def test_getElementOptionalTypedAttribs(self, parser):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
+
+        root = _snip('<X COLS="3"/>')
+        element = parser.find(root, "X")
+        cols = parser.getElementOptionalIntegerAttrib(element, "COLS")
+        assert isinstance(cols, Integer)
+        assert cols.getValue() == 3
+        assert parser.getElementOptionalIntegerAttrib(element, "MISSING") is None
+
+    def test_getElementOptionalResolutionPolicyEnumAttrib(self, parser):
+        from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
+
+        root = _snip('<X RESOLUTION-POLICY="SLOPPY"/>')
+        element = parser.find(root, "X")
+        value = parser.getElementOptionalResolutionPolicyEnumAttrib(element, "RESOLUTION-POLICY")
+        assert isinstance(value, ResolutionPolicyEnum)
+        assert value.getValue() == "SLOPPY"
+        assert parser.getElementOptionalResolutionPolicyEnumAttrib(element, "MISSING") is None
+
     def test_getPureTagName_strips_namespace(self, parser):
         assert parser.getPureTagName(f"{{{NS}}}SHORT-NAME") == "SHORT-NAME"
         assert parser.getPureTagName("SHORT-NAME") == "SHORT-NAME"

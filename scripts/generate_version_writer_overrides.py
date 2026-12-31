@@ -480,7 +480,7 @@ def _subelement_target(call: ast.AST) -> Optional[Tuple[str, str]]:
             return call.args[0].id, call.args[1].value
         return None
     if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id == "self":
-        if func.attr == "setElementOptionalAttrib":
+        if func.attr.startswith("setElementOptional") and func.attr.endswith("Attrib"):
             return None
         if len(call.args) >= 2 and isinstance(call.args[0], ast.Name) and isinstance(call.args[1], ast.Constant) and isinstance(call.args[1].value, str):
             tag = call.args[1].value
