@@ -10586,7 +10586,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         if limit is not None:
             limit_tag = ET.SubElement(element, key)
             self.writeARType(limit_tag, limit)
-            self.setElementOptionalEnumAttrib(limit_tag, "INTERVAL-TYPE", limit.getIntervalType())
+            interval_type_enum = limit.getIntervalType()
+            if interval_type_enum is not None:
+                self.setElementOptionalStrAttrib(limit_tag, "INTERVAL-TYPE", str(interval_type_enum))
             text = limit.getValue()
             if text:
                 limit_tag.text = text
@@ -10874,7 +10876,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         if list is not None:
             child_element = ET.SubElement(element, key)
             self.writePaginateable(child_element, list)
-            self.setElementOptionalEnumAttrib(child_element, "TYPE", list.getType())
+            type_enum = list.getType()
+            if type_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "TYPE", str(type_enum))
             for item in list.getItems():
                 if isinstance(item, Item):
                     item_element = ET.SubElement(child_element, "ITEM")
@@ -10928,8 +10932,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setElementOptionalViewTokensAttrib(child_element, "VIEW", traceable_table.getView())
             self.writeIdentifiable(child_element, traceable_table)
             self.writeTraceableLevel(child_element, traceable_table)
-            self.setElementOptionalEnumAttrib(child_element, "BREAK", traceable_table.getBreak())
-            self.setElementOptionalEnumAttrib(child_element, "KEEP-WITH-PREVIOUS", traceable_table.getKeepWithPrevious())
+            break_enum = traceable_table.getBreak()
+            if break_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "BREAK", str(break_enum))
+            keep_with_previous_enum = traceable_table.getKeepWithPrevious()
+            if keep_with_previous_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "KEEP-WITH-PREVIOUS", str(keep_with_previous_enum))
             table = traceable_table.getTable()
             if table is not None:
                 self.writeTable(child_element, table)
@@ -16520,9 +16528,13 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeMlFigure(self, element: ET.Element, figure: MlFigure):
         self.writePaginateable(element, figure)
-        self.setElementOptionalEnumAttrib(element, "FRAME", figure.getFrame())
+        frame_enum = figure.getFrame()
+        if frame_enum is not None:
+            self.setElementOptionalStrAttrib(element, "FRAME", str(frame_enum))
         self.setElementOptionalStringAttrib(element, "HELP-ENTRY", figure.getHelpEntry())
-        self.setElementOptionalEnumAttrib(element, "PGWIDE", figure.getPgwide())
+        pgwide_enum = figure.getPgwide()
+        if pgwide_enum is not None:
+            self.setElementOptionalStrAttrib(element, "PGWIDE", str(pgwide_enum))
         self.setCaption(element, "FIGURE-CAPTION", figure.getFigureCaption())
         self.writeMlFigureLGraphics(element, figure)
         self.writeMultiLanguageVerbatim(element, figure.getVerbatim())
@@ -17508,7 +17520,9 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeConditionByFormulaContent(self, element: ET.Element, condition: ConditionByFormula):
         self.writeARObject(element, condition)
-        self.setElementOptionalEnumAttrib(element, "BINDING-TIME", condition.getBindingTime())
+        binding_time_enum = condition.getBindingTime()
+        if binding_time_enum is not None:
+            self.setElementOptionalStrAttrib(element, "BINDING-TIME", str(binding_time_enum))
         text = condition.getMixedString()
         if text is not None:
             element.text = text
@@ -17560,7 +17574,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         element.text = specific.getValue()
 
     def writeWhitespaceControlled(self, element: ET.Element, specific: Union[Sd, WhitespaceControlled]):
-        self.setElementOptionalEnumAttrib(element, "{http://www.w3.org/XML/1998/namespace}space", specific.getXmlSpace())
+        space_enum = specific.getXmlSpace()
+        if space_enum is not None:
+            self.setElementOptionalStrAttrib(element, "{http://www.w3.org/XML/1998/namespace}space", str(space_enum))
 
     def writeMixedContentForLongName(self, element: ET.Element, content: MixedContentForLongName):
         self.writeARObject(element, content)
@@ -17615,16 +17631,36 @@ class ARXMLWriter(AbstractARXMLWriter):
             if label1_value is not None:
                 self.setSingleLanguageLongName(child_element, "LABEL-1", label1_value)
             self.setChildElementOptionalRefType(child_element, "REFERRABLE-REF", xref.getReferrableRef())
-            self.setElementOptionalEnumAttrib(child_element, "RESOLUTION-POLICY", xref.getResolutionPolicy())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-CONTENT", xref.getShowContent())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-ALIAS-NAME", xref.getShowResourceAliasName())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-CATEGORY", xref.getShowResourceCategory())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-LONG-NAME", xref.getShowResourceLongName())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-NUMBER", xref.getShowResourceNumber())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-PAGE", xref.getShowResourcePage())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-SHORT-NAME", xref.getShowResourceShortName())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-TYPE", xref.getShowResourceType())
-            self.setElementOptionalEnumAttrib(child_element, "SHOW-SEE", xref.getShowSee())
+            resolution_policy_enum = xref.getResolutionPolicy()
+            if resolution_policy_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "RESOLUTION-POLICY", str(resolution_policy_enum))
+            show_content_enum = xref.getShowContent()
+            if show_content_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-CONTENT", str(show_content_enum))
+            show_resource_alias_name_enum = xref.getShowResourceAliasName()
+            if show_resource_alias_name_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-RESOURCE-ALIAS-NAME", str(show_resource_alias_name_enum))
+            show_resource_category_enum = xref.getShowResourceCategory()
+            if show_resource_category_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-RESOURCE-CATEGORY", str(show_resource_category_enum))
+            show_resource_long_name_enum = xref.getShowResourceLongName()
+            if show_resource_long_name_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-RESOURCE-LONG-NAME", str(show_resource_long_name_enum))
+            show_resource_number_enum = xref.getShowResourceNumber()
+            if show_resource_number_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-RESOURCE-NUMBER", str(show_resource_number_enum))
+            show_resource_page_enum = xref.getShowResourcePage()
+            if show_resource_page_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-RESOURCE-PAGE", str(show_resource_page_enum))
+            show_resource_short_name_enum = xref.getShowResourceShortName()
+            if show_resource_short_name_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-RESOURCE-SHORT-NAME", str(show_resource_short_name_enum))
+            show_resource_type_enum = xref.getShowResourceType()
+            if show_resource_type_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-RESOURCE-TYPE", str(show_resource_type_enum))
+            show_see_enum = xref.getShowSee()
+            if show_see_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "SHOW-SEE", str(show_see_enum))
 
     def setSingleLanguageLongName(self, element: ET.Element, key: str, name: Optional[SingleLanguageLongName]):
         if name is not None:
@@ -17681,8 +17717,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "E")
             self.writeARObject(child_element, emphasis)
             self.setElementOptionalStringAttrib(child_element, "COLOR", emphasis.getColor())
-            self.setElementOptionalEnumAttrib(child_element, "FONT", emphasis.getFont())
-            self.setElementOptionalEnumAttrib(child_element, "TYPE", emphasis.getType())
+            font_enum = emphasis.getFont()
+            if font_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "FONT", str(font_enum))
+            type_enum = emphasis.getType()
+            if type_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "TYPE", str(type_enum))
             self.setSuperscriptText(child_element, "SUP", emphasis.getSup())
             self.setSuperscriptText(child_element, "SUB", emphasis.getSub())
             emphasis_value = emphasis.getValue()
@@ -17857,19 +17897,27 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeGraphic(self, element: ET.Element, graphic: Graphic):
         if graphic is not None:
             child_element = ET.SubElement(element, "GRAPHIC")
-            self.setElementOptionalEnumAttrib(child_element, "EDITFIT", graphic.getEditfit())
+            editfit_enum = graphic.getEditfit()
+            if editfit_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "EDITFIT", str(editfit_enum))
             self.setElementOptionalStringAttrib(child_element, "EDIT-HEIGHT", graphic.getEditHeight())
             self.setElementOptionalStringAttrib(child_element, "EDITSCALE", graphic.getEditscale())
             self.setElementOptionalStringAttrib(child_element, "EDIT-WIDTH", graphic.getEditWidth())
             self.setElementOptionalStringAttrib(child_element, "FILENAME", graphic.getFilename())
-            self.setElementOptionalEnumAttrib(child_element, "FIT", graphic.getFit())
+            fit_enum = graphic.getFit()
+            if fit_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "FIT", str(fit_enum))
             self.setElementOptionalNameTokenAttrib(child_element, "GENERATOR", graphic.getGenerator())
             self.setElementOptionalStringAttrib(child_element, "HEIGHT", graphic.getHeight())
-            self.setElementOptionalEnumAttrib(child_element, "HTML-FIT", graphic.getHtmlFit())
+            html_fit_enum = graphic.getHtmlFit()
+            if html_fit_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "HTML-FIT", str(html_fit_enum))
             self.setElementOptionalStringAttrib(child_element, "HTML-HEIGHT", graphic.getHtmlHeight())
             self.setElementOptionalStringAttrib(child_element, "HTML-SCALE", graphic.getHtmlScale())
             self.setElementOptionalStringAttrib(child_element, "HTML-WIDTH", graphic.getHtmlWidth())
-            self.setElementOptionalEnumAttrib(child_element, "NOTATION", graphic.getNotation())
+            notation_enum = graphic.getNotation()
+            if notation_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "NOTATION", str(notation_enum))
             self.setElementOptionalStringAttrib(child_element, "SCALE", graphic.getScale())
             self.setElementOptionalStringAttrib(child_element, "WIDTH", graphic.getWidth())
 
@@ -17883,7 +17931,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setElementOptionalStringAttrib(element, "CLASS", area.getClass())
         self.setElementOptionalStringAttrib(element, "COORDS", area.getCoords())
         self.setElementOptionalStringAttrib(element, "HREF", area.getHref())
-        self.setElementOptionalEnumAttrib(element, "NOHREF", area.getNohref())
+        nohref_enum = area.getNohref()
+        if nohref_enum is not None:
+            self.setElementOptionalStrAttrib(element, "NOHREF", str(nohref_enum))
         self.setElementOptionalStringAttrib(element, "ONBLUR", area.getOnblur())
         self.setElementOptionalStringAttrib(element, "ONCLICK", area.getOnclick())
         self.setElementOptionalStringAttrib(element, "ONDBLCLICK", area.getOndblclick())
@@ -17896,7 +17946,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setElementOptionalStringAttrib(element, "ONMOUSEOUT", area.getOnmouseout())
         self.setElementOptionalStringAttrib(element, "ONMOUSEOVER", area.getOnmouseover())
         self.setElementOptionalStringAttrib(element, "ONMOUSEUP", area.getOnmouseup())
-        self.setElementOptionalEnumAttrib(element, "SHAPE", area.getShape())
+        shape_enum = area.getShape()
+        if shape_enum is not None:
+            self.setElementOptionalStrAttrib(element, "SHAPE", str(shape_enum))
         self.setElementOptionalStringAttrib(element, "STYLE", area.getStyle())
         self.setElementOptionalStringAttrib(element, "TABINDEX", area.getTabindex())
         self.setElementOptionalStringAttrib(element, "TITLE", area.getTitle())
@@ -17940,8 +17992,12 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writePaginateable(self, element: ET.Element, paginateable: Paginateable):
         self.writeDocumentViewSelectable(element, paginateable)
-        self.setElementOptionalEnumAttrib(element, "BREAK", paginateable.getBreak())
-        self.setElementOptionalEnumAttrib(element, "KEEP-WITH-PREVIOUS", paginateable.getKeepWithPrevious())
+        break_enum = paginateable.getBreak()
+        if break_enum is not None:
+            self.setElementOptionalStrAttrib(element, "BREAK", str(break_enum))
+        keep_with_previous_enum = paginateable.getKeepWithPrevious()
+        if keep_with_previous_enum is not None:
+            self.setElementOptionalStrAttrib(element, "KEEP-WITH-PREVIOUS", str(keep_with_previous_enum))
 
     def writeDefList(self, element: ET.Element, def_list: Optional[DefList]):
         if def_list is not None:
@@ -17962,8 +18018,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         # of writeMultilanguageReferrable (rules 0013.1/0025).
         self.setElementOptionalNameTokensAttrib(child_element, "SI", def_item.getSi())
         self.setElementOptionalViewTokensAttrib(child_element, "VIEW", def_item.getView())
-        self.setElementOptionalEnumAttrib(child_element, "BREAK", def_item.getBreak())
-        self.setElementOptionalEnumAttrib(child_element, "KEEP-WITH-PREVIOUS", def_item.getKeepWithPrevious())
+        break_enum = def_item.getBreak()
+        if break_enum is not None:
+            self.setElementOptionalStrAttrib(child_element, "BREAK", str(break_enum))
+        keep_with_previous_enum = def_item.getKeepWithPrevious()
+        if keep_with_previous_enum is not None:
+            self.setElementOptionalStrAttrib(child_element, "KEEP-WITH-PREVIOUS", str(keep_with_previous_enum))
         self.setElementOptionalStringAttrib(child_element, "HELP-ENTRY", def_item.getHelpEntry())
         self.setDocumentationBlock(child_element, "DEF", def_item.getDef())
         self.writeVariationPointCapable(child_element, def_item)
@@ -17995,7 +18055,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         if indent_sample is not None:
             child_element = ET.SubElement(element, "INDENT-SAMPLE")
             self.writeARObject(child_element, indent_sample)
-            self.setElementOptionalEnumAttrib(child_element, "ITEM-LABEL-POS", indent_sample.getItemLabelPos())
+            item_label_pos_enum = indent_sample.getItemLabelPos()
+            if item_label_pos_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "ITEM-LABEL-POS", str(item_label_pos_enum))
             for l2 in indent_sample.getL2s():
                 self.writeLOverviewParagraph(child_element, l2)
 
@@ -18019,7 +18081,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             # VARIATION-POINT; the noteType is the NOTE-TYPE attribute.
             self.setMultilanguageLongName(child_element, "LABEL", note.getLabel())
             self.writeDocumentationBlockContent(child_element, note.getNoteText(), write_ar_object=False)
-            self.setElementOptionalEnumAttrib(child_element, "NOTE-TYPE", note.getNoteType())
+            note_type_enum = note.getNoteType()
+            if note_type_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "NOTE-TYPE", str(note_type_enum))
             self.writeVariationPointCapable(child_element, note)
 
     def writeTraceableText(self, element: ET.Element, traceable_text: Optional[TraceableText]):
@@ -18033,9 +18097,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "VERBATIM")
             self.writePaginateable(child_element, verbatim)
             self.setElementOptionalNameTokenAttrib(child_element, "ALLOW-BREAK", verbatim.getAllowBreak())
-            self.setElementOptionalEnumAttrib(child_element, "FLOAT", verbatim.getFloat())
+            float_enum = verbatim.getFloat()
+            if float_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "FLOAT", str(float_enum))
             self.setElementOptionalStringAttrib(child_element, "HELP-ENTRY", verbatim.getHelpEntry())
-            self.setElementOptionalEnumAttrib(child_element, "PGWIDE", verbatim.getPgwide())
+            pgwide_enum = verbatim.getPgwide()
+            if pgwide_enum is not None:
+                self.setElementOptionalStrAttrib(child_element, "PGWIDE", str(pgwide_enum))
             for l5 in verbatim.getL5s():
                 self.setLVerbatim(child_element, "L-5", l5)
             self.writeVariationPointCapable(child_element, verbatim)

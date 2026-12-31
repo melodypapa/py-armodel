@@ -200,33 +200,3 @@ class TestSetElementOptionalAttrib:
         writer.setElementOptionalNumericalAttrib(element, "LIMIT", Numerical())
 
         assert "LIMIT" not in element.attrib
-
-    def test_sets_enum_attrib(self):
-        from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
-
-        writer = _make_writer()
-        element = ET.Element("XREF")
-        value = ResolutionPolicyEnum().setValue("SLOPPY")
-
-        writer.setElementOptionalEnumAttrib(element, "RESOLUTION-POLICY", value)
-
-        assert element.attrib["RESOLUTION-POLICY"] == "SLOPPY"
-
-    def test_ignores_unset_enum_attrib(self):
-        from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
-
-        writer = _make_writer()
-        element = ET.Element("XREF")
-
-        writer.setElementOptionalEnumAttrib(element, "RESOLUTION-POLICY", ResolutionPolicyEnum())
-        writer.setElementOptionalEnumAttrib(element, "RESOLUTION-POLICY", None)
-
-        assert "RESOLUTION-POLICY" not in element.attrib
-
-    def test_sets_enum_attrib_from_raw_str(self):
-        writer = _make_writer()
-        element = ET.Element("LIST")
-
-        writer.setElementOptionalEnumAttrib(element, "TYPE", "number")
-
-        assert element.attrib["TYPE"] == "number"

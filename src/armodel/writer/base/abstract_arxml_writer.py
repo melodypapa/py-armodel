@@ -2,7 +2,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import Any, Dict, List, Optional, Set, Tuple, Union
+from typing import Any, Dict, List, Optional, Set, Tuple
 from xml.dom import minidom
 
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
@@ -168,12 +168,6 @@ class AbstractARXMLWriter(ABC):
     def setElementOptionalStrAttrib(self, element: ET.Element, key: str, value: Optional[str]):
         if value:
             element.attrib[key] = value
-
-    def setElementOptionalEnumAttrib(self, element: ET.Element, key: str, value: Optional[Union[ARLiteral, str]]):
-        if isinstance(value, str):
-            self.setElementOptionalStrAttrib(element, key, value)
-        else:
-            self._setElementOptionalAttribValue(element, key, value)
 
     def setElementOptionalBooleanAttrib(self, element: ET.Element, key: str, value: Optional[Boolean]):
         if value is not None and value.getValue() is not None:
