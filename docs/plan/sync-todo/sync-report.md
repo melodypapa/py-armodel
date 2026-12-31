@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 880 | 44.5% |
-| [x] Deferred | 78 | 3.9% |
+| [x] Done | 881 | 44.5% |
+| [x] Deferred | 77 | 3.9% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -1424,7 +1424,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PPortPrototype`                                        | R23-11               | [x] Done    | 0927333086                               | Group2           |
 | `PRPortPrototype`                                       | R23-11               | [x] Done    | 043de7436d                               | Group2           |
 | `PTriggerInAtomicSwcTypeInstanceRef`                    | R23-11               | [x] Done    | dc2297cba8                               | Group11          |
-| `PackageableElement`                                    | R23-11               | [x] Deferred| bb032ddd55                               | Group1           |
+| `PackageableElement`                                    | R26-11               | [x] Done    | 8116bcfbea                               | Group1           |
 | `Paginateable`                                          | R23-11               | [x] Done    | 20e6ee88d0                               | Group3           |
 | `ParameterAccess`                                       | R23-11               | [x] Done    | 3b9f111270                               | Group12          |
 | `ParameterDataPrototype`                                | R23-11               | [x] Done    | 70ce06f500                               | Group22          |

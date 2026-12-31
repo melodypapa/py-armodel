@@ -31,7 +31,7 @@ Status: **90/90** completed
 | `TraceableText`                         | R26-11         | [x] Done  | 1adb8c6da6 |
 | `Identifiable`                          | R26-11         | [x] Done  | c17bfbf60f |
 | `CollectableElement`                    | R26-11         | [x] Done  | d98c7b982c |
-| `PackageableElement`                    | R23-11         | [x] Done* | bb032ddd55 |
+| `PackageableElement`                    | R26-11         | [x] Done  | 8116bcfbea |
 | `ARPackage`                             | R23-11         | [x] Done* | 92542a5907 |
 | `AUTOSAR`                               | R23-11         | [x] Done* | 74f4d3c80a |
 | `FileInfoComment`                       | R23-11         | [x] Done* | c62e1c8943 |
