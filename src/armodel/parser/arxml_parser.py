@@ -16124,7 +16124,7 @@ class ARXMLParser(AbstractARXMLParser):
         container_def.setOrigin(self.getChildElementOptionalString(element, "ORIGIN"))
 
     def getEcucDestinationUriRefs(self, element: ET.Element) -> List[EcucDestinationUriDefRefType]:
-        uri_refs = []
+        uri_refs: List[EcucDestinationUriDefRefType] = []
         for child_element in self.findall(element, "DESTINATION-URI-REFS/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "DESTINATION-URI-REF":

@@ -2,7 +2,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple, TypeVar
 from xml.dom import minidom
 
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
@@ -18,6 +18,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     CseCodeType,
     DateTime,
     DiagRequirementIdString,
+    Float,
     Identifier,
     Integer,
     Ip4AddressString,
@@ -29,6 +30,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     NameToken,
     NameTokens,
     Numerical,
+    PositiveInteger,
     PositiveUnlimitedInteger,
     PrimitiveIdentifier,
     Ref,
@@ -46,6 +48,8 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
 from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import TableSeparatorString
+
+_EnumT = TypeVar("_EnumT", bound=ARLiteral)
 
 
 class AbstractARXMLWriter(ABC):
@@ -224,10 +228,10 @@ class AbstractARXMLWriter(ABC):
             self.setElementOptionalStrAttrib(child_element, "SHORT-LABEL", numerical.getShortLabel())
             child_element.text = numerical.getText()
 
-    def setChildElementOptionalIntegerValue(self, element: ET.Element, key: str, value: Optional[Numerical]):
+    def setChildElementOptionalIntegerValue(self, element: ET.Element, key: str, value: Optional[Integer]):
         self.setChildElementOptionalNumericalValue(element, key, value)
 
-    def setChildElementOptionalPositiveInteger(self, element: ET.Element, key: str, value: Optional[Numerical]):
+    def setChildElementOptionalPositiveInteger(self, element: ET.Element, key: str, value: Optional[PositiveInteger]):
         self.setChildElementOptionalNumericalValue(element, key, value)
 
     def setChildElementOptionalPositiveUnlimitedInteger(self, element: ET.Element, key: str, value: Optional[PositiveUnlimitedInteger]):
@@ -321,7 +325,7 @@ class AbstractARXMLWriter(ABC):
             for ref in refs:
                 self.setChildElementOptionalRefType(wrapper_tag_element, key, ref)
 
-    def setChildElementOptionalFloatValue(self, element: ET.Element, key: str, value: Optional[Numerical]):
+    def setChildElementOptionalFloatValue(self, element: ET.Element, key: str, value: Optional[Float]):
         if value is not None:
             child_element = ET.SubElement(element, key)
             self.writeARType(child_element, value)
@@ -337,7 +341,7 @@ class AbstractARXMLWriter(ABC):
             child_element.text = value.getText()
         return element
 
-    def setChildElementOptionalEnumValue(self, element: ET.Element, key: str, value: Optional[ARLiteral]) -> ET.Element:
+    def setChildElementOptionalEnumValue(self, element: ET.Element, key: str, value: Optional[_EnumT]) -> ET.Element:
         return self.setChildElementOptionalLiteral(element, key, value)
 
     def setChildElementOptionalUriString(self, element: ET.Element, key: str, value: Optional[UriString]):

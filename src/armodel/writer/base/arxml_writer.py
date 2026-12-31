@@ -2250,7 +2250,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if value_spec is not None:
             value_spec_tag = ET.SubElement(element, "NOT-AVAILABLE-VALUE-SPECIFICATION")
             self.writeValueSpecification(value_spec_tag, value_spec)
-            self.setChildElementOptionalPositiveInteger(value_spec_tag, "DEFAULT-PATTERN", cast(Integer, value_spec.getDefaultPattern()))
+            self.setChildElementOptionalPositiveInteger(value_spec_tag, "DEFAULT-PATTERN", value_spec.getDefaultPattern())
 
     def writeNumericalRuleBasedValueSpecification(self, element: ET.Element, value_spec: NumericalRuleBasedValueSpecification):
         if value_spec is not None:
@@ -2913,10 +2913,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeEOCExecutableEntityRefAbstract(child_element, group)
         self.setChildElementOptionalLiteral(child_element, "LET-DATA-EXCHANGE-PARADIGM", group.getLetDataExchangeParadigm())
         self.setChildElementOptionalRefTypeList(child_element, "LET-INTERVAL-REF", group.getLetIntervalRefs())
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-CYCLE-REPETITIONS", cast(Integer, group.getMaxCycleRepetitions()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-CYCLE-REPETITIONS", group.getMaxCycleRepetitions())
         self.setChildElementOptionalIntegerValue(child_element, "MAX-CYCLES", group.getMaxCycles())
         self.setChildElementOptionalIntegerValue(child_element, "MAX-SLOTS", group.getMaxSlots())
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-SLOTS-PER-CYCLE", cast(Integer, group.getMaxSlotsPerCycle()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-SLOTS-PER-CYCLE", group.getMaxSlotsPerCycle())
         self.setChildElementOptionalRefTypeList(child_element, "NESTED-ELEMENT-REF", group.getNestedElementRefs())
         self.setEOCExecutableEntityRefSuccessorRefs(child_element, "SUCCESSOR-REFS", group.getSuccessorRefs())
         self.setChildElementOptionalRefType(child_element, "TRIGGERING-EVENT-REF", group.getTriggeringEventRef())
@@ -3015,16 +3015,16 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DO-IP-ROUTING-ACTIVATION-AUTHENTICATION-NEEDS")
         self.logger.debug("write DoIpRoutingActivationAuthenticationNeeds %s", needs.getShortName())
         self.writeServiceNeeds(child_element, needs)
-        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-REQUEST", cast(Integer, needs.getDataLengthRequest()))
-        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-RESPONSE", cast(Integer, needs.getDataLengthResponse()))
+        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-REQUEST", needs.getDataLengthRequest())
+        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-RESPONSE", needs.getDataLengthResponse())
         self.setChildElementOptionalNameToken(child_element, "ROUTING-ACTIVATION-TYPE", needs.getRoutingActivationType())
 
     def writeDoIpRoutingActivationConfirmationNeeds(self, element: ET.Element, needs: DoIpRoutingActivationConfirmationNeeds):
         child_element = ET.SubElement(element, "DO-IP-ROUTING-ACTIVATION-CONFIRMATION-NEEDS")
         self.logger.debug("write DoIpRoutingActivationConfirmationNeeds %s", needs.getShortName())
         self.writeServiceNeeds(child_element, needs)
-        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-REQUEST", cast(Integer, needs.getDataLengthRequest()))
-        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-RESPONSE", cast(Integer, needs.getDataLengthResponse()))
+        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-REQUEST", needs.getDataLengthRequest())
+        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH-RESPONSE", needs.getDataLengthResponse())
         self.setChildElementOptionalNameToken(child_element, "ROUTING-ACTIVATION-TYPE", needs.getRoutingActivationType())
 
     def writeSecureOnBoardCommunicationNeeds(self, element: ET.Element, needs: SecureOnBoardCommunicationNeeds):
@@ -3048,8 +3048,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT-INFO-NEEDS")
         self.writeDiagnosticCapabilityElement(child_element, needs)
         self.setChildElementOptionalEnumValue(child_element, "DTC-KIND", needs.getDtcKind())
-        self.setChildElementOptionalPositiveInteger(child_element, "OBD-DTC-NUMBER", cast(Integer, needs.getObdDtcNumber()))
-        self.setChildElementOptionalPositiveInteger(child_element, "UDS-DTC-NUMBER", cast(Integer, needs.getUdsDtcNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "OBD-DTC-NUMBER", needs.getObdDtcNumber())
+        self.setChildElementOptionalPositiveInteger(child_element, "UDS-DTC-NUMBER", needs.getUdsDtcNumber())
 
     def writeDiagnosticEnableConditionNeeds(self, element: ET.Element, needs: DiagnosticEnableConditionNeeds):
         child_element = ET.SubElement(element, "DIAGNOSTIC-ENABLE-CONDITION-NEEDS")
@@ -3149,7 +3149,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeTracedFailure(self, element: ET.Element, failure: TracedFailure):
         self.writeIdentifiable(element, failure)
-        self.setChildElementOptionalPositiveInteger(element, "ID", cast(Integer, failure.getId()))
+        self.setChildElementOptionalPositiveInteger(element, "ID", failure.getId())
 
     def writeDevelopmentError(self, element: ET.Element, failure: DevelopmentError):
         child_element = ET.SubElement(element, "DEVELOPMENT-ERROR")
@@ -3164,7 +3164,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writePossibleErrorReaction(self, element: ET.Element, reaction: PossibleErrorReaction):
         child_element = ET.SubElement(element, "POSSIBLE-ERROR-REACTION")
         self.writeIdentifiable(child_element, reaction)
-        self.setChildElementOptionalPositiveInteger(child_element, "REACTION-CODE", cast(Integer, reaction.getReactionCode()))
+        self.setChildElementOptionalPositiveInteger(child_element, "REACTION-CODE", reaction.getReactionCode())
 
     def writeTransientFault(self, element: ET.Element, failure: TransientFault):
         child_element = ET.SubElement(element, "TRANSIENT-FAULT")
@@ -3321,8 +3321,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         if profile is not None:
             child_element = ET.SubElement(element, "RPT-PROFILE")
             self.writeIdentifiable(child_element, profile)
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-SERVICE-POINT-ID", cast(Integer, profile.getMaxServicePointId()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MIN-SERVICE-POINT-ID", cast(Integer, profile.getMinServicePointId()))
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-SERVICE-POINT-ID", profile.getMaxServicePointId())
+            self.setChildElementOptionalPositiveInteger(child_element, "MIN-SERVICE-POINT-ID", profile.getMinServicePointId())
             self.setChildElementOptionalCIdentifier(child_element, "SERVICE-POINT-SYMBOL-POST", profile.getServicePointSymbolPost())
             self.setChildElementOptionalCIdentifier(child_element, "SERVICE-POINT-SYMBOL-PRE", profile.getServicePointSymbolPre())
             self.setChildElementOptionalLiteral(child_element, "STIM-ENABLER", profile.getStimEnabler())
@@ -3348,7 +3348,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeRptServicePoint(self, element: ET.Element, service_point: RptServicePoint):
         child_element = ET.SubElement(element, "RPT-SERVICE-POINT")
         self.writeIdentifiable(child_element, service_point)
-        self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-ID", cast(Integer, service_point.getServiceId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-ID", service_point.getServiceId())
         self.setChildElementOptionalLiteral(child_element, "SYMBOL", service_point.getSymbol())
         self.writeVariationPointCapable(child_element, service_point)
 
@@ -3565,7 +3565,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeMetaDataItem(self, element: ET.Element, item: MetaDataItem):
         child_element = ET.SubElement(element, "META-DATA-ITEM")
-        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", cast(Integer, item.getLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", item.getLength())
         value_spec = item.getMetaDataItemType()
         if value_spec is not None:
             type_element = ET.SubElement(child_element, "META-DATA-ITEM-TYPE")
@@ -3585,7 +3585,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeExecutableEntityActivationReason(self, element: ET.Element, reason: ExecutableEntityActivationReason):
         child_element = ET.SubElement(element, "EXECUTABLE-ENTITY-ACTIVATION-REASON")
         self.writeImplementationProps(child_element, reason)
-        self.setChildElementOptionalPositiveInteger(child_element, "BIT-POSITION", cast(Integer, reason.getBitPosition()))
+        self.setChildElementOptionalPositiveInteger(child_element, "BIT-POSITION", reason.getBitPosition())
 
     def writeExclusiveAreaNestingOrderRefs(self, element: ET.Element, entity: ExecutableEntity):
         self.setChildElementOptionalRefTypeList(element, "EXCLUSIVE-AREA-NESTING-ORDER-REF", entity.getExclusiveAreaNestingOrderRefs())
@@ -3706,7 +3706,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeBswQueuedDataReceptionPolicy(self, element: ET.Element, policy: BswQueuedDataReceptionPolicy):
         child_element = ET.SubElement(element, "BSW-QUEUED-DATA-RECEPTION-POLICY")
         self.writeBswDataReceptionPolicy(child_element, policy)
-        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", cast(Integer, policy.getQueueLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", policy.getQueueLength())
 
     def writeBswPerInstanceMemoryPolicy(self, element: ET.Element, policy: BswPerInstanceMemoryPolicy):
         child_element = ET.SubElement(element, "BSW-PER-INSTANCE-MEMORY-POLICY")
@@ -4124,24 +4124,24 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write J1939DcmIPdu <%s>", pdu.getShortName())
         child_element = ET.SubElement(element, "J-1939-DCM-I-PDU")
         self.writeIPdu(child_element, pdu)
-        self.setChildElementOptionalPositiveInteger(child_element, "DIAGNOSTIC-MESSAGE-TYPE", cast(Integer, pdu.getDiagnosticMessageType()))
+        self.setChildElementOptionalPositiveInteger(child_element, "DIAGNOSTIC-MESSAGE-TYPE", pdu.getDiagnosticMessageType())
         self.writeVariationPointCapable(child_element, pdu)
 
     def writeSecureCommunicationProps(self, element: ET.Element, props: Optional[SecureCommunicationProps]):
         if props is not None:
             child_element = ET.SubElement(element, "SECURE-COMMUNICATION-PROPS")
             self.writeARObject(child_element, props)
-            self.setChildElementOptionalPositiveInteger(child_element, "AUTH-DATA-FRESHNESS-LENGTH", cast(Integer, props.getAuthDataFreshnessLength()))
-            self.setChildElementOptionalPositiveInteger(child_element, "AUTH-DATA-FRESHNESS-START-POSITION", cast(Integer, props.getAuthDataFreshnessStartPosition()))  # noqa E501
-            self.setChildElementOptionalPositiveInteger(child_element, "AUTHENTICATION-BUILD-ATTEMPTS", cast(Integer, props.getAuthenticationBuildAttempts()))
-            self.setChildElementOptionalPositiveInteger(child_element, "AUTHENTICATION-RETRIES", cast(Integer, props.getAuthenticationRetries()))
-            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID", cast(Integer, props.getDataId()))
-            self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-VALUE-ID", cast(Integer, props.getFreshnessValueId()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-LINK-LENGTH", cast(Integer, props.getMessageLinkLength()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-LINK-POSITION", cast(Integer, props.getMessageLinkPosition()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SECONDARY-FRESHNESS-VALUE-ID", cast(Integer, props.getSecondaryFreshnessValueId()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SECURED-AREA-LENGTH", cast(Integer, props.getSecuredAreaLength()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SECURED-AREA-OFFSET", cast(Integer, props.getSecuredAreaOffset()))
+            self.setChildElementOptionalPositiveInteger(child_element, "AUTH-DATA-FRESHNESS-LENGTH", props.getAuthDataFreshnessLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "AUTH-DATA-FRESHNESS-START-POSITION", props.getAuthDataFreshnessStartPosition())  # noqa E501
+            self.setChildElementOptionalPositiveInteger(child_element, "AUTHENTICATION-BUILD-ATTEMPTS", props.getAuthenticationBuildAttempts())
+            self.setChildElementOptionalPositiveInteger(child_element, "AUTHENTICATION-RETRIES", props.getAuthenticationRetries())
+            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID", props.getDataId())
+            self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-VALUE-ID", props.getFreshnessValueId())
+            self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-LINK-LENGTH", props.getMessageLinkLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-LINK-POSITION", props.getMessageLinkPosition())
+            self.setChildElementOptionalPositiveInteger(child_element, "SECONDARY-FRESHNESS-VALUE-ID", props.getSecondaryFreshnessValueId())
+            self.setChildElementOptionalPositiveInteger(child_element, "SECURED-AREA-LENGTH", props.getSecuredAreaLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "SECURED-AREA-OFFSET", props.getSecuredAreaOffset())
 
     def writeSecuredIPdu(self, element: ET.Element, i_pdu: SecuredIPdu):
         self.logger.debug("Write SecuredIPdu <%s>", i_pdu.getShortName())
@@ -4172,11 +4172,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalTimeValue(child_element, "CONTAINER-TIMEOUT", i_pdu.getContainerTimeout())
         self.setChildElementOptionalLiteral(child_element, "CONTAINER-TRIGGER", i_pdu.getContainerTrigger())
         self.setChildElementOptionalLiteral(child_element, "HEADER-TYPE", i_pdu.getHeaderType())
-        self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-RX-CONTAINER-QUEUE-SIZE", cast(Integer, i_pdu.getMinimumRxContainerQueueSize()))
-        self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-TX-CONTAINER-QUEUE-SIZE", cast(Integer, i_pdu.getMinimumTxContainerQueueSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-RX-CONTAINER-QUEUE-SIZE", i_pdu.getMinimumRxContainerQueueSize())
+        self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-TX-CONTAINER-QUEUE-SIZE", i_pdu.getMinimumTxContainerQueueSize())
         self.setChildElementOptionalLiteral(child_element, "RX-ACCEPT-CONTAINED-I-PDU", i_pdu.getRxAcceptContainedIPdu())
-        self.setChildElementOptionalPositiveInteger(child_element, "THRESHOLD-SIZE", cast(Integer, i_pdu.getThresholdSize()))
-        self.setChildElementOptionalPositiveInteger(child_element, "UNUSED-BIT-PATTERN", cast(Integer, i_pdu.getUnusedBitPattern()))
+        self.setChildElementOptionalPositiveInteger(child_element, "THRESHOLD-SIZE", i_pdu.getThresholdSize())
+        self.setChildElementOptionalPositiveInteger(child_element, "UNUSED-BIT-PATTERN", i_pdu.getUnusedBitPattern())
         self.writeVariationPointCapable(child_element, i_pdu)
 
     def writeTpConnection(self, element: ET.Element, connection: TpConnection):
@@ -4232,7 +4232,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if channel is not None:
             child_element = ET.SubElement(element, "SOMEIP-TP-CHANNEL")
             self.writeIdentifiable(child_element, channel)
-            self.setChildElementOptionalPositiveInteger(child_element, "BURST-SIZE", cast(Integer, channel.getBurstSize()))
+            self.setChildElementOptionalPositiveInteger(child_element, "BURST-SIZE", channel.getBurstSize())
             self.setChildElementOptionalTimeValue(child_element, "RX-TIMEOUT-TIME", channel.getRxTimeoutTime())
             self.setChildElementOptionalTimeValue(child_element, "SEPARATION-TIME", channel.getSeparationTime())
 
@@ -4292,9 +4292,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS", connection.getDestinationMacAddress())
         self.setChildElementOptionalMacAddressString(element, "MAC-ADDRESS-STREAM-ID", connection.getMacAddressStreamId())
         self.setChildElementOptionalRefType(element, "PDU-REF", connection.getPduRef())
-        self.setChildElementOptionalPositiveInteger(element, "UNIQUE-STREAM-ID", cast(Integer, connection.getUniqueStreamId()))
-        self.setChildElementOptionalPositiveInteger(element, "VERSION", cast(Integer, connection.getVersion()))
-        self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", cast(Integer, connection.getVlanPriority()))
+        self.setChildElementOptionalPositiveInteger(element, "UNIQUE-STREAM-ID", connection.getUniqueStreamId())
+        self.setChildElementOptionalPositiveInteger(element, "VERSION", connection.getVersion())
+        self.setChildElementOptionalPositiveInteger(element, "VLAN-PRIORITY", connection.getVlanPriority())
 
     def writeIEEE1722TpAvConnection(self, element: ET.Element, connection: IEEE1722TpAvConnection):
         self.writeIEEE1722TpConnection(element, connection)
@@ -4305,7 +4305,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write IEEE1722TpCrfConnection <%s>", connection.getShortName())
         child_element = ET.SubElement(element, "IEEE-1722-TP-CRF-CONNECTION")
         self.writeIEEE1722TpAvConnection(child_element, connection)
-        self.setChildElementOptionalPositiveInteger(child_element, "BASE-FREQUENCY", cast(Integer, connection.getBaseFrequency()))
+        self.setChildElementOptionalPositiveInteger(child_element, "BASE-FREQUENCY", connection.getBaseFrequency())
         crf_pull = connection.getCrfPull()
         if crf_pull is not None:
             crf_pull_element = ET.SubElement(child_element, "CRF-PULL")
@@ -4315,7 +4315,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             crf_type_element = ET.SubElement(child_element, "CRF-TYPE")
             crf_type_element.text = crf_type.getValue()
         self.setChildElementOptionalBooleanValue(child_element, "FRAME-SYNC-ENABLED", connection.getFrameSyncEnabled())
-        self.setChildElementOptionalPositiveInteger(child_element, "TIMESTAMP-INTERVAL", cast(Integer, connection.getTimestampInterval()))
+        self.setChildElementOptionalPositiveInteger(child_element, "TIMESTAMP-INTERVAL", connection.getTimestampInterval())
         self.writeVariationPointCapable(child_element, connection)
 
     def writeIEEE1722TpAafConnection(self, element: ET.Element, connection: IEEE1722TpAafConnection):
@@ -4334,39 +4334,39 @@ class ARXMLWriter(AbstractARXMLWriter):
         if aaf_nominal_rate is not None:
             aaf_nominal_rate_element = ET.SubElement(child_element, "AAF-NOMINAL-RATE")
             aaf_nominal_rate_element.text = aaf_nominal_rate.getValue()
-        self.setChildElementOptionalPositiveInteger(child_element, "AES-3-DATA-TYPE-H", cast(Integer, connection.getAes3DataTypeH()))
-        self.setChildElementOptionalPositiveInteger(child_element, "AES-3-DATA-TYPE-L", cast(Integer, connection.getAes3DataTypeL()))
-        self.setChildElementOptionalPositiveInteger(child_element, "CHANNELS-PER-FRAME", cast(Integer, connection.getChannelsPerFrame()))
-        self.setChildElementOptionalPositiveInteger(child_element, "EVENT-DEFAULT-VALUE", cast(Integer, connection.getEventDefaultValue()))
-        self.setChildElementOptionalPositiveInteger(child_element, "PCM-BIT-DEPTH", cast(Integer, connection.getPcmBitDepth()))
+        self.setChildElementOptionalPositiveInteger(child_element, "AES-3-DATA-TYPE-H", connection.getAes3DataTypeH())
+        self.setChildElementOptionalPositiveInteger(child_element, "AES-3-DATA-TYPE-L", connection.getAes3DataTypeL())
+        self.setChildElementOptionalPositiveInteger(child_element, "CHANNELS-PER-FRAME", connection.getChannelsPerFrame())
+        self.setChildElementOptionalPositiveInteger(child_element, "EVENT-DEFAULT-VALUE", connection.getEventDefaultValue())
+        self.setChildElementOptionalPositiveInteger(child_element, "PCM-BIT-DEPTH", connection.getPcmBitDepth())
         self.setChildElementOptionalBooleanValue(child_element, "SPARSE-TIMESTAMP-ENABLED", connection.getSparseTimestampEnabled())
-        self.setChildElementOptionalPositiveInteger(child_element, "STREAMS-PER-FRAME", cast(Integer, connection.getStreamsPerFrame()))
+        self.setChildElementOptionalPositiveInteger(child_element, "STREAMS-PER-FRAME", connection.getStreamsPerFrame())
         self.writeVariationPointCapable(child_element, connection)
 
     def writeIEEE1722TpIidcConnection(self, element: ET.Element, connection: IEEE1722TpIidcConnection):
         self.logger.debug("Write IEEE1722TpIidcConnection <%s>", connection.getShortName())
         child_element = ET.SubElement(element, "IEEE-1722-TP-IIDC-CONNECTION")
         self.writeIEEE1722TpAvConnection(child_element, connection)
-        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-CHANNEL", cast(Integer, connection.getIidcChannel()))
-        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-DATA-BLOCK-SIZE", cast(Integer, connection.getIidcDataBlockSize()))
-        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-FRACTION-NUMBER", cast(Integer, connection.getIidcFractionNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-CHANNEL", connection.getIidcChannel())
+        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-DATA-BLOCK-SIZE", connection.getIidcDataBlockSize())
+        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-FRACTION-NUMBER", connection.getIidcFractionNumber())
         self.setChildElementOptionalBooleanValue(child_element, "IIDC-SOURCE-PACKET-HEADER", connection.getIidcSourcePacketHeader())
-        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-STREAM-FORMAT", cast(Integer, connection.getIidcStreamFormat()))
-        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-SY", cast(Integer, connection.getIidcSy()))
-        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-T-CODE", cast(Integer, connection.getIidcTCode()))
-        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-TAG", cast(Integer, connection.getIidcTag()))
+        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-STREAM-FORMAT", connection.getIidcStreamFormat())
+        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-SY", connection.getIidcSy())
+        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-T-CODE", connection.getIidcTCode())
+        self.setChildElementOptionalPositiveInteger(child_element, "IIDC-TAG", connection.getIidcTag())
         self.writeVariationPointCapable(child_element, connection)
 
     def writeIEEE1722TpRvfConnection(self, element: ET.Element, connection: IEEE1722TpRvfConnection):
         self.logger.debug("Write IEEE1722TpRvfConnection <%s>", connection.getShortName())
         child_element = ET.SubElement(element, "IEEE-1722-TP-RVF-CONNECTION")
         self.writeIEEE1722TpAvConnection(child_element, connection)
-        self.setChildElementOptionalPositiveInteger(child_element, "RVF-ACTIVE-PIXELS", cast(Integer, connection.getRvfActivePixels()))
+        self.setChildElementOptionalPositiveInteger(child_element, "RVF-ACTIVE-PIXELS", connection.getRvfActivePixels())
         rvf_color_space = connection.getRvfColorSpace()
         if rvf_color_space is not None:
             rvf_color_space_element = ET.SubElement(child_element, "RVF-COLOR-SPACE")
             rvf_color_space_element.text = rvf_color_space.getValue()
-        self.setChildElementOptionalPositiveInteger(child_element, "RVF-EVENT-DEFAULT", cast(Integer, connection.getRvfEventDefault()))
+        self.setChildElementOptionalPositiveInteger(child_element, "RVF-EVENT-DEFAULT", connection.getRvfEventDefault())
         rvf_frame_rate = connection.getRvfFrameRate()
         if rvf_frame_rate is not None:
             rvf_frame_rate_element = ET.SubElement(child_element, "RVF-FRAME-RATE")
@@ -4380,7 +4380,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if rvf_pixel_format is not None:
             rvf_pixel_format_element = ET.SubElement(child_element, "RVF-PIXEL-FORMAT")
             rvf_pixel_format_element.text = rvf_pixel_format.getValue()
-        self.setChildElementOptionalPositiveInteger(child_element, "RVF-TOTAL-LINES", cast(Integer, connection.getRvfTotalLines()))
+        self.setChildElementOptionalPositiveInteger(child_element, "RVF-TOTAL-LINES", connection.getRvfTotalLines())
         self.writeVariationPointCapable(child_element, connection)
 
     def writeIEEE1722TpAcfBus(self, element: ET.Element, bus: IEEE1722TpAcfBus):
@@ -4395,7 +4395,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeIEEE1722TpAcfLinPart(parts_element, part)
                 else:
                     self.notImplemented("Unsupported ACF Bus Part <%s>" % type(part))
-        self.setChildElementOptionalPositiveInteger(element, "BUS-ID", cast(Integer, bus.getBusId()))
+        self.setChildElementOptionalPositiveInteger(element, "BUS-ID", bus.getBusId())
         self.writeVariationPointCapable(element, bus)
 
     def writeIEEE1722TpAcfBusPart(self, element: ET.Element, part: IEEE1722TpAcfBusPart):
@@ -4418,15 +4418,15 @@ class ARXMLWriter(AbstractARXMLWriter):
         if can_frame_tx_behavior is not None:
             can_frame_tx_behavior_element = ET.SubElement(child_element, "CAN-FRAME-TX-BEHAVIOR")
             can_frame_tx_behavior_element.text = can_frame_tx_behavior.getValue()
-        self.setChildElementOptionalPositiveInteger(child_element, "CAN-IDENTIFIER", cast(Integer, part.getCanIdentifier()))
-        self.setChildElementOptionalPositiveInteger(child_element, "CAN-IDENTIFIER-MASK", cast(Integer, part.getCanIdentifierMask()))
+        self.setChildElementOptionalPositiveInteger(child_element, "CAN-IDENTIFIER", part.getCanIdentifier())
+        self.setChildElementOptionalPositiveInteger(child_element, "CAN-IDENTIFIER-MASK", part.getCanIdentifierMask())
         self.setRxIdentifierRange(child_element, "CAN-IDENTIFIER-RANGE", part.getCanIdentifierRange())
         self.setChildElementOptionalRefType(child_element, "SDU-REF", part.getSduRef())
 
     def writeIEEE1722TpAcfLinPart(self, element: ET.Element, part: IEEE1722TpAcfLinPart):
         child_element = ET.SubElement(element, "IEEE-1722-TP-ACF-LIN-PART")
         self.writeIEEE1722TpAcfBusPart(child_element, part)
-        self.setChildElementOptionalPositiveInteger(child_element, "LIN-IDENTIFIER", cast(Integer, part.getLinIdentifier()))
+        self.setChildElementOptionalPositiveInteger(child_element, "LIN-IDENTIFIER", part.getLinIdentifier())
         self.setChildElementOptionalRefType(child_element, "SDU-REF", part.getSduRef())
 
     def writeIEEE1722TpAcfCan(self, element: ET.Element, bus: IEEE1722TpAcfCan):
@@ -4440,9 +4440,9 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeIEEE1722TpAcfLin(self, element: ET.Element, bus: IEEE1722TpAcfLin):
         child_element = ET.SubElement(element, "IEEE-1722-TP-ACF-LIN")
         self.writeIEEE1722TpAcfBus(child_element, bus)
-        self.setChildElementOptionalPositiveInteger(child_element, "BASE-FREQUENCY", cast(Integer, bus.getBaseFrequency()))
+        self.setChildElementOptionalPositiveInteger(child_element, "BASE-FREQUENCY", bus.getBaseFrequency())
         self.setChildElementOptionalBooleanValue(child_element, "FRAME-SYNC-ENABLED", bus.getFrameSyncEnabled())
-        self.setChildElementOptionalPositiveInteger(child_element, "TIMESTAMP-INTERVAL", cast(Integer, bus.getTimestampInterval()))
+        self.setChildElementOptionalPositiveInteger(child_element, "TIMESTAMP-INTERVAL", bus.getTimestampInterval())
 
     def writeIEEE1722TpAcfConnection(self, element: ET.Element, connection: IEEE1722TpAcfConnection):
         self.logger.debug("Write IEEE1722TpAcfConnection <%s>", connection.getShortName())
@@ -4458,7 +4458,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeIEEE1722TpAcfLin(buses_element, bus)
                 else:
                     self.notImplemented("Unsupported ACF Transported Bus <%s>" % type(bus))
-        self.setChildElementOptionalPositiveInteger(child_element, "COLLECTION-THRESHOLD", cast(Integer, connection.getCollectionThreshold()))
+        self.setChildElementOptionalPositiveInteger(child_element, "COLLECTION-THRESHOLD", connection.getCollectionThreshold())
         self.setChildElementOptionalTimeValue(child_element, "COLLECTION-TIMEOUT", connection.getCollectionTimeout())
         self.setChildElementOptionalBooleanValue(child_element, "MIXED-BUS-TYPE-COLLECTION", connection.getMixedBusTypeCollection())
         self.writeVariationPointCapable(child_element, connection)
@@ -4474,7 +4474,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeIpv4Configuration(self, element: ET.Element, configuration: Ipv4Configuration):
         if configuration is not None:
             child_element = ET.SubElement(element, "IPV-4-CONFIGURATION")
-            self.setChildElementOptionalPositiveInteger(child_element, "ASSIGNMENT-PRIORITY", cast(Integer, configuration.getAssignmentPriority()))
+            self.setChildElementOptionalPositiveInteger(child_element, "ASSIGNMENT-PRIORITY", configuration.getAssignmentPriority())
             self.setChildElementOptionalLiteral(child_element, "DEFAULT-GATEWAY", configuration.getDefaultGateway())
             addresses = configuration.getDnsServerAddresses()
             if len(addresses) > 0:
@@ -4485,13 +4485,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalLiteral(child_element, "IPV-4-ADDRESS", configuration.getIpv4Address())
             self.setChildElementOptionalLiteral(child_element, "IPV-4-ADDRESS-SOURCE", configuration.getIpv4AddressSource())
             self.setChildElementOptionalLiteral(child_element, "NETWORK-MASK", configuration.getNetworkMask())
-            self.setChildElementOptionalPositiveInteger(child_element, "TTL", cast(Integer, configuration.getTtl()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TTL", configuration.getTtl())
 
     def writeIpv6Configuration(self, element: ET.Element, configuration: Ipv6Configuration):
         if configuration is not None:
             child_element = ET.SubElement(element, "IPV-6-CONFIGURATION")
             self.writeARObject(child_element, configuration)
-            self.setChildElementOptionalPositiveInteger(child_element, "ASSIGNMENT-PRIORITY", cast(Integer, configuration.getAssignmentPriority()))
+            self.setChildElementOptionalPositiveInteger(child_element, "ASSIGNMENT-PRIORITY", configuration.getAssignmentPriority())
             self.setChildElementOptionalLiteral(child_element, "DEFAULT-ROUTER", configuration.getDefaultRouter())
             addresses = configuration.getDnsServerAddresses()
             if len(addresses) > 0:
@@ -4499,9 +4499,9 @@ class ARXMLWriter(AbstractARXMLWriter):
                 for address in addresses:
                     self.setChildElementOptionalLiteral(dns_element, "DNS-SERVER-ADDRESS", address)
             self.setChildElementOptionalBooleanValue(child_element, "ENABLE-ANYCAST", configuration.getEnableAnycast())
-            self.setChildElementOptionalPositiveInteger(child_element, "HOP-COUNT", cast(Integer, configuration.getHopCount()))
+            self.setChildElementOptionalPositiveInteger(child_element, "HOP-COUNT", configuration.getHopCount())
             self.setChildElementOptionalLiteral(child_element, "IP-ADDRESS-KEEP-BEHAVIOR", configuration.getIpAddressKeepBehavior())
-            self.setChildElementOptionalPositiveInteger(child_element, "IP-ADDRESS-PREFIX-LENGTH", cast(Integer, configuration.getIpAddressPrefixLength()))
+            self.setChildElementOptionalPositiveInteger(child_element, "IP-ADDRESS-PREFIX-LENGTH", configuration.getIpAddressPrefixLength())
             self.setChildElementOptionalLiteral(child_element, "IPV-6-ADDRESS", configuration.getIpv6Address())
             self.setChildElementOptionalLiteral(child_element, "IPV-6-ADDRESS-SOURCE", configuration.getIpv6AddressSource())
 
@@ -4538,7 +4538,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if server is not None:
                 server_element = ET.SubElement(child_element, "TIME-SYNC-SERVER")
                 self.writeReferrable(server_element, server)
-                self.setChildElementOptionalPositiveInteger(server_element, "PRIORITY", cast(Integer, server.getPriority()))
+                self.setChildElementOptionalPositiveInteger(server_element, "PRIORITY", server.getPriority())
                 self.setChildElementOptionalTimeValue(server_element, "SYNC-INTERVAL", server.getSyncInterval())
                 self.setChildElementOptionalString(server_element, "TIME-SYNC-SERVER-IDENTIFIER", server.getTimeSyncServerIdentifier())
                 self.setChildElementOptionalLiteral(server_element, "TIME-SYNC-TECHNOLOGY", server.getTimeSyncTechnology())
@@ -4551,7 +4551,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 if master is not None:
                     master_element = ET.SubElement(list_element, "ORDERED-MASTER")
                     self.writeARObject(master_element, master)
-                    self.setChildElementOptionalPositiveInteger(master_element, "INDEX", cast(Integer, master.getIndex()))
+                    self.setChildElementOptionalPositiveInteger(master_element, "INDEX", master.getIndex())
                     self.setChildElementOptionalRefType(master_element, "TIME-SYNC-SERVER-REF", master.getTimeSyncServerRef())
 
     def writeInfrastructureServices(self, element: ET.Element, services: Optional[InfrastructureServices]):
@@ -4571,7 +4571,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if ip_sec_config is not None and (ip_sec_config.getIpSecConfigPropsRef() is not None or len(ip_sec_config.getIPSecRules()) > 0):
             self.writeIPSecConfig(child_element, ip_sec_config)
         self.writeNetworkEndPointNetworkEndPointAddresses(child_element, end_point.getNetworkEndpointAddresses())
-        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, end_point.getPriority()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", end_point.getPriority())
 
     def writeEthernetPhysicalChannelNetworkEndPoints(self, element: ET.Element, end_points: List[NetworkEndpoint]):
         if len(end_points) > 0:
@@ -4594,8 +4594,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "SOCKET-CONNECTION-BUNDLE")
             self.writeReferrable(child_element, bundle)
             self.writeSocketConnectionBundleConnections(child_element, bundle)
-            self.setChildElementOptionalPositiveInteger(child_element, "DIFFERENTIATED-SERVICE-FIELD", cast(Integer, bundle.getDifferentiatedServiceField()))
-            self.setChildElementOptionalPositiveInteger(child_element, "FLOW-LABEL", cast(Integer, bundle.getFlowLabel()))
+            self.setChildElementOptionalPositiveInteger(child_element, "DIFFERENTIATED-SERVICE-FIELD", bundle.getDifferentiatedServiceField())
+            self.setChildElementOptionalPositiveInteger(child_element, "FLOW-LABEL", bundle.getFlowLabel())
             self.setChildElementOptionalBooleanValue(child_element, "PATH-MTU-DISCOVERY-ENABLED", bundle.getPathMtuDiscoveryEnabled())
             self.setSocketConnectionPdus(child_element, "PDUS", bundle.getPdus())
             self.setChildElementOptionalRefType(child_element, "SERVER-PORT-REF", bundle.getServerPortRef())
@@ -4623,7 +4623,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(allowed_tcp_options) > 0:
             options_element = ET.SubElement(child_element, "ALLOWED-TCP-OPTIONS")
             for option in allowed_tcp_options:
-                self.setChildElementOptionalPositiveInteger(options_element, "ALLOWED-TCP-OPTION", cast(Integer, option))
+                self.setChildElementOptionalPositiveInteger(options_element, "ALLOWED-TCP-OPTION", option)
 
     def writeIPv6ExtHeaderFilterSet(self, element: ET.Element, ipv6_ext_header_filter_set: IPv6ExtHeaderFilterSet):
         self.logger.debug("Write IPv6ExtHeaderFilterSet <%s>", ipv6_ext_header_filter_set.getShortName())
@@ -4646,7 +4646,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(allowed_ipv6_ext_headers) > 0:
             headers_element = ET.SubElement(child_element, "ALLOWED-I-PV-6-EXT-HEADERS")
             for value in allowed_ipv6_ext_headers:
-                self.setChildElementOptionalPositiveInteger(headers_element, "ALLOWED-I-PV-6-EXT-HEADER", cast(Integer, value))
+                self.setChildElementOptionalPositiveInteger(headers_element, "ALLOWED-I-PV-6-EXT-HEADER", value)
 
     def writeSoAdConfigConnectionBundles(self, element: ET.Element, config: SoAdConfig):
         bundles = config.getConnectionBundles()
@@ -4663,7 +4663,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, key)
             self.writeARObject(child_element, port)
             self.setChildElementOptionalBooleanValue(child_element, "DYNAMICALLY-ASSIGNED", port.getDynamicallyAssigned())
-            self.setChildElementOptionalPositiveInteger(child_element, "PORT-NUMBER", cast(Integer, port.getPortNumber()))
+            self.setChildElementOptionalPositiveInteger(child_element, "PORT-NUMBER", port.getPortNumber())
 
     def writeUdpTp(self, element: ET.Element, tp: UdpTp):
         child_element = ET.SubElement(element, "UDP-TP")
@@ -4673,11 +4673,11 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeTcpTpContent(self, element: ET.Element, tp: TcpTp):
         self.writeARObject(element, tp)
         self.setChildElementOptionalTimeValue(element, "KEEP-ALIVE-INTERVAL", tp.getKeepAliveInterval())
-        self.setChildElementOptionalPositiveInteger(element, "KEEP-ALIVE-PROBES-MAX", cast(Integer, tp.getKeepAliveProbesMax()))
+        self.setChildElementOptionalPositiveInteger(element, "KEEP-ALIVE-PROBES-MAX", tp.getKeepAliveProbesMax())
         self.setChildElementOptionalTimeValue(element, "KEEP-ALIVE-TIME", tp.getKeepAliveTime())
         self.setChildElementOptionalBooleanValue(element, "KEEP-ALIVES", tp.getKeepAlives())
         self.setChildElementOptionalLiteral(element, "NAGLES-ALGORITHM", cast(ARLiteral, tp.getNaglesAlgorithm()))
-        self.setChildElementOptionalPositiveInteger(element, "RECEIVE-WINDOW-MIN", cast(Integer, tp.getReceiveWindowMin()))
+        self.setChildElementOptionalPositiveInteger(element, "RECEIVE-WINDOW-MIN", tp.getReceiveWindowMin())
         self.setChildElementOptionalTimeValue(element, "TCP-RETRANSMISSION-TIMEOUT", tp.getTcpRetransmissionTimeout())
         self.setTpPort(element, "TCP-TP-PORT", tp.getTcpTpPort())
 
@@ -4694,7 +4694,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeRtpTp(self, element: ET.Element, tp: RtpTp):
         child_element = ET.SubElement(element, "RTP-TP")
         self.writeARObject(child_element, tp)
-        self.setChildElementOptionalPositiveInteger(child_element, "SSRC", cast(Integer, tp.getSsrc()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SSRC", tp.getSsrc())
         config = tp.getTcpUdpConfig()
         if config is not None:
             config_element = ET.SubElement(child_element, "TCP-UDP-CONFIG")
@@ -4709,9 +4709,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "IEEE-1722-TP")
         self.writeARObject(child_element, tp)
         self.setChildElementOptionalTimeValue(child_element, "RELATIVE-REPRESENTATION-TIME", tp.getRelativeRepresentationTime())
-        self.setChildElementOptionalPositiveInteger(child_element, "STREAM-IDENTIFIER", cast(Integer, tp.getStreamIdentifier()))
-        self.setChildElementOptionalPositiveInteger(child_element, "SUB-TYPE", cast(Integer, tp.getSubType()))
-        self.setChildElementOptionalPositiveInteger(child_element, "VERSION", cast(Integer, tp.getVersion()))
+        self.setChildElementOptionalPositiveInteger(child_element, "STREAM-IDENTIFIER", tp.getStreamIdentifier())
+        self.setChildElementOptionalPositiveInteger(child_element, "SUB-TYPE", tp.getSubType())
+        self.setChildElementOptionalPositiveInteger(child_element, "VERSION", tp.getVersion())
 
     def writeHttpTp(self, element: ET.Element, tp: HttpTp):
         child_element = ET.SubElement(element, "HTTP-TP")
@@ -4758,11 +4758,11 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "SD-CLIENT-CONFIG")
 
             self.setTagWithOptionalValues(child_element, "CAPABILITY-RECORDS", config.getCapabilityRecords())
-            self.setChildElementOptionalPositiveInteger(child_element, "CLIENT-SERVICE-MAJOR-VERSION", cast(Integer, config.getClientServiceMajorVersion()))
-            self.setChildElementOptionalPositiveInteger(child_element, "CLIENT-SERVICE-MINOR-VERSION", cast(Integer, config.getClientServiceMinorVersion()))
+            self.setChildElementOptionalPositiveInteger(child_element, "CLIENT-SERVICE-MAJOR-VERSION", config.getClientServiceMajorVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "CLIENT-SERVICE-MINOR-VERSION", config.getClientServiceMinorVersion())
             self.setInitialSdDelayConfig(child_element, "INITIAL-FIND-BEHAVIOR", config.getInitialFindBehavior())
             self.writeRequestResponseDelay(child_element, config.getRequestResponseDelay())
-            self.setChildElementOptionalPositiveInteger(child_element, "TTL", cast(Integer, config.getTtl()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TTL", config.getTtl())
 
     def writeConsumedEventGroup(self, element: ET.Element, group: ConsumedEventGroup):
         if group is not None:
@@ -4770,7 +4770,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeIdentifiable(child_element, group)
             self.setChildElementOptionalRefType(child_element, "APPLICATION-ENDPOINT-REF", group.getApplicationEndpointRef())
             self.setChildElementOptionalBooleanValue(child_element, "AUTO-REQUIRE", group.getAutoRequire())
-            self.setChildElementOptionalPositiveInteger(child_element, "EVENT-GROUP-IDENTIFIER", cast(Integer, group.getEventGroupIdentifier()))
+            self.setChildElementOptionalPositiveInteger(child_element, "EVENT-GROUP-IDENTIFIER", group.getEventGroupIdentifier())
             refs = group.getEventMulticastAddressRefs()
             if len(refs) > 0:
                 wrapper = ET.SubElement(child_element, "EVENT-MULTICAST-ADDRESSS")
@@ -4782,7 +4782,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 wrapper = ET.SubElement(child_element, "PDU-ACTIVATION-ROUTING-GROUPS")
                 for activation_group in groups:
                     self.writePduActivationRoutingGroup(wrapper, activation_group)
-            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, group.getPriority()))
+            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", group.getPriority())
             self.writeConsumedEventGroupRoutingGroupRefs(child_element, group)
             self.writeSdClientConfig(child_element, group.getSdClientConfig())
             sd_client_timer_config_ref = group.getSdClientTimerConfigRef()
@@ -4807,14 +4807,14 @@ class ARXMLWriter(AbstractARXMLWriter):
             wrapper = ET.SubElement(element, key)
             for version in versions:
                 child_element = ET.SubElement(wrapper, "SOMEIP-SERVICE-VERSION")
-                self.setChildElementOptionalPositiveInteger(child_element, "MAJOR-VERSION", cast(Integer, version.getMajorVersion()))
-                self.setChildElementOptionalPositiveInteger(child_element, "MINOR-VERSION", cast(Integer, version.getMinorVersion()))
+                self.setChildElementOptionalPositiveInteger(child_element, "MAJOR-VERSION", version.getMajorVersion())
+                self.setChildElementOptionalPositiveInteger(child_element, "MINOR-VERSION", version.getMinorVersion())
 
     def writeAbstractServiceInstance(self, element: ET.Element, instance: AbstractServiceInstance):
         if instance is not None:
             self.writeIdentifiable(element, instance)
             self.setTagWithOptionalValues(element, "CAPABILITY-RECORDS", instance.getCapabilityRecords())
-            self.setChildElementOptionalPositiveInteger(element, "MAJOR-VERSION", cast(Integer, instance.getMajorVersion()))
+            self.setChildElementOptionalPositiveInteger(element, "MAJOR-VERSION", instance.getMajorVersion())
             self.writeAbstractServiceInstanceMethodActivationRoutingGroups(element, instance)
             self.setChildElementOptionalRefTypeList(element, "ROUTING-GROUP-REF", instance.getRoutingGroupRefs())
 
@@ -4902,7 +4902,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalTimeValue(child_element, "INITIAL-DELAY-MAX-VALUE", config.getInitialDelayMaxValue())
             self.setChildElementOptionalTimeValue(child_element, "INITIAL-DELAY-MIN-VALUE", config.getInitialDelayMinValue())
             self.setChildElementOptionalTimeValue(child_element, "INITIAL-REPETITIONS-BASE-DELAY", config.getInitialRepetitionsBaseDelay())
-            self.setChildElementOptionalPositiveInteger(child_element, "INITIAL-REPETITIONS-MAX", cast(Integer, config.getInitialRepetitionsMax()))
+            self.setChildElementOptionalPositiveInteger(child_element, "INITIAL-REPETITIONS-MAX", config.getInitialRepetitionsMax())
 
     def writeSdServerConfig(self, element: ET.Element, config: Optional[SdServerConfig]):
         if config is not None:
@@ -4912,9 +4912,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setInitialSdDelayConfig(child_element, "INITIAL-OFFER-BEHAVIOR", config.getInitialOfferBehavior())
             self.setChildElementOptionalTimeValue(child_element, "OFFER-CYCLIC-DELAY", config.getOfferCyclicDelay())
             self.writeRequestResponseDelay(child_element, config.getRequestResponseDelay())
-            self.setChildElementOptionalPositiveInteger(child_element, "SERVER-SERVICE-MAJOR-VERSION", cast(Integer, config.getServerServiceMajorVersion()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SERVER-SERVICE-MINOR-VERSION", cast(Integer, config.getServerServiceMinorVersion()))
-            self.setChildElementOptionalPositiveInteger(child_element, "TTL", cast(Integer, config.getTtl()))
+            self.setChildElementOptionalPositiveInteger(child_element, "SERVER-SERVICE-MAJOR-VERSION", config.getServerServiceMajorVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "SERVER-SERVICE-MINOR-VERSION", config.getServerServiceMinorVersion())
+            self.setChildElementOptionalPositiveInteger(child_element, "TTL", config.getTtl())
 
     def writeTagWithOptionalValue(self, element: ET.Element, tag: TagWithOptionalValue):
         if tag is not None:
@@ -4935,8 +4935,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "SOMEIP-SD-CLIENT-SERVICE-INSTANCE-CONFIG")
         self.writeIdentifiable(child_element, config)
         self.setInitialSdDelayConfig(child_element, "INITIAL-FIND-BEHAVIOR", config.getInitialFindBehavior())
-        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, config.getPriority()))
-        self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-FIND-TIME-TO-LIVE", cast(Integer, config.getServiceFindTimeToLive()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", config.getPriority())
+        self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-FIND-TIME-TO-LIVE", config.getServiceFindTimeToLive())
         self.writeVariationPointCapable(child_element, config)
 
     def writeSomeipSdClientEventGroupTimingConfig(self, element: ET.Element, config: SomeipSdClientEventGroupTimingConfig):
@@ -4945,8 +4945,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, config)
         self.writeRequestResponseDelay(child_element, config.getRequestResponseDelay())
         self.setChildElementOptionalTimeValue(child_element, "SUBSCRIBE-EVENTGROUP-RETRY-DELAY", config.getSubscribeEventgroupRetryDelay())
-        self.setChildElementOptionalPositiveInteger(child_element, "SUBSCRIBE-EVENTGROUP-RETRY-MAX", cast(Integer, config.getSubscribeEventgroupRetryMax()))
-        self.setChildElementOptionalPositiveInteger(child_element, "TIME-TO-LIVE", cast(Integer, config.getTimeToLive()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SUBSCRIBE-EVENTGROUP-RETRY-MAX", config.getSubscribeEventgroupRetryMax())
+        self.setChildElementOptionalPositiveInteger(child_element, "TIME-TO-LIVE", config.getTimeToLive())
         self.writeVariationPointCapable(child_element, config)
 
     def writeSomeipSdServerEventGroupTimingConfig(self, element: ET.Element, config: SomeipSdServerEventGroupTimingConfig):
@@ -4962,9 +4962,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, config)
         self.setInitialSdDelayConfig(child_element, "INITIAL-OFFER-BEHAVIOR", config.getInitialOfferBehavior())
         self.setChildElementOptionalTimeValue(child_element, "OFFER-CYCLIC-DELAY", config.getOfferCyclicDelay())
-        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, config.getPriority()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", config.getPriority())
         self.writeRequestResponseDelay(child_element, config.getRequestResponseDelay())
-        self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-OFFER-TIME-TO-LIVE", cast(Integer, config.getServiceOfferTimeToLive()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SERVICE-OFFER-TIME-TO-LIVE", config.getServiceOfferTimeToLive())
         self.writeVariationPointCapable(child_element, config)
 
     def writeEventHandler(self, element: ET.Element, handler: EventHandler):
@@ -4974,7 +4974,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
             self.setChildElementOptionalRefTypeList(child_element, "CONSUMED-EVENT-GROUP-REF", handler.getConsumedEventGroupRefs())
 
-            self.setChildElementOptionalPositiveInteger(child_element, "EVENT-GROUP-IDENTIFIER", cast(Integer, handler.getEventGroupIdentifier()))
+            self.setChildElementOptionalPositiveInteger(child_element, "EVENT-GROUP-IDENTIFIER", handler.getEventGroupIdentifier())
 
             event_multicast_address_ref = handler.getEventMulticastAddressRef()
             if event_multicast_address_ref is not None:
@@ -4982,7 +4982,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 cond_tag = ET.SubElement(wrapper, "APPLICATION-ENDPOINT-REF-CONDITIONAL")
                 self.setChildElementOptionalRefType(cond_tag, "APPLICATION-ENDPOINT-REF", event_multicast_address_ref)
 
-            self.setChildElementOptionalPositiveInteger(child_element, "MULTICAST-THRESHOLD", cast(Integer, handler.getMulticastThreshold()))
+            self.setChildElementOptionalPositiveInteger(child_element, "MULTICAST-THRESHOLD", handler.getMulticastThreshold())
 
             groups = handler.getPduActivationRoutingGroups()
             if len(groups) > 0:
@@ -5070,9 +5070,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "APPLICATION-ENDPOINT")
             self.writeIdentifiable(child_element, end_point)
             self.writeSocketAddressApplicationEndpointConsumedServiceInstances(child_element, end_point)
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-CONNECTIONS", cast(Integer, end_point.getMaxNumberOfConnections()))
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-CONNECTIONS", end_point.getMaxNumberOfConnections())
             self.setChildElementOptionalRefType(child_element, "NETWORK-ENDPOINT-REF", end_point.getNetworkEndpointRef())
-            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, end_point.getPriority()))
+            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", end_point.getPriority())
             self.writeSocketAddressApplicationEndpointProvidedServiceInstance(child_element, end_point)
             self.writeRemotingTechnology(child_element, end_point.getRemotingTechnology())
             self.setChildElementOptionalRefType(child_element, "TLS-CRYPTO-MAPPING-REF", end_point.getTlsCryptoMappingRef())
@@ -5086,7 +5086,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if vlan is not None:
             child_element = ET.SubElement(element, "VLAN")
             self.writeIdentifiable(child_element, vlan)
-            self.setChildElementOptionalPositiveInteger(child_element, "VLAN-IDENTIFIER", cast(Integer, vlan.getVlanIdentifier()))
+            self.setChildElementOptionalPositiveInteger(child_element, "VLAN-IDENTIFIER", vlan.getVlanIdentifier())
 
     def writeUserDefinedPhysicalChannel(self, element: ET.Element, channel: UserDefinedPhysicalChannel):
         if channel is not None:
@@ -5115,7 +5115,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(child_element, "J-1939-CLUSTER-VARIANTS")
             child_element = ET.SubElement(child_element, "J-1939-CLUSTER-CONDITIONAL")
             self.writeAbstractCanCluster(child_element, cluster)
-            self.setChildElementOptionalPositiveInteger(child_element, "NETWORK-ID", cast(Integer, cluster.getNetworkId()))
+            self.setChildElementOptionalPositiveInteger(child_element, "NETWORK-ID", cluster.getNetworkId())
             self.setChildElementOptionalBooleanValue(child_element, "REQUEST-2-SUPPORT", cluster.getRequest2Support())
             self.setChildElementOptionalBooleanValue(child_element, "USES-ADDRESS-ARBITRATION", cluster.getUsesAddressArbitration())
             self.writeVariationPointCapable(child_element, cluster)
@@ -5132,7 +5132,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         """Write an R23-11 <UDP-PROPS> element (Table 3.110, p.154): single optional UDP-TTL."""
         if props is not None:
             child_element = ET.SubElement(element, "UDP-PROPS")
-            self.setChildElementOptionalPositiveInteger(child_element, "UDP-TTL", cast(Integer, props.getUdpTtl()))
+            self.setChildElementOptionalPositiveInteger(child_element, "UDP-TTL", props.getUdpTtl())
 
     def writeEthIpProps(self, element: ET.Element, props: EthIpProps):
         """Write an R23-11 <ETH-IP-PROPS> element (Table 3.100, p.146): SHORT-NAME, IPV-4-PROPS, IPV-6-PROPS."""
@@ -5238,7 +5238,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if props is not None:
             child_element = ET.SubElement(element, "ARP-PROPS")
             self.writeARObject(child_element, props)
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-IP-ARP-NUM-GRATUITOUS-ARP-ON-STARTUP", cast(Integer, props.getTcpIpArpNumGratuitousArpOnStartup()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-IP-ARP-NUM-GRATUITOUS-ARP-ON-STARTUP", props.getTcpIpArpNumGratuitousArpOnStartup())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-IP-ARP-PACKET-QUEUE-ENABLED", props.getTcpIpArpPacketQueueEnabled())
             self.setChildElementOptionalTimeValue(child_element, "TCP-IP-ARP-REQUEST-TIMEOUT", props.getTcpIpArpRequestTimeout())
             self.setChildElementOptionalTimeValue(child_element, "TCP-IP-ARP-TABLE-ENTRY-TIMEOUT", props.getTcpIpArpTableEntryTimeout())
@@ -5284,24 +5284,24 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalTimeValue(child_element, "TCP-FIN-WAIT-2-TIMEOUT", props.getTcpFinWait2Timeout())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-KEEP-ALIVE-ENABLED", props.getTcpKeepAliveEnabled())
             self.setChildElementOptionalTimeValue(child_element, "TCP-KEEP-ALIVE-INTERVAL", props.getTcpKeepAliveInterval())
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-KEEP-ALIVE-PROBES-MAX", cast(Integer, props.getTcpKeepAliveProbesMax()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-KEEP-ALIVE-PROBES-MAX", props.getTcpKeepAliveProbesMax())
             self.setChildElementOptionalTimeValue(child_element, "TCP-KEEP-ALIVE-TIME", props.getTcpKeepAliveTime())
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-MAX-RTX", cast(Integer, props.getTcpMaxRtx()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-MAX-RTX", props.getTcpMaxRtx())
             self.setChildElementOptionalTimeValue(child_element, "TCP-MSL", props.getTcpMsl())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-NAGLE-ENABLED", props.getTcpNagleEnabled())
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-RECEIVE-WINDOW-MAX", cast(Integer, props.getTcpReceiveWindowMax()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-RECEIVE-WINDOW-MAX", props.getTcpReceiveWindowMax())
             self.setChildElementOptionalTimeValue(child_element, "TCP-RETRANSMISSION-TIMEOUT", props.getTcpRetransmissionTimeout())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-SLOW-START-ENABLED", props.getTcpSlowStartEnabled())
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-SYN-MAX-RTX", cast(Integer, props.getTcpSynMaxRtx()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-SYN-MAX-RTX", props.getTcpSynMaxRtx())
             self.setChildElementOptionalTimeValue(child_element, "TCP-SYN-RECEIVED-TIMEOUT", props.getTcpSynReceivedTimeout())
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-TTL", cast(Integer, props.getTcpTtl()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-TTL", props.getTcpTtl())
 
     def writeTcpIpIcmpv4Props(self, element: ET.Element, props: Optional[TcpIpIcmpv4Props]):
         """Write an R23-11 <ICMP-V-4-PROPS> element (Table 3.113, p.156): 2 optional attributes in XSD order."""
         if props is not None:
             child_element = ET.SubElement(element, "ICMP-V-4-PROPS")
             self.setChildElementOptionalBooleanValue(child_element, "TCP-IP-ICMP-V-4-ECHO-REPLY-ENABLED", props.getTcpIpIcmpV4EchoReplyEnabled())
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-IP-ICMP-V-4-TTL", cast(Integer, props.getTcpIpIcmpV4Ttl()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-IP-ICMP-V-4-TTL", props.getTcpIpIcmpV4Ttl())
 
     def writeTcpIpIcmpv6Props(self, element: ET.Element, props: Optional[TcpIpIcmpv6Props]):
         """Write an R23-11 <ICMP-V-6-PROPS> element (Table 3.114, p.157): 5 optional attributes in XSD order."""
@@ -5309,7 +5309,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "ICMP-V-6-PROPS")
             self.setChildElementOptionalBooleanValue(child_element, "TCP-IP-ICMP-V-6-ECHO-REPLY-AVOID-FRAGMENTATION", props.getTcpIpIcmpV6EchoReplyAvoidFragmentation())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-IP-ICMP-V-6-ECHO-REPLY-ENABLED", props.getTcpIpIcmpV6EchoReplyEnabled())
-            self.setChildElementOptionalPositiveInteger(child_element, "TCP-IP-ICMP-V-6-HOP-LIMIT", cast(Integer, props.getTcpIpIcmpV6HopLimit()))
+            self.setChildElementOptionalPositiveInteger(child_element, "TCP-IP-ICMP-V-6-HOP-LIMIT", props.getTcpIpIcmpV6HopLimit())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-IP-ICMP-V-6-MSG-DESTINATION-UNREACHABLE-ENABLED", props.getTcpIpIcmpV6MsgDestinationUnreachableEnabled())
             self.setChildElementOptionalBooleanValue(child_element, "TCP-IP-ICMP-V-6-MSG-PARAMETER-PROBLEM-ENABLED", props.getTcpIpIcmpV6MsgParameterProblemEnabled())
 
@@ -5443,7 +5443,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for vc in conds:
                 self.writeEcucValidationCondition(child_element, vc)
 
-    def setEcucDestinationUriRefs(self, element: ET.Element, key: str, uri_refs: List[RefType]):
+    def setEcucDestinationUriRefs(self, element: ET.Element, key: str, uri_refs: List[EcucDestinationUriDefRefType]):
         if len(uri_refs) > 0:
             child_element = ET.SubElement(element, key)
             for uri_ref in uri_refs:
@@ -5790,8 +5790,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             for ref in node_ports:
                 conditional_element = ET.SubElement(node_ports_element, "COUPLING-PORT-REF-CONDITIONAL")
                 self.setChildElementOptionalRefType(conditional_element, "COUPLING-PORT-REF", ref)
-        self.setChildElementOptionalPositiveInteger(child_element, "PLCA-LOCAL-NODE-COUNT", cast(Integer, connection.getPlcaLocalNodeCount()))
-        self.setChildElementOptionalPositiveInteger(child_element, "PLCA-TRANSMIT-OPPORTUNITY-TIMER", cast(Integer, connection.getPlcaTransmitOpportunityTimer()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PLCA-LOCAL-NODE-COUNT", connection.getPlcaLocalNodeCount())
+        self.setChildElementOptionalPositiveInteger(child_element, "PLCA-TRANSMIT-OPPORTUNITY-TIMER", connection.getPlcaTransmitOpportunityTimer())
         self.setChildElementOptionalRefType(child_element, "SECOND-PORT-REF", connection.getSecondPortRef())
 
     def writeEthernetClusterCouplingPortConnections(self, element: ET.Element, cluster: EthernetCluster):
@@ -5826,8 +5826,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(classes) > 0:
                 classes_element = ET.SubElement(child_element, "ASSIGNED-TRAFFIC-CLASSS")
                 for value in classes:
-                    self.setChildElementOptionalPositiveInteger(classes_element, "ASSIGNED-TRAFFIC-CLASS", cast(Integer, value))
-            self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-FIFO-LENGTH", cast(Integer, fifo.getMinimumFifoLength()))
+                    self.setChildElementOptionalPositiveInteger(classes_element, "ASSIGNED-TRAFFIC-CLASS", value)
+            self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-FIFO-LENGTH", fifo.getMinimumFifoLength())
             self.writeCouplingPortFifoShaper(child_element, fifo)
 
     def writeCouplingPortFifoShaper(self, element: ET.Element, fifo: CouplingPortFifo):
@@ -5849,14 +5849,14 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeCouplingPortCreditBasedShaper(child, shaper)
 
     def writeCouplingPortAsynchronousTrafficShaper(self, element: ET.Element, shaper: CouplingPortAsynchronousTrafficShaper):
-        self.setChildElementOptionalPositiveInteger(element, "COMMITTED-BURST-SIZE", cast(Integer, shaper.getCommittedBurstSize()))
-        self.setChildElementOptionalPositiveInteger(element, "COMMITTED-INFORMATION-RATE", cast(Integer, shaper.getCommittedInformationRate()))
+        self.setChildElementOptionalPositiveInteger(element, "COMMITTED-BURST-SIZE", shaper.getCommittedBurstSize())
+        self.setChildElementOptionalPositiveInteger(element, "COMMITTED-INFORMATION-RATE", shaper.getCommittedInformationRate())
         self.setChildElementOptionalRefType(element, "TRAFFIC-SHAPER-GROUP-REF", shaper.getTrafficShaperGroupRef())
 
     def writeCouplingPortCreditBasedShaper(self, element: ET.Element, shaper: CouplingPortCreditBasedShaper):
-        self.setChildElementOptionalPositiveInteger(element, "IDLE-SLOPE", cast(Integer, shaper.getIdleSlope()))
-        self.setChildElementOptionalPositiveInteger(element, "LOWER-BOUNDARY", cast(Integer, shaper.getLowerBoundary()))
-        self.setChildElementOptionalPositiveInteger(element, "UPPER-BOUNDARY", cast(Integer, shaper.getUpperBoundary()))
+        self.setChildElementOptionalPositiveInteger(element, "IDLE-SLOPE", shaper.getIdleSlope())
+        self.setChildElementOptionalPositiveInteger(element, "LOWER-BOUNDARY", shaper.getLowerBoundary())
+        self.setChildElementOptionalPositiveInteger(element, "UPPER-BOUNDARY", shaper.getUpperBoundary())
 
     def writeCouplingPortScheduler(self, element: ET.Element, scheduler: CouplingPortScheduler):
         if scheduler is not None:
@@ -5869,7 +5869,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if shaper is not None:
             child_element = ET.SubElement(element, "COUPLING-PORT-SHAPER")
             self.writeIdentifiable(child_element, shaper)
-            self.setChildElementOptionalPositiveInteger(child_element, "IDLE-SLOPE", cast(Integer, shaper.getIdleSlope()))
+            self.setChildElementOptionalPositiveInteger(child_element, "IDLE-SLOPE", shaper.getIdleSlope())
             self.setChildElementOptionalRefType(child_element, "PREDECESSOR-FIFO-REF", shaper.getPredecessorFifoRef())
 
     def writeCouplingPortDetailsCouplingPortStructuralElements(self, element: ET.Element, details: CouplingPortDetails):
@@ -5890,8 +5890,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         if regeneration is not None:
             child_element = ET.SubElement(element, "ETHERNET-PRIORITY-REGENERATION")
             self.writeReferrable(child_element, regeneration)
-            self.setChildElementOptionalPositiveInteger(child_element, "INGRESS-PRIORITY", cast(Integer, regeneration.getIngressPriority()))
-            self.setChildElementOptionalPositiveInteger(child_element, "REGENERATED-PRIORITY", cast(Integer, regeneration.getRegeneratedPriority()))
+            self.setChildElementOptionalPositiveInteger(child_element, "INGRESS-PRIORITY", regeneration.getIngressPriority())
+            self.setChildElementOptionalPositiveInteger(child_element, "REGENERATED-PRIORITY", regeneration.getRegeneratedPriority())
 
     def writeCouplingPortDetailsEthernetPriorityRegenerations(self, element: ET.Element, details: CouplingPortDetails):
         regenerations = details.getEthernetPriorityRegenerations()
@@ -5910,8 +5910,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(priorities) > 0:
             priorities_element = ET.SubElement(child_element, "PRIORITYS")
             for priority in priorities:
-                self.setChildElementOptionalPositiveInteger(priorities_element, "PRIORITY", cast(Integer, priority))
-        self.setChildElementOptionalPositiveInteger(child_element, "TRAFFIC-CLASS", cast(Integer, assignment.getTrafficClass()))
+                self.setChildElementOptionalPositiveInteger(priorities_element, "PRIORITY", priority)
+        self.setChildElementOptionalPositiveInteger(child_element, "TRAFFIC-CLASS", assignment.getTrafficClass())
 
     def writeCouplingPortDetailsEthernetTrafficClassAssignments(self, element: ET.Element, details: CouplingPortDetails):
         assignments = details.getEthernetTrafficClassAssignments()
@@ -5936,9 +5936,9 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeCouplingPortRatePolicy(self, element: ET.Element, policy: CouplingPortRatePolicy):
         child_element = ET.SubElement(element, "COUPLING-PORT-RATE-POLICY")
         self.writeARObject(child_element, policy)
-        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", cast(Integer, policy.getDataLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", policy.getDataLength())
         self.setChildElementOptionalLiteral(child_element, "POLICY-ACTION", policy.getPolicyAction())
-        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, policy.getPriority()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", policy.getPriority())
         self.setChildElementOptionalTimeValue(child_element, "TIME-INTERVAL", policy.getTimeInterval())
         self.setChildElementOptionalRefTypeList(child_element, "V-LAN-REF", policy.getVlanRefs())
 
@@ -5946,9 +5946,9 @@ class ARXMLWriter(AbstractARXMLWriter):
         if props is not None:
             element = ET.SubElement(element, "PLCA-PROPS")
             self.writeARObject(element, props)
-            self.setChildElementOptionalPositiveInteger(element, "PLCA-LOCAL-NODE-ID", cast(Integer, props.getPlcaLocalNodeId()))
-            self.setChildElementOptionalPositiveInteger(element, "PLCA-MAX-BURST-COUNT", cast(Integer, props.getPlcaMaxBurstCount()))
-            self.setChildElementOptionalPositiveInteger(element, "PLCA-MAX-BURST-TIMER", cast(Integer, props.getPlcaMaxBurstTimer()))
+            self.setChildElementOptionalPositiveInteger(element, "PLCA-LOCAL-NODE-ID", props.getPlcaLocalNodeId())
+            self.setChildElementOptionalPositiveInteger(element, "PLCA-MAX-BURST-COUNT", props.getPlcaMaxBurstCount())
+            self.setChildElementOptionalPositiveInteger(element, "PLCA-MAX-BURST-TIMER", props.getPlcaMaxBurstTimer())
 
     def writeAbstractGlobalTimeDomainProps(self, element: ET.Element, props: AbstractGlobalTimeDomainProps):
         # Populates the concrete subclass element (CAN/ETH/FR-GLOBAL-TIME-DOMAIN-PROPS) created by
@@ -5973,12 +5973,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(data_id_lists) > 0:
                 wrapper = ET.SubElement(child_element, wrapper_key)
                 for value in data_id_lists:
-                    self.setChildElementOptionalPositiveInteger(wrapper, item_key, cast(Integer, value))
+                    self.setChildElementOptionalPositiveInteger(wrapper, item_key, value)
 
     def writeNetworkSegmentIdentification(self, element: ET.Element, props: NetworkSegmentIdentification):
         child_element = ET.SubElement(element, "NETWORK-SEGMENT-ID")
         self.writeARObject(child_element, props)
-        self.setChildElementOptionalPositiveInteger(child_element, "NETWORK-SEGMENT-ID", cast(Integer, props.getNetworkSegmentId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "NETWORK-SEGMENT-ID", props.getNetworkSegmentId())
 
     def writeGlobalTimeCorrectionProps(self, element: ET.Element, props: GlobalTimeCorrectionProps):
         child_element = ET.SubElement(element, "GLOBAL-TIME-CORRECTION-PROPS")
@@ -5986,7 +5986,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalTimeValue(child_element, "OFFSET-CORRECTION-ADAPTION-INTERVAL", props.getOffsetCorrectionAdaptionInterval())
         self.setChildElementOptionalTimeValue(child_element, "OFFSET-CORRECTION-JUMP-THRESHOLD", props.getOffsetCorrectionJumpThreshold())
         self.setChildElementOptionalTimeValue(child_element, "RATE-CORRECTION-MEASUREMENT-DURATION", props.getRateCorrectionMeasurementDuration())
-        self.setChildElementOptionalPositiveInteger(child_element, "RATE-CORRECTIONS-PER-MEASUREMENT-DURATION", cast(Integer, props.getRateCorrectionsPerMeasurementDuration()))
+        self.setChildElementOptionalPositiveInteger(child_element, "RATE-CORRECTIONS-PER-MEASUREMENT-DURATION", props.getRateCorrectionsPerMeasurementDuration())
 
     def writeTransformationPropsSet(self, element: ET.Element, props_set: TransformationPropsSet):
         self.logger.debug("TransformationPropsSet %s", props_set.getShortName())
@@ -6017,11 +6017,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         # TRANSFORMATION-PROPS group: ALIGNMENT then the four SIZE-OF-*-LENGTH-FIELD elements.
         child_element = ET.SubElement(element, "SOMEIP-TRANSFORMATION-PROPS")
         self.writeTransformationProps(child_element, props)
-        self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", cast(Integer, props.getAlignment()))
-        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-ARRAY-LENGTH-FIELD", cast(Integer, props.getSizeOfArrayLengthField()))
-        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRING-LENGTH-FIELD", cast(Integer, props.getSizeOfStringLengthField()))
-        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRUCT-LENGTH-FIELD", cast(Integer, props.getSizeOfStructLengthField()))
-        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-UNION-LENGTH-FIELD", cast(Integer, props.getSizeOfUnionLengthField()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", props.getAlignment())
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-ARRAY-LENGTH-FIELD", props.getSizeOfArrayLengthField())
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRING-LENGTH-FIELD", props.getSizeOfStringLengthField())
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRUCT-LENGTH-FIELD", props.getSizeOfStructLengthField())
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-UNION-LENGTH-FIELD", props.getSizeOfUnionLengthField())
 
     def writeUserDefinedTransformationProps(self, element: ET.Element, props: UserDefinedTransformationProps):
         # Populates the USER-DEFINED-TRANSFORMATION-PROPS element created by the caller; the
@@ -6041,7 +6041,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "GLOBAL-TIME-DOMAIN")
         self.writeIdentifiable(child_element, domain)
         self.setChildElementOptionalTimeValue(child_element, "DEBOUNCE-TIME", domain.getDebounceTime())
-        self.setChildElementOptionalPositiveInteger(child_element, "DOMAIN-ID", cast(Integer, domain.getDomainId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "DOMAIN-ID", domain.getDomainId())
         gateways = domain.getGateways()
         if len(gateways) > 0:
             wrapper_element = ET.SubElement(child_element, "GATEWAYS")
@@ -6116,7 +6116,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalTimeValue(element, "FOLLOW-UP-TIMEOUT-VALUE", slave.getFollowUpTimeoutValue())
         self.setChildElementOptionalLiteral(element, "ICV-VERIFICATION", slave.getIcvVerification())
         self.setChildElementOptionalTimeValue(element, "TIME-LEAP-FUTURE-THRESHOLD", slave.getTimeLeapFutureThreshold())
-        self.setChildElementOptionalPositiveInteger(element, "TIME-LEAP-HEALING-COUNTER", cast(Integer, slave.getTimeLeapHealingCounter()))
+        self.setChildElementOptionalPositiveInteger(element, "TIME-LEAP-HEALING-COUNTER", slave.getTimeLeapHealingCounter())
         self.setChildElementOptionalTimeValue(element, "TIME-LEAP-PAST-THRESHOLD", slave.getTimeLeapPastThreshold())
         self.writeVariationPoint(element, slave.getVariationPoint())
 
@@ -6162,7 +6162,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "GLOBAL-TIME-CAN-SLAVE")
         self.writeGlobalTimeSlave(child_element, slave)
         self.setChildElementOptionalLiteral(child_element, "CRC-VALIDATED", slave.getCrcValidated())
-        self.setChildElementOptionalPositiveInteger(child_element, "SEQUENCE-COUNTER-JUMP-WIDTH", cast(Integer, slave.getSequenceCounterJumpWidth()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SEQUENCE-COUNTER-JUMP-WIDTH", slave.getSequenceCounterJumpWidth())
 
     def writeGlobalTimeEthSlave(self, element: ET.Element, slave: GlobalTimeEthSlave):
         # Populates the GLOBAL-TIME-ETH-SLAVE element created by the caller; the XSD
@@ -6181,7 +6181,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "GLOBAL-TIME-FR-SLAVE")
         self.writeGlobalTimeSlave(child_element, slave)
         self.setChildElementOptionalLiteral(child_element, "CRC-VALIDATED", slave.getCrcValidated())
-        self.setChildElementOptionalPositiveInteger(child_element, "SEQUENCE-COUNTER-JUMP-WIDTH", cast(Integer, slave.getSequenceCounterJumpWidth()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SEQUENCE-COUNTER-JUMP-WIDTH", slave.getSequenceCounterJumpWidth())
 
     def writeGlobalTimeFrMaster(self, element: ET.Element, master: GlobalTimeFrMaster):
         # Populates the GLOBAL-TIME-FR-MASTER element created by the caller; the XSD
@@ -6281,14 +6281,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(fup_data_id_lists) > 0:
             wrapper = ET.SubElement(child_element, "FUP-DATA-ID-LISTS")
             for value in fup_data_id_lists:
-                self.setChildElementOptionalPositiveInteger(wrapper, "FUP-DATA-ID-LIST", cast(Integer, value))
+                self.setChildElementOptionalPositiveInteger(wrapper, "FUP-DATA-ID-LIST", value)
         managed_coupling_ports = props.getManagedCouplingPorts()
         if len(managed_coupling_ports) > 0:
             wrapper = ET.SubElement(child_element, "MANAGED-COUPLING-PORTS")
             for port in managed_coupling_ports:
                 self.writeEthGlobalTimeManagedCouplingPort(wrapper, port)
         self.setChildElementOptionalLiteral(child_element, "MESSAGE-COMPLIANCE", props.getMessageCompliance())
-        self.setChildElementOptionalPositiveInteger(child_element, "VLAN-PRIORITY", cast(Integer, props.getVlanPriority()))
+        self.setChildElementOptionalPositiveInteger(child_element, "VLAN-PRIORITY", props.getVlanPriority())
 
     def writeFrGlobalTimeDomainProps(self, element: ET.Element, props: FrGlobalTimeDomainProps):
         # Populates the FR-GLOBAL-TIME-DOMAIN-PROPS element created by the caller; the XSD
@@ -6304,7 +6304,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             if len(data_id_lists) > 0:
                 wrapper = ET.SubElement(child_element, wrapper_key)
                 for value in data_id_lists:
-                    self.setChildElementOptionalPositiveInteger(wrapper, item_key, cast(Integer, value))
+                    self.setChildElementOptionalPositiveInteger(wrapper, item_key, value)
 
     def writeCpSoftwareClusterCommunicationResourceProps(self, element: ET.Element, props: CpSoftwareClusterCommunicationResourceProps):
         # Populates the concrete subclass element (CLIENT-SERVER-OPERATION-COM-PROPS /
@@ -6328,7 +6328,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         # CP-SOFTWARE-CLUSTER-COMMUNICATION-RESOURCE-PROPS group: QUEUE-LENGTH.
         child_element = ET.SubElement(element, "CLIENT-SERVER-OPERATION-COM-PROPS")
         self.writeCpSoftwareClusterCommunicationResourceProps(child_element, props)
-        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", cast(Integer, props.getQueueLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", props.getQueueLength())
 
     def writeBinaryManifestResource(self, element: ET.Element, resource: BinaryManifestResource):
         # Populates the concrete subclass element (BINARY-MANIFEST-PROVIDE-RESOURCE /
@@ -6337,7 +6337,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         # children are fully serialized via the synced writeBinaryManifestItem (Table 11.22); the
         # wrapper is written only when non-empty.
         self.writeIdentifiable(element, resource)
-        self.setChildElementOptionalPositiveInteger(element, "GLOBAL-RESOURCE-ID", cast(Integer, resource.getGlobalResourceId()))
+        self.setChildElementOptionalPositiveInteger(element, "GLOBAL-RESOURCE-ID", resource.getGlobalResourceId())
         items = resource.getItems()
         if len(items) > 0:
             items_tag = ET.SubElement(element, "ITEMS")
@@ -6355,7 +6355,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         # class's own sync.
         child_element = ET.SubElement(element, "BINARY-MANIFEST-PROVIDE-RESOURCE")
         self.writeBinaryManifestResource(child_element, provide_resource)
-        self.setChildElementOptionalPositiveInteger(child_element, "NUMBER-OF-NOTIFIER-SETS", cast(Integer, provide_resource.getNumberOfNotifierSets()))
+        self.setChildElementOptionalPositiveInteger(child_element, "NUMBER-OF-NOTIFIER-SETS", provide_resource.getNumberOfNotifierSets())
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-MULTIPLE-NOTIFIER-SETS", provide_resource.getSupportsMultipleNotifierSets())
 
     def writeBinaryManifestRequireResource(self, element: ET.Element, require_resource: BinaryManifestRequireResource):
@@ -6454,7 +6454,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             for auxiliary_field_definition in auxiliary_field_definitions:
                 self.writeBinaryManifestItemDefinition(auxiliary_field_definitions_element, auxiliary_field_definition)
         self.setChildElementOptionalBooleanValue(child_element, "IS-OPTIONAL", item_definition.getIsOptional())
-        self.setChildElementOptionalPositiveInteger(child_element, "SIZE", cast(Integer, item_definition.getSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE", item_definition.getSize())
 
     def writeBinaryManifestResourceDefinition(self, element: ET.Element, resource_definition: BinaryManifestResourceDefinition):
         # Populates the BINARY-MANIFEST-RESOURCE-DEFINITION element created by the caller; the XSD
@@ -6486,12 +6486,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(ether_types) > 0:
             wrapper = ET.SubElement(child_element, "BYPASS-ETHER-TYPES")
             for value in ether_types:
-                self.setChildElementOptionalPositiveInteger(wrapper, "BYPASS-ETHER-TYPE", cast(Integer, value))
+                self.setChildElementOptionalPositiveInteger(wrapper, "BYPASS-ETHER-TYPE", value)
         vlans = props.getBypassVlans()
         if len(vlans) > 0:
             wrapper = ET.SubElement(child_element, "BYPASS-VLANS")
             for value in vlans:
-                self.setChildElementOptionalPositiveInteger(wrapper, "BYPASS-VLAN", cast(Integer, value))
+                self.setChildElementOptionalPositiveInteger(wrapper, "BYPASS-VLAN", value)
 
     def writeMacSecParticipantSet(self, element: ET.Element, participant_set: MacSecParticipantSet):
         child_element = ET.SubElement(element, "MAC-SEC-PARTICIPANT-SET")
@@ -6507,7 +6507,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "MAC-SEC-CIPHER-SUITE-CONFIG")
         self.writeARObject(child_element, config)
         self.setChildElementOptionalString(child_element, "CIPHER-SUITE", config.getCipherSuite())
-        self.setChildElementOptionalPositiveInteger(child_element, "CIPHER-SUITE-PRIORITY", cast(Integer, config.getCipherSuitePriority()))
+        self.setChildElementOptionalPositiveInteger(child_element, "CIPHER-SUITE-PRIORITY", config.getCipherSuitePriority())
 
     def writeMacSecCryptoAlgoConfig(self, element: ET.Element, config: MacSecCryptoAlgoConfig):
         child_element = ET.SubElement(element, "CRYPTO-ALGO-CONFIG")
@@ -6520,7 +6520,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.writeMacSecCipherSuiteConfig(wrapper, cipher_config)
         self.setChildElementOptionalLiteral(child_element, "CONFIDENTIALITY-OFFSET", config.getConfidentialityOffset())
         self.setChildElementOptionalBooleanValue(child_element, "REPLAY-PROTECTION", config.getReplayProtection())
-        self.setChildElementOptionalPositiveInteger(child_element, "REPLAY-PROTECTION-WINDOW", cast(Integer, config.getReplayProtectionWindow()))
+        self.setChildElementOptionalPositiveInteger(child_element, "REPLAY-PROTECTION-WINDOW", config.getReplayProtectionWindow())
 
     def writeMacSecKayParticipant(self, element: ET.Element, participant: MacSecKayParticipant):
         child_element = ET.SubElement(element, "MAC-SEC-KAY-PARTICIPANT")
@@ -6537,7 +6537,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(element, props)
             self.setChildElementOptionalMacAddressString(element, "DESTINATION-MAC-ADDRESS", props.getDestinationMacAddress())
             self.setChildElementOptionalRefType(element, "GLOBAL-KAY-PROPS-REF", props.getGlobalKayPropsRef())
-            self.setChildElementOptionalPositiveInteger(element, "KEY-SERVER-PRIORITY", cast(Integer, props.getKeyServerPriority()))
+            self.setChildElementOptionalPositiveInteger(element, "KEY-SERVER-PRIORITY", props.getKeyServerPriority())
             self.setChildElementOptionalRefTypeList(element, "MKA-PARTICIPANT-REF", props.getMkaParticipantRefs())
             self.setChildElementOptionalLiteral(element, "ROLE", props.getRole())
             self.setChildElementOptionalMacAddressString(element, "SOURCE-MAC-ADDRESS", props.getSourceMacAddress())
@@ -6629,7 +6629,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if identifier is not None:
             child_element = ET.SubElement(element, "SO-CON-I-PDU-IDENTIFIER")
             self.writeReferrable(child_element, identifier)
-            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID", cast(Integer, identifier.getHeaderId()))
+            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID", identifier.getHeaderId())
             self.setChildElementOptionalTimeValue(child_element, "PDU-COLLECTION-PDU-TIMEOUT", identifier.getPduCollectionPduTimeout())
             self.setChildElementOptionalLiteral(child_element, "PDU-COLLECTION-SEMANTICS", identifier.getPduCollectionSemantics())
             self.setChildElementOptionalLiteral(child_element, "PDU-COLLECTION-TRIGGER", identifier.getPduCollectionTrigger())
@@ -6672,7 +6672,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeVlanMembership(self, element: ET.Element, membership: VlanMembership):
         if membership is not None:
             child_element = ET.SubElement(element, "VLAN-MEMBERSHIP")
-            self.setChildElementOptionalPositiveInteger(child_element, "DEFAULT-PRIORITY", cast(Integer, membership.getDefaultPriority()))
+            self.setChildElementOptionalPositiveInteger(child_element, "DEFAULT-PRIORITY", membership.getDefaultPriority())
             self.writeDhcpServerConfiguration(child_element, membership.getDhcpAddressAssignment())
             self.setChildElementOptionalLiteral(child_element, "SEND-ACTIVITY", membership.getSendActivity())
             self.setChildElementOptionalRefType(child_element, "VLAN-REF", membership.getVlanRef())
@@ -6753,7 +6753,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             entries_element = ET.SubElement(child_element, "DLT-ARGUMENT-ENTRYS")
             for entry in entries:
                 self.writeDltArgument(entries_element, entry)
-        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", cast(Integer, argument.getLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", argument.getLength())
         self.setSwDataDefProps(child_element, "NETWORK-REPRESENTATION", argument.getNetworkRepresentation())
         self.setChildElementOptionalBooleanValue(child_element, "OPTIONAL", argument.getOptional())
         self.setChildElementOptionalBooleanValue(child_element, "PREDEFINED-TEXT", argument.getPredefinedText())
@@ -6767,8 +6767,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             arguments_element = ET.SubElement(child_element, "DLT-ARGUMENTS")
             for argument in arguments:
                 self.writeDltArgument(arguments_element, argument)
-        self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-ID", cast(Integer, message.getMessageId()))
-        self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-LINE-NUMBER", cast(Integer, message.getMessageLineNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-ID", message.getMessageId())
+        self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-LINE-NUMBER", message.getMessageLineNumber())
         self.setChildElementOptionalString(child_element, "MESSAGE-SOURCE-FILE", message.getMessageSourceFile())
         self.setChildElementOptionalString(child_element, "MESSAGE-TYPE-INFO", message.getMessageTypeInfo())
         privacyLevel_value = message.getPrivacyLevel()
@@ -7051,14 +7051,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write CryptoEllipticCurveProps <%s>", props.getShortName())
         child_element = ET.SubElement(element, "CRYPTO-ELLIPTIC-CURVE-PROPS")
         self.writeIdentifiable(child_element, props)
-        self.setChildElementOptionalPositiveInteger(child_element, "NAMED-CURVE-ID", cast(Integer, props.getNamedCurveId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "NAMED-CURVE-ID", props.getNamedCurveId())
         self.writeVariationPointCapable(child_element, props)
 
     def writeCryptoSignatureScheme(self, element: ET.Element, scheme: CryptoSignatureScheme):
         self.logger.debug("Write CryptoSignatureScheme <%s>", scheme.getShortName())
         child_element = ET.SubElement(element, "CRYPTO-SIGNATURE-SCHEME")
         self.writeIdentifiable(child_element, scheme)
-        self.setChildElementOptionalPositiveInteger(child_element, "SIGNATURE-SCHEME-ID", cast(Integer, scheme.getSignatureSchemeId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SIGNATURE-SCHEME-ID", scheme.getSignatureSchemeId())
         self.writeVariationPointCapable(child_element, scheme)
 
     def writeIPSecRule(self, parent: ET.Element, rule: IPSecRule):
@@ -7070,17 +7070,17 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalLiteral(element, "IP-PROTOCOL", rule.getIpProtocol())
         self.setChildElementOptionalRefTypeList(element, "LOCAL-CERTIFICATE-REF", rule.getLocalCertificateRefs())
         self.setChildElementOptionalString(element, "LOCAL-ID", rule.getLocalId())
-        self.setChildElementOptionalPositiveInteger(element, "LOCAL-PORT-RANGE-END", cast(Integer, rule.getLocalPortRangeEnd()))
-        self.setChildElementOptionalPositiveInteger(element, "LOCAL-PORT-RANGE-START", cast(Integer, rule.getLocalPortRangeStart()))
+        self.setChildElementOptionalPositiveInteger(element, "LOCAL-PORT-RANGE-END", rule.getLocalPortRangeEnd())
+        self.setChildElementOptionalPositiveInteger(element, "LOCAL-PORT-RANGE-START", rule.getLocalPortRangeStart())
         self.setChildElementOptionalLiteral(element, "MODE", rule.getMode())
         self.setChildElementOptionalLiteral(element, "POLICY", rule.getPolicy())
         self.setChildElementOptionalRefType(element, "PRE-SHARED-KEY-REF", rule.getPreSharedKeyRef())
-        self.setChildElementOptionalPositiveInteger(element, "PRIORITY", cast(Integer, rule.getPriority()))
+        self.setChildElementOptionalPositiveInteger(element, "PRIORITY", rule.getPriority())
         self.setChildElementOptionalRefTypeList(element, "REMOTE-CERTIFICATE-REF", rule.getRemoteCertificateRefs())
         self.setChildElementOptionalString(element, "REMOTE-ID", rule.getRemoteId())
         self.setChildElementOptionalRefTypeList(element, "REMOTE-IP-ADDRESS-REF", rule.getRemoteIpAddressRefs())
-        self.setChildElementOptionalPositiveInteger(element, "REMOTE-PORT-RANGE-END", cast(Integer, rule.getRemotePortRangeEnd()))
-        self.setChildElementOptionalPositiveInteger(element, "REMOTE-PORT-RANGE-START", cast(Integer, rule.getRemotePortRangeStart()))
+        self.setChildElementOptionalPositiveInteger(element, "REMOTE-PORT-RANGE-END", rule.getRemotePortRangeEnd())
+        self.setChildElementOptionalPositiveInteger(element, "REMOTE-PORT-RANGE-START", rule.getRemotePortRangeStart())
 
     def writeIPSecConfigProps(self, parent: ET.Element, props: IPSecConfigProps):
         self.logger.debug("Write IPSecConfigProps <%s>", props.getShortName())
@@ -7100,10 +7100,10 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setChildElementOptionalString(names_tag, "ESP-CIPHER-SUITE-NAME", name)
         self.setChildElementOptionalString(element, "IKE-CIPHER-SUITE-NAME", props.getIkeCipherSuiteName())
         self.setChildElementOptionalTimeValue(element, "IKE-OVER-TIME", props.getIkeOverTime())
-        self.setChildElementOptionalPositiveInteger(element, "IKE-RAND-TIME", cast(Integer, props.getIkeRandTime()))
+        self.setChildElementOptionalPositiveInteger(element, "IKE-RAND-TIME", props.getIkeRandTime())
         self.setChildElementOptionalTimeValue(element, "IKE-REAUTH-TIME", props.getIkeReauthTime())
         self.setChildElementOptionalTimeValue(element, "IKE-REKEY-TIME", props.getIkeRekeyTime())
-        self.setChildElementOptionalPositiveInteger(element, "SA-OVER-TIME", cast(Integer, props.getSaOverTime()))
+        self.setChildElementOptionalPositiveInteger(element, "SA-OVER-TIME", props.getSaOverTime())
         self.setChildElementOptionalTimeValue(element, "SA-RAND-TIME", props.getSaRandTime())
         self.setChildElementOptionalTimeValue(element, "SA-REKEY-TIME", props.getSaRekeyTime())
         self.writeVariationPointCapable(element, props)
@@ -7124,7 +7124,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, certificate)
         self.setChildElementOptionalLiteral(child_element, "ALGORITHM-FAMILY", certificate.getAlgorithmFamily())
         self.setChildElementOptionalLiteral(child_element, "FORMAT", certificate.getFormat())
-        self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-LENGTH", cast(Integer, certificate.getMaximumLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-LENGTH", certificate.getMaximumLength())
         self.setChildElementOptionalRefType(child_element, "NEXT-HIGHER-CERTIFICATE-REF", certificate.getNextHigherCertificateRef())
         self.setChildElementOptionalString(child_element, "SERVER-NAME-IDENTIFICATION", certificate.getServerNameIdentification())
         self.writeVariationPointCapable(child_element, certificate)
@@ -7146,14 +7146,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildValueSpecification(child_element, "DEVELOPMENT-VALUE", key.getDevelopmentValue())
         self.setChildElementOptionalLiteral(child_element, "KEY-GENERATION", key.getKeyGeneration())
         self.setChildElementOptionalString(child_element, "KEY-STORAGE-TYPE", key.getKeyStorageType())
-        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", cast(Integer, key.getLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "LENGTH", key.getLength())
         self.writeVariationPointCapable(child_element, key)
 
     def writeCryptoServiceQueue(self, element: ET.Element, queue: CryptoServiceQueue):
         self.logger.debug("writeCryptoServiceQueue %s", queue.getShortName())
         child_element = ET.SubElement(element, "CRYPTO-SERVICE-QUEUE")
         self.writeIdentifiable(child_element, queue)
-        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-SIZE", cast(Integer, queue.getQueueSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-SIZE", queue.getQueueSize())
         self.writeVariationPointCapable(child_element, queue)
 
     def writeGeneralPurposeConnection(self, element: ET.Element, connection: GeneralPurposeConnection):
@@ -7190,7 +7190,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(element, cipher_suite)
         self.setChildElementOptionalRefType(element, "AUTHENTICATION-REF", cipher_suite.getAuthenticationRef())
         self.setChildElementOptionalRefType(element, "CERTIFICATE-REF", cipher_suite.getCertificateRef())
-        self.setChildElementOptionalPositiveInteger(element, "CIPHER-SUITE-ID", cast(Integer, cipher_suite.getCipherSuiteId()))
+        self.setChildElementOptionalPositiveInteger(element, "CIPHER-SUITE-ID", cipher_suite.getCipherSuiteId())
         self.setChildElementOptionalString(element, "CIPHER-SUITE-SHORT-LABEL", cipher_suite.getCipherSuiteShortLabel())
         self.setChildElementOptionalRefTypeList(element, "ELLIPTIC-CURVE-REF", cipher_suite.getEllipticCurveRefs())
         self.setChildElementOptionalRefType(element, "ENCRYPTION-REF", cipher_suite.getEncryptionRef())
@@ -7222,7 +7222,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeTlvDataIdDefinition(self, parent: ET.Element, tlv_data_id_definition: TlvDataIdDefinition):
         element = ET.SubElement(parent, "TLV-DATA-ID-DEFINITION")
-        self.setChildElementOptionalPositiveInteger(element, "ID", cast(Integer, tlv_data_id_definition.getId()))
+        self.setChildElementOptionalPositiveInteger(element, "ID", tlv_data_id_definition.getId())
         self.setChildElementOptionalRefType(element, "TLV-ARGUMENT-REF", tlv_data_id_definition.getTlvArgumentRef())
         self.setChildElementOptionalRefType(element, "TLV-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF", tlv_data_id_definition.getTlvImplementationDataTypeElementRef())
         self.setChildElementOptionalRefType(element, "TLV-RECORD-ELEMENT-REF", tlv_data_id_definition.getTlvRecordElementRef())
@@ -7282,7 +7282,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeCpSoftwareCluster(self, element: ET.Element, cluster: CpSoftwareCluster):
         child_element = ET.SubElement(element, "CP-SOFTWARE-CLUSTER")
         self.writeARElement(child_element, cluster)
-        self.setChildElementOptionalPositiveInteger(child_element, "SOFTWARE-CLUSTER-ID", cast(Integer, cluster.getSoftwareClusterId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SOFTWARE-CLUSTER-ID", cluster.getSoftwareClusterId())
         assignments = cluster.getSwComponentAssignments()
         if len(assignments) > 0:
             assignments_tag = ET.SubElement(child_element, "SW-COMPONENT-ASSIGNMENTS")
@@ -7522,9 +7522,9 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeAbstractValueRestriction(self, element: ET.Element, restriction: AbstractValueRestriction):
         self.writeARObject(element, restriction)
         self.setChildLimitElement(element, "MAX", restriction.getMax())
-        self.setChildElementOptionalPositiveInteger(element, "MAX-LENGTH", cast(Integer, restriction.getMaxLength()))
+        self.setChildElementOptionalPositiveInteger(element, "MAX-LENGTH", restriction.getMaxLength())
         self.setChildLimitElement(element, "MIN", restriction.getMin())
-        self.setChildElementOptionalPositiveInteger(element, "MIN-LENGTH", cast(Integer, restriction.getMinLength()))
+        self.setChildElementOptionalPositiveInteger(element, "MIN-LENGTH", restriction.getMinLength())
         self.setChildElementOptionalRegularExpression(element, "PATTERN", restriction.getPattern())
 
     def writeSdgDef(self, element: ET.Element, sdg_def: SdgDef):
@@ -7629,7 +7629,7 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeDataPrototypeReference(self, element: ET.Element, ref: DataPrototypeReference):
         self.writeARObject(element, ref)
-        self.setChildElementOptionalPositiveInteger(element, "TAG-ID", cast(Integer, ref.getTagId()))
+        self.setChildElementOptionalPositiveInteger(element, "TAG-ID", ref.getTagId())
 
     def writeDataPrototypeInPortInterfaceRef(self, element: ET.Element, ref: DataPrototypeInPortInterfaceRef):
         child_element = ET.SubElement(element, "DATA-PROTOTYPE-IN-PORT-INTERFACE-REF")
@@ -7715,11 +7715,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalTimeValue(child_element, "INITIAL-INACTIVITY-TIME", interface.getInitialInactivityTime())
         self.setChildElementOptionalTimeValue(child_element, "INITIAL-VEHICLE-ANNOUNCEMENT-TIME", interface.getInitialVehicleAnnouncementTime())
         self.setChildElementOptionalBooleanValue(child_element, "IS-ACTIVATION-LINE-DEPENDENT", interface.getIsActivationLineDependent())
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-TESTER-CONNECTIONS", cast(Integer, interface.getMaxTesterConnections()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-TESTER-CONNECTIONS", interface.getMaxTesterConnections())
         self.setChildElementOptionalRefTypeList(child_element, "SOCKET-CONNECTION-REF", interface.getSocketConnectionRefs())
         self.setChildElementOptionalBooleanValue(child_element, "USE-MAC-ADDRESS-FOR-IDENTIFICATION", interface.getUseMacAddressForIdentification())
         self.setChildElementOptionalBooleanValue(child_element, "USE-VEHICLE-IDENTIFICATION-SYNC-STATUS", interface.getUseVehicleIdentificationSyncStatus())
-        self.setChildElementOptionalPositiveInteger(child_element, "VEHICLE-ANNOUNCEMENT-COUNT", cast(Integer, interface.getVehicleAnnouncementCount()))
+        self.setChildElementOptionalPositiveInteger(child_element, "VEHICLE-ANNOUNCEMENT-COUNT", interface.getVehicleAnnouncementCount())
         self.setChildElementOptionalTimeValue(child_element, "VEHICLE-ANNOUNCEMENT-INTERVAL", interface.getVehicleAnnouncementInterval())
 
     def writeDoIpRoutingActivation(self, element: ET.Element, activation: DoIpRoutingActivation):
@@ -7733,7 +7733,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(ids) > 0:
             child_element = ET.SubElement(element, "DATA-IDS")
             for id in ids:
-                self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID", cast(Integer, id))
+                self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID", id)
 
     def writeEndToEndTransformationISignalProps(self, element: ET.Element, props: EndToEndTransformationISignalProps):
         if props is not None:
@@ -7743,10 +7743,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeTransformationISignalProps(child_element, props)
             self.setChildElementOptionalRefType(child_element, "TRANSFORMER-REF", props.getTransformerRef())
             self.writeEndToEndTransformationISignalPropsDataIds(child_element, props)
-            self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", cast(Integer, props.getDataLength()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-DATA-LENGTH", cast(Integer, props.getMaxDataLength()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MIN-DATA-LENGTH", cast(Integer, props.getMinDataLength()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SOURCE-ID", cast(Integer, props.getSourceId()))
+            self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", props.getDataLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-DATA-LENGTH", props.getMaxDataLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "MIN-DATA-LENGTH", props.getMinDataLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "SOURCE-ID", props.getSourceId())
 
     def writeSOMEIPTransformationISignalProps(self, element: ET.Element, props: SOMEIPTransformationISignalProps):
         if props is not None:
@@ -7756,13 +7756,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeTransformationISignalProps(child_element, props)
             self.setChildElementOptionalRefType(child_element, "TRANSFORMER-REF", props.getTransformerRef())
             self.setChildElementOptionalBooleanValue(child_element, "IMPLEMENTS-LEGACY-STRING-SERIALIZATION", props.getImplementsLegacyStringSerialization())
-            self.setChildElementOptionalPositiveInteger(child_element, "INTERFACE-VERSION", cast(Integer, props.getInterfaceVersion()))
+            self.setChildElementOptionalPositiveInteger(child_element, "INTERFACE-VERSION", props.getInterfaceVersion())
             self.setChildElementOptionalBooleanValue(child_element, "IS-DYNAMIC-LENGTH-FIELD-SIZE", props.getIsDynamicLengthFieldSize())
             self.setChildElementOptionalLiteral(child_element, "MESSAGE-TYPE", props.getMessageType())
-            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-ARRAY-LENGTH-FIELDS", cast(Integer, props.getSizeOfArrayLengthFields()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRING-LENGTH-FIELDS", cast(Integer, props.getSizeOfStringLengthFields()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRUCT-LENGTH-FIELDS", cast(Integer, props.getSizeOfStructLengthFields()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-UNION-LENGTH-FIELDS", cast(Integer, props.getSizeOfUnionLengthFields()))
+            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-ARRAY-LENGTH-FIELDS", props.getSizeOfArrayLengthFields())
+            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRING-LENGTH-FIELDS", props.getSizeOfStringLengthFields())
+            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-STRUCT-LENGTH-FIELDS", props.getSizeOfStructLengthFields())
+            self.setChildElementOptionalPositiveInteger(child_element, "SIZE-OF-UNION-LENGTH-FIELDS", props.getSizeOfUnionLengthFields())
             self.setChildElementOptionalRefTypeList(child_element, "TLV-DATA-ID-DEFINITION-REF", props.getTlvDataIdDefinitionRefs())
 
     def writeUserDefinedTransformationISignalProps(self, element: ET.Element, props: UserDefinedTransformationISignalProps):
@@ -8021,7 +8021,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticJ1939Spn %s", j1939_spn.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-J-1939-SPN")
         self.writeIdentifiable(child_element, j1939_spn)
-        self.setChildElementOptionalPositiveInteger(child_element, "SPN", cast(Integer, j1939_spn.getSpn()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SPN", j1939_spn.getSpn())
         self.writeVariationPointCapable(child_element, j1939_spn)
 
     def writeDiagnosticJ1939FreezeFrame(self, element: ET.Element, freeze_frame: DiagnosticJ1939FreezeFrame):
@@ -8058,7 +8058,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-TROUBLE-CODE-J-1939")
         self.writeIdentifiable(child_element, trouble_code)
         self.setChildElementOptionalRefType(child_element, "DTC-PROPS-REF", trouble_code.getDtcPropsRef())
-        self.setChildElementOptionalPositiveInteger(child_element, "FMI", cast(Integer, trouble_code.getFmi()))
+        self.setChildElementOptionalPositiveInteger(child_element, "FMI", trouble_code.getFmi())
         self.setChildElementOptionalEnumValue(child_element, "KIND", trouble_code.getKind())
         self.setChildElementOptionalRefType(child_element, "NODE-REF", trouble_code.getNodeRef())
         self.setChildElementOptionalRefType(child_element, "SPN-REF", trouble_code.getSpnRef())
@@ -8262,7 +8262,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             deps_tag = ET.SubElement(element, "DEPENDENT-RESOURCES")
             for dependency in dependent_resources:
                 self.writeRoleBasedResourceDependency(deps_tag, dependency)
-        self.setChildElementOptionalPositiveInteger(element, "GLOBAL-RESOURCE-ID", cast(Integer, resource.getGlobalResourceId()))
+        self.setChildElementOptionalPositiveInteger(element, "GLOBAL-RESOURCE-ID", resource.getGlobalResourceId())
         self.setChildElementOptionalBooleanValue(element, "IS-MANDATORY", resource.getIsMandatory())
 
     def writeCpSoftwareClusterCommunicationResource(self, element: ET.Element, resource: CpSoftwareClusterCommunicationResource):
@@ -8345,7 +8345,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             wrapper_element = ET.SubElement(child_element, "RESOURCE-DEFINITIONS")
             for resource_definition in resource_definitions:
                 self.writeBinaryManifestResourceDefinition(wrapper_element, resource_definition)
-        self.setChildElementOptionalPositiveInteger(child_element, "SOFTWARE-CLUSTER-ID", cast(Integer, descriptor.getSoftwareClusterId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SOFTWARE-CLUSTER-ID", descriptor.getSoftwareClusterId())
         self.writeVariationPointCapable(child_element, descriptor)
 
     def writeDiagnosticEventToTroubleCodeJ1939Mapping(self, element: ET.Element, mapping: DiagnosticEventToTroubleCodeJ1939Mapping):
@@ -8705,7 +8705,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             data_elements_tag = ET.SubElement(child_element, "DATA-ELEMENTS")
             for data_element in data_elements:
                 self.writeDiagnosticParameter(data_elements_tag, data_element)
-        self.setChildElementOptionalPositiveInteger(child_element, "DID-SIZE", cast(Integer, did.getDidSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "DID-SIZE", did.getDidSize())
         self.setChildElementOptionalBooleanValue(child_element, "REPRESENTS-VIN", did.getRepresentsVin())
         supportInfoByte_value = did.getSupportInfoByte()
         if supportInfoByte_value is not None:
@@ -8721,20 +8721,20 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeDiagnosticAbstractParameter(self, element: ET.Element, parameter: DiagnosticAbstractParameter):
         self.writeARObject(element, parameter)
-        self.setChildElementOptionalPositiveInteger(element, "BIT-OFFSET", cast(Integer, parameter.getBitOffset()))
+        self.setChildElementOptionalPositiveInteger(element, "BIT-OFFSET", parameter.getBitOffset())
         data_element = parameter.getDataElement()
         if data_element is not None:
             data_elements_tag = ET.SubElement(element, "DATA-ELEMENTS")
             self.writeDiagnosticDataElement(data_elements_tag, data_element)
-        self.setChildElementOptionalPositiveInteger(element, "PARAMETER-SIZE", cast(Integer, parameter.getParameterSize()))
+        self.setChildElementOptionalPositiveInteger(element, "PARAMETER-SIZE", parameter.getParameterSize())
 
     def writeDiagnosticDataElement(self, element: ET.Element, data_element: DiagnosticDataElement):
         self.logger.debug("Write DiagnosticDataElement %s", data_element.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-DATA-ELEMENT")
         self.writeIdentifiable(child_element, data_element)
         self.setChildElementOptionalEnumValue(child_element, "ARRAY-SIZE-SEMANTICS", data_element.getArraySizeSemantics())
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-ELEMENTS", cast(Integer, data_element.getMaxNumberOfElements()))
-        self.setChildElementOptionalPositiveInteger(child_element, "SCALING-INFO-SIZE", cast(Integer, data_element.getScalingInfoSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-ELEMENTS", data_element.getMaxNumberOfElements())
+        self.setChildElementOptionalPositiveInteger(child_element, "SCALING-INFO-SIZE", data_element.getScalingInfoSize())
         self.setSwDataDefProps(child_element, "SW-DATA-DEF-PROPS", data_element.getSwDataDefProps())
         self.writeVariationPoint(child_element, data_element.getVariationPoint())
 
@@ -8818,7 +8818,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(element, "DDS-METHOD-REPLY-TOPIC-REF", instance.getDdsMethodReplyTopicRef())
             self.setChildElementOptionalRefType(element, "DDS-METHOD-REQUEST-TOPIC-REF", instance.getDdsMethodRequestTopicRef())
             self.setChildElementOptionalRefType(element, "DDS-SERVICE-QOS-PROFILE-REF", instance.getDdsServiceQosProfileRef())
-            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INSTANCE-ID", cast(Integer, instance.getServiceInstanceId()))
+            self.setChildElementOptionalPositiveInteger(element, "SERVICE-INSTANCE-ID", instance.getServiceInstanceId())
             self.setChildElementOptionalString(element, "SERVICE-INTERFACE-ID", instance.getServiceInterfaceId())
 
     def writeDdsTopicData(self, element: ET.Element, topic_data: DdsTopicData):
@@ -8974,7 +8974,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             local_unicast_addresses_tag = ET.SubElement(child_element, "LOCAL-UNICAST-ADDRESSES")
             conditional_tag = ET.SubElement(local_unicast_addresses_tag, "APPLICATION-ENDPOINT-REF-CONDITIONAL")
             self.setChildElementOptionalRefType(conditional_tag, "APPLICATION-ENDPOINT-REF", local_unicast_address_ref)
-        self.setChildElementOptionalPositiveInteger(child_element, "MINOR-VERSION", cast(Integer, instance.getMinorVersion()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MINOR-VERSION", instance.getMinorVersion())
         operations = instance.getProvidedDdsOperations()
         if len(operations) > 0:
             operations_tag = ET.SubElement(child_element, "PROVIDED-DDS-OPERATIONS")
@@ -9028,7 +9028,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-PARAMETER-ELEMENT")
         self.writeIdentifiable(child_element, parameter_element)
         self.writeDiagnosticAbstractParameter(child_element, parameter_element)
-        self.setChildElementOptionalPositiveInteger(child_element, "ARRAY-SIZE", cast(Integer, parameter_element.getArraySize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ARRAY-SIZE", parameter_element.getArraySize())
         sub_elements = parameter_element.getSubElements()
         if len(sub_elements) > 0:
             sub_elements_tag = ET.SubElement(child_element, "SUB-ELEMENTS")
@@ -9057,7 +9057,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeIdentifiable(child_element, dddi)
         self.setChildElementOptionalRefType(child_element, "DATA-IDENTIFIER-REF", dddi.getDataIdentifier())
         self.setChildElementOptionalRefType(child_element, "DYNAMICALLY-DEFINE-DATA-IDENTIFIER-CLASS-REF", dddi.getDynamicallyDefineDataIdentifierClass())
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-SOURCE-ELEMENT", cast(Integer, dddi.getMaxSourceElement()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-SOURCE-ELEMENT", dddi.getMaxSourceElement())
         self.writeVariationPointCapable(child_element, dddi)
 
     def writeDiagnosticDynamicallyDefineDataIdentifierClass(self, element: ET.Element, dddi_class: DiagnosticDynamicallyDefineDataIdentifierClass):
@@ -9086,7 +9086,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticEcuReset %s", ecu_reset.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-ECU-RESET")
         self.writeIdentifiable(child_element, ecu_reset)
-        self.setChildElementOptionalPositiveInteger(child_element, "CUSTOM-SUB-FUNCTION-NUMBER", cast(Integer, ecu_reset.getCustomSubFunctionNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "CUSTOM-SUB-FUNCTION-NUMBER", ecu_reset.getCustomSubFunctionNumber())
         self.setChildElementOptionalRefType(child_element, "ECU-RESET-CLASS-REF", ecu_reset.getEcuResetClass())
         self.writeVariationPointCapable(child_element, ecu_reset)
 
@@ -9131,10 +9131,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-MEMORY-IDENTIFIER")
         self.writeIdentifiable(child_element, identifier)
         self.setChildElementOptionalRefType(child_element, "ACCESS-PERMISSION-REF", identifier.getAccessPermissionRef())
-        self.setChildElementOptionalPositiveInteger(child_element, "ID", cast(Integer, identifier.getId()))
-        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-HIGH-ADDRESS", cast(Integer, identifier.getMemoryHighAddress()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ID", identifier.getId())
+        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-HIGH-ADDRESS", identifier.getMemoryHighAddress())
         self.setChildElementOptionalString(child_element, "MEMORY-HIGH-ADDRESS-LABEL", identifier.getMemoryHighAddressLabel())
-        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-LOW-ADDRESS", cast(Integer, identifier.getMemoryLowAddress()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-LOW-ADDRESS", identifier.getMemoryLowAddress())
         self.setChildElementOptionalString(child_element, "MEMORY-LOW-ADDRESS-LABEL", identifier.getMemoryLowAddressLabel())
         self.writeVariationPointCapable(child_element, identifier)
 
@@ -9165,7 +9165,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-COM-CONTROL")
         self.writeIdentifiable(child_element, com_control)
         self.setChildElementOptionalRefType(child_element, "COM-CONTROL-CLASS-REF", com_control.getComControlClass())
-        self.setChildElementOptionalPositiveInteger(child_element, "CUSTOM-SUB-FUNCTION-NUMBER", cast(Integer, com_control.getCustomSubFunctionNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "CUSTOM-SUB-FUNCTION-NUMBER", com_control.getCustomSubFunctionNumber())
         self.writeVariationPointCapable(child_element, com_control)
 
     def writeDiagnosticComControlClass(self, element: ET.Element, com_control_class: DiagnosticComControlClass):
@@ -9209,13 +9209,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "DIAGNOSTIC-COM-CONTROL-SPECIFIC-CHANNEL")
         self.setChildElementOptionalRefType(child_element, "SPECIFIC-CHANNEL-REF", channel.getSpecificChannel())
         self.setChildElementOptionalRefType(child_element, "SPECIFIC-PHYSICAL-CHANNEL-REF", channel.getSpecificPhysicalChannel())
-        self.setChildElementOptionalPositiveInteger(child_element, "SUBNET-NUMBER", cast(Integer, channel.getSubnetNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SUBNET-NUMBER", channel.getSubnetNumber())
 
     def writeDiagnosticComControlSubNodeChannel(self, element: ET.Element, channel: DiagnosticComControlSubNodeChannel):
         self.logger.debug("Write DiagnosticComControlSubNodeChannel")
         child_element = ET.SubElement(element, "DIAGNOSTIC-COM-CONTROL-SUB-NODE-CHANNEL")
         self.setChildElementOptionalRefType(child_element, "SUB-NODE-CHANNEL-REF", channel.getSubNodeChannel())
-        self.setChildElementOptionalPositiveInteger(child_element, "SUB-NODE-NUMBER", cast(Integer, channel.getSubNodeNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SUB-NODE-NUMBER", channel.getSubNodeNumber())
         self.setChildElementOptionalRefType(child_element, "SUB-NODE-PHYSICAL-CHANNEL-REF", channel.getSubNodePhysicalChannel())
 
     def writeDiagnosticEcuResetClass(self, element: ET.Element, ecu_reset_class: DiagnosticEcuResetClass):
@@ -9229,7 +9229,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticReadDataByIdentifierClass %s", read_data_by_identifier_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS")
         self.writeIdentifiable(child_element, read_data_by_identifier_class)
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-DID-TO-READ", cast(Integer, read_data_by_identifier_class.getMaxDidToRead()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-DID-TO-READ", read_data_by_identifier_class.getMaxDidToRead())
         self.writeVariationPointCapable(child_element, read_data_by_identifier_class)
 
     def writeDiagnosticPeriodicRate(self, element: ET.Element, rate: DiagnosticPeriodicRate):
@@ -9250,13 +9250,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticReadDataByPeriodicIDClass %s", read_data_by_periodic_id_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-READ-DATA-BY-PERIODIC-ID-CLASS")
         self.writeIdentifiable(child_element, read_data_by_periodic_id_class)
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-PERIODIC-DID-TO-READ", cast(Integer, read_data_by_periodic_id_class.getMaxPeriodicDidToRead()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-PERIODIC-DID-TO-READ", read_data_by_periodic_id_class.getMaxPeriodicDidToRead())
         periodic_rates = read_data_by_periodic_id_class.getPeriodicRates()
         if len(periodic_rates) > 0:
             periodic_rates_tag = ET.SubElement(child_element, "PERIODIC-RATES")
             for periodic_rate in periodic_rates:
                 self.writeDiagnosticPeriodicRate(periodic_rates_tag, periodic_rate)
-        self.setChildElementOptionalPositiveInteger(child_element, "SCHEDULER-MAX-NUMBER", cast(Integer, read_data_by_periodic_id_class.getSchedulerMaxNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SCHEDULER-MAX-NUMBER", read_data_by_periodic_id_class.getSchedulerMaxNumber())
         self.writeVariationPointCapable(child_element, read_data_by_periodic_id_class)
 
     def writeDiagnosticWriteDataByIdentifierClass(self, element: ET.Element, write_data_by_identifier_class: DiagnosticWriteDataByIdentifierClass):
@@ -9301,12 +9301,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticResponseOnEventClass %s", response_on_event_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-RESPONSE-ON-EVENT-CLASS")
         self.writeIdentifiable(child_element, response_on_event_class)
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUM-CHANGE-OF-DATA-IDENTFIER-EVENTS", cast(Integer, response_on_event_class.getMaxNumChangeOfDataIdentfierEvents()))
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUM-COMPARISION-OF-VALUE-EVENTS", cast(Integer, response_on_event_class.getMaxNumComparisionOfValueEvents()))
-        self.setChildElementOptionalPositiveInteger(
-            child_element, "MAX-NUMBER-OF-STORED-DTC-STATUS-CHANGED-EVENTS", cast(Integer, response_on_event_class.getMaxNumberOfStoredDTCStatusChangedEvents())
-        )
-        self.setChildElementOptionalPositiveInteger(child_element, "MAX-SUPPORTED-DID-LENGTH", cast(Integer, response_on_event_class.getMaxSupportedDIDLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUM-CHANGE-OF-DATA-IDENTFIER-EVENTS", response_on_event_class.getMaxNumChangeOfDataIdentfierEvents())
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUM-COMPARISION-OF-VALUE-EVENTS", response_on_event_class.getMaxNumComparisionOfValueEvents())
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-NUMBER-OF-STORED-DTC-STATUS-CHANGED-EVENTS", response_on_event_class.getMaxNumberOfStoredDTCStatusChangedEvents())
+        self.setChildElementOptionalPositiveInteger(child_element, "MAX-SUPPORTED-DID-LENGTH", response_on_event_class.getMaxSupportedDIDLength())
         self.setChildElementOptionalTimeValue(child_element, "RESPONSE-ON-EVENT-SCHEDULER-RATE", response_on_event_class.getResponseOnEventSchedulerRate())
         self.setChildElementOptionalBooleanValue(child_element, "STORE-EVENT-ENABLED", response_on_event_class.getStoreEventEnabled())
         self.writeVariationPointCapable(child_element, response_on_event_class)
@@ -9315,7 +9313,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticControlEnableMaskBit")
         child_element = ET.SubElement(element, "DIAGNOSTIC-CONTROL-ENABLE-MASK-BIT")
         self.writeARObject(child_element, mask_bit)
-        self.setChildElementOptionalPositiveInteger(child_element, "BIT-NUMBER", cast(Integer, mask_bit.getBitNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "BIT-NUMBER", mask_bit.getBitNumber())
         self.setChildElementOptionalRefTypeList(child_element, "CONTROLLED-DATA-ELEMENT-REF", mask_bit.getControlledDataElements())
 
     def writeDiagnosticIOControl(self, element: ET.Element, io_control: DiagnosticIOControl):
@@ -9347,7 +9345,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticCustomServiceClass %s", service_class.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-CUSTOM-SERVICE-CLASS")
         self.writeIdentifiable(child_element, service_class)
-        self.setChildElementOptionalPositiveInteger(child_element, "CUSTOM-SERVICE-ID", cast(Integer, service_class.getCustomServiceId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "CUSTOM-SERVICE-ID", service_class.getCustomServiceId())
         self.writeVariationPointCapable(child_element, service_class)
 
     def writeDiagnosticCustomServiceInstance(self, element: ET.Element, instance: DiagnosticCustomServiceInstance):
@@ -9367,7 +9365,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticSession %s", session.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SESSION")
         self.writeIdentifiable(child_element, session)
-        self.setChildElementOptionalPositiveInteger(child_element, "ID", cast(Integer, session.getId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ID", session.getId())
         self.setChildElementOptionalLiteral(child_element, "JUMP-TO-BOOT-LOADER", session.getJumpToBootLoader())
         self.setChildElementOptionalTimeValue(child_element, "P-2-SERVER-MAX", session.getP2ServerMax())
         self.setChildElementOptionalTimeValue(child_element, "P-2-STAR-SERVER-MAX", session.getP2StarServerMax())
@@ -9399,7 +9397,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticSecurityAccess %s", security_access.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SECURITY-ACCESS")
         self.writeIdentifiable(child_element, security_access)
-        self.setChildElementOptionalPositiveInteger(child_element, "REQUEST-SEED-ID", cast(Integer, security_access.getRequestSeedId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "REQUEST-SEED-ID", security_access.getRequestSeedId())
         self.setChildElementOptionalRefType(child_element, "SECURITY-ACCESS-CLASS-REF", security_access.getSecurityAccessClass())
         self.setChildElementOptionalTimeValue(child_element, "SECURITY-DELAY-TIME-ON-BOOT", security_access.getSecurityDelayTimeOnBoot())
         self.setChildElementOptionalRefType(child_element, "SECURITY-LEVEL-REF", security_access.getSecurityLevel())
@@ -9409,11 +9407,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticSecurityLevel %s", security_level.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-SECURITY-LEVEL")
         self.writeIdentifiable(child_element, security_level)
-        self.setChildElementOptionalPositiveInteger(child_element, "ACCESS-DATA-RECORD-SIZE", cast(Integer, security_level.getAccessDataRecordSize()))
-        self.setChildElementOptionalPositiveInteger(child_element, "KEY-SIZE", cast(Integer, security_level.getKeySize()))
-        self.setChildElementOptionalPositiveInteger(child_element, "NUM-FAILED-SECURITY-ACCESS", cast(Integer, security_level.getNumFailedSecurityAccess()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ACCESS-DATA-RECORD-SIZE", security_level.getAccessDataRecordSize())
+        self.setChildElementOptionalPositiveInteger(child_element, "KEY-SIZE", security_level.getKeySize())
+        self.setChildElementOptionalPositiveInteger(child_element, "NUM-FAILED-SECURITY-ACCESS", security_level.getNumFailedSecurityAccess())
         self.setChildElementOptionalTimeValue(child_element, "SECURITY-DELAY-TIME", security_level.getSecurityDelayTime())
-        self.setChildElementOptionalPositiveInteger(child_element, "SEED-SIZE", cast(Integer, security_level.getSeedSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SEED-SIZE", security_level.getSeedSize())
         self.writeVariationPointCapable(child_element, security_level)
 
     def writeDiagnosticEnvCompareCondition(self, element: ET.Element, condition: DiagnosticEnvCompareCondition):
@@ -9550,7 +9548,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticAuthTransmitCertificateEvaluation %s", evaluation.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-AUTH-TRANSMIT-CERTIFICATE-EVALUATION")
         self.writeIdentifiable(child_element, evaluation)
-        self.setChildElementOptionalPositiveInteger(child_element, "EVALUATION-ID", cast(Integer, evaluation.getEvaluationId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "EVALUATION-ID", evaluation.getEvaluationId())
         self.setChildElementOptionalString(child_element, "FUNCTION", evaluation.getFunction())
 
     def writeDiagnosticDeAuthentication(self, element: ET.Element, de_authentication: DiagnosticDeAuthentication):
@@ -9779,17 +9777,17 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticTestRoutineIdentifier %s", test_routine_identifier.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-TEST-ROUTINE-IDENTIFIER")
         self.writeIdentifiable(child_element, test_routine_identifier)
-        self.setChildElementOptionalPositiveInteger(child_element, "ID", cast(Integer, test_routine_identifier.getId()))
-        self.setChildElementOptionalPositiveInteger(child_element, "REQUEST-DATA-SIZE", cast(Integer, test_routine_identifier.getRequestDataSize()))
-        self.setChildElementOptionalPositiveInteger(child_element, "RESPONSE-DATA-SIZE", cast(Integer, test_routine_identifier.getResponseDataSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ID", test_routine_identifier.getId())
+        self.setChildElementOptionalPositiveInteger(child_element, "REQUEST-DATA-SIZE", test_routine_identifier.getRequestDataSize())
+        self.setChildElementOptionalPositiveInteger(child_element, "RESPONSE-DATA-SIZE", test_routine_identifier.getResponseDataSize())
         self.writeVariationPointCapable(child_element, test_routine_identifier)
 
     def writeDiagnosticTestIdentifier(self, element: ET.Element, identifier: Optional[DiagnosticTestIdentifier]):
         if identifier is None:
             return
         child_element = ET.SubElement(element, "TEST-IDENTIFIER")
-        self.setChildElementOptionalPositiveInteger(child_element, "ID", cast(Integer, identifier.getId()))
-        self.setChildElementOptionalPositiveInteger(child_element, "UAS-ID", cast(Integer, identifier.getUasId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ID", identifier.getId())
+        self.setChildElementOptionalPositiveInteger(child_element, "UAS-ID", identifier.getUasId())
 
     def writeDiagnosticTestResult(self, element: ET.Element, test_result: DiagnosticTestResult):
         self.logger.debug("Write DiagnosticTestResult %s", test_result.getShortName())
@@ -9829,7 +9827,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             data_elements_tag = ET.SubElement(child_element, "DATA-ELEMENTS")
             for data_element in data_elements:
                 self.writeDiagnosticParameter(data_elements_tag, data_element)
-        self.setChildElementOptionalPositiveInteger(child_element, "ID", cast(Integer, info_type.getId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ID", info_type.getId())
         self.writeVariationPointCapable(child_element, info_type)
 
     def writeDiagnosticReadMemoryByAddressClass(self, element: ET.Element, read_memory_by_address_class: DiagnosticReadMemoryByAddressClass):
@@ -9877,7 +9875,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write DiagnosticAuthRole %s", auth_role.getShortName())
         child_element = ET.SubElement(element, "DIAGNOSTIC-AUTH-ROLE")
         self.writeIdentifiable(child_element, auth_role)
-        self.setChildElementOptionalPositiveInteger(child_element, "BIT-POSITION", cast(Integer, auth_role.getBitPosition()))
+        self.setChildElementOptionalPositiveInteger(child_element, "BIT-POSITION", auth_role.getBitPosition())
         self.setChildElementOptionalBooleanValue(child_element, "IS-DEFAULT", auth_role.getIsDefault())
         self.writeVariationPointCapable(child_element, auth_role)
 
@@ -9907,13 +9905,13 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "CONTAINED-I-PDU-PROPS")
             self.setChildElementOptionalLiteral(child_element, "COLLECTION-SEMANTICS", props.getCollectionSemantics())
             self.setChildElementOptionalRefType(child_element, "CONTAINED-PDU-TRIGGERING-REF", props.getContainedPduTriggeringRef())
-            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID-LONG-HEADER", cast(Integer, props.getHeaderIdLongHeader()))
-            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID-SHORT-HEADER", cast(Integer, props.getHeaderIdShortHeader()))
-            self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", cast(Integer, props.getOffset()))
-            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", cast(Integer, props.getPriority()))
+            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID-LONG-HEADER", props.getHeaderIdLongHeader())
+            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID-SHORT-HEADER", props.getHeaderIdShortHeader())
+            self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", props.getOffset())
+            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY", props.getPriority())
             self.setChildElementOptionalTimeValue(child_element, "TIMEOUT", props.getTimeout())
             self.setChildElementOptionalLiteral(child_element, "TRIGGER", props.getTrigger())
-            self.setChildElementOptionalPositiveInteger(child_element, "UPDATE-INDICATION-BIT-POSITION", cast(Integer, props.getUpdateIndicationBitPosition()))
+            self.setChildElementOptionalPositiveInteger(child_element, "UPDATE-INDICATION-BIT-POSITION", props.getUpdateIndicationBitPosition())
 
     def writeGeneralPurposePdu(self, element: ET.Element, pdu: GeneralPurposePdu):
         self.logger.debug("Write GeneralPurposePdu <%s>", pdu.getShortName())
@@ -9930,7 +9928,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeSecureCommunicationAuthenticationProps(self, element: ET.Element, props: SecureCommunicationAuthenticationProps):
         chile_element = ET.SubElement(element, "SECURE-COMMUNICATION-AUTHENTICATION-PROPS")
         self.writeIdentifiable(chile_element, props)
-        self.setChildElementOptionalPositiveInteger(chile_element, "AUTH-INFO-TX-LENGTH", cast(Integer, props.getAuthInfoTxLength()))
+        self.setChildElementOptionalPositiveInteger(chile_element, "AUTH-INFO-TX-LENGTH", props.getAuthInfoTxLength())
 
     def writeSecureCommunicationPropsSetAuthenticationProps(self, element: ET.Element, props_set: SecureCommunicationPropsSet):
         propses = props_set.getAuthenticationProps()
@@ -9945,10 +9943,10 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeSecureCommunicationFreshnessProps(self, element: ET.Element, props: SecureCommunicationFreshnessProps):
         child_element = ET.SubElement(element, "SECURE-COMMUNICATION-FRESHNESS-PROPS")
         self.writeIdentifiable(child_element, props)
-        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-COUNTER-SYNC-ATTEMPTS", cast(Integer, props.getFreshnessCounterSyncAttempts()))
-        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-TIMESTAMP-TIME-PERIOD-FACTOR", cast(Integer, props.getFreshnessTimestampTimePeriodFactor()))
-        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-VALUE-LENGTH", cast(Integer, props.getFreshnessValueLength()))
-        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-VALUE-TX-LENGTH", cast(Integer, props.getFreshnessValueTxLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-COUNTER-SYNC-ATTEMPTS", props.getFreshnessCounterSyncAttempts())
+        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-TIMESTAMP-TIME-PERIOD-FACTOR", props.getFreshnessTimestampTimePeriodFactor())
+        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-VALUE-LENGTH", props.getFreshnessValueLength())
+        self.setChildElementOptionalPositiveInteger(child_element, "FRESHNESS-VALUE-TX-LENGTH", props.getFreshnessValueTxLength())
         self.setChildElementOptionalBooleanValue(child_element, "USE-FRESHNESS-TIMESTAMP", props.getUseFreshnessTimestamp())
 
     def writeSecureCommunicationPropsSetFreshnessProps(self, element: ET.Element, props_set: SecureCommunicationPropsSet):
@@ -10036,10 +10034,10 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeCanXlFrameTriggeringProps(self, element: ET.Element, props: Optional[CanXlFrameTriggeringProps]):
         if props is not None:
             child_element = ET.SubElement(element, "CAN-XL-FRAME-TRIGGERING-PROPS")
-            self.setChildElementOptionalPositiveInteger(child_element, "ACCEPTANCE-FIELD", cast(Integer, props.getAcceptanceField()))
-            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY-ID", cast(Integer, props.getPriorityId()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SDU-TYPE", cast(Integer, props.getSduType()))
-            self.setChildElementOptionalPositiveInteger(child_element, "VCID", cast(Integer, props.getVcid()))
+            self.setChildElementOptionalPositiveInteger(child_element, "ACCEPTANCE-FIELD", props.getAcceptanceField())
+            self.setChildElementOptionalPositiveInteger(child_element, "PRIORITY-ID", props.getPriorityId())
+            self.setChildElementOptionalPositiveInteger(child_element, "SDU-TYPE", props.getSduType())
+            self.setChildElementOptionalPositiveInteger(child_element, "VCID", props.getVcid())
 
     def writeCryptoKeySlot(self, element: ET.Element, key_slot: CryptoKeySlot):
         if key_slot is not None:
@@ -10058,14 +10056,14 @@ class ARXMLWriter(AbstractARXMLWriter):
                 usages_tag = ET.SubElement(child_element, "KEY-SLOT-CONTENT-ALLOWED-USAGES")
                 for usage in usages:
                     self.writeCryptoKeySlotContentAllowedUsage(usages_tag, usage)
-            self.setChildElementOptionalPositiveInteger(child_element, "SLOT-CAPACITY", cast(Integer, key_slot.getSlotCapacity()))
+            self.setChildElementOptionalPositiveInteger(child_element, "SLOT-CAPACITY", key_slot.getSlotCapacity())
             self.setChildElementOptionalLiteral(child_element, "SLOT-TYPE", key_slot.getSlotType())
 
     def writeCryptoKeySlotAllowedModification(self, element: ET.Element, modification: CryptoKeySlotAllowedModification):
         self.writeARObject(element, modification)
         self.setChildElementOptionalBooleanValue(element, "ALLOW-CONTENT-TYPE-CHANGE", modification.getAllowContentTypeChange())
         self.setChildElementOptionalBooleanValue(element, "EXPORTABILITY", modification.getExportability())
-        self.setChildElementOptionalPositiveInteger(element, "MAX-NUMBER-OF-ALLOWED-UPDATES", cast(Integer, modification.getMaxNumberOfAllowedUpdates()))
+        self.setChildElementOptionalPositiveInteger(element, "MAX-NUMBER-OF-ALLOWED-UPDATES", modification.getMaxNumberOfAllowedUpdates())
         self.setChildElementOptionalBooleanValue(element, "RESTRICT-UPDATE", modification.getRestrictUpdate())
 
     def writeCryptoKeySlotContentAllowedUsage(self, element: ET.Element, usage: CryptoKeySlotContentAllowedUsage):
@@ -10119,35 +10117,35 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "END-TO-END-TRANSFORMATION-DESCRIPTION")
             self.writeTransformationDescription(child_element, desc)
             self.setChildElementOptionalBooleanValue(child_element, "CLEAR-FROM-VALID-TO-INVALID", desc.getClearFromValidToInvalid())
-            self.setChildElementOptionalPositiveInteger(child_element, "COUNTER-OFFSET", cast(Integer, desc.getCounterOffset()))
-            self.setChildElementOptionalPositiveInteger(child_element, "CRC-OFFSET", cast(Integer, desc.getCrcOffset()))
+            self.setChildElementOptionalPositiveInteger(child_element, "COUNTER-OFFSET", desc.getCounterOffset())
+            self.setChildElementOptionalPositiveInteger(child_element, "CRC-OFFSET", desc.getCrcOffset())
             self.setChildElementOptionalLiteral(child_element, "DATA-ID-MODE", desc.getDataIdMode())
-            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID-NIBBLE-OFFSET", cast(Integer, desc.getDataIdNibbleOffset()))
+            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID-NIBBLE-OFFSET", desc.getDataIdNibbleOffset())
             self.setChildElementOptionalRefType(child_element, "E-2-E-PROFILE-COMPATIBILITY-PROPS-REF", desc.getE2eProfileCompatibilityPropsRef())
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-DELTA-COUNTER", cast(Integer, desc.getMaxDeltaCounter()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-ERROR-STATE-INIT", cast(Integer, desc.getMaxErrorStateInit()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-ERROR-STATE-INVALID", cast(Integer, desc.getMaxErrorStateInvalid()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-ERROR-STATE-VALID", cast(Integer, desc.getMaxErrorStateValid()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-NO-NEW-OR-REPEATED-DATA", cast(Integer, desc.getMaxNoNewOrRepeatedData()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MIN-OK-STATE-INIT", cast(Integer, desc.getMinOkStateInit()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MIN-OK-STATE-INVALID", cast(Integer, desc.getMinOkStateInvalid()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MIN-OK-STATE-VALID", cast(Integer, desc.getMinOkStateValid()))
-            self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", cast(Integer, desc.getOffset()))
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-DELTA-COUNTER", desc.getMaxDeltaCounter())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-ERROR-STATE-INIT", desc.getMaxErrorStateInit())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-ERROR-STATE-INVALID", desc.getMaxErrorStateInvalid())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-ERROR-STATE-VALID", desc.getMaxErrorStateValid())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-NO-NEW-OR-REPEATED-DATA", desc.getMaxNoNewOrRepeatedData())
+            self.setChildElementOptionalPositiveInteger(child_element, "MIN-OK-STATE-INIT", desc.getMinOkStateInit())
+            self.setChildElementOptionalPositiveInteger(child_element, "MIN-OK-STATE-INVALID", desc.getMinOkStateInvalid())
+            self.setChildElementOptionalPositiveInteger(child_element, "MIN-OK-STATE-VALID", desc.getMinOkStateValid())
+            self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", desc.getOffset())
             self.setChildElementOptionalLiteral(child_element, "PROFILE-BEHAVIOR", desc.getProfileBehavior())
             self.setChildElementOptionalLiteral(child_element, "PROFILE-NAME", desc.getProfileName())
-            self.setChildElementOptionalPositiveInteger(child_element, "SYNC-COUNTER-INIT", cast(Integer, desc.getSyncCounterInit()))
-            self.setChildElementOptionalPositiveInteger(child_element, "UPPER-HEADER-BITS-TO-SHIFT", cast(Integer, desc.getUpperHeaderBitsToShift()))
-            self.setChildElementOptionalPositiveInteger(child_element, "WINDOW-SIZE-INIT", cast(Integer, desc.getWindowSizeInit()))
-            self.setChildElementOptionalPositiveInteger(child_element, "WINDOW-SIZE-INVALID", cast(Integer, desc.getWindowSizeInvalid()))
-            self.setChildElementOptionalPositiveInteger(child_element, "WINDOW-SIZE-VALID", cast(Integer, desc.getWindowSizeValid()))
+            self.setChildElementOptionalPositiveInteger(child_element, "SYNC-COUNTER-INIT", desc.getSyncCounterInit())
+            self.setChildElementOptionalPositiveInteger(child_element, "UPPER-HEADER-BITS-TO-SHIFT", desc.getUpperHeaderBitsToShift())
+            self.setChildElementOptionalPositiveInteger(child_element, "WINDOW-SIZE-INIT", desc.getWindowSizeInit())
+            self.setChildElementOptionalPositiveInteger(child_element, "WINDOW-SIZE-INVALID", desc.getWindowSizeInvalid())
+            self.setChildElementOptionalPositiveInteger(child_element, "WINDOW-SIZE-VALID", desc.getWindowSizeValid())
 
     def writeSOMEIPTransformationDescription(self, element: ET.Element, desc: SOMEIPTransformationDescription):
         if desc is not None:
             child_element = ET.SubElement(element, "SOMEIP-TRANSFORMATION-DESCRIPTION")
             self.writeTransformationDescription(child_element, desc)
-            self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", cast(Integer, desc.getAlignment()))
+            self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", desc.getAlignment())
             self.setChildElementOptionalEnumValue(child_element, "BYTE-ORDER", desc.getByteOrder())
-            self.setChildElementOptionalPositiveInteger(child_element, "INTERFACE-VERSION", cast(Integer, desc.getInterfaceVersion()))
+            self.setChildElementOptionalPositiveInteger(child_element, "INTERFACE-VERSION", desc.getInterfaceVersion())
 
     def writeUserDefinedTransformationDescription(self, element: ET.Element, desc: UserDefinedTransformationDescription):
         if desc is not None:
@@ -10468,11 +10466,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.logger.debug("Write CanXlProps %s", can_xl_props.getShortName())
         element = ET.SubElement(parent, "CAN-XL-PROPS")
         self.writeIdentifiable(element, can_xl_props)
-        self.setChildElementOptionalPositiveInteger(element, "CAN-BAUDRATE", cast(Integer, can_xl_props.getCanBaudrate()))
+        self.setChildElementOptionalPositiveInteger(element, "CAN-BAUDRATE", can_xl_props.getCanBaudrate())
         self.setCanControllerConfiguration(element, "CAN-CONFIG", can_xl_props.getCanConfig())
-        self.setChildElementOptionalPositiveInteger(element, "CAN-FD-BAUDRATE", cast(Integer, can_xl_props.getCanFdBaudrate()))
+        self.setChildElementOptionalPositiveInteger(element, "CAN-FD-BAUDRATE", can_xl_props.getCanFdBaudrate())
         self.setCanControllerFdConfiguration(element, "CAN-FD-CONFIG", can_xl_props.getCanFdConfig())
-        self.setChildElementOptionalPositiveInteger(element, "CAN-XL-BAUDRATE", cast(Integer, can_xl_props.getCanXlBaudrate()))
+        self.setChildElementOptionalPositiveInteger(element, "CAN-XL-BAUDRATE", can_xl_props.getCanXlBaudrate())
         self.setCanControllerXlConfiguration(element, "CAN-XL-CONFIG", can_xl_props.getCanXlConfig())
         self.setCanControllerXlConfigurationRequirements(element, "CAN-XL-CONFIG-REQS", can_xl_props.getCanXlConfigReqs())
         self.writeVariationPointCapable(element, can_xl_props)
@@ -11758,7 +11756,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 self.setChildElementOptionalCIdentifier(child_element, "MEM-CLASS-SYMBOL", memory_section.getMemClassSymbol())
                 self.writeMemorySectionOptions(child_element, memory_section.getOptions())
                 self.setChildElementOptionalRefType(child_element, "PREFIX-REF", memory_section.getPrefixRef())
-                self.setChildElementOptionalPositiveInteger(child_element, "SIZE", cast(Integer, memory_section.getSize()))
+                self.setChildElementOptionalPositiveInteger(child_element, "SIZE", memory_section.getSize())
                 self.setChildElementOptionalRefType(child_element, "SW-ADDRMETHOD-REF", memory_section.getSwAddrMethodRef())
                 self.setChildElementOptionalIdentifier(child_element, "SYMBOL", memory_section.getSymbol())
                 self.writeVariationPoint(child_element, memory_section.getVariationPoint())
@@ -11858,7 +11856,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(data_ids) > 0:
             child_element = ET.SubElement(element, "DATA-IDS")
             for data_id in data_ids:
-                self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID", cast(Integer, data_id))
+                self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID", data_id)
 
     def writeEndToEndProtectionEndToEndProtectionVariablePrototypes(self, element: ET.Element, protection: EndToEndProtection):
         prototypes = protection.getEndToEndProtectionVariablePrototypes()
@@ -12898,7 +12896,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if recovery is not None:
             child_element = ET.SubElement(element, "BUS-OFF-RECOVERY")
             self.writeARObject(child_element, recovery)
-            self.setChildElementOptionalPositiveInteger(child_element, "BOR-COUNTER-L-1-TO-L-2", cast(Integer, recovery.getBorCounterL1ToL2()))
+            self.setChildElementOptionalPositiveInteger(child_element, "BOR-COUNTER-L-1-TO-L-2", recovery.getBorCounterL1ToL2())
             self.setChildElementOptionalTimeValue(child_element, "BOR-TIME-L-1", recovery.getBorTimeL1())
             self.setChildElementOptionalTimeValue(child_element, "BOR-TIME-L-2", recovery.getBorTimeL2())
             self.setChildElementOptionalTimeValue(child_element, "BOR-TIME-TX-ENSURED", recovery.getBorTimeTxEnsured())
@@ -13079,7 +13077,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalFloatValue(child_element, "MIN-SAMPLE-POINT", requirements.getMinSamplePoint())
             self.setChildElementOptionalFloatValue(child_element, "MIN-SYNC-JUMP-WIDTH", requirements.getMinSyncJumpWidth())
             self.setChildElementOptionalTimeValue(child_element, "MIN-TRCV-DELAY-COMPENSATION-OFFSET", requirements.getMinTrcvDelayCompensationOffset())  # noqa E501
-            self.setChildElementOptionalPositiveInteger(child_element, "PADDING-VALUE", cast(Integer, requirements.getPaddingValue()))
+            self.setChildElementOptionalPositiveInteger(child_element, "PADDING-VALUE", requirements.getPaddingValue())
             self.setChildElementOptionalBooleanValue(child_element, "TX-BIT-RATE-SWITCH", requirements.getTxBitRateSwitch())
 
     def setCanControllerXlConfiguration(self, element: ET.Element, key: str, configuration: Optional[CanControllerXlConfiguration]):
@@ -13423,8 +13421,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             for mapping in mappings:
                 child_element = ET.SubElement(mappings_tag, "I-PDU-MAPPING")
                 self.setDocumentationBlock(child_element, "INTRODUCTION", mapping.getIntroduction())
-                self.setChildElementOptionalPositiveInteger(child_element, "PDU-MAX-LENGTH", cast(Integer, mapping.getPduMaxLength()))
-                self.setChildElementOptionalPositiveInteger(child_element, "PDUR-TP-CHUNK-SIZE", cast(Integer, mapping.getPdurTpChunkSize()))
+                self.setChildElementOptionalPositiveInteger(child_element, "PDU-MAX-LENGTH", mapping.getPduMaxLength())
+                self.setChildElementOptionalPositiveInteger(child_element, "PDUR-TP-CHUNK-SIZE", mapping.getPdurTpChunkSize())
                 self.setChildElementOptionalRefType(child_element, "SOURCE-I-PDU-REF", mapping.getSourceIPduRef())
                 self.writeTargetIPduRef(child_element, mapping.getTargetIPdu())
 
@@ -13652,7 +13650,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeLinSlaveConfigContent(self, element: ET.Element, config: LinSlaveConfig):
         self.writeARObject(element, config)
         self.setChildElementOptionalIntegerValue(element, "CONFIGURED-NAD", config.getConfiguredNad())
-        self.setChildElementOptionalPositiveInteger(element, "FUNCTION-ID", cast(Integer, config.getFunctionId()))
+        self.setChildElementOptionalPositiveInteger(element, "FUNCTION-ID", config.getFunctionId())
         slave_ident = config.getIdent()
         if slave_ident is not None:
             ident_element = ET.SubElement(element, "IDENT")
@@ -13670,8 +13668,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             for ordered_frame in ordered_frames:
                 self.writeLinOrderedConfigurableFrame(ordered_wrapper, ordered_frame)
         self.setChildElementOptionalLiteral(element, "PROTOCOL-VERSION", config.getProtocolVersion())
-        self.setChildElementOptionalPositiveInteger(element, "SUPPLIER-ID", cast(Integer, config.getSupplierId()))
-        self.setChildElementOptionalPositiveInteger(element, "VARIANT-ID", cast(Integer, config.getVariantId()))
+        self.setChildElementOptionalPositiveInteger(element, "SUPPLIER-ID", config.getSupplierId())
+        self.setChildElementOptionalPositiveInteger(element, "VARIANT-ID", config.getVariantId())
 
     def writeISignalToPduMappings(self, element: ET.Element, parent: ISignalIPdu):
         mappings = parent.getISignalToPduMappings()
@@ -14686,7 +14684,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPointCapable(child_element, call_point)
 
     def writeBaseTypeDirectDefinition(self, element: ET.Element, base_type_definition: BaseTypeDirectDefinition):
-        self.setChildElementOptionalPositiveInteger(element, "BASE-TYPE-SIZE", cast(Integer, base_type_definition.getBaseTypeSize()))
+        self.setChildElementOptionalPositiveInteger(element, "BASE-TYPE-SIZE", base_type_definition.getBaseTypeSize())
         self.setChildElementOptionalLiteral(element, "BASE-TYPE-ENCODING", base_type_definition.getBaseTypeEncoding())
         self.setChildElementOptionalPositiveInteger(element, "MEM-ALIGNMENT", base_type_definition.getMemAlignment())
         self.setChildElementOptionalEnumValue(element, "BYTE-ORDER", base_type_definition.getByteOrder())
@@ -14750,8 +14748,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalIntegerValue(child_element, "MASK", filter.getMask())
             self.setChildElementOptionalIntegerValue(child_element, "MAX", filter.getMax())
             self.setChildElementOptionalIntegerValue(child_element, "MIN", filter.getMin())
-            self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", cast(Integer, filter.getOffset()))
-            self.setChildElementOptionalPositiveInteger(child_element, "PERIOD", cast(Integer, filter.getPeriod()))
+            self.setChildElementOptionalPositiveInteger(child_element, "OFFSET", filter.getOffset())
+            self.setChildElementOptionalPositiveInteger(child_element, "PERIOD", filter.getPeriod())
             self.setChildElementOptionalIntegerValue(child_element, "X", filter.getX())
 
     def writeEndToEndDescription(self, element: ET.Element, desc: EndToEndDescription):
@@ -14760,14 +14758,14 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeARObject(child_element, desc)
             self.setChildElementOptionalNameToken(child_element, "CATEGORY", desc.getCategory())
             self.writeEndToEndDescriptionDataIds(child_element, desc)
-            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID-MODE", cast(Integer, desc.getDataIdMode()))
-            self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", cast(Integer, desc.getDataLength()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-DELTA-COUNTER-INIT", cast(Integer, desc.getMaxDeltaCounterInit()))
-            self.setChildElementOptionalPositiveInteger(child_element, "CRC-OFFSET", cast(Integer, desc.getCrcOffset()))
-            self.setChildElementOptionalPositiveInteger(child_element, "COUNTER-OFFSET", cast(Integer, desc.getCounterOffset()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAX-NO-NEW-OR-REPEATED-DATA", cast(Integer, desc.getMaxNoNewOrRepeatedData()))
-            self.setChildElementOptionalPositiveInteger(child_element, "SYNC-COUNTER-INIT", cast(Integer, desc.getSyncCounterInit()))
-            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID-NIBBLE-OFFSET", cast(Integer, desc.getDataIdNibbleOffset()))
+            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID-MODE", desc.getDataIdMode())
+            self.setChildElementOptionalPositiveInteger(child_element, "DATA-LENGTH", desc.getDataLength())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-DELTA-COUNTER-INIT", desc.getMaxDeltaCounterInit())
+            self.setChildElementOptionalPositiveInteger(child_element, "CRC-OFFSET", desc.getCrcOffset())
+            self.setChildElementOptionalPositiveInteger(child_element, "COUNTER-OFFSET", desc.getCounterOffset())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAX-NO-NEW-OR-REPEATED-DATA", desc.getMaxNoNewOrRepeatedData())
+            self.setChildElementOptionalPositiveInteger(child_element, "SYNC-COUNTER-INIT", desc.getSyncCounterInit())
+            self.setChildElementOptionalPositiveInteger(child_element, "DATA-ID-NIBBLE-OFFSET", desc.getDataIdNibbleOffset())
 
     def writeEventControlledTiming(self, element: ET.Element, timing: Optional[EventControlledTiming]):
         if timing is not None:
@@ -14868,7 +14866,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeModeDeclaration(self, element: ET.Element, mode_declaration: ModeDeclaration):
         child_element = ET.SubElement(element, "MODE-DECLARATION")
         self.writeIdentifiable(child_element, mode_declaration)
-        self.setChildElementOptionalPositiveInteger(child_element, "VALUE", cast(Integer, mode_declaration.getValue()))
+        self.setChildElementOptionalPositiveInteger(child_element, "VALUE", mode_declaration.getValue())
         self.writeVariationPointCapable(child_element, mode_declaration)
 
     def writeModeSwitchedAckRequest(self, element: ET.Element, request: Optional[ModeSwitchedAckRequest]):
@@ -15389,11 +15387,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "CAN-COMMUNICATION-CONNECTOR")
         self.logger.debug("Write CanCommunicationConnector %s", connector.getShortName())
         self.writeCommunicationConnector(child_element, connector)
-        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-CAN-ID", cast(Integer, connector.getPncWakeupCanId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-CAN-ID", connector.getPncWakeupCanId())
         self.setChildElementOptionalBooleanValue(child_element, "PNC-WAKEUP-CAN-ID-EXTENDED", connector.getPncWakeupCanIdExtended())
-        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-CAN-ID-MASK", cast(Integer, connector.getPncWakeupCanIdMask()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-CAN-ID-MASK", connector.getPncWakeupCanIdMask())
         self.setChildElementOptionalPositiveUnlimitedInteger(child_element, "PNC-WAKEUP-DATA-MASK", connector.getPncWakeupDataMask())
-        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-DLC", cast(Integer, connector.getPncWakeupDlc()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-WAKEUP-DLC", connector.getPncWakeupDlc())
         self.writeVariationPointCapable(child_element, connector)
 
     def writeCanCommunicationController(self, element: ET.Element, controller: CanCommunicationController):
@@ -15443,15 +15441,15 @@ class ARXMLWriter(AbstractARXMLWriter):
         props = triggering.getCanXlFrameTriggeringProps()
         if props is not None:
             props_element = ET.SubElement(child_element, "CAN-XL-FRAME-TRIGGERING-PROPS")
-            self.setChildElementOptionalPositiveInteger(props_element, "ACCEPTANCE-FIELD", cast(Integer, props.getAcceptanceField()))
-            self.setChildElementOptionalPositiveInteger(props_element, "PRIORITY-ID", cast(Integer, props.getPriorityId()))
-            self.setChildElementOptionalPositiveInteger(props_element, "SDU-TYPE", cast(Integer, props.getSduType()))
-            self.setChildElementOptionalPositiveInteger(props_element, "VCID", cast(Integer, props.getVcid()))
+            self.setChildElementOptionalPositiveInteger(props_element, "ACCEPTANCE-FIELD", props.getAcceptanceField())
+            self.setChildElementOptionalPositiveInteger(props_element, "PRIORITY-ID", props.getPriorityId())
+            self.setChildElementOptionalPositiveInteger(props_element, "SDU-TYPE", props.getSduType())
+            self.setChildElementOptionalPositiveInteger(props_element, "VCID", props.getVcid())
         self.setChildElementOptionalNumericalValue(child_element, "IDENTIFIER", triggering.getIdentifier())
         self.setChildElementOptionalBooleanValue(child_element, "J-1939-REQUESTABLE", triggering.getJ1939requestable())
         self.setRxIdentifierRange(child_element, "RX-IDENTIFIER-RANGE", triggering.getRxIdentifierRange())
-        self.setChildElementOptionalPositiveInteger(child_element, "RX-MASK", cast(Integer, triggering.getRxMask()))
-        self.setChildElementOptionalPositiveInteger(child_element, "TX-MASK", cast(Integer, triggering.getTxMask()))
+        self.setChildElementOptionalPositiveInteger(child_element, "RX-MASK", triggering.getRxMask())
+        self.setChildElementOptionalPositiveInteger(child_element, "TX-MASK", triggering.getTxMask())
         self.writeVariationPointCapable(child_element, triggering)
 
     def writeCanTpNode(self, element: ET.Element, tp_node: CanTpNode):
@@ -15639,7 +15637,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(masks) > 0:
             masks_tag = ET.SubElement(element, "PNC-FILTER-ARRAY-MASKS")
             for mask in masks:
-                self.setChildElementOptionalPositiveInteger(masks_tag, "PNC-FILTER-ARRAY-MASK", cast(Integer, mask))
+                self.setChildElementOptionalPositiveInteger(masks_tag, "PNC-FILTER-ARRAY-MASK", mask)
         self.setChildElementOptionalLiteral(element, "PNC-GATEWAY-TYPE", connector.getPncGatewayType())
 
     def writeCommunicationController(self, element: ET.Element, controller: CommunicationController):
@@ -15705,7 +15703,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", compu_scale.getShortLabel())
             self.setChildElementOptionalLiteral(child_element, "SYMBOL", compu_scale.getSymbol())
             self.setMultiLanguageOverviewParagraph(child_element, "DESC", compu_scale.getDesc())
-            self.setChildElementOptionalPositiveInteger(child_element, "MASK", cast(Integer, compu_scale.getMask()))
+            self.setChildElementOptionalPositiveInteger(child_element, "MASK", compu_scale.getMask())
             self.setChildLimitElement(child_element, "LOWER-LIMIT", compu_scale.getLowerLimit())
             self.setChildLimitElement(child_element, "UPPER-LIMIT", compu_scale.getUpperLimit())
             self.setCompuConst(child_element, "COMPU-INVERSE-VALUE", compu_scale.getCompuInverseValue())
@@ -15818,7 +15816,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(child_element, "INHIBITING-FID-REF", needs.getInhibitingFidRef())
         self.setChildElementOptionalRefTypeList(child_element, "INHIBITING-SECONDARY-FID-REF", needs.getInhibitingSecondaryFidRefs())
         self.setChildElementOptionalBooleanValue(child_element, "PRESTORED-FREEZEFRAME-STORED-IN-NVM", needs.getPrestoredFreezeframeStoredInNvm())
-        self.setChildElementOptionalPositiveInteger(child_element, "UDS-DTC-NUMBER", cast(Integer, needs.getUdsDtcNumber()))
+        self.setChildElementOptionalPositiveInteger(child_element, "UDS-DTC-NUMBER", needs.getUdsDtcNumber())
         self.setChildElementOptionalBooleanValue(child_element, "USES-MONITOR-DATA", needs.getUsesMonitorData())
 
     def writeDocRevision(self, element: ET.Element, revision: DocRevision):
@@ -16098,7 +16096,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                 fifos_element = ET.SubElement(child_element, "FLEXRAY-FIFOS")
                 for fifo in fifos:
                     self.writeFlexrayFifoConfiguration(fifos_element, fifo)
-            self.setChildElementOptionalPositiveInteger(child_element, "KEY-SLOT-ID", cast(Integer, controller.getKeySlotID()))
+            self.setChildElementOptionalPositiveInteger(child_element, "KEY-SLOT-ID", controller.getKeySlotID())
             self.setChildElementOptionalBooleanValue(child_element, "KEY-SLOT-ONLY-ENABLED", controller.getKeySlotOnlyEnabled())
             self.setChildElementOptionalBooleanValue(child_element, "KEY-SLOT-USED-FOR-START-UP", controller.getKeySlotUsedForStartUp())
             self.setChildElementOptionalBooleanValue(child_element, "KEY-SLOT-USED-FOR-SYNC", controller.getKeySlotUsedForSync())
@@ -16115,7 +16113,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalIntegerValue(child_element, "OFFSET-CORRECTION-OUT", controller.getOffsetCorrectionOut())
             self.setChildElementOptionalIntegerValue(child_element, "RATE-CORRECTION-OUT", controller.getRateCorrectionOut())
             self.setChildElementOptionalIntegerValue(child_element, "SAMPLES-PER-MICROTICK", controller.getSamplesPerMicrotick())
-            self.setChildElementOptionalPositiveInteger(child_element, "SECOND-KEY-SLOT-ID", cast(Integer, controller.getSecondKeySlotId()))
+            self.setChildElementOptionalPositiveInteger(child_element, "SECOND-KEY-SLOT-ID", controller.getSecondKeySlotId())
             self.setChildElementOptionalBooleanValue(child_element, "TWO-KEY-SLOT-MODE", controller.getTwoKeySlotMode())
             self.setChildElementOptionalIntegerValue(child_element, "WAKE-UP-PATTERN", controller.getWakeUpPattern())
             self.writeVariationPointCapable(controller_element, controller)
@@ -16126,7 +16124,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeFrameTriggering(child_element, triggering)
         self.writeFlexrayFrameTriggeringAbsolutelyScheduledTimings(child_element, triggering)
         self.setChildElementOptionalBooleanValue(child_element, "ALLOW-DYNAMIC-L-SDU-LENGTH", triggering.getAllowDynamicLSduLength())
-        self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-ID", cast(Integer, triggering.getMessageId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MESSAGE-ID", triggering.getMessageId())
         self.setChildElementOptionalBooleanValue(child_element, "PAYLOAD-PREAMBLE-INDICATOR", triggering.getPayloadPreambleIndicator())
         self.writeVariationPointCapable(child_element, triggering)
 
@@ -16478,18 +16476,18 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeMeasuredHeapUsage(self, element: ET.Element, usage: MeasuredHeapUsage):
         child_element = ET.SubElement(element, "MEASURED-HEAP-USAGE")
         self.writeHeapUsage(child_element, usage)
-        self.setChildElementOptionalPositiveInteger(child_element, "AVERAGE-MEMORY-CONSUMPTION", cast(Integer, usage.getAverageMemoryConsumption()))
-        self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-MEMORY-CONSUMPTION", cast(Integer, usage.getMaximumMemoryConsumption()))
-        self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-MEMORY-CONSUMPTION", cast(Integer, usage.getMinimumMemoryConsumption()))
+        self.setChildElementOptionalPositiveInteger(child_element, "AVERAGE-MEMORY-CONSUMPTION", usage.getAverageMemoryConsumption())
+        self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-MEMORY-CONSUMPTION", usage.getMaximumMemoryConsumption())
+        self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-MEMORY-CONSUMPTION", usage.getMinimumMemoryConsumption())
         self.setChildElementOptionalLiteral(child_element, "TEST-PATTERN", usage.getTestPattern())
 
     def writeMeasuredStackUsage(self, element: ET.Element, usage: MeasuredStackUsage):
         if usage is not None:
             child_element = ET.SubElement(element, "MEASURED-STACK-USAGE")
             self.writeStackUsage(child_element, usage)
-            self.setChildElementOptionalPositiveInteger(child_element, "AVERAGE-MEMORY-CONSUMPTION", cast(Integer, usage.getAverageMemoryConsumption()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-MEMORY-CONSUMPTION", cast(Integer, usage.getMaximumMemoryConsumption()))
-            self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-MEMORY-CONSUMPTION", cast(Integer, usage.getMinimumMemoryConsumption()))
+            self.setChildElementOptionalPositiveInteger(child_element, "AVERAGE-MEMORY-CONSUMPTION", usage.getAverageMemoryConsumption())
+            self.setChildElementOptionalPositiveInteger(child_element, "MAXIMUM-MEMORY-CONSUMPTION", usage.getMaximumMemoryConsumption())
+            self.setChildElementOptionalPositiveInteger(child_element, "MINIMUM-MEMORY-CONSUMPTION", usage.getMinimumMemoryConsumption())
             self.setChildElementOptionalLiteral(child_element, "TEST-PATTERN", usage.getTestPattern())
 
     def writeMixedContentForParagraph(self, element: ET.Element, content):
@@ -16548,7 +16546,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setModeErrorBehavior(child_element, "MODE-MANAGER-ERROR-BEHAVIOR", group.getModeManagerErrorBehavior())
         self.writeModeDeclarationGroupModeTransition(child_element, group)
         self.setModeErrorBehavior(child_element, "MODE-USER-ERROR-BEHAVIOR", group.getModeUserErrorBehavior())
-        self.setChildElementOptionalPositiveInteger(child_element, "ON-TRANSITION-VALUE", cast(Integer, group.getOnTransitionValue()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ON-TRANSITION-VALUE", group.getOnTransitionValue())
 
     def writeModeDeclarationGroupPrototype(self, element: ET.Element, prototype: ModeDeclarationGroupPrototype):
         """
@@ -16626,8 +16624,8 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeNvBlockDataMapping(self, element: ET.Element, mapping: NvBlockDataMapping):
         child_element = ET.SubElement(element, "NV-BLOCK-DATA-MAPPING")
         self.writeARObject(child_element, mapping)
-        self.setChildElementOptionalPositiveInteger(child_element, "BITFIELD-TEXT-TABLE-MASK-NV-BLOCK-DESCRIPTOR", cast(Integer, mapping.getBitfieldTextTableMaskNvBlockDescriptor()))
-        self.setChildElementOptionalPositiveInteger(child_element, "BITFIELD-TEXT-TABLE-MASK-PORT-PROTOTYPE", cast(Integer, mapping.getBitfieldTextTableMaskPortPrototype()))
+        self.setChildElementOptionalPositiveInteger(child_element, "BITFIELD-TEXT-TABLE-MASK-NV-BLOCK-DESCRIPTOR", mapping.getBitfieldTextTableMaskNvBlockDescriptor())
+        self.setChildElementOptionalPositiveInteger(child_element, "BITFIELD-TEXT-TABLE-MASK-PORT-PROTOTYPE", mapping.getBitfieldTextTableMaskPortPrototype())
         self.setAutosarVariableRef(child_element, "NV-RAM-BLOCK-ELEMENT", mapping.getNvRamBlockElement())
         self.setAutosarVariableRef(child_element, "READ-NV-DATA", mapping.getReadNvData())
         self.setAutosarVariableRef(child_element, "WRITTEN-NV-DATA", mapping.getWrittenNvData())
@@ -16703,8 +16701,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "CALC-RAM-BLOCK-CRC", needs.getCalcRamBlockCrc())
         self.setChildElementOptionalBooleanValue(child_element, "CHECK-STATIC-BLOCK-ID", needs.getCheckStaticBlockId())
         self.setChildElementOptionalTimeValue(child_element, "CYCLIC-WRITING-PERIOD", needs.getCyclicWritingPeriod())
-        self.setChildElementOptionalPositiveInteger(child_element, "N-DATA-SETS", cast(Integer, needs.getNDataSets()))
-        self.setChildElementOptionalPositiveInteger(child_element, "N-ROM-BLOCKS", cast(Integer, needs.getNRomBlocks()))
+        self.setChildElementOptionalPositiveInteger(child_element, "N-DATA-SETS", needs.getNDataSets())
+        self.setChildElementOptionalPositiveInteger(child_element, "N-ROM-BLOCKS", needs.getNRomBlocks())
         self.setChildElementOptionalLiteral(child_element, "RAM-BLOCK-STATUS-CONTROL", needs.getRamBlockStatusControl())
         self.setChildElementOptionalBooleanValue(child_element, "READONLY", needs.getReadonly())
         self.setChildElementOptionalLiteral(child_element, "RELIABILITY", needs.getReliability())
@@ -16720,7 +16718,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "USE-CRC-COMP-MECHANISM", needs.getUseCRCCompMechanism())
         self.setChildElementOptionalBooleanValue(child_element, "WRITE-ONLY-ONCE", needs.getWriteOnlyOnce())
         self.setChildElementOptionalBooleanValue(child_element, "WRITE-VERIFICATION", needs.getWriteVerification())
-        self.setChildElementOptionalPositiveInteger(child_element, "WRITING-FREQUENCY", cast(Integer, needs.getWritingFrequency()))
+        self.setChildElementOptionalPositiveInteger(child_element, "WRITING-FREQUENCY", needs.getWritingFrequency())
         self.setChildElementOptionalLiteral(child_element, "WRITING-PRIORITY", needs.getWritingPriority())
 
     def writeNvBlockSwComponentType(self, element: ET.Element, sw_component: NvBlockSwComponentType):
@@ -16780,7 +16778,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeDiagnosticCapabilityElement(child_element, needs)
         self.setChildElementOptionalRefType(child_element, "APPLICATION-DATA-TYPE-REF", needs.getApplicationDataTypeRef())
         self.setChildElementOptionalRefType(child_element, "EVENT-NEEDS-REF", needs.getEventNeedsRef())
-        self.setChildElementOptionalPositiveInteger(child_element, "UNIT-AND-SCALING-ID", cast(Integer, needs.getUnitAndScalingId()))
+        self.setChildElementOptionalPositiveInteger(child_element, "UNIT-AND-SCALING-ID", needs.getUnitAndScalingId())
         self.setChildElementOptionalLiteral(child_element, "UPDATE-KIND", needs.getUpdateKind())
 
     def writeObdPidServiceNeeds(self, element: ET.Element, needs: ObdPidServiceNeeds):
@@ -16858,9 +16856,9 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writePerInstanceMemorySize(self, element: ET.Element, value: PerInstanceMemorySize):
         child_element = ET.SubElement(element, "PER-INSTANCE-MEMORY-SIZE")
         self.writeARObject(child_element, value)
-        self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", cast(Integer, value.getAlignment()))
+        self.setChildElementOptionalPositiveInteger(child_element, "ALIGNMENT", value.getAlignment())
         self.setChildElementOptionalRefType(child_element, "PER-INSTANCE-MEMORY-REF", value.getPerInstanceMemoryRef())
-        self.setChildElementOptionalPositiveInteger(child_element, "SIZE", cast(Integer, value.getSize()))
+        self.setChildElementOptionalPositiveInteger(child_element, "SIZE", value.getSize())
         self.writeVariationPoint(child_element, value.getVariationPoint())
 
     def writePermissibleSignalPath(self, element: ET.Element, path: PermissibleSignalPath):
@@ -16945,7 +16943,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "QUEUED-RECEIVER-COM-SPEC")
         self.writeARObject(child_element, com_spec)
         self.writeReceiverComSpec(child_element, com_spec)
-        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", cast(Integer, com_spec.getQueueLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", com_spec.getQueueLength())
 
     def writeQueuedSenderComSpec(self, element: ET.Element, com_spec: QueuedSenderComSpec):
         child_element = ET.SubElement(element, "QUEUED-SENDER-COM-SPEC")
@@ -16979,8 +16977,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefType(element, "DATA-ELEMENT-REF", com_spec.getDataElementRef())
         self.setChildElementOptionalEnumValue(element, "HANDLE-OUT-OF-RANGE", com_spec.getHandleOutOfRange())
         self.setChildElementOptionalLiteral(element, "HANDLE-OUT-OF-RANGE-STATUS", com_spec.getHandleOutOfRangeStatus())
-        self.setChildElementOptionalPositiveInteger(element, "MAX-DELTA-COUNTER-INIT", cast(Integer, com_spec.getMaxDeltaCounterInit()))
-        self.setChildElementOptionalPositiveInteger(element, "MAX-NO-NEW-OR-REPEATED-DATA", cast(Integer, com_spec.getMaxNoNewOrRepeatedData()))
+        self.setChildElementOptionalPositiveInteger(element, "MAX-DELTA-COUNTER-INIT", com_spec.getMaxDeltaCounterInit())
+        self.setChildElementOptionalPositiveInteger(element, "MAX-NO-NEW-OR-REPEATED-DATA", com_spec.getMaxNoNewOrRepeatedData())
         self.setSwDataDefProps(element, "NETWORK-REPRESENTATION", com_spec.getNetworkRepresentation())
         self.writeReceptionComSpecProps(element, com_spec.getReceptionProps())
         self.setReceiverReplaceWith(element, "REPLACE-WITH", com_spec.getReplaceWith())
@@ -16997,7 +16995,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeRoughEstimateHeapUsage(self, element: ET.Element, usage: RoughEstimateHeapUsage):
         child_element = ET.SubElement(element, "ROUGH-ESTIMATE-HEAP-USAGE")
         self.writeHeapUsage(child_element, usage)
-        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", cast(Integer, usage.getMemoryConsumption()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", usage.getMemoryConsumption())
 
     def writeRoughEstimateOfExecutionTime(self, element: ET.Element, execution_time: RoughEstimateOfExecutionTime):
         child_element = ET.SubElement(element, "ROUGH-ESTIMATE-OF-EXECUTION-TIME")
@@ -17009,7 +17007,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if usage is not None:
             child_element = ET.SubElement(element, "ROUGH-ESTIMATE-STACK-USAGE")
             self.writeStackUsage(child_element, usage)
-            self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", cast(Integer, usage.getMemoryConsumption()))
+            self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", usage.getMemoryConsumption())
 
     def writeRunnableEntity(self, element: ET.Element, entity: RunnableEntity):
         if entity is not None:
@@ -17194,7 +17192,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         child_element = ET.SubElement(element, "SERVER-COM-SPEC")
         self.writeARObject(child_element, com_spec)
         self.setChildElementOptionalRefType(child_element, "OPERATION-REF", com_spec.getOperationRef())
-        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", cast(Integer, com_spec.getQueueLength()))
+        self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", com_spec.getQueueLength())
         self.writeServerComSpecTransformationComSpecProps(child_element, com_spec)
 
     def writeServiceNeeds(self, element: ET.Element, needs: ServiceNeeds):
@@ -17254,7 +17252,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalTimeValue(child_element, "EXPECTED-ALIVE-CYCLE", needs.getExpectedAliveCycle())
         self.setChildElementOptionalTimeValue(child_element, "MAX-ALIVE-CYCLE", needs.getMaxAliveCycle())
         self.setChildElementOptionalTimeValue(child_element, "MIN-ALIVE-CYCLE", needs.getMinAliveCycle())
-        self.setChildElementOptionalPositiveInteger(child_element, "TOLERATED-FAILED-CYCLES", cast(Integer, needs.getToleratedFailedCycles()))
+        self.setChildElementOptionalPositiveInteger(child_element, "TOLERATED-FAILED-CYCLES", needs.getToleratedFailedCycles())
 
     def writeSwAddrMethod(self, element: ET.Element, method: SwAddrMethod):
         self.logger.debug("writeSwAddrMethod %s", method.getShortName())
@@ -17379,8 +17377,8 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeSystemInterpolationRoutineMappingSetRefs(child_element, system)
         self.writeSystemJ1939SharedAddressClusters(child_element, system)
         self.writeSystemMappings(child_element, system)
-        self.setChildElementOptionalPositiveInteger(child_element, "PNC-VECTOR-LENGTH", cast(Integer, system.getPncVectorLength()))
-        self.setChildElementOptionalPositiveInteger(child_element, "PNC-VECTOR-OFFSET", cast(Integer, system.getPncVectorOffset()))
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-VECTOR-LENGTH", system.getPncVectorLength())
+        self.setChildElementOptionalPositiveInteger(child_element, "PNC-VECTOR-OFFSET", system.getPncVectorOffset())
         self.writeRootSwCompositionPrototype(child_element, system)
         self.writeSystemSwClusterRefs(child_element, system)
         self.setChildElementOptionalRevisionLabelString(child_element, "SYSTEM-VERSION", system.getSystemVersion())
@@ -17505,13 +17503,13 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeWorstCaseHeapUsage(self, element: ET.Element, usage: WorstCaseHeapUsage):
         child_element = ET.SubElement(element, "WORST-CASE-HEAP-USAGE")
         self.writeHeapUsage(child_element, usage)
-        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", cast(Integer, usage.getMemoryConsumption()))
+        self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", usage.getMemoryConsumption())
 
     def writeWorstCaseStackUsage(self, element: ET.Element, usage: WorstCaseStackUsage):
         if usage is not None:
             child_element = ET.SubElement(element, "WORST-CASE-STACK-USAGE")
             self.writeStackUsage(child_element, usage)
-            self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", cast(Integer, usage.getMemoryConsumption()))
+            self.setChildElementOptionalPositiveInteger(child_element, "MEMORY-CONSUMPTION", usage.getMemoryConsumption())
 
     def setConditionByFormula(self, element: ET.Element, condition: Optional[ConditionByFormula], key: str = "SW-SYSCOND"):
         if condition is not None:
@@ -18433,7 +18431,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeSocketConnectionIpduIdentifier(self, element: ET.Element, identifier: SocketConnectionIpduIdentifier):
         if identifier is not None:
             child_element = ET.SubElement(element, "SOCKET-CONNECTION-IPDU-IDENTIFIER")
-            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID", cast(Integer, identifier.getHeaderId()))
+            self.setChildElementOptionalPositiveInteger(child_element, "HEADER-ID", identifier.getHeaderId())
             self.setChildElementOptionalTimeValue(child_element, "PDU-COLLECTION-PDU-TIMEOUT", identifier.getPduCollectionPduTimeout())
             self.setChildElementOptionalLiteral(child_element, "PDU-COLLECTION-SEMANTICS", identifier.getPduCollectionSemantics())
             self.setChildElementOptionalLiteral(child_element, "PDU-COLLECTION-TRIGGER", identifier.getPduCollectionTrigger())
@@ -18449,7 +18447,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalBooleanValue(child_element, "CLIENT-PORT-FROM-CONNECTION-REQUEST", connection.getClientPortFromConnectionRequest())
             self.setChildElementOptionalRefType(child_element, "CLIENT-PORT-REF", connection.getClientPortRef())
             self.setSocketConnectionPdus(child_element, "PDUS", connection.getPdus())
-            self.setChildElementOptionalPositiveInteger(child_element, "PDU-COLLECTION-MAX-BUFFER-SIZE", cast(Integer, connection.getPduCollectionMaxBufferSize()))
+            self.setChildElementOptionalPositiveInteger(child_element, "PDU-COLLECTION-MAX-BUFFER-SIZE", connection.getPduCollectionMaxBufferSize())
             self.setChildElementOptionalTimeValue(child_element, "PDU-COLLECTION-TIMEOUT", connection.getPduCollectionTimeout())
             self.setChildElementOptionalLiteral(child_element, "RUNTIME-IP-ADDRESS-CONFIGURATION", connection.getRuntimeIpAddressConfiguration())
             self.setChildElementOptionalLiteral(child_element, "RUNTIME-PORT-CONFIGURATION", connection.getRuntimePortConfiguration())
@@ -18533,7 +18531,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeLinConfigurableFrameContent(self, element: ET.Element, frame: LinConfigurableFrame):
         self.writeARObject(element, frame)
         self.setChildElementOptionalRefType(element, "FRAME-REF", frame.getFrameRef())
-        self.setChildElementOptionalPositiveInteger(element, "MESSAGE-ID", cast(Integer, frame.getMessageId()))
+        self.setChildElementOptionalPositiveInteger(element, "MESSAGE-ID", frame.getMessageId())
 
     def writeLinOrderedConfigurableFrameContent(self, element: ET.Element, frame: LinOrderedConfigurableFrame):
         self.writeARObject(element, frame)
