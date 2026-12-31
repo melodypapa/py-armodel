@@ -1403,7 +1403,7 @@ class TestSoAdAndSocketHandlers:
             "<PDUS>" "<SOCKET-CONNECTION-IPDU-IDENTIFIER>" "<HEADER-ID>100</HEADER-ID>" "</SOCKET-CONNECTION-IPDU-IDENTIFIER>" "</PDUS>",
             root_tag="SOCKET-CONNECTION",
         )
-        pdus = parser.getSocketConnectionPdus(element)
+        pdus = parser.getSocketConnectionPdus(element, "PDUS")
         assert len(pdus) == 1
 
     def test_readConsumedServiceInstanceConsumedEventGroups_unsupported_warns(self, warning_parser, caplog):
@@ -2205,14 +2205,14 @@ class TestISignalIPduIPduTimingSpecification:
             "</I-PDU-TIMING-SPECIFICATIONS>",
             root_tag="I-SIGNAL-I-PDU",
         )
-        timing = parser.getISignalIPduIPduTimingSpecification(element)
+        timing = parser.getISignalIPduIPduTimingSpecification(element, "I-PDU-TIMING-SPECIFICATIONS")
         assert timing is not None
         assert timing.getMinimumDelay().getValue() == 0.05
         assert timing.getTransmissionModeDeclaration() is not None
 
     def test_get_absent_returns_none(self, parser):
         element = _snip("<SHORT-NAME>ipdu</SHORT-NAME>", root_tag="I-SIGNAL-I-PDU")
-        timing = parser.getISignalIPduIPduTimingSpecification(element)
+        timing = parser.getISignalIPduIPduTimingSpecification(element, "I-PDU-TIMING-SPECIFICATIONS")
         assert timing is None
 
 
@@ -4006,7 +4006,7 @@ class TestSocketConnection:
     def test_getSocketConnectionPdus_unsupported_warns(self, warning_parser, caplog):
         element = _snip("<PDUS><BAD/></PDUS>")
         with caplog.at_level(logging.ERROR):
-            result = warning_parser.getSocketConnectionPdus(element)
+            result = warning_parser.getSocketConnectionPdus(element, "PDUS")
         assert result == []
         assert any("Unsupported Pdu" in r.getMessage() for r in caplog.records)
 

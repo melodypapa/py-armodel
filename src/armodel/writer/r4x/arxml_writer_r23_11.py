@@ -259,7 +259,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, "DESTINATION-URI-REFS", container_def.getDestinationUriRefs())
-        self.writeEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES", container_def.getMultiplicityConfigClasses())
+        self.setEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES", container_def.getMultiplicityConfigClasses())
         self.setChildElementOptionalString(element, "ORIGIN", container_def.getOrigin())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
@@ -388,7 +388,7 @@ class ARXMLWriterR23_11(ARXMLWriterR22_11):
         self.writeSwcInternalBehaviorExclusiveAreaPolicies(child_element, behavior)
         self.writeSwcInternalBehaviorExplicitInterRunnableVariables(child_element, behavior)
         self.writeSwcInternalBehaviorImplicitInterRunnableVariables(child_element, behavior)
-        self.writeIncludedDataTypeSets(child_element, behavior.getIncludedDataTypeSets())
+        self.setIncludedDataTypeSets(child_element, "INCLUDED-DATA-TYPE-SETS", behavior.getIncludedDataTypeSets())
         self.writeSwcInternalBehaviorIncludedModeDeclarationGroupSets(child_element, behavior)
         self.writeSwcInternalBehaviorInstantiationDataDefProps(child_element, behavior)
         self.writeSwcInternalBehaviorPerInstanceMemories(child_element, behavior)

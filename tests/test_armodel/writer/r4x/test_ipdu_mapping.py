@@ -94,7 +94,7 @@ class TestWriteIPduMapping:
         parent = ET.Element("PARENT")
         ARXMLWriterR4_0_3().setIPduMappings(parent, "I-PDU-MAPPINGS", [mapping])
         reparsed = ET.fromstring(ET.tostring(parent).decode("utf-8").replace("<PARENT>", "<PARENT xmlns='%s'>" % NS, 1))
-        mappings = ARXMLParser().getIPduMappings(reparsed)
+        mappings = ARXMLParser().getIPduMappings(reparsed, "I-PDU-MAPPINGS")
 
         assert len(mappings) == 1
         parsed = mappings[0]

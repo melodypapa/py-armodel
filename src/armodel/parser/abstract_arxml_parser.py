@@ -104,7 +104,7 @@ class AbstractARXMLParser(ABC):
     def raiseWarning(self, error_msg):
         self.logger.warning(error_msg)
 
-    def getPureTagName(self, tag):
+    def getPureTagName(self, tag: str) -> str:
         return re.sub(r"\{[\w:\/.]+\}(\w+)", r"\1", tag)
 
     """
@@ -746,7 +746,7 @@ class AbstractARXMLParser(ABC):
         # docs/plan/sync-todo/Group1.md).
         ar_type.timestamp = self.getElementOptionalStrAttrib(element, "T")
 
-    def getAUTOSARInfo(self, element: ET.Element, document: AUTOSAR):
+    def getAUTOSARInfo(self, element: ET.Element, document: AUTOSAR) -> None:
         key = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
         schema_location = self.getElementOptionalStrAttrib(element, key)
         if schema_location is not None:

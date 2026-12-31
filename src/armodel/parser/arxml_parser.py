@@ -2288,11 +2288,9 @@ class ARXMLParser(AbstractARXMLParser):
         default_reporting_mode = self.getChildElementOptionalLiteral(element, "DEFAULT-REPORTING-MODE")
         if default_reporting_mode is not None:
             props.setDefaultReportingMode(SecurityEventReportingModeEnum().setValue(default_reporting_mode.getValue()))
-        persistent_storage = self.getChildElementOptionalLiteral(element, "PERSISTENT-STORAGE")
+        persistent_storage = self.getChildElementOptionalBooleanValue(element, "PERSISTENT-STORAGE")
         if persistent_storage is not None:
-            boolean = Boolean()
-            boolean.setValue(persistent_storage.getValue())
-            props.setPersistentStorage(boolean)
+            props.setPersistentStorage(persistent_storage)
         security_event_elements = self.findall(element, "SECURITY-EVENTS/SECURITY-EVENT-DEFINITION-REF-CONDITIONAL")
         if len(security_event_elements) > 0:
             props.setSecurityEventRef(self.getChildElementOptionalRefType(security_event_elements[0], "SECURITY-EVENT-DEFINITION-REF"))
@@ -2662,7 +2660,7 @@ class ARXMLParser(AbstractARXMLParser):
         # POST-BUILD-VARIANT-CRITERION-VALUE is schema-legal and parses to an empty model.
         value.setVariantCriterionRef(cast(RefType, self.getChildElementOptionalRefType(element, "VARIANT-CRITERION-REF")))
         value.setValue(self.getChildElementOptionalIntegerValue(element, "VALUE"))
-        for annotation in self.getAnnotations(element):
+        for annotation in self.getAnnotations(element, "ANNOTATIONS"):
             value.addAnnotation(annotation)
         return value
 
@@ -2800,7 +2798,7 @@ class ARXMLParser(AbstractARXMLParser):
         return caption
 
     def readIdentifiableLevel(self, element: ET.Element, identifiable: Identifiable):
-        for annotation in self.getAnnotations(element):
+        for annotation in self.getAnnotations(element, "ANNOTATIONS"):
             identifiable.addAnnotation(annotation)
 
         identifiable.setCategory(self.getChildElementOptionalCategoryString(element, "CATEGORY"))
@@ -4494,9 +4492,9 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported Service Dependencies <%s>" % tag_name)
 
-    def getIncludedDataTypeSets(self, element: ET.Element) -> List[IncludedDataTypeSet]:
+    def getIncludedDataTypeSets(self, element: ET.Element, key: str) -> List[IncludedDataTypeSet]:
         include_data_type_sets = []
-        for child_element in self.findall(element, "INCLUDED-DATA-TYPE-SETS/INCLUDED-DATA-TYPE-SET"):
+        for child_element in self.findall(element, key + "/INCLUDED-DATA-TYPE-SET"):
             include_data_type_set = IncludedDataTypeSet()
             self.readARObject(child_element, include_data_type_set)
             for ref_type in self.getChildElementOptionalRefTypeList(child_element, "DATA-TYPE-REF"):
@@ -5345,7 +5343,7 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported Internal Behaviors <%s>" % tag_name)
 
     def readSwcInternalBehaviorIncludedDataTypeSets(self, element: ET.Element, behavior: SwcInternalBehavior):
-        for data_type_set in self.getIncludedDataTypeSets(element):
+        for data_type_set in self.getIncludedDataTypeSets(element, "INCLUDED-DATA-TYPE-SETS"):
             behavior.addIncludedDataTypeSet(data_type_set)
 
     def getIncludedModeDeclarationGroupSets(self, element: ET.Element) -> List[IncludedModeDeclarationGroupSet]:
@@ -5705,7 +5703,7 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported ExclusiveAreaPolicy <%s>" % tag_name)
 
     def readBswInternalBehaviorIncludedDataTypeSets(self, element: ET.Element, behavior: BswInternalBehavior):
-        for data_type_set in self.getIncludedDataTypeSets(element):
+        for data_type_set in self.getIncludedDataTypeSets(element, "INCLUDED-DATA-TYPE-SETS"):
             behavior.addIncludedDataTypeSet(data_type_set)
 
     def readBswModeReceiverPolicy(self, element: ET.Element, policy: BswModeReceiverPolicy):
@@ -6092,7 +6090,7 @@ class ARXMLParser(AbstractARXMLParser):
                 linker_obj.setVendor(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VENDOR")))
                 linker_obj.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(linker, "VERSION")))
 
-    def getDependencyOnArtifacts(self, element: ET.Element, impl: Implementation, key: str, create):
+    def getDependencyOnArtifacts(self, element: ET.Element, key: str, create):
         child_element = self.find(element, key)
         if child_element is not None:
             for dependency_element in self.findall(child_element, "DEPENDENCY-ON-ARTIFACT"):
@@ -6382,9 +6380,9 @@ class ARXMLParser(AbstractARXMLParser):
         self.readBuildActionManifests(element, impl)
         self.readCompilers(element, impl)
         self.readLinkers(element, impl)
-        self.getDependencyOnArtifacts(element, impl, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
-        self.getDependencyOnArtifacts(element, impl, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
-        self.getDependencyOnArtifacts(element, impl, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
+        self.getDependencyOnArtifacts(element, "GENERATED-ARTIFACTS", impl.createGeneratedArtifact)
+        self.getDependencyOnArtifacts(element, "REQUIRED-ARTIFACTS", impl.createRequiredArtifact)
+        self.getDependencyOnArtifacts(element, "REQUIRED-GENERATOR-TOOLS", impl.createRequiredGeneratorTool)
         for ref in self.getChildElementOptionalRefTypeList(element, "HW-ELEMENT-REF"):
             impl.addHwElementRef(ref)
         impl.setBuildActionManifestRef(self.getChildElementOptionalRefType(element, "BUILD-ACTION-MANIFESTS/BUILD-ACTION-MANIFEST-REF-CONDITIONAL/BUILD-ACTION-MANIFEST-REF"))
@@ -8279,9 +8277,9 @@ class ARXMLParser(AbstractARXMLParser):
         annotation.setAnnotationText(self.getDocumentationBlock(element, "ANNOTATION-TEXT"))
         annotation.setLabel(self.getMultilanguageLongName(element, "LABEL"))
 
-    def getAnnotations(self, element: ET.Element) -> List[Annotation]:
+    def getAnnotations(self, element: ET.Element, key: str) -> List[Annotation]:
         annotations = []
-        for child_element in self.findall(element, "ANNOTATIONS/*"):
+        for child_element in self.findall(element, key + "/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ANNOTATION":
                 annotation = Annotation()
@@ -8396,7 +8394,7 @@ class ARXMLParser(AbstractARXMLParser):
                 sw_data_def_props = SwDataDefProps()
                 self.readARObject(child_element, sw_data_def_props)
 
-                for annotation in self.getAnnotations(conditional_tag):
+                for annotation in self.getAnnotations(conditional_tag, "ANNOTATIONS"):
                     sw_data_def_props.addAnnotation(annotation)
 
                 sw_data_def_props.setDisplayPresentation(self.getChildElementOptionalEnumValue(conditional_tag, "DISPLAY-PRESENTATION", DisplayPresentationEnum))
@@ -11389,9 +11387,9 @@ class ARXMLParser(AbstractARXMLParser):
         for ref in self.getChildElementOptionalRefTypeList(element, "ROUTING-GROUP-REF"):
             identifier.addRoutingGroupRef(ref)
 
-    def getSocketConnectionPdus(self, element: ET.Element) -> List[SocketConnectionIpduIdentifier]:
+    def getSocketConnectionPdus(self, element: ET.Element, key: str) -> List[SocketConnectionIpduIdentifier]:
         pdus = []
-        for child_element in self.findall(element, "PDUS/*"):
+        for child_element in self.findall(element, key + "/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "SOCKET-CONNECTION-IPDU-IDENTIFIER":
                 identifier = SocketConnectionIpduIdentifier()
@@ -11413,7 +11411,7 @@ class ARXMLParser(AbstractARXMLParser):
         connection.setClientIpAddrFromConnectionRequest(self.getChildElementOptionalBooleanValue(element, "CLIENT-IP-ADDR-FROM-CONNECTION-REQUEST"))
         connection.setClientPortRef(self.getChildElementOptionalRefType(element, "CLIENT-PORT-REF"))
         connection.setClientPortFromConnectionRequest(self.getChildElementOptionalBooleanValue(element, "CLIENT-PORT-FROM-CONNECTION-REQUEST"))
-        for pdu in self.getSocketConnectionPdus(element):
+        for pdu in self.getSocketConnectionPdus(element, "PDUS"):
             connection.addPdu(pdu)
         connection.setPduCollectionMaxBufferSize(self.getChildElementOptionalPositiveInteger(element, "PDU-COLLECTION-MAX-BUFFER-SIZE"))
         connection.setPduCollectionTimeout(self.getChildElementOptionalTimeValue(element, "PDU-COLLECTION-TIMEOUT"))
@@ -11439,7 +11437,7 @@ class ARXMLParser(AbstractARXMLParser):
         bundle.setDifferentiatedServiceField(self.getChildElementOptionalPositiveInteger(element, "DIFFERENTIATED-SERVICE-FIELD"))
         bundle.setFlowLabel(self.getChildElementOptionalPositiveInteger(element, "FLOW-LABEL"))
         bundle.setPathMtuDiscoveryEnabled(self.getChildElementOptionalBooleanValue(element, "PATH-MTU-DISCOVERY-ENABLED"))
-        for pdu in self.getSocketConnectionPdus(element):
+        for pdu in self.getSocketConnectionPdus(element, "PDUS"):
             bundle.addPdu(pdu)
         bundle.setServerPortRef(self.getChildElementOptionalRefType(element, "SERVER-PORT-REF"))
         bundle.setUdpChecksumHandling(cast(Optional[UdpChecksumCalculationEnum], self.getChildElementOptionalLiteral(element, "UDP-CHECKSUM-HANDLING")))
@@ -11860,7 +11858,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read RemotingTechnology")
         self.readARObject(element, technology)
         technology.setName(self.getChildElementOptionalEnumValue(element, "NAME", RemotingTechnologyEnum))
-        technology.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(element, "VERSION")))
+        technology.setVersion(self.getChildElementOptionalString(element, "VERSION"))
 
     def readSocketAddressApplicationEndpoint(self, element: ET.Element, address: SocketAddress):
         child_element = self.find(element, "APPLICATION-ENDPOINT")
@@ -14722,8 +14720,8 @@ class ARXMLParser(AbstractARXMLParser):
     def readSerializationTechnology(self, element: ET.Element, tech: SerializationTechnology):
         self.logger.debug("Read SerializationTechnology <%s>" % tech.getShortName())
         self.readARElement(element, tech)
-        tech.setProtocol(cast(Optional[String], self.getChildElementOptionalLiteral(element, "PROTOCOL")))
-        tech.setVersion(cast(Optional[String], self.getChildElementOptionalLiteral(element, "VERSION")))
+        tech.setProtocol(self.getChildElementOptionalString(element, "PROTOCOL"))
+        tech.setVersion(self.getChildElementOptionalString(element, "VERSION"))
 
     def readXcpPdu(self, element: ET.Element, pdu: XcpPdu):
         self.logger.debug("Read XcpPdu <%s>" % pdu.getShortName())
@@ -16064,9 +16062,9 @@ class ARXMLParser(AbstractARXMLParser):
     def readEcucMultiplicityConfigurationClass(self, element: ET.Element, cfg_class: EcucMultiplicityConfigurationClass):
         self.readEcucAbstractConfigurationClass(element, cfg_class)
 
-    def getEcucMultiplicityConfigurationClasses(self, element: ET.Element) -> List[EcucMultiplicityConfigurationClass]:
+    def getEcucMultiplicityConfigurationClasses(self, element: ET.Element, key: str) -> List[EcucMultiplicityConfigurationClass]:
         cfg_classes = []
-        for child_element in self.findall(element, "MULTIPLICITY-CONFIG-CLASSES/*"):
+        for child_element in self.findall(element, key + "/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-MULTIPLICITY-CONFIGURATION-CLASS":
                 cfg_class = EcucMultiplicityConfigurationClass()
@@ -16081,9 +16079,9 @@ class ARXMLParser(AbstractARXMLParser):
         cfg_class.setConfigClass(self.getChildElementOptionalEnumValue(element, "CONFIG-CLASS", EcucConfigurationClassEnum))
         cfg_class.setConfigVariant(self.getChildElementOptionalEnumValue(element, "CONFIG-VARIANT", EcucConfigurationVariantEnum))
 
-    def getEcucImplementationConfigurationClasses(self, element: ET.Element) -> List[EcucImplementationConfigurationClass]:
+    def getEcucImplementationConfigurationClasses(self, element: ET.Element, key: str) -> List[EcucImplementationConfigurationClass]:
         cfg_classes = []
-        for child_element in self.findall(element, "IMPLEMENTATION-CONFIG-CLASSES/*"):
+        for child_element in self.findall(element, key + "/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-IMPLEMENTATION-CONFIGURATION-CLASS":
                 cfg_class = EcucImplementationConfigurationClass()
@@ -16114,18 +16112,18 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.readEcucDefinitionElement(element, container_def)
-        for uri_ref in self.getEcucDestinationUriRefs(element):
+        for uri_ref in self.getEcucDestinationUriRefs(element, "DESTINATION-URI-REFS"):
             container_def.addDestinationUriRef(uri_ref)
-        for cfg_class in self.getEcucMultiplicityConfigurationClasses(element):
+        for cfg_class in self.getEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES"):
             container_def.addMultiplicityConfigClass(cfg_class)
         container_def.setPostBuildChangeable(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-CHANGEABLE"))
         container_def.setPostBuildVariantMultiplicity(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY"))
         container_def.setRequiresIndex(self.getChildElementOptionalBooleanValue(element, "REQUIRES-INDEX"))
         container_def.setOrigin(self.getChildElementOptionalString(element, "ORIGIN"))
 
-    def getEcucDestinationUriRefs(self, element: ET.Element) -> List[EcucDestinationUriDefRefType]:
+    def getEcucDestinationUriRefs(self, element: ET.Element, key: str) -> List[EcucDestinationUriDefRefType]:
         uri_refs: List[EcucDestinationUriDefRefType] = []
-        for child_element in self.findall(element, "DESTINATION-URI-REFS/*"):
+        for child_element in self.findall(element, key + "/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "DESTINATION-URI-REF":
                 uri_ref = EcucDestinationUriDefRefType()
@@ -16244,9 +16242,9 @@ class ARXMLParser(AbstractARXMLParser):
     def readEcucValueConfigurationClass(self, element: ET.Element, cfg_class: EcucValueConfigurationClass):
         self.readEcucAbstractConfigurationClass(element, cfg_class)
 
-    def getEcucValueConfigurationClasses(self, element: ET.Element) -> List[EcucValueConfigurationClass]:
+    def getEcucValueConfigurationClasses(self, element: ET.Element, key: str) -> List[EcucValueConfigurationClass]:
         cfg_classes = []
-        for child_element in self.findall(element, "VALUE-CONFIG-CLASSES/*"):
+        for child_element in self.findall(element, key + "/*"):
             tag_name = self.getTagName(child_element)
             if tag_name == "ECUC-VALUE-CONFIGURATION-CLASS":
                 cfg_class = EcucValueConfigurationClass()
@@ -16263,15 +16261,15 @@ class ARXMLParser(AbstractARXMLParser):
             affection = EcucConfigurationClassAffection()
             self.readEcucConfigurationClassAffection(affection_element, affection)
             common_attrs.setConfigurationClassAffection(affection)
-        for impl_cfg_class in self.getEcucImplementationConfigurationClasses(element):
+        for impl_cfg_class in self.getEcucImplementationConfigurationClasses(element, "IMPLEMENTATION-CONFIG-CLASSES"):
             common_attrs.addImplementationConfigClass(impl_cfg_class)
-        for cfg_class in self.getEcucMultiplicityConfigurationClasses(element):
+        for cfg_class in self.getEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES"):
             common_attrs.addMultiplicityConfigClass(cfg_class)
         common_attrs.setOrigin(self.getChildElementOptionalString(element, "ORIGIN"))
         common_attrs.setPostBuildVariantMultiplicity(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY"))
         common_attrs.setPostBuildVariantValue(self.getChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-VALUE"))
         common_attrs.setRequiresIndex(self.getChildElementOptionalBooleanValue(element, "REQUIRES-INDEX"))
-        for value_cfg_class in self.getEcucValueConfigurationClasses(element):
+        for value_cfg_class in self.getEcucValueConfigurationClasses(element, "VALUE-CONFIG-CLASSES"):
             common_attrs.addValueConfigClass(value_cfg_class)
 
     def readEcucParameterDef(self, element: ET.Element, param_def: EcucParameterDef):
@@ -16579,7 +16577,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, value)
         value.setSwSystemconstRef(cast(RefType, self.getChildElementOptionalRefType(element, "SW-SYSTEMCONST-REF")))
         value.setValue(self.getChildElementOptionalNumerical(element, "VALUE"))
-        for annotation in self.getAnnotations(element):
+        for annotation in self.getAnnotations(element, "ANNOTATIONS"):
             value.addAnnotation(annotation)
 
     def readSwSystemconstantValueSetSwSystemconstantValues(self, element: ET.Element, value_set: SwSystemconstantValueSet):
@@ -18354,9 +18352,9 @@ class ARXMLParser(AbstractARXMLParser):
         instance.setV2xSupported(cast(Any, self.getChildElementOptionalLiteral(element, "V-2-X-SUPPORTED")))
         instance.setWakeUpOverBusSupported(self.getChildElementOptionalBooleanValue(element, "WAKE-UP-OVER-BUS-SUPPORTED"))
 
-    def getFrameMappings(self, element: ET.Element) -> List[FrameMapping]:
+    def getFrameMappings(self, element: ET.Element, key: str) -> List[FrameMapping]:
         mappings = []
-        for child_element in self.findall(element, "FRAME-MAPPINGS/FRAME-MAPPING"):
+        for child_element in self.findall(element, key + "/FRAME-MAPPING"):
             mapping = FrameMapping()
             self.readFrameMapping(child_element, mapping)
             mappings.append(mapping)
@@ -18374,9 +18372,9 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.logger.warning("VARIATION-POINT on non-variant element <%s> ignored" % self.getPureTagName(element.tag))
 
-    def getISignalMappings(self, element: ET.Element) -> List[ISignalMapping]:
+    def getISignalMappings(self, element: ET.Element, key: str) -> List[ISignalMapping]:
         mappings = []
-        for child_element in self.findall(element, "SIGNAL-MAPPINGS/I-SIGNAL-MAPPING"):
+        for child_element in self.findall(element, key + "/I-SIGNAL-MAPPING"):
             mapping = ISignalMapping()
             self.readISignalMapping(child_element, mapping)
             mappings.append(mapping)
@@ -18416,9 +18414,9 @@ class ARXMLParser(AbstractARXMLParser):
         default_value.setElementByteValue(self.getChildElementOptionalIntegerValue(element, "ELEMENT-BYTE-VALUE"))
         default_value.setElementPosition(self.getChildElementOptionalIntegerValue(element, "ELEMENT-POSITION"))
 
-    def getIPduMappings(self, element: ET.Element) -> List[IPduMapping]:
+    def getIPduMappings(self, element: ET.Element, key: str) -> List[IPduMapping]:
         mappings = []
-        for child_element in self.findall(element, "I-PDU-MAPPINGS/I-PDU-MAPPING"):
+        for child_element in self.findall(element, key + "/I-PDU-MAPPING"):
             mapping = IPduMapping()
             mapping.setIntroduction(self.getDocumentationBlock(child_element, "INTRODUCTION"))
             mapping.setPduMaxLength(self.getChildElementOptionalPositiveInteger(child_element, "PDU-MAX-LENGTH"))
@@ -18432,11 +18430,11 @@ class ARXMLParser(AbstractARXMLParser):
         self.logger.debug("Read Gateway <%s>" % gateway.getShortName())
         self.readIdentifiable(element, gateway)
         gateway.setEcuRef(self.getChildElementOptionalRefType(element, "ECU-REF"))
-        for frame_mapping in self.getFrameMappings(element):
+        for frame_mapping in self.getFrameMappings(element, "FRAME-MAPPINGS"):
             gateway.addFrameMapping(frame_mapping)
-        for ipdu_mapping in self.getIPduMappings(element):
+        for ipdu_mapping in self.getIPduMappings(element, "I-PDU-MAPPINGS"):
             gateway.addIPduMapping(ipdu_mapping)
-        for signal_mapping in self.getISignalMappings(element):
+        for signal_mapping in self.getISignalMappings(element, "SIGNAL-MAPPINGS"):
             gateway.addSignalMapping(signal_mapping)
 
     def readISignal(self, element: ET.Element, signal: ISignal):
@@ -18643,7 +18641,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readEcucParameterValue(self, element: ET.Element, param_value: EcucParameterValue):
         param_value.setDefinitionRef(self.getChildElementOptionalRefType(element, "DEFINITION-REF"))
         self.readEcucIndexableValue(element, param_value)
-        for annotation in self.getAnnotations(element):
+        for annotation in self.getAnnotations(element, "ANNOTATIONS"):
             param_value.addAnnotation(annotation)
         param_value.setIsAutoValue(self.getChildElementOptionalBooleanValue(element, "IS-AUTO-VALUE"))
 
@@ -18680,7 +18678,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readEcucAbstractReferenceValue(self, element: ET.Element, value: EcucAbstractReferenceValue):
         value.setDefinitionRef(self.getChildElementOptionalRefType(element, "DEFINITION-REF"))
         self.readEcucIndexableValue(element, value)
-        for annotation in self.getAnnotations(element):
+        for annotation in self.getAnnotations(element, "ANNOTATIONS"):
             value.addAnnotation(annotation)
         value.setIsAutoValue(self.getChildElementOptionalBooleanValue(element, "IS-AUTO-VALUE"))
 
@@ -19144,9 +19142,9 @@ class ARXMLParser(AbstractARXMLParser):
         timing.setTransmissionModeDeclaration(self.readTransmissionModeDeclaration(element, TransmissionModeDeclaration()))
         self.readVariationPointCapable(element, timing)
 
-    def getISignalIPduIPduTimingSpecification(self, element: ET.Element) -> Optional[IPduTiming]:
+    def getISignalIPduIPduTimingSpecification(self, element: ET.Element, key: str) -> Optional[IPduTiming]:
         timing = None
-        child_element = self.find(element, "I-PDU-TIMING-SPECIFICATIONS/I-PDU-TIMING")
+        child_element = self.find(element, key + "/I-PDU-TIMING")
         if child_element is not None:
             timing = IPduTiming()
             self.readIPduTiming(child_element, timing)
@@ -19206,7 +19204,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readISignalIPdu(self, element: ET.Element, ipdu: ISignalIPdu):
         self.logger.debug("Read ISignalIPdu <%s>" % ipdu.getShortName())
         self.readIPdu(element, ipdu)
-        ipdu.setIPduTimingSpecification(self.getISignalIPduIPduTimingSpecification(element))
+        ipdu.setIPduTimingSpecification(self.getISignalIPduIPduTimingSpecification(element, "I-PDU-TIMING-SPECIFICATIONS"))
         self.readISignalToPduMappings(element, ipdu)
         counter_element = self.find(element, "PDU-COUNTERS/SIGNAL-I-PDU-COUNTER")
         if counter_element is not None:

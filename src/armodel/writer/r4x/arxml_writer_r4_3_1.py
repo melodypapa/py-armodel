@@ -1070,7 +1070,7 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
     def writeEcucContainerDef(self, element: ET.Element, container_def: EcucContainerDef):
         self.writeEcucDefinitionElement(element, container_def)
         self.setEcucDestinationUriRefs(element, "DESTINATION-URI-REFS", container_def.getDestinationUriRefs())
-        self.writeEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES", container_def.getMultiplicityConfigClasses())
+        self.setEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES", container_def.getMultiplicityConfigClasses())
         self.setChildElementOptionalBooleanValue(element, "POST-BUILD-VARIANT-MULTIPLICITY", container_def.getPostBuildVariantMultiplicity())
         self.setChildElementOptionalBooleanValue(element, "REQUIRES-INDEX", container_def.getRequiresIndex())
 
@@ -1961,7 +1961,7 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.setChildElementOptionalRefType(child_element, "BSW-MODULE-ENTITY-REF", event.getBswModuleEntityRef())
         enum = event.getTdEventBswInternalBehaviorType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE", enum)
+            self.setChildElementOptionalEnumValue(child_element, "TD-EVENT-BSW-INTERNAL-BEHAVIOR-TYPE", enum)
         self.writeVariationPointCapable(child_element, event)
 
     def writeTDEventComplex(self, element: ET.Element, event: TDEventComplex):
@@ -1977,7 +1977,7 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeTDEventCom(child_element, event)
         enum = event.getTdEventType()
         if enum is not None:
-            self.setChildElementOptionalLiteral(child_element, "TD-EVENT-TYPE", enum)
+            self.setChildElementOptionalEnumValue(child_element, "TD-EVENT-TYPE", enum)
         ranges = event.getTdHeaderIdFilter()
         if len(ranges) > 0:
             filters_element = ET.SubElement(child_element, "TD-HEADER-ID-FILTERS")

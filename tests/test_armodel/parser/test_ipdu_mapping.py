@@ -45,7 +45,7 @@ IPDU_MAPPING_XML = (
 class TestReadIPduMapping:
     def test_read_field_values(self):
         root = _snip(IPDU_MAPPING_XML)
-        mappings = ARXMLParser().getIPduMappings(root)
+        mappings = ARXMLParser().getIPduMappings(root, "I-PDU-MAPPINGS")
 
         assert len(mappings) == 1
         mapping = mappings[0]
@@ -67,7 +67,7 @@ class TestReadIPduMapping:
 
     def test_read_minimal_mapping(self):
         root = _snip("<I-PDU-MAPPINGS><I-PDU-MAPPING>" '<SOURCE-I-PDU-REF DEST="PDU-TRIGGERING">/Cluster/PT_Source</SOURCE-I-PDU-REF>' "</I-PDU-MAPPING></I-PDU-MAPPINGS>")
-        mappings = ARXMLParser().getIPduMappings(root)
+        mappings = ARXMLParser().getIPduMappings(root, "I-PDU-MAPPINGS")
 
         assert len(mappings) == 1
         mapping = mappings[0]

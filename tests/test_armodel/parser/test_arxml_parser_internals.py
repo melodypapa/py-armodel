@@ -691,7 +691,7 @@ class TestAnnotationHandlers:
         element = _snip(
             "<ANNOTATIONS>" "<ANNOTATION><ANNOTATION-ORIGIN>tool</ANNOTATION-ORIGIN></ANNOTATION>" "</ANNOTATIONS>",
         )
-        annotations = parser.getAnnotations(element)
+        annotations = parser.getAnnotations(element, "ANNOTATIONS")
         assert len(annotations) == 1
         assert isinstance(annotations[0], Annotation)
 
@@ -699,7 +699,7 @@ class TestAnnotationHandlers:
         element = _snip(
             "<ANNOTATIONS>" "<ANNOTATION><ANNOTATION-ORIGIN>tool1</ANNOTATION-ORIGIN></ANNOTATION>" "<ANNOTATION><ANNOTATION-ORIGIN>tool2</ANNOTATION-ORIGIN></ANNOTATION>" "</ANNOTATIONS>",
         )
-        annotations = parser.getAnnotations(element)
+        annotations = parser.getAnnotations(element, "ANNOTATIONS")
         assert len(annotations) == 2
 
     def test_getAnnotations_unsupported_tag_warns(self, caplog):
@@ -711,7 +711,7 @@ class TestAnnotationHandlers:
             "<ANNOTATIONS><UNKNOWN-ANNOTATION/></ANNOTATIONS>",
         )
         with caplog.at_level(logging.ERROR):
-            annotations = p.getAnnotations(element)
+            annotations = p.getAnnotations(element, "ANNOTATIONS")
         assert len(annotations) == 0
         assert any("Unsupported Annotation" in r.getMessage() for r in caplog.records)
 

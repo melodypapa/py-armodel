@@ -1573,7 +1573,7 @@ class TestEcucContainerAndModuleDef:
     def test_getEcucMultiplicityConfigurationClasses_unsupported_warns(self, warning_parser, caplog):
         element = _snip("<MULTIPLICITY-CONFIG-CLASSES><BAD/></MULTIPLICITY-CONFIG-CLASSES>")
         with caplog.at_level(logging.ERROR):
-            result = warning_parser.getEcucMultiplicityConfigurationClasses(element)
+            result = warning_parser.getEcucMultiplicityConfigurationClasses(element, "MULTIPLICITY-CONFIG-CLASSES")
         assert result == []
         assert any("Unsupported MultiplicityConfigClass" in r.getMessage() for r in caplog.records)
 
@@ -1611,14 +1611,14 @@ class TestEcucContainerAndModuleDef:
     def test_getEcucDestinationUriRefs_unsupported_warns(self, warning_parser, caplog):
         element = _snip("<DESTINATION-URI-REFS><BAD/></DESTINATION-URI-REFS>")
         with caplog.at_level(logging.ERROR):
-            result = warning_parser.getEcucDestinationUriRefs(element)
+            result = warning_parser.getEcucDestinationUriRefs(element, "DESTINATION-URI-REFS")
         assert result == []
         assert any("Unsupported DestinationUriRef" in r.getMessage() for r in caplog.records)
 
     def test_getEcucValueConfigurationClasses_unsupported_warns(self, warning_parser, caplog):
         element = _snip("<VALUE-CONFIG-CLASSES><BAD/></VALUE-CONFIG-CLASSES>")
         with caplog.at_level(logging.ERROR):
-            result = warning_parser.getEcucValueConfigurationClasses(element)
+            result = warning_parser.getEcucValueConfigurationClasses(element, "VALUE-CONFIG-CLASSES")
         assert result == []
         assert any("Unsupported ValueConfigClass" in r.getMessage() for r in caplog.records)
 

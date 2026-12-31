@@ -211,11 +211,6 @@ class AbstractARXMLWriter(ABC):
     def setElementOptionalViewTokensAttrib(self, element: ET.Element, key: str, value: Optional[ViewTokens]):
         self._setElementOptionalAttribValue(element, key, value)
 
-    def setChildElementOptionalValue(self, element: ET.Element, key: str, value: str):
-        if value is not None:
-            child_element = ET.SubElement(element, key)
-            child_element.text = value
-
     def setChildElementOptionalStringValue(self, element: ET.Element, key: str, value: Optional[str]):
         if value is not None:
             child_element = ET.SubElement(element, key)
@@ -311,18 +306,18 @@ class AbstractARXMLWriter(ABC):
     def setChildElementOptionalVerbatimString(self, element: ET.Element, key: str, literal: Optional[VerbatimString]):
         self.setChildElementOptionalLiteral(element, key, literal)
 
-    def setChildElementOptionalRefType(self, parent: ET.Element, child_tag_name: str, ref: Optional[RefType]):
-        if ref is not None:
-            child_tag = ET.SubElement(parent, child_tag_name)
-            self.setElementOptionalStrAttrib(child_tag, "BASE", ref.getBase())
-            self.setElementOptionalStrAttrib(child_tag, "DEST", ref.getDest())
-            if ref.value is not None:
-                child_tag.text = ref.value
+    def setChildElementOptionalRefType(self, element: ET.Element, key: str, value: Optional[RefType]):
+        if value is not None:
+            child_tag = ET.SubElement(element, key)
+            self.setElementOptionalStrAttrib(child_tag, "BASE", value.getBase())
+            self.setElementOptionalStrAttrib(child_tag, "DEST", value.getDest())
+            if value.value is not None:
+                child_tag.text = value.value
 
-    def setChildElementOptionalRefTypeList(self, element: ET.Element, key: str, refs: Optional[List[RefType]]):
-        if refs:
+    def setChildElementOptionalRefTypeList(self, element: ET.Element, key: str, value: Optional[List[RefType]]):
+        if value:
             wrapper_tag_element = ET.SubElement(element, key + "S")
-            for ref in refs:
+            for ref in value:
                 self.setChildElementOptionalRefType(wrapper_tag_element, key, ref)
 
     def setChildElementOptionalFloatValue(self, element: ET.Element, key: str, value: Optional[Float]):

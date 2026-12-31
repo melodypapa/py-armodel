@@ -57,8 +57,7 @@ class TestReadFrameMapping:
         assert mapping.getSourceFrameRef().getValue() == "/Cluster/SourceTriggering"
 
     def test_get_frame_mappings_dispatch(self):
-        gateway_xml = (
-            """<GATEWAY xmlns='%s'>
+        gateway_xml = """<GATEWAY xmlns='%s'>
             <ECU-REF DEST="ECU-INSTANCE">/Ecu/Ecu_A</ECU-REF>
             <FRAME-MAPPINGS>
                 <FRAME-MAPPING>
@@ -70,12 +69,10 @@ class TestReadFrameMapping:
                     <TARGET-FRAME-REF DEST="FRAME-TRIGGERING">/C/T2</TARGET-FRAME-REF>
                 </FRAME-MAPPING>
             </FRAME-MAPPINGS>
-        </GATEWAY>"""
-            % NS
-        )
+        </GATEWAY>""" % NS
         element = ET.fromstring(gateway_xml)
 
-        mappings = ARXMLParser().getFrameMappings(element)
+        mappings = ARXMLParser().getFrameMappings(element, "FRAME-MAPPINGS")
 
         assert len(mappings) == 2
         assert mappings[0].getSourceFrameRef().getValue() == "/C/S"

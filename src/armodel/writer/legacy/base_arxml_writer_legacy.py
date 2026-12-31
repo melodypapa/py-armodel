@@ -76,7 +76,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
             child_element = ET.SubElement(element, "MODULE-CONFIGURATION")
             self.writeIdentifiable(child_element, module_configuration)
             self.setChildElementOptionalRefType(child_element, "DEFINITION-REF", module_configuration.getDefinitionRef())
-            self.setChildElementOptionalLiteral(child_element, "IMPLEMENTATION-CONFIG-VARIANT", module_configuration.getImplementationConfigVariant())
+            self.setChildElementOptionalEnumValue(child_element, "IMPLEMENTATION-CONFIG-VARIANT", module_configuration.getImplementationConfigVariant())
             self.setChildElementOptionalRefType(child_element, "MODULE-DESCRIPTION-REF", module_configuration.getModuleDescriptionRef())
             containers = module_configuration.getContainers()
             if len(containers) > 0:
