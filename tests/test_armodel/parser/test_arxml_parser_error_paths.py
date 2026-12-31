@@ -418,19 +418,21 @@ class TestUtilityMethods:
         assert value.getValue() == 1.5
         assert parser.getElementOptionalNumericalAttrib(element, "MISSING") is None
 
-    def test_getElementOptionalEnumAttrib(self, parser):
+    def test_readElementOptionalEnumAttrib(self, parser):
         from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum
         from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
 
         root = _snip('<X ALIGN="LEFT" RESOLUTION-POLICY="SLOPPY"/>')
         element = parser.find(root, "X")
-        align = parser.getElementOptionalEnumAttrib(element, "ALIGN", AlignEnum)
-        assert isinstance(align, AlignEnum)
+        align = AlignEnum()
+        assert parser.readElementOptionalEnumAttrib(element, "ALIGN", align) is None
         assert align.getValue() == "LEFT"
-        policy = parser.getElementOptionalEnumAttrib(element, "RESOLUTION-POLICY", ResolutionPolicyEnum)
-        assert isinstance(policy, ResolutionPolicyEnum)
+        policy = ResolutionPolicyEnum()
+        parser.readElementOptionalEnumAttrib(element, "RESOLUTION-POLICY", policy)
         assert policy.getValue() == "SLOPPY"
-        assert parser.getElementOptionalEnumAttrib(element, "MISSING", AlignEnum) is None
+        missing = AlignEnum()
+        parser.readElementOptionalEnumAttrib(element, "MISSING", missing)
+        assert missing.getValue() == ""
 
     def test_getElementOptionalTypedAttribs(self, parser):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
