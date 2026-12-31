@@ -107,9 +107,19 @@ class PackageableElement(CollectableElement, VariationPointCapable, ABC):
     """
 
     # PackageableElement method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.2, p.54
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.2, p.57
+    # Spec verified: R26-11
+    # Releases: R3.0.4, R3.1.2, R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    #
+    # Reader/writer entry points readPackageableElement/writePackageableElement (class-level,
+    # no checklist row — cf. ARElement): the XSD group PACKAGEABLE-ELEMENT carries exactly one
+    # member, VARIATION-POINT (atpVariation artifact), modeled by the VariationPointCapable mixin.
+    # Additive opt-in ladder: raising stub in ARXMLWriter; real bodies in ARXMLWriterR3_0_4 /
+    # R3_1_2 (group empty there — Identifiable level only) inherited across the gap releases
+    # whose schemas declare no PACKAGEABLE-ELEMENT group, and real body in ARXMLWriterR4_0_3
+    # (VARIATION-POINT) inherited down to R26-11; readARElement/writeARElement route through them.
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is PackageableElement:

@@ -677,6 +677,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     CryptoServiceKey,
     CryptoServiceQueue,
     GeneralPurposeConnection,
+    PackageableElement,
     DataExchangePoint,
     SecurityEventContextMapping,
     SecurityEventFilterChain,
@@ -2828,8 +2829,11 @@ class ARXMLParser(AbstractARXMLParser):
         self.readMultilanguageReferrable(element, identifiable)
         self.readIdentifiableLevel(element, identifiable)
 
+    def readPackageableElement(self, element: ET.Element, packageable_element: PackageableElement):
+        self.readIdentifiable(element, packageable_element)
+
     def readARElement(self, element: ET.Element, ar_element: ARElement):
-        self.readIdentifiable(element, ar_element)
+        self.readPackageableElement(element, ar_element)
 
     def readLLongName(self, element: ET.Element, long_name: MultilanguageLongName):
         for child_element in self.findall(element, "L-4"):

@@ -404,6 +404,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticWriteDataByIdentifier,
 )
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Fim import DiagnosticFimEventGroup
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PackageableElement
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.J1939 import DiagnosticJ1939FreezeFrame, DiagnosticJ1939Spn
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
     AggregationCondition,
@@ -17721,13 +17722,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             for l10 in paragraph.getL10s():
                 self.setLPlainText(child_element, "L-10", l10)
 
+    def writePackageableElement(self, parent: ET.Element, packageable_element: PackageableElement):
+        self.notImplemented("Unsupported PackageableElement in release <%s>" % self._release_label())
+
     def writeARElement(self, parent: ET.Element, ar_element: ARElement):
         """
         Writer for AUTOSAR versions:
           - R3.0.4, R3.1.2, R4.0.3 - R26-11
         """
-        self.writeIdentifiable(parent, ar_element)
-        self.writeVariationPointCapable(parent, ar_element)
+        self.writePackageableElement(parent, ar_element)
 
     def writePPortComSpec(self, com_specs_tag: ET.Element, com_spec: PPortComSpec):
         if isinstance(com_spec, NonqueuedSenderComSpec):

@@ -1208,6 +1208,36 @@ def _release_span_index() -> Dict[str, Set[str]]:
     return {cls: declared.get(upper_name, set()) for upper_name, cls in upper.items()}
 
 
+@_cached_arg("active_span_segments")
+def _active_span_segments(cls: str) -> List[List[str]]:
+    """Contiguous runs of XSD-active releases for `cls` in canonical order."""
+    active = _release_span_index().get(cls, set())
+    segments: List[List[str]] = []
+    run: List[str] = []
+    for rel in _span_canonical_releases():
+        if rel in active:
+            run.append(rel)
+        elif run:
+            segments.append(run)
+            run = []
+    if run:
+        segments.append(run)
+    return segments
+
+
+@_cached_arg("gapped_xsd_span")
+def _gapped_xsd_span(cls: str) -> bool:
+    """True when inactive gap releases separate the class's active XSD segments
+    (e.g. R3.0.4/R3.1.2 empty groups plus the R4.0.3+ group)."""
+    return len(_active_span_segments(cls)) > 1
+
+
+@_cached_arg("release_declares_upper_group")
+def _release_declares_upper_group(release: str, cls: str) -> bool:
+    """Does `release`'s XSD declare the class's UPPER-SNAKE group at all?"""
+    return _upper_group_name(cls) in (_xsd_schema(release)["declared"] or set())
+
+
 _SPAN_LINE_RE = re.compile(r"^# Releases:\s*(.+)$")
 
 
@@ -2772,14 +2802,20 @@ def _side_body(side: str, name: str) -> List[str]:
     return _parser_method_body(name) if side == "parser" else _writer_method_body(name)
 
 
-def _walk_side(side: str, method: str, depth: int = 0, seen: Optional[Set[str]] = None) -> List[List[str]]:
+def _walk_side(
+    side: str,
+    method: str,
+    depth: int = 0,
+    seen: Optional[Set[str]] = None,
+    body_override: Optional[List[str]] = None,
+) -> List[List[str]]:
     """Bodies of `method` plus every same-side helper it calls, to depth 3."""
     if seen is None:
         seen = set()
     if method in seen or depth > 3:
         return []
     seen.add(method)
-    body = _side_body(side, method)
+    body = body_override if body_override is not None else _side_body(side, method)
     if not body:
         return []
     out = [body]
@@ -2802,7 +2838,15 @@ def _xsd_member_trace(side: str, entry: str) -> Tuple[Set[str], bool]:
     """
     tags: Set[str] = set()
     dynamic = False
-    for body in _walk_side(side, entry):
+    if side == "writer":
+        real_bodies = [list(b) for b in _writer_method_bodies(entry) if not _is_writer_suppression(b)]
+        starts = real_bodies or [_writer_method_body(entry)]
+        bodies: List[List[str]] = []
+        for start in starts:
+            bodies.extend(_walk_side("writer", entry, body_override=start))
+    else:
+        bodies = _walk_side(side, entry)
+    for body in bodies:
         text = "\n".join(line for line in body if not line.lstrip().startswith("#"))
         if side == "writer":
             tags.update(_WRITER_TAG_RE.findall(text))
@@ -4492,7 +4536,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         if release in active:
             if not real_defs:
                 subtractive.append("%s (active but only stub)" % release)
-        elif real_defs:
+        elif real_defs and not (_gapped_xsd_span(cls) and not _release_declares_upper_group(release, cls)):
             subtractive.append("%s (inherits real body from %s)" % (release, real_defs[0][0]))
     if subtractive:
         rep.fail(
@@ -4516,7 +4560,9 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         # version deviation); an identical duplicate is redundant.
         group = _upper_group_name(cls)
         group_members = _all_release_group_members()
-        inherited: Dict[Tuple[str, Tuple[Tuple[str, ...], Tuple[str, ...]]], Tuple[str, str]] = {}
+        segments = _active_span_segments(cls)
+        segment_of = {rel: i for i, seg in enumerate(segments) for rel in seg}
+        inherited: Dict[Tuple[int, str, Tuple[Tuple[str, ...], Tuple[str, ...]], str], Tuple[str, str]] = {}
         duplicates: List[str] = []
         for release in _release_order():
             if release not in active or _xsd_path(release) is None:
@@ -4528,7 +4574,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
             signature = group_members.get(release, {}).get(group, ((), ()))
             owner = real[0]
             family = "legacy" if release.startswith(("R2.", "R3.")) else "r4x"
-            key = (family, signature, _xsd_group_status(release, group))
+            key = (segment_of.get(release, 0), family, signature, _xsd_group_status(release, group))
             if key in inherited and inherited[key][0] != owner:
                 both_removed = _xsd_group_status(release, group) == "removed" and _xsd_group_status(inherited[key][1], group) == "removed"
                 if not both_removed:
@@ -4573,7 +4619,7 @@ def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[
         if release in active:
             if suppressed:
                 active_missing.append("%s (%s)" % (release, definition[0] if definition else "absent"))
-        elif not suppressed:
+        elif not suppressed and not (_gapped_xsd_span(cls) and not _release_declares_upper_group(release, cls)):
             inactive_active.append("%s (%s)" % (release, definition[0]))
     if inactive_active:
         rep.fail("ACTIVATION", "%s writer active without XSD declaration in: %s" % (cls, ", ".join(inactive_active[:6])))

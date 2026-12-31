@@ -21,6 +21,7 @@ LEAF_ACTIVE = "src/armodel/writer/r4x/arxml_writer_r23_11.py"
 LEAF_INACTIVE = "src/armodel/writer/r4x/arxml_writer_r4_0_3.py"
 RELEASES = ("R4.0.3", "R4.2.2", "R21-11", "R23-11", "R26-11")
 RAW_BY_CANONICAL = {r if r.startswith("R") else "R" + r: r for r in AUTOSARRelease.RELEASE_XSD_MAPPINGS}
+CANON_BY_RAW = {v: k for k, v in RAW_BY_CANONICAL.items()}
 SPAN = {"SdgOptIn": {"R23-11", "R26-11"}, "FMFeatureModel": {"R23-11", "R26-11"}}
 
 
@@ -123,6 +124,78 @@ class TestCheckAdditive:
         rows = _stub_defs("SdgOptIn", monkeypatch, _by_raw(defs), spans=spans, releases=releases)
         assert len(rows) == 1 and rows[0][0] == "FAIL"
         assert "redundant duplicate" in rows[0][1]
+
+    def test_gapped_span_gap_release_without_group_declaration(self, monkeypatch):
+        """A gapped XSD span may place one real body in each active segment's
+        earliest leaf, inheriting it across gap releases whose schema declares
+        no group for the class (Rule 0039.3)."""
+        releases = ("R3.0.4", "R3.0.5", "R3.1.2", "R4.0.3", "R23-11", "R26-11")
+        active = set(releases) - {"R3.0.5"}
+        declared = {r: {"SDG-OPT-IN"} for r in releases if r in active}
+        groups = {r: {"SDG-OPT-IN": (("A",), ())} for r in releases if r in active}
+        leaf304 = "src/armodel/writer/legacy/arxml_writer_r3_0_4.py"
+        leaf312 = "src/armodel/writer/legacy/arxml_writer_r3_1_2.py"
+        leaf403 = "src/armodel/writer/r4x/arxml_writer_r4_0_3.py"
+        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        for r in ("R3.0.4", "R3.0.5"):
+            defs[r] = ((leaf304, tuple(REAL)), (BASE, tuple(STUB)))
+        for r in ("R3.1.2", "R4.0.3", "R23-11", "R26-11"):
+            leaf = leaf312 if r == "R3.1.2" else leaf403
+            defs[r] = ((leaf, tuple(REAL)), (BASE, tuple(STUB)))
+        MODULE._MEMOS.clear()
+        monkeypatch.setattr(MODULE, "_release_span_index", lambda: {"SdgOptIn": active})
+        monkeypatch.setattr(MODULE, "_xsd_group_has_members", lambda group: True)
+        monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: releases)
+        monkeypatch.setattr(MODULE, "_span_checked_releases", lambda: releases)
+        monkeypatch.setattr(MODULE, "_release_order", lambda: releases)
+        monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: groups)
+        monkeypatch.setattr(MODULE, "_xsd_schema", lambda release: {"declared": declared.get(release, set())})
+        monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
+
+        def _defs(release, method):
+            return defs[CANON_BY_RAW.get(release, release)]
+
+        monkeypatch.setattr(MODULE, "_writer_mro_definitions", _defs)
+        monkeypatch.setattr(MODULE, "_effective_writer_definition", lambda release, method: defs[CANON_BY_RAW.get(release, release)][0])
+        for check in (MODULE.check_additive, MODULE.check_xsd_activation):
+            report = Report()
+            check(report, "SdgOptIn", False)
+            rows = [(level, msg) for level, code, msg in report.rows if code in ("ADDITIVE", "ACTIVATION")]
+            assert len(rows) == 1 and rows[0][0] == "ok", rows
+
+    def test_gapped_span_gap_release_declaring_group_still_fails(self, monkeypatch):
+        """The exemption does not cover a gap release whose XSD declares the group."""
+        releases = ("R3.0.4", "R3.0.5", "R4.0.3", "R23-11")
+        active = set(releases) - {"R3.0.5"}
+        declared = {r: {"SDG-OPT-IN"} for r in releases}
+        groups = {r: {"SDG-OPT-IN": (("A",), ())} for r in releases}
+        leaf304 = "src/armodel/writer/legacy/arxml_writer_r3_0_4.py"
+        leaf403 = "src/armodel/writer/r4x/arxml_writer_r4_0_3.py"
+        defs = {r: ((BASE, tuple(STUB)),) for r in releases}
+        for r in ("R3.0.4", "R3.0.5"):
+            defs[r] = ((leaf304, tuple(REAL)), (BASE, tuple(STUB)))
+        for r in ("R4.0.3", "R23-11"):
+            defs[r] = ((leaf403, tuple(REAL)), (BASE, tuple(STUB)))
+        MODULE._MEMOS.clear()
+        monkeypatch.setattr(MODULE, "_release_span_index", lambda: {"SdgOptIn": active})
+        monkeypatch.setattr(MODULE, "_xsd_group_has_members", lambda group: True)
+        monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: releases)
+        monkeypatch.setattr(MODULE, "_span_checked_releases", lambda: releases)
+        monkeypatch.setattr(MODULE, "_release_order", lambda: releases)
+        monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: groups)
+        monkeypatch.setattr(MODULE, "_xsd_schema", lambda release: {"declared": declared.get(release, set())})
+        monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
+
+        def _defs(release, method):
+            return defs[CANON_BY_RAW.get(release, release)]
+
+        monkeypatch.setattr(MODULE, "_writer_mro_definitions", _defs)
+        monkeypatch.setattr(MODULE, "_effective_writer_definition", lambda release, method: defs[CANON_BY_RAW.get(release, release)][0])
+        for check, code in ((MODULE.check_additive, "ADDITIVE"), (MODULE.check_xsd_activation, "ACTIVATION")):
+            report = Report()
+            check(report, "SdgOptIn", False)
+            rows = [(level, msg) for level, c, msg in report.rows if c == code]
+            assert len(rows) == 1 and rows[0][0] == "FAIL", rows
 
 
 class TestLinearChainPaths:

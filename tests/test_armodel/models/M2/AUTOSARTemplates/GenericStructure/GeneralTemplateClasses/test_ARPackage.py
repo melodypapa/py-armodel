@@ -1135,6 +1135,30 @@ class TestPackageableElement:
         assert obj.getShortName() == "TestElement"
         assert obj.parent is ar_root
 
+    R26_11_CLASS_NOTE = "This meta-class specifies the ability to be a member of an AUTOSAR package."
+
+    def test_r26_11_class_note_verbatim(self):
+        """R26-11 Table 4.2 (p.57) class Note verbatim; __init__ carries no docstring."""
+        assert PackageableElement.__doc__.strip() == self.R26_11_CLASS_NOTE
+        assert PackageableElement.__init__.__doc__ is None
+
+    def test_variation_point_capable_mixin(self):
+        """The R26-11 PACKAGEABLE-ELEMENT XSD group carries VARIATION-POINT (atpVariation) — modeled as the VariationPointCapable mixin (Rule 0020)."""
+        from abc import ABC as _ABC
+
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
+
+        assert PackageableElement.__bases__ == (CollectableElement, VariationPointCapable, _ABC)
+        assert issubclass(PackageableElement, VariationPointCapable)
+        obj_parent = AUTOSAR.getInstance()
+        ar_root = obj_parent.createARPackage("AUTOSAR")
+
+        class ConcreteVariantElement(PackageableElement):
+            pass
+
+        obj = ConcreteVariantElement(ar_root, "VariantElement")
+        assert obj.getVariationPoint() is None
+
 
 class TestARElement:
     """
