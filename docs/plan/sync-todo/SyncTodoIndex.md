@@ -30,7 +30,7 @@ Status: **90/90** completed
 | `StructuredReq`                         | R26-11         | [x] Done  | ebea0451f3 |
 | `TraceableText`                         | R26-11         | [x] Done  | 1adb8c6da6 |
 | `Identifiable`                          | R26-11         | [x] Done  | c17bfbf60f |
-| `CollectableElement`                    | R23-11         | [x] Done* | 3b31b7c402 |
+| `CollectableElement`                    | R26-11         | [x] Done  | d98c7b982c |
 | `PackageableElement`                    | R23-11         | [x] Done* | bb032ddd55 |
 | `ARPackage`                             | R23-11         | [x] Done* | 92542a5907 |
 | `AUTOSAR`                               | R23-11         | [x] Done* | 74f4d3c80a |
