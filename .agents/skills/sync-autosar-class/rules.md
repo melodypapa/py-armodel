@@ -308,7 +308,7 @@ all agree; Rule 0001.3). Do not stop at the field default:
   `setFigureCaption(self, value)` (no annotations) used to slip past `CREATE`
   even though Rule 0003 requires annotations, so a `# Spec verified:` marker is
   no evidence that every `Referrable` child has a `createXxx` factory. Regression
-  tests: `tests/test_scripts/test_audit_class_create.py`.
+  tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_create.py`.
 - A working `setXxx`/`getXxx` pair for a `0..1` `Referrable` child is a **violation
   even when implemented/tested** — migrate to `createXxx(short_name)` + `getXxx()`.
 - For a `*` non-Identifiable child: `addXxx(value)` + `getXxxs()` — do **not** invent a
@@ -934,7 +934,7 @@ exactly these rows, and the ask reports each one with what was compared.
   row — answer it in the ask with your finding; a **state note** (`no marker,
   checklist incomplete — correct for an unsynced class`, `tail kept verbatim …
   nothing to fix`, `enum — no version-specific parser/writer override required`)
-  needs nothing. `tests/test_scripts/test_sync_skill_docs.py` holds the audit to
+  needs nothing. `.agents/skills/sync-autosar-class/tests/test_sync_skill_docs.py` holds the audit to
   this: every `INFO` line it emits is a hand-off or a listed state note. A `PASS`
   verdict with an unanswered hand-off is not a clean 9a.
 - **Docstrings are diffed, not read (Rule 0012.2).** The text in the inline
@@ -1471,9 +1471,10 @@ and a deviation table:
     legacy attribute; accepted once user-confirmed at 9b,
     `atp.Status="obsolete"/"removed" in <RELEASE>` — Rule 0044 status review.
   - **`atp.Status="removed"` members follow Rule 0044, not the legacy merge path.**
-    A `removed` member is not modeled by default: a non-empty value raises naming the
-    AUTOSAR release (`options={"warning": True}` downgrades to a release-bearing
-    warning), and an unset value writes nothing. An `obsolete` member is written with
+    A `removed` member is not modeled by default; if a field is retained (Rule 0015
+    fixture carve-out or a confirmed Rule 0019 merge), a non-empty value is skipped
+    silently on write — never emitted, no raise, no warning, regardless of
+    `options={"warning": True}` — and an unset value writes nothing. An `obsolete` member is written with
     one deduped release-bearing warning per (class, tag) per save. `audit_class.py`'s
     `XSD-REMOVED` check (Rule 0044) lists both statuses for 9b review; it does not
     require modeling a `removed` member.
@@ -1514,9 +1515,9 @@ rendering gap" guidance in Rule 0001.3.
 - Treat an XSD-only attribute as an upstream XSD artifact, **not** a rendering gap to
   preserve. The Stale-XSD caveat in Rule 0001.3 reaches the same conclusion: no field.
 - **`atp.Status="obsolete"` / `"removed"` members follow Rule 0044.** A `removed` group
-  element is **not** modeled by default — a non-empty value raises naming the AUTOSAR
-  release (`options={"warning": True}` downgrades to a release-bearing warning), unset
-  writes nothing; an `obsolete` element is written with one deduped release-bearing
+  element is **not** modeled by default; a retained field skips a non-empty value
+  silently on write (never emitted, no raise, no warning, regardless of
+  `options={"warning": True}`), and unset writes nothing; an `obsolete` element is written with one deduped release-bearing
   warning per (class, tag) per save. `audit_class.py`'s `XSD-REMOVED` (Rule 0044) lists
   both statuses for 9b review; it does not fail an unmodeled `removed` member. A field
   retained for an integration fixture (fixture carve-out) must honor the same status
@@ -1564,6 +1565,16 @@ For input class C, the closure contains:
 Recursion depth: member types of member types are **not** pulled in automatically;
 each closure class gets its own Phase 0 pass when its sync turn arrives. Only the
 referenced classes of C are collected here.
+
+**Read the rows with the helper, not by grepping the markdown.** The corpus renders class
+tables as very wide, page-split markdown; grep cannot reliably tie a row to its table.
+`python .agents/skills/sync-autosar-class/spec_table.py <C> [<Base> ...]` prints, for the
+newest release carrying each table, its `Package`, `Base` and `Attribute | Type | Mult. |
+Kind` rows (PDF line-wrap spaces removed), using the same table attribution as
+`audit_class.py`; `--all` adds the older releases and `--json` is machine-readable. The
+member type is the **Type** cell, never the attribute name. A class with no markdown table
+exits 1 — continue with the PDFs (16.3) before calling it missing. Regression tests:
+`.agents/skills/sync-autosar-class/tests/test_spec_table.py`.
 
 ### 16.2 Confirm the closure with the end user (gate)
 
@@ -2831,7 +2842,7 @@ independent of the Python member order. `audit_class.py` enforces this mechanica
 3. Compare the emitted tags that belong to that sequence against their XSD positions. An
    out-of-order emission is a `FAIL`; a class with no matching group, no writer entry point,
    or fewer than two schema-level emissions across all entry points is `INFO` (verify by hand
-   at 9b). Regression tests: `tests/test_scripts/test_audit_class_write_order.py`.
+   at 9b). Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_write_order.py`.
 
 A real finding: `writeBswInternalBehavior` emitted `MODE-RECEIVER-POLICYS` before
 `MODE-SENDER-POLICYS` and eight other elements out of sequence; the emitted XML was invalid
@@ -2916,7 +2927,7 @@ release (`R4.3.1` when the class is base-release-synced, else the base release):
    same-named `read<Cls>`/`get<Cls>` entry (`FAIL` otherwise).
 4. No finding is `ok`; a group missing from either release is `INFO`.
 
-Regression tests: `tests/test_scripts/test_audit_class_version_override.py`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py`.
 
 ### 30.5 All-release per-class writer gate (`VERSION-ALL`)
 
@@ -2958,7 +2969,7 @@ override section. Do not add release leaves to
 implement the class's overrides in the release writers per Rule 0030.2 and
 re-run `audit_class.py <ClassName>` until `VERSION-ALL` is green.
 
-Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestReleaseWriterGroups`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py::TestReleaseWriterGroups`.
 
 ### 30.6 Writer-method release docstring (`VERSION-DOC`)
 
@@ -3002,7 +3013,7 @@ equal `\nWriter for AUTOSAR versions:\n  - ` followed by the comma-separated eff
 or a canonical Rule 0042 range run resolving to that same release set.
 A missing or mismatched docstring is a `FAIL`; no definition or an enum is `INFO`.
 
-Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestWriterReleaseDoc`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py::TestWriterReleaseDoc`.
 
 
 ## Rule 0031 — Enum values are XSD tokens; validation lives in the `AREnum.value` setter *(updated 2026-12-06)*
@@ -3073,7 +3084,7 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    No matching group, no entry point, or an enum (serialized as an attribute value) is `INFO`/`ok`
    and stays a 9b eye item.
 5. Run it whenever the class gains or changes a reader/writer element, and always in the 9a
-   battery (Rule 0006). Regression tests: `tests/test_scripts/test_audit_class_xsd_members.py`.
+   battery (Rule 0006). Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_xsd_members.py`.
 6. **`XSD-REMOVED` — list `atp.Status="obsolete"`/`"removed"` members for 9b review
    (Rule 0044).** The same XSD group scan collects every direct `xsd:element` whose
    `appinfo` carries `atp.Status="removed"` or `atp.Status="obsolete"` together with its
@@ -3084,7 +3095,7 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    A `removed` member is **not** required to be modeled; if a legacy field remains, its
    writer path skips it silently on a non-empty value (never emitted, no raise, no
    warning).
-   Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
+   Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_xsd_removed.py`.
 
 ---
 
@@ -3135,7 +3146,7 @@ class-named-child test uses the first literal `ET.SubElement` tag, normalized
 `ADMIN-DATA` → `AdminData`; a method whose child tag comes from a variable is left
 alone. `ok` quotes the entry points it found, and `WARN`/`FAIL` name the file and
 line plus the rename to apply. Regression tests:
-`tests/test_scripts/test_audit_class_prefix.py`.
+`.agents/skills/sync-autosar-class/tests/test_audit_class_prefix.py`.
 
 When a rename lands, update every caller and test in the same pass (the commit
 touched 34 files) and regenerate the writer table and checklist; writer output
@@ -3190,7 +3201,7 @@ lossless, only the naming lies to its callers. The families are:
 emits `PAIRING` (FAIL since the backlog sweep landed):
 a cross pair names the rename with file:line on both sides, a stray double says
 delete-or-merge, a proper pair emits `ok`. Regression tests:
-`tests/test_scripts/test_audit_class_pairing.py` — its real-tree test pins the renamed
+`.agents/skills/sync-autosar-class/tests/test_audit_class_pairing.py` — its real-tree test pins the renamed
 cluster and asserts the swept `Sdg` pair is clean (`readSdg` ↔ `writeSdg`).
 
 Verify the cluster rename landed (model accessors such as `content.setTt(...)` are
@@ -3238,7 +3249,7 @@ emits `PARENT` (FAIL) with file:line whenever the parser constructs that
 `Referrable`-derived class with `AUTOSAR.getInstance()`, `None`,
 `cast(ARObject, None)`, or an empty short name as the parent/short-name arguments;
 a clean class emits `ok`. Regression tests:
-`tests/test_scripts/test_audit_class_parent.py`. Verify the parser tree directly:
+`.agents/skills/sync-autosar-class/tests/test_audit_class_parent.py`. Verify the parser tree directly:
 
 ```bash
 grep -nE 'AUTOSAR\.getInstance\(\)' src/armodel/parser/arxml_parser.py
@@ -3269,7 +3280,7 @@ before the inline loop) — make the skip explicit if such a loop is audited.
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
 emits `DISPATCH` (WARN while the backlog remains) with file:line for in-loop
 tag/type dispatch chains that contain no `notImplemented`; a clean class emits
-`ok`. Regression tests: `tests/test_scripts/test_audit_class_dispatch.py`.
+`ok`. Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_dispatch.py`.
 Parser/writer raise-mode and warning-mode coverage:
 `tests/test_armodel/parser/test_unsupported_dispatch.py` and
 `tests/test_armodel/writer/test_unsupported_dispatch.py`.
@@ -3325,14 +3336,14 @@ emits `KEYED` (WARN while the backlog remains) with file:line when a keyed
 `get<Cls>`/`set<Cls>` helper targets a class whose MRO reaches `Referrable`;
 a clean class emits `ok`. Whole-object `read`/`write` on a no-SHORT-NAME class
 is always `ok`. Regression tests:
-`tests/test_scripts/test_audit_class_keyed.py`.
+`.agents/skills/sync-autosar-class/tests/test_audit_class_keyed.py`.
 
 `KEYCOUNT` (FAIL) covers the single-literal-key case: a keyed `get<Cls>` /
 `set<Cls>` helper for a model class whose `key` is the same literal tag at every
 repo-wide call site is a fixed tag in disguise and must drop `key`, hardcode
 the tag and become `read<Cls>` / `write<Cls>`. Genuine multi-tag helpers and
 the polymorphic tag dispatcher `TransportProtocolConfiguration` stay silent.
-Regression tests: `tests/test_scripts/test_audit_class_keycount.py`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_keycount.py`.
 
 
 ---
@@ -3704,7 +3715,7 @@ Rule 0039.3 additive opt-in shape (one raising stub in a base, one real body in
 the earliest active release leaf); `@abstractmethod` without a
 raising body, or with no satisfaction point below it in the ladder, **fails**;
 a union-body parent with a release-leaf override is `ok` (case B).
-Regression tests: `tests/test_scripts/test_audit_class_abs.py`. A conversion
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_abs.py`. A conversion
 additionally adds an abstractness assertion beside the
 existing tests in
 `tests/test_armodel/writer/r4x/test_abstract_arxml_writer.py`
@@ -3779,7 +3790,7 @@ placed between the stamp and the `# Columns:` line:
 
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
 emits `SPAN`. Regression tests:
-`tests/test_scripts/test_audit_class_span.py` — run-notation expansion
+`.agents/skills/sync-autosar-class/tests/test_audit_class_span.py` — run-notation expansion
 (hyphenated names, FIRST/LAST, disjoint runs, single release), the
 verifiable/unverifiable distinction, backlog WARN, mismatch FAIL, INFO
 hand-off, and real-tree pins (`SwRecordLayoutV` present through `R26-11` and
@@ -3820,8 +3831,8 @@ emits `XSD-REMOVED`, which **lists** every `atp.Status="obsolete"` and
 `atp.Status="removed"` group element of the target release for the 9b status review,
 each with the release version and required behavior in the message; it does not FAIL
 an unmodeled `removed` member. `VERSION-ALL` enforces non-emission of `removed`
-members and of members absent from any release's active/obsolete group. Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py` and
-`tests/test_scripts/test_audit_class_version_override.py`.
+members and of members absent from any release's active/obsolete group. Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_xsd_removed.py` and
+`.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py`.
 
 ---
 
@@ -3871,8 +3882,8 @@ Two review failures passed `audit_class.py` and shipped in per-class commits:
 
 **Mechanical.** `SCOPE` check and `--strict` flag in
 `.agents/skills/sync-autosar-class/audit_class.py`; regression tests:
-`tests/test_scripts/test_audit_class_scope.py` and the `VERSION-ALL` tests in
-`tests/test_scripts/test_audit_class_version_override.py`.
+`.agents/skills/sync-autosar-class/tests/test_audit_class_scope.py` and the `VERSION-ALL` tests in
+`.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py`.
 
 ---
 
@@ -3922,4 +3933,4 @@ emits `ELEMENT-OWNER` (FAIL) with file:line on every hoisted or double-created
 call site of `write<Cls>`; a clean class emits `ok`. The check derives the
 canonical tag from `Cls` (`TDEventVfbReference` → `TD-EVENT-VFB-REFERENCE`,
 `Ipv4Rule` → `IPV-4-RULE`) and stays silent for tag-polymorphic content-level
-helpers. Regression tests: `tests/test_scripts/test_audit_class_element_owner.py`.
+helpers. Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_element_owner.py`.

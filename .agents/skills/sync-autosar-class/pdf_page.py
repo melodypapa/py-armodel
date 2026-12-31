@@ -165,6 +165,13 @@ def collect_pdfs(explicit_pdf=None, roots=None):
     return pdfs
 
 
+def configure_console():
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="replace")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("name", nargs="?", help="class name (or table id with --table)")
@@ -197,4 +204,5 @@ def main():
 
 
 if __name__ == "__main__":
+    configure_console()
     main()

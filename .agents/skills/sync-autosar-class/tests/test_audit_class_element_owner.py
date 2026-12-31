@@ -4,10 +4,10 @@ import ast
 import importlib.util
 from pathlib import Path
 
-SCRIPT_PATH = Path(__file__).parents[2] / ".agents" / "skills" / "sync-autosar-class" / "audit_class.py"
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "audit_class.py"
 SPEC = importlib.util.spec_from_file_location("audit_class_element_owner", SCRIPT_PATH)
+assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
 
 Report = MODULE.Report
@@ -33,26 +33,22 @@ class TestCamelToXmlTag:
 
 class TestElementOwnerHelpers:
     def test_subelement_events_and_own_tags(self):
-        fn = _parse(
-            """
+        fn = _parse("""
 def writeFoo(self, element, foo):
     child_element = ET.SubElement(element, "FOO")
     self.writeARObject(child_element, foo)
     sub = ET.SubElement(child_element, "BAR")
-"""
-        )
+""")
         assert MODULE._element_owner_subelement_events(fn) == [(2, "child_element", "element", "FOO"), (4, "sub", "child_element", "BAR")]
         assert MODULE._element_owner_own_tags(fn) == {"FOO"}
 
     def test_arg0_creation_variable_and_inline(self):
-        fn = _parse(
-            """
+        fn = _parse("""
 def caller(self, element, foo):
     foo_tag = ET.SubElement(element, "FOO")
     self.writeFoo(foo_tag, foo)
     self.writeFoo(ET.SubElement(element, "FOO"), foo)
-"""
-        )
+""")
         calls = [n for n in ast.walk(fn) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "writeFoo"]
         assert MODULE._element_owner_arg0_creation(fn, calls[0].lineno, calls[0].args[0]) == ("element", "FOO")
         assert MODULE._element_owner_arg0_creation(fn, calls[1].lineno, calls[1].args[0]) == ("element", "FOO")
@@ -78,13 +74,11 @@ class TestCheckElementOwner:
     def test_self_recursive_double_creation_fails(self, monkeypatch, tmp_path):
         writer = tmp_path / "src/armodel/writer/base/fake.py"
         writer.parent.mkdir(parents=True)
-        writer.write_text(
-            """class FakeWriter:
+        writer.write_text("""class FakeWriter:
     def writeFoo(self, element, foo):
         child_element = ET.SubElement(element, "FOO")
         self.writeFoo(ET.SubElement(child_element, "FOO"), foo)
-"""
-        )
+""")
         monkeypatch.setattr(MODULE, "_REPO_ROOT", tmp_path)
         monkeypatch.setattr(MODULE, "_INDEXES", {})
         hits = MODULE._element_owner_hits()

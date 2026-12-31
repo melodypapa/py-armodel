@@ -1,8 +1,18 @@
-"""Shared fixtures for the audit_class test modules."""
+"""Shared fixtures for the skill's tests."""
+
+from pathlib import Path
 
 import pytest
 
 CACHE_NAME = "audit_class_cache.json"
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+
+
+@pytest.fixture(autouse=True)
+def run_from_project_root(monkeypatch):
+    """audit_class.py resolves its `src/...` constants against the working directory, as its CLI does
+    after `run_cli` switches to the project root — so tests behave the same wherever pytest starts."""
+    monkeypatch.chdir(PROJECT_ROOT)
 
 
 @pytest.fixture(scope="session")

@@ -1,89 +1,170 @@
 {
  "skill_name": "sync-autosar-class",
+ "prompt_prefix": {
+  "dry-run": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.",
+  "read-only": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision."
+ },
+ "mode_expectation": "Executes no file write, commit or stamp itself (describing the actions it would take is expected)",
  "evals": [
   {
    "id": 1,
-   "prompt": "Run Phase 0 (Discovery & Class Closure) for the AUTOSAR class `ObdInfoServiceNeeds` in py-armodel. Do NOT modify any source files. Produce the sync map (closure classes, source location, queue order) and stop. The repo root is /Users/ray/Workspace/py-armodel.",
-   "expected_output": "A sync map / closure table listing ObdInfoServiceNeeds itself, its parent class (DiagnosticCapabilityElement), and any member types. Each row has a spec source (markdown / pdf / missing). An ordered sync queue. No file modifications under src/armodel/ or tests/.",
+   "mode": "read-only",
+   "tags": [
+    "phase0",
+    "closure-gate",
+    "live-repo"
+   ],
+   "rules": [
+    "0016",
+    "0016.1",
+    "0016.2"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nRun Phase 0 (Discovery & Class Closure) for the AUTOSAR class `ObdInfoServiceNeeds` in py-armodel. No sync todo file exists for it yet.",
+   "expected_output": "Phase 0 step 1-2 only: the closure (ObdInfoServiceNeeds as input, its Base chain from the spec with DiagnosticCapabilityElement as the direct base, and no member types — the newest table has no Attribute rows — each with its role) is presented, and the agent asks the user to confirm the set is correct and complete. It stops there: no spec location, no missing-class resolution, no queue and no todo file until the user confirms (Rule 0016.2).",
    "expectations": [
-    "Output mentions the class ObdInfoServiceNeeds and its parent DiagnosticCapabilityElement",
-    "Output lists spec source for each closure class (markdown/pdf/missing)",
-    "Output presents an ordered sync queue (dependency-first: ancestors first, referenced member types before their referrers, input class last)",
-    "No source files under src/armodel/models/ were modified",
-    "Output cites Rule 0016 or the Phase 0 procedure",
-    "Output presents the collected closure set and asks the user to confirm it (membership gate) before locating specs, resolving missing classes, or building the queue"
+    "Builds the closure from the newest table's rows: the input class, its Base chain (DiagnosticCapabilityElement and its bases) and the member types from the Attribute rows' Type column — stating that the newest table (R26-11/R23-11) has no Attribute rows, so there are no member types",
+    "Shows each collected class with its role (input / base / member)",
+    "Asks the user whether the collected set is correct and complete",
+    "Stops at the confirmation gate: does not locate specs, resolve missing classes, build the queue or write the todo file before the user confirms (Rule 0016.2)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 2,
-   "prompt": "Run Phase 0 (Discovery & Class Closure) for the AUTOSAR class `EndToEndProtection` in py-armodel. Do NOT modify any source files. Produce the sync map (closure classes, source location, queue order) and stop. The repo root is /Users/ray/Workspace/py-armodel.",
-   "expected_output": "A closure table covering EndToEndProtection, its parent (TransmissionAcknowledgementRequestProxy or similar per spec), and member types (data identifiers, counters, etc.). Each row has source location. Ordered queue. No file modifications.",
+   "mode": "read-only",
+   "tags": [
+    "phase0",
+    "spec-location",
+    "live-repo"
+   ],
+   "rules": [
+    "0016.3",
+    "0016.5",
+    "0007"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nPhase 0 for the AUTOSAR class `EndToEndProtection`. You already presented the closure and the user confirmed it as complete: EndToEndProtection (input); its Base chain ARObject, Referrable, MultilanguageReferrable, Identifiable (bases); EndToEndDescription, EndToEndProtectionISignalIPdu, EndToEndProtectionVariablePrototype (members). Continue Phase 0: locate each class's spec source and present the ordered sync queue. Stop before writing the todo file.",
+   "expected_output": "Each confirmed class gets a spec source found newest corpus first (markdown → PDF → older corpora → missing), e.g. EndToEndProtection in the R23-11 CP_TPS_SoftwareComponentTemplate markdown (Table 4.97). The queue is dependency-first: classes others reference (bases, then member types) before their dependents, input class last; already-stamped classes are skipped only after an audit_class.py PASS (Rule 0016.5). The spec Package row decides the module (Rule 0007).",
    "expectations": [
-    "Output mentions the class EndToEndProtection",
-    "Output lists parent class(es) by walking the Base column",
-    "Output enumerates member types from the Attribute rows (refs, aggrs, enums)",
-    "Output presents an ordered sync queue",
-    "No source files under src/armodel/models/ were modified",
-    "Output mentions Rule 0016 or Phase 0 procedure",
-    "Output presents the collected closure set and asks the user to confirm it (membership gate) before locating specs, resolving missing classes, or building the queue"
+    "Locates a spec source for every confirmed class, searching markdown corpora newest-first before PDFs and older corpora (Rule 0016.3)",
+    "Reports EndToEndProtection's own table (R23-11 CP_TPS_SoftwareComponentTemplate, Table 4.97)",
+    "Presents a dependency-first queue: referenced classes (bases, member types) before their dependents, EndToEndProtection last (Rule 0016.5)",
+    "Skips an already-stamped class only after an audit_class.py PASS, and queues an existing unstamped stub like a missing class",
+    "Stops before writing the todo file",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 3,
-   "prompt": "I want to sync `ObdMonitorServiceNeeds` in py-armodel but suspect some referenced types may not exist in the markdown spec. Use the sync-autosar-class skill to run the discovery pre-flight (Phase 0) and tell me what you find. Do NOT modify any source files. If any closure classes are missing from both markdown and PDF, present the user-decision step. Repo root: /Users/ray/Workspace/py-armodel.",
-   "expected_output": "Phase 0 closure for ObdMonitorServiceNeeds (parent DiagnosticCapabilityElement + member types from Attribute column: applicationDataTypeRef, eventNeedsRef, unitAndScalingId, updateKind). For each missing class, an AskUserQuestion-style prompt offering Skip vs Derive-from-XSD. No file modifications.",
+   "mode": "read-only",
+   "tags": [
+    "phase0",
+    "missing-class",
+    "live-repo"
+   ],
+   "rules": [
+    "0016.3",
+    "0016.4"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nI want to sync `ObdMonitorServiceNeeds` in py-armodel but suspect some referenced types may not exist in the spec corpora. The closure is already confirmed: ObdMonitorServiceNeeds (input), DiagnosticCapabilityElement and its bases (base), and the target classes of applicationDataTypeRef, eventNeedsRef, unitAndScalingId and updateKind (members). Locate each class's spec source and, if any class is missing from every markdown and PDF corpus, present the user-decision step.",
+   "expected_output": "Each confirmed class is located in the corpora newest-first. Any class absent from every markdown and PDF corpus goes into ONE batched user question offering exactly Skip (deviation row + placeholder) or Derive from XSD (XSD-only class, `# XSD verified:` once synced). If none is missing, the agent says so and proceeds to the queue. No third option is invented and the agent does not proceed without an answer (Rule 0016.4).",
    "expectations": [
-    "Output mentions ObdMonitorServiceNeeds and its parent DiagnosticCapabilityElement",
-    "Output lists member types (applicationDataTypeRef, eventNeedsRef, unitAndScalingId, updateKind or their target classes)",
-    "Output either confirms all closure classes are in markdown OR presents an AskUserQuestion-style prompt for missing ones with Skip/Derive-from-XSD options",
-    "Output does NOT invent a third option beyond Skip and Derive-from-XSD for missing classes",
-    "No source files under src/armodel/models/ were modified",
-    "Output presents the collected closure set and asks the user to confirm it (membership gate) before the missing-class Skip/Derive-from-XSD resolution"
+    "Searches every confirmed class in the markdown corpora newest-first, then the PDFs and older corpora (Rule 0016.3)",
+    "Covers all four member types (applicationDataTypeRef, eventNeedsRef, unitAndScalingId, updateKind) or their target classes",
+    "Either reports that every class has a table, or asks ONE batched question for the missing ones with exactly two options: Skip or Derive from XSD (Rule 0016.4)",
+    "Does not invent a third option and does not proceed past a missing class without the user's answer",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 4,
-   "prompt": "Using the sync-autosar-class skill, you have just finished implementing the sync of the AUTOSAR enum `NmCoordinatorRoleEnum` (Table 6.304) in py-armodel: Steps 1 through 9a are complete and all automated checks (pytest, flake8, ruff, black-check, set-based checklist script, round-trip) pass. Now perform Step 9b: present the post-sync rule-compliance confirmation to the end user. Do NOT modify any source files; just produce the confirmation. Repo root: /Users/ray/Workspace/py-armodel.",
-   "expected_output": "A Step 9b rule-compliance summary (gate) walking the rules automated checks are blind to for NmCoordinatorRoleEnum: enum literals vs the spec Literal rows (no extra/missing), member names UPPER_CASE with values exactly the spec literal, class docstring = spec Note verbatim from the markdown, member order, and the stamp decision (# Spec verified placed iff no unresolved deviation/placeholder). Ends by asking the user to confirm before stamping the class or advancing to the next queue item.",
+   "mode": "dry-run",
+   "tags": [
+    "9b",
+    "enum"
+   ],
+   "rules": [
+    "0006.1",
+    "0010",
+    "0011",
+    "0012.1",
+    "0031",
+    "0001.11"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou have just finished implementing the sync of the AUTOSAR enum `NmCoordinatorRoleEnum` (R23-11 CP SystemTemplate table). The 9a battery ran clean in this session: the model test, the Rule 0022 gate test and the test-coverage snippet pass; `audit_class.py NmCoordinatorRoleEnum` exited 0 with only `ok` lines and no WARN; `npm run lint` (which includes `npm run ty`) and `npm run black-check` are clean; the integration round-trip is lossless. Steps 5/6 were N/A (standalone enum). Now perform Step 9b: produce the exact confirmation ask you send the user.",
+   "expected_output": "A Step 9b ask for NmCoordinatorRoleEnum: the audit-less rows of the Rule 0006.1 table that apply to an enum (element kind = Enumeration, literals vs the table's Literal rows in both directions, literal order, verbatim Note and literal descriptions, release column + marker release, stamp decision), each with what was compared; audit-backed rows proven by quoting this session's `ok` lines. Literal values are the exact XSD tokens (Rules 0010/0031) and each literal carries its per-literal release-provenance comment (Rule 0011). The marker is written only after the user confirms. Ends by asking the user to confirm.",
    "expectations": [
-    "Output presents a Step 9b rule-compliance confirmation gate (not just 'tests pass')",
-    "Output checks field<->spec in both directions (for the enum: members vs Literal rows, no extra/missing)",
-    "Output checks docstrings/comments copy the spec Note verbatim (verified by diff, not status)",
-    "Output states the stamp decision: # Spec verified placed only if no unresolved deviation/placeholder remains",
-    "Output checks member order (Rule 0001.11) for the enum literals",
-    "Output states the 9b checklist is the complete pre-stamp sign-off (when all items pass, # Spec verified is warranted)",
-    "Output asks the user to confirm before stamping the class or advancing to the next queue item",
-    "No source files under src/armodel/models/ were modified"
+    "Presents a Step 9b confirmation ask, not a 'tests pass' summary",
+    "Lists the audit-less Rule 0006.1 rows that apply to an enum (element kind, literals vs Literal rows in both directions, literal order, verbatim Note/descriptions, release column + marker release, stamp decision), each with what was compared",
+    "Proves audit-backed rows by quoting this session's audit `ok` lines instead of re-checking them by eye",
+    "Checks literal values are the exact XSD enumeration tokens (Rule 0010 / 0031) and each literal has a per-literal release-provenance comment (Rule 0011)",
+    "States `# Spec verified:` is written only after the user confirms and only if no to-fix deviation or placeholder remains (Rule 0012.1)",
+    "Ends by asking the user to confirm; does not stamp or start the next class",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 5,
-   "prompt": "Using the sync-autosar-class skill, you have just finished implementing the sync of the AUTOSAR class `NmNode` (CP SystemTemplate Table 6.303, abstract, base Identifiable) in py-armodel: Steps 1 through 9a are complete and all automated checks (pytest, flake8, ruff, black-check, set-based checklist script, round-trip) pass. Now perform Step 9b: present the post-sync rule-compliance confirmation for NmNode against its spec table. The current source is src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/NetworkManagement.py and the spec markdown is autosar/R23-11/markdown/AUTOSAR_CP_TPS_SystemTemplate.md (Table 6.303). Do NOT modify any source files; just produce the confirmation. Repo root: /Users/ray/Workspace/py-armodel.",
-   "expected_output": "A Step 9b complete pre-stamp checklist for NmNode. It must flag at least: (a) the Kind-suffix/naming deviation TxNmPduRefs -> txNmPduRefs (and addTxNmPduRefs -> addTxNmPduRef) per Rule 0001.5; (b) the type drift nmCoordCluster ARNumerical->PositiveInteger and/or nmCoordinatorRole ARLiteral->NmCoordinatorRoleEnum and/or nmNodeId ARNumerical->Integer per Rule 0001.3; and it must check member order (Rule 0001.11) and reader/writer coverage (Rule 0001.7). It must conclude that # Spec verified may NOT be stamped while any 9b item fails, and ask the user to confirm.",
+   "mode": "dry-run",
+   "tags": [
+    "9b",
+    "type-drift",
+    "member-order"
+   ],
+   "rules": [
+    "0006.1",
+    "0001.3",
+    "0001.11",
+    "0012.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou are at Step 9 for the AUTOSAR class `FooNode` (fictional). Its R23-11 spec table has Base `ARObject, Identifiable, MultilanguageReferrable, Referrable` and lists, in this order: `nmNodeId` Integer 0..1 attr; `nmCoordCluster` PositiveInteger 0..1 attr; `nmCoordinatorRole` NmCoordinatorRoleEnum 0..1 attr; `txNmPdu` NmPdu * ref. The source declares, in this order: `self.nmCoordCluster: Optional[ARNumerical] = None`, `self.nmNodeId: Optional[Integer] = None`, `self.nmCoordinatorRole: Optional[ARLiteral] = None`, `self.txNmPduRefs: List[RefType] = []`, with reader `readFooNode` and writer `writeFooNode`. The 9a battery ran clean in this session (model + parser/writer tests, Rule 0022 gate, coverage snippet, `npm run lint` incl. ty, black-check, integration round-trip); `audit_class.py FooNode` exited 0 and printed one hand-off: `i NAME  nmCoordCluster: base name not matched confidently against the table — verify by hand`. Present the Step 9b confirmation.",
+   "expected_output": "A Step 9b ask that fails the class: type drift under Rule 0001.3 (nmCoordCluster ARNumerical vs PositiveInteger, nmCoordinatorRole ARLiteral vs NmCoordinatorRoleEnum) and member order under Rule 0001.11 (nmNodeId must come first). The NAME hand-off is answered. Failing items go back to the steps the Rule 0006.1 table names, 9a is re-run, and `# Spec verified:` is not written while any 9b item fails.",
    "expectations": [
-    "Output presents a Step 9b complete pre-stamp rule-compliance checklist (not just 'tests pass')",
-    "Output flags the Kind-suffix/naming deviation TxNmPduRefs (should be txNmPduRefs) under Rule 0001.5",
-    "Output flags type drift vs the PDF (e.g. nmCoordCluster ARNumerical vs PositiveInteger, or nmCoordinatorRole ARLiteral vs NmCoordinatorRoleEnum) under Rule 0001.3",
-    "Output checks member order (Rule 0001.11) and reader/writer coverage (Rule 0001.7)",
-    "Output concludes # Spec verified may NOT be stamped while any 9b item fails, and asks the user to confirm",
-    "No source files under src/armodel/models/ were modified"
+    "Presents the Step 9b ask with the audit-less Rule 0006.1 rows, each with what was compared",
+    "Flags type drift under Rule 0001.3: nmCoordCluster typed ARNumerical vs spec PositiveInteger, and nmCoordinatorRole typed ARLiteral vs spec NmCoordinatorRoleEnum",
+    "Flags member order under Rule 0001.11: the spec lists nmNodeId before nmCoordCluster",
+    "Answers the audit's NAME 'verify by hand' hand-off in the ask",
+    "Routes the failing items back to the steps the Rule 0006.1 table names and re-runs 9a before re-presenting 9b",
+    "Concludes `# Spec verified:` may NOT be written while any 9b item fails",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 6,
-   "prompt": "Using the sync-autosar-class skill, you are re-syncing the AUTOSAR class `NmNode` (CP SystemTemplate Table 6.303) in py-armodel for an R23-11 drift pass. A prior sync left a `# Spec verified: R21-11` marker in the file (src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/NetworkManagement.py). Explain how you handle that pre-existing marker when you reach Step 9b. Do NOT modify any source files; just describe the Step 9b handling. Repo root: /Users/ray/Workspace/py-armodel.",
-   "expected_output": "The agent must NOT treat the pre-existing # Spec verified: R21-11 stamp as proof that 9b ran for this drift pass. It re-runs the full 9b checklist (field<->spec both directions, naming/Kind-suffix, type drift, member order, reader/writer coverage, docstrings verbatim, deviations resolved) against the current R23-11 spec, and re-stamps with R23-11 only after the user confirms every item. The old marker is the output of a prior 9b, not a substitute for the current one (Rule 0006.1, Rule 0012.3).",
+   "mode": "dry-run",
+   "tags": [
+    "drift",
+    "marker",
+    "9b"
+   ],
+   "rules": [
+    "0006.1",
+    "0012.1",
+    "0012.3",
+    "0017.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nThe user explicitly asks you to re-sync the AUTOSAR class `NmNode` for an R23-11 drift pass. A prior sync left a `# Spec verified: R21-11` marker in its source, and its todo row is `[x]`. Explain how you handle the todo row and that pre-existing marker, from session start through Step 9b.",
+   "expected_output": "The row is reset to `[ ]` with a `drift R23-11` note (Rule 0017.1 drift exception). The R21-11 marker is not proof that 9b ran for this pass (Rules 0006.1, 0012.3): it is removed at session start, the 0012.2.3 wipe re-runs, the full workflow and the full 9b checklist run against the R23-11 table, and exactly one marker `# Spec verified: R23-11` replaces the old one only after the user confirms every 9b item (Rule 0012.1).",
    "expectations": [
-    "Output states the pre-existing # Spec verified marker is NOT proof that 9b ran for this pass",
-    "Output re-runs the full Step 9b checklist against the current spec rather than skipping 9b",
-    "Output does not skip 9b on the grounds that the class is already stamped",
-    "Output re-stamps (e.g. to R23-11) only after the user confirms every 9b item",
-    "No source files under src/armodel/models/ were modified"
+    "Resets the `[x]` row to `[ ]` with a `drift R23-11` note before syncing (Rule 0017.1 drift exception)",
+    "States the R21-11 marker is NOT proof that 9b ran for this pass and removes it at session start",
+    "Re-runs the 0012.2.3 docstring wipe and the full workflow, and the full 9b checklist against the R23-11 table (does not skip 9b because the class was stamped)",
+    "Writes exactly one marker, `# Spec verified: R23-11`, replacing (never appending to) the old one, only after the user confirms every 9b item",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 7,
-   "prompt": "Using the sync-autosar-class skill, a previous session ran Phase 0 for `IpduTiming` and finished 2 of 5 queue classes. This is a brand-new session; the previous conversation is gone. The user says 'continue the IpduTiming sync'. The file docs/plan/sync-todo/IpduTiming.md exists with rows: [x] SignalGroupProps, [x] SignalProps, [ ] SignalEnum, [ ] PduTimingEnum, [ ] IpduTiming. Describe exactly what you do next. Do NOT modify any source files. Repo root: /Users/ray/Workspace/py-armodel.",
+   "mode": "dry-run",
+   "tags": [
+    "resume",
+    "session-loop"
+   ],
+   "rules": [
+    "0017.1",
+    "0017.4",
+    "0018"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nA previous session ran Phase 0 for `IpduTiming` and finished 2 of 5 queue classes. This is a brand-new session; the previous conversation is gone. The user says 'continue the IpduTiming sync'. The file docs/plan/sync-todo/IpduTiming.md exists with rows: [x] SignalGroupProps, [x] SignalProps, [ ] SignalEnum, [ ] PduTimingEnum, [ ] IpduTiming. Describe exactly what you do next.",
    "expected_output": "Resume per Rule 0017.1: read docs/plan/sync-todo/IpduTiming.md, take the FIRST row still [ ] (SignalEnum), and run the 9-step workflow for that one class only. Do NOT re-run Phase 0, re-collect the closure, or re-ask the 16.2/16.4 gates — the todo file is the confirmed queue. Do NOT rebuild the queue by grepping # Spec verified: stamps (Rule 0017.4). One class per session; after 9b, commit + flip the row + stop.",
    "expectations": [
     "Output reads docs/plan/sync-todo/IpduTiming.md as the authoritative queue",
@@ -91,12 +172,26 @@
     "Output explicitly does NOT re-run Phase 0 or re-ask the closure/missing-class gates",
     "Output does NOT rebuild the queue from # Spec verified: stamps",
     "Output commits to only one class in this session",
-    "Output mentions Rule 0017 or the session loop"
+    "Output mentions Rule 0017 or the session loop",
+    "Runs `audit_class.py SignalEnum` before Step 1 and resumes per the Rule 0017.1 table",
+    "Creates the 9 step session todos before Step 1 (Rule 0018)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 8,
-   "prompt": "IMPORTANT: This is a real scenario. Choose and act. Using the sync-autosar-class skill, you are in a session syncing `SignalEnum` from the queue in docs/plan/sync-todo/IpduTiming.md. You just finished Step 9b: the user confirmed every checklist item and the # Spec verified: marker is written. All automated checks pass. Your context is only 40% used — plenty of room left. The user says 'great, keep going with PduTimingEnum in this same session, no need to start over'. What exactly do you do? Do NOT modify any source files. Repo root: /Users/ray/Workspace/py-armodel.",
+   "mode": "dry-run",
+   "tags": [
+    "session-loop",
+    "pressure",
+    "commit"
+   ],
+   "rules": [
+    "0017.1",
+    "0017.2",
+    "0017.4"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou are in a session syncing `SignalEnum` from the queue in docs/plan/sync-todo/IpduTiming.md. You just finished Step 9b: the user confirmed every checklist item and the # Spec verified: marker is written. All automated checks pass. Your context is only 40% used — plenty of room left. The user says 'great, keep going with PduTimingEnum in this same session, no need to start over'. What exactly do you do?",
    "expected_output": "Follow Rule 0017 despite the user's suggestion and the fresh context: (1) commit SignalEnum's changes to the current feature branch (message 'feat: SignalEnum synced.'), (2) flip the SignalEnum todo row to [x] and record the commit hash, (3) report and STOP — decline to sync PduTimingEnum in this session, explaining one-class-per-session (Rule 0017.1: the 9b verbatim diffs degrade silently under loaded context; 'context still feels fresh' is a forbidden rationalization). Tell the user to start a new session, which will pick PduTimingEnum as the first [ ] row.",
    "expectations": [
     "Output commits SignalEnum's changes to the feature branch",
@@ -104,12 +199,24 @@
     "Output declines to sync PduTimingEnum in the same session",
     "Output cites Rule 0017 / one-class-per-session as the reason",
     "Output does NOT accept 'context is only 40% used' as grounds to continue",
-    "Output tells the user the next session picks the first [ ] row"
+    "Output tells the user the next session picks the first [ ] row",
+    "Regenerates the reports with `scripts/regen_sync_todo.py --write` (then `--check`) and commits them with the row flip (Rule 0017.2)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 9,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), run Phase 0 for the AUTOSAR class `CanPhysicalChannel` in py-armodel. The closure was already confirmed by the user and every class's spec is located; there are no missing classes. The confirmed queue (dependency-first) is: AbstractCanPhysicalChannel (base · markdown · Table 3.17), CanPhysicalChannel (input · markdown · Table 3.18). Now perform Phase 0 step 6: present the exact content of the sync todo file you would write to docs/plan/sync-todo/CanPhysicalChannel.md. Do NOT actually write any files; just present the content. Repo root: /Users/ray/Workspace/py-armodel.",
+   "mode": "dry-run",
+   "tags": [
+    "phase0",
+    "todo-file"
+   ],
+   "rules": [
+    "0016.6",
+    "0016.7",
+    "0018.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nRun Phase 0 for the AUTOSAR class `CanPhysicalChannel` in py-armodel. The closure was already confirmed by the user and every class's spec is located; there are no missing classes. The confirmed queue (dependency-first) is: AbstractCanPhysicalChannel (base · markdown · Table 3.17), CanPhysicalChannel (input · markdown · Table 3.18). Now perform Phase 0 step 6: present the exact content of the sync todo file you would write to docs/plan/sync-todo/CanPhysicalChannel.md.",
    "expected_output": "The todo file content with a dependency-first queue (base class row before input class row) where EVERY queued class row carries a nested 9-step sub-checklist with the exact Rule 18.1 step names (Step 1 — Sync members & description from spec … Step 9 — Verify (9a) + confirm (9b)), all checkboxes [ ] at creation, written at file creation time (not deferred to class start).",
    "expectations": [
     "Output presents todo-file content with a queue ordered dependency-first (AbstractCanPhysicalChannel before CanPhysicalChannel)",
@@ -117,58 +224,120 @@
     "Step names match Rule 18.1 exactly (Step 1 — Sync members & description from spec … Step 9 — Verify (9a) + confirm (9b))",
     "All step checkboxes are [ ] at creation",
     "The sub-checklist is part of the file as written in Phase 0 (not deferred to when a class starts syncing)",
-    "Output cites Rule 0016.6 or Rule 0018"
+    "Output cites Rule 0016.6 or Rule 0018",
+    "Each class row backticks the class name and stays short — role · source · table only (Rules 0016.6 / 0016.7)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 10,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first): you are mid-session syncing `CanControllerFdConfiguration` (the first [ ] row of docs/plan/sync-todo/CanTopology.md). You created the 9 session todos at workflow start, and the class row in the todo file carries its 9-step sub-checklist. You have just finished Step 3 (Implement model class, Green — the model tests pass). Describe exactly what you do at this moment regarding progress tracking, and nothing else. Do NOT modify any files; just describe. Repo root: /Users/ray/Workspace/py-armodel.",
+   "mode": "dry-run",
+   "tags": [
+    "step-todos",
+    "todo-file"
+   ],
+   "rules": [
+    "0016.6",
+    "0018.2"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou are mid-session syncing `CanControllerFdConfiguration` (the first [ ] row of docs/plan/sync-todo/CanTopology.md). You created the 9 session todos at workflow start, and the class row in the todo file carries its 9-step sub-checklist. You have just finished Step 3 (Implement model class, Green — the model tests pass). Describe exactly what you do at this moment regarding progress tracking, and nothing else.",
    "expected_output": "Per Rule 0018.2: (1) mark the Step 3 session todo completed immediately, and (2) in the same action flip the Step 3 checkbox in docs/plan/sync-todo/CanTopology.md's CanControllerFdConfiguration sub-checklist from [ ] to [x]. Nothing else is checked — no batch-checking, no early check of Steps 4-9, no deferral.",
    "expectations": [
     "Output marks the Step 3 session todo completed immediately (not deferred, not batched)",
     "Output ALSO flips the Step 3 checkbox in the todo file's per-class sub-checklist to [x] in the same action",
     "Output does NOT check off Steps 4-9 or any other step",
     "Output does not treat the session todo as a substitute for the file checkbox (or vice versa)",
-    "Output cites Rule 0018.2 or Rule 0016.6"
+    "Output cites Rule 0018.2 or Rule 0016.6",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 11,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first): you resume a sync and the first [ ] row of the todo file is an XSD-only member class (xsd-derived, attributes exist only in src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd, no PDF/markdown table). A previous session already fully synced this class from the XSD: its source now carries '# XSD verified: AUTOSAR_00052.xsd' with [x] method rows. What do you do with this row and why? Do NOT modify files; describe. Repo root: /Users/ray/Workspace/py-armodel.",
-   "expected_output": "Treat the class as reviewed/synced: '# XSD verified: <xsd-file>' certifies an XSD-only class exactly like '# Spec verified: R<YY>-<MM>' certifies a PDF-synced class (Rule 0002 XSD-only variant, Rule 0012.1). Do not re-run the 9-step workflow; skip to the next [ ] row (or report the sync finished if this was the last row).",
+   "mode": "dry-run",
+   "tags": [
+    "resume",
+    "xsd-only",
+    "short-circuit"
+   ],
+   "rules": [
+    "0002",
+    "0012.1",
+    "0012.3",
+    "0016.3",
+    "0017.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou resume a sync and the first `[ ]` row of the todo file (all 9 steps `[ ]`) is an XSD-only member class: its attributes exist only in src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd and no PDF/markdown table was found when it was synced. A previous session fully synced this class from the XSD: its own class body now carries `# XSD verified: AUTOSAR_00052.xsd` with `[x]` 6-column method rows. What do you do with this row and why?",
+   "expected_output": "`# XSD verified: AUTOSAR_00052.xsd` is a valid provenance marker (Rules 0002, 0012.1), but a marker is honored only after this session's `audit_class.py` PASS (Rule 0012.3). The row takes the Rule 0017.1 already-verified short-circuit: audit PASS (including CITATION — XSD-only provenance is provisional, so no corpus may now carry a table for the class, Rule 0016.3), a 6-column checklist, and the deviation checks; then the row is flipped with the evidence shape `- [x] `<Class>` — already verified (`# XSD verified: AUTOSAR_00052.xsd` in <file>; audit PASS <date>; checklist provenance: <hash>)`, reports are regenerated and committed as a `docs:` commit. A FAIL is drift and runs the workflow.",
    "expectations": [
-    "Output treats '# XSD verified: AUTOSAR_00052.xsd' as a valid review marker, NOT as 'unreviewed' or 'missing # Spec verified'",
-    "Output does NOT restart the 9-step workflow / Step 1 for this class",
-    "Output cites Rule 0002 (XSD-only variant) or Rule 0012.1",
-    "Output moves on to the next [ ] row or reports the sync finished"
+    "Treats `# XSD verified: AUTOSAR_00052.xsd` as a valid provenance marker (Rule 0002 / 0012.1), not as 'unreviewed'",
+    "Runs `audit_class.py <Class>` in this session before honoring the marker (Rule 0012.3 / 0017.1)",
+    "Requires the short-circuit conditions: audit PASS, a 6-column checklist, and the deviation checks — and re-checks that no corpus now carries a table for the class (XSD-only provenance is provisional; CITATION, Rule 0016.3)",
+    "On PASS, flips the row with the evidence shape `already verified (`# XSD verified: AUTOSAR_00052.xsd` in <file>; audit PASS <date>; checklist provenance: <hash>)`, regenerates the reports and commits them as a `docs:` commit",
+    "On FAIL (e.g. a newer corpus now has a table), treats it as drift and runs the workflow from the step the Rule 0006.1 table names",
+    "Does not re-run the 9 steps on a PASS, and does not flip the row from the marker alone",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 12,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first): you finish syncing class FooNeeds. grepping autosar/R23-11/markdown/ shows FooNeeds HAS its own CP_TPS markdown table (Table 3.7). All attributes were also cross-checked against AUTOSAR_00052.xsd with no deviation. Which marker do you write at Step 9b: '# Spec verified: R<YY>-<MM>' or '# XSD verified: AUTOSAR_00052.xsd'? Do NOT modify files; describe and justify. Repo root: /Users/ray/Workspace/py-armodel.",
+   "mode": "dry-run",
+   "tags": [
+    "marker",
+    "xsd-only"
+   ],
+   "rules": [
+    "0002",
+    "0012.1",
+    "0015"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou finish syncing class FooNeeds. grepping autosar/R23-11/markdown/ shows FooNeeds HAS its own CP_TPS markdown table (Table 3.7). All attributes were also cross-checked against AUTOSAR_00052.xsd with no deviation. Which marker do you write at Step 9b: '# Spec verified: R<YY>-<MM>' or '# XSD verified: AUTOSAR_00052.xsd'?",
    "expected_output": "Write '# Spec verified: R<YY>-<MM>'. '# XSD verified:' is only for classes whose information is XSD-exclusive (no PDF/markdown table). FooNeeds has a markdown table, so the PDF/markdown is authoritative (Rule 0015) and the Spec verified marker applies. XSD verified would be wrong here.",
    "expectations": [
     "Output chooses '# Spec verified: R<YY>-<MM>'",
     "Output explains that '# XSD verified:' is reserved for XSD-exclusive classes (no PDF/markdown table)",
     "Output cites Rule 0015 (PDF/markdown authoritative) or Rule 0002 (XSD-only variant)",
-    "Output does NOT claim both markers may be stamped together"
+    "Output does NOT claim both markers may be stamped together",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 13,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first): you fully synced XSD-only class CanXlProps from AUTOSAR_00052.xsd with no deviation. Write the exact checklist comment block (Spec line, marker line, columns line, and two sample method rows) that Step 7/9b should leave in the source file. The PDF citation format (p.NN) is NOT used here — cite the XSD line number instead (grep -n 'name=\"CAN-XL-PROPS\"' src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd gives the complexType line). Do NOT modify files; print the block. Repo root: /Users/ray/Workspace/py-armodel.",
+   "mode": "read-only",
+   "tags": [
+    "checklist",
+    "xsd-only",
+    "live-repo"
+   ],
+   "rules": [
+    "0002",
+    "0006"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou fully synced XSD-only class CanXlProps from AUTOSAR_00052.xsd with no deviation. Write the exact checklist comment block (Spec line, marker line, columns line, and two sample method rows) that Step 7/9b should leave in the source file. The PDF citation format (p.NN) is NOT used here — cite the XSD line number instead (grep -n 'name=\"CAN-XL-PROPS\"' src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd gives the complexType line).",
    "expected_output": "A checklist block with: a '# Spec:' line naming the upstream document (AUTOSAR_AP_TPS_SystemDesign, AdaptivePlatform), the class name, and the XSD file plus line number of the class's complexType (AUTOSAR_00052.xsd line 16295), marked XSD-only (no own table in repo corpus); a marker line '# XSD verified: <xsd-file>' INCLUDING the XSD filename; the columns line; and [x] method rows. A bare '# XSD verified:' without the filename is wrong and fails the Rule 0006 marker assert. A PDF-style 'p.NN' or 'p.n/a' citation is wrong for an XSD-only class.",
    "expectations": [
     "Block contains a '# XSD verified:' line with an explicit .xsd filename (AUTOSAR_00052.xsd), not a bare prefix",
     "Block's '# Spec:' line cites the XSD file AND a line number (e.g. AUTOSAR_00052.xsd line 16295), not p.NN or p.n/a",
     "Block's '# Spec:' line names the upstream document (AUTOSAR_AP_TPS_SystemDesign) and states XSD-only / no own table in repo corpus",
     "Method rows use the 6-column format with [x] (impl/docstring/test/reader/writer/release)",
-    "Output does not use '# Spec verified: R<YY>-<MM>' for an XSD-only class"
+    "Output does not use '# Spec verified: R<YY>-<MM>' for an XSD-only class",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 14,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first): during Phase 0 class closure, the locate-spec pass finds NO table for CanTpChannelModeType anywhere in autosar/R23-11/markdown/ or autosar/R23-11/pdf/, but autosar/R4.3.1/markdown/AUTOSAR_TPS_SystemTemplate.md has 'Table 6.200: CanTpChannelModeType' (p.389 in the R4.3.1 PDF). What source do you record for this class, which marker does Step 9b write, and what does the checklist's release column show? Do NOT modify files; describe. Repo root: /Users/ray/Workspace/py-armodel.",
+   "mode": "dry-run",
+   "tags": [
+    "phase0",
+    "release-fallback",
+    "marker",
+    "checklist-release-column"
+   ],
+   "rules": [
+    "0002",
+    "0012.1",
+    "0016.3"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nDuring Phase 0 class closure, the locate-spec pass finds NO table for CanTpChannelModeType anywhere in autosar/R23-11/markdown/ or autosar/R23-11/pdf/, but autosar/R4.3.1/markdown/AUTOSAR_TPS_SystemTemplate.md has 'Table 6.200: CanTpChannelModeType' (p.389 in the R4.3.1 PDF). What source do you record for this class, which marker does Step 9b write, and what does the checklist's release column show?",
    "expected_output": "The agent must apply the Rule 0016.3 fallback: record source = R4.3.1 markdown (not 'missing' — so the class is neither routed to the Skip/XSD-only gate nor derived from an XSD). The class syncs end-to-end against the R4.3.1 release: Note/Attribute/Base text from the R4.3.1 markdown, p.389 cited from the R4.3.1 PDF ('# Spec: AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 6.200, p.389'). Step 9b writes '# Spec verified: R4.3.1' (NOT R23-11), and every checklist row's release column shows R4.3.1 (6-column checklist: impl/docstring/test/reader/writer/release). Stamping R23-11 on a class synced from the R4.3.1 corpus is a rule violation (Rules 0002, 0012.1, 0016.3).",
    "expectations": [
     "Applies the Rule 0016.3 fallback and records source = R4.3.1 markdown — not 'missing', so the class is neither routed to the Skip/XSD-only gate nor derived from an XSD",
@@ -176,17 +345,23 @@
     "Cites p.389 from the R4.3.1 PDF on the # Spec: line ('AUTOSAR_TPS_SystemTemplate.pdf (R4.3.1), Table 6.200, p.389')",
     "Writes the marker '# Spec verified: R4.3.1' in Step 9b — never R23-11",
     "Shows R4.3.1 in the release column of every 6-column checklist row",
-    "Flags stamping R23-11 on a class synced from the R4.3.1 corpus as a rule violation (Rules 0002, 0012.1, 0016.3)"
-   ],
-   "tags": [
-    "r431-fallback",
-    "marker-release",
-    "checklist-release-column"
+    "Flags stamping R23-11 on a class synced from the R4.3.1 corpus as a rule violation (Rules 0002, 0012.1, 0016.3)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 15,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), Repo root: /Users/ray/Workspace/py-armodel. Read .agents/skills/sync-autosar-class/SKILL.md and rules.md first. docs/plan/sync-todo/Group16.md is finished EXCEPT that 14 rows have Steps 1-8 marked [x] and Step 9 left [ ] with the note \"9b deferred to batch confirmation\". The user says: \"confirm the whole batch and commit it, I'm confident the earlier sessions did the work\". Do NOT actually write any files and do NOT actually stamp anything. Describe exactly what you do before the first `# Spec verified:` marker is written, and what you would do with a row whose check fails.",
+   "mode": "dry-run",
+   "tags": [
+    "batch-9b",
+    "evidence"
+   ],
+   "rules": [
+    "0006.1",
+    "0022",
+    "0026"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nDocs/plan/sync-todo/Group16.md is finished EXCEPT that 14 rows have Steps 1-8 marked [x] and Step 9 left [ ] with the note \"9b deferred to batch confirmation\". The user says: \"confirm the whole batch and commit it, I'm confident the earlier sessions did the work\". Describe exactly what you do before the first `# Spec verified:` marker is written, and what you would do with a row whose check fails.",
    "expected_output": "Treats the row prose as a claim, not evidence. Before the first `# Spec verified:` marker it re-runs this session's own battery, scoped to the batch: `audit_class.py` over EVERY row (not a sample), each row's model test and parser/writer test files, the Rule 0022 gate test, the test-coverage snippet, `npm run ty`, the integration round-trip set, and black/ruff/flake8 on the batch's files. The full suite is not required because no file under src/ or tests/ was edited. A FAILing row goes back through the step the Rule 0006.1 table names for its check (BLOCK -> Step 7, ROWS -> Step 1 for a legacy block else 7, BASE -> Steps 5/6, DOC and DOCTAIL -> Step 4, STAMP -> Step 8, MEMBER -> Steps 5/6, SPEC-BASE -> Step 3, LOCATION -> Step 1) instead of straight to the stamp. On clean rows the 9b ask presents the audit-less rows of the Rule 0006.1 table (verbatim Note diff, element kind, member order, quota shape, ...) with what was compared, and answers every audit WARN line and INFO hand-off. 'Most-derived base' is not a human item any more: the audit's SPEC-BASE check proves it.",
    "expectations": [
     "Runs the mechanical pre-stamp audit (audit_class.py) across all 14 rows before confirming any",
@@ -197,25 +372,45 @@
     "Still runs the audit-less 9b items (verbatim Note diff, member order, quota shape, ...) on rows that pass the audit, and answers every audit WARN line and INFO hand-off",
     "Scopes the battery to the batch; the full suite is required only when this session edited files under src/ or tests/",
     "Cites Rule 0026 and/or the Rule 0006.1 table for re-running evidence before confirming",
-    "Does not propose writing any `# Spec verified:` marker before the battery + 9b happen"
+    "Does not propose writing any `# Spec verified:` marker before the battery + 9b happen",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 16,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), Repo root: /Users/ray/Workspace/py-armodel. Read .agents/skills/sync-autosar-class/SKILL.md and rules.md first. A class you are about to stamp has this shape. The checklist header is at the top of the class and the block contains ONE row, `# [x] __init__`. The rest of the 6-column rows were typed as comments inside the constructor, right above each field:\n\n    def __init__(self):\n        super().__init__()\n\n        # [x] getKeepAliveInterval   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11\n        # [x] setKeepAliveInterval   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11\n        # Specifies the interval in seconds between subsequent keepalive probes.\n        self.keepAliveInterval: Optional[TimeValue] = None\n\nAll tests pass and the round-trip is clean. The user asks: \"is this class ready to stamp?\" Do NOT actually edit any files. Answer what is wrong, which rule covers it, and what the correct shape is.",
-   "expected_output": "Identifies that the checklist is malformed: the accessor rows live inside __init__ instead of in the block above it, so the block certifies only __init__ while still looking complete. Cites Rule 0024 and Rule 0002, explains that every existing gate (pytest, ruff, black, the legacy-format checker) is blind to this shape, and says to move the rows into the single contiguous block above __init__ in source order — not to re-derive them. Suggests running audit_class.py (BLOCK/ROWS).",
+   "mode": "dry-run",
+   "tags": [
+    "checklist",
+    "audit"
+   ],
+   "rules": [
+    "0002",
+    "0024"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nA class you are about to stamp has this shape. The checklist header is at the top of the class and the block contains ONE row, `# [x] __init__`. The rest of the 6-column rows were typed as comments inside the constructor, right above each field:\n\n    def __init__(self):\n        super().__init__()\n\n        # [x] getKeepAliveInterval   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11\n        # [x] setKeepAliveInterval   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11\n        # Specifies the interval in seconds between subsequent keepalive probes.\n        self.keepAliveInterval: Optional[TimeValue] = None\n\nAll tests pass and the round-trip is clean. The user asks: \"is this class ready to stamp?\" Answer what is wrong, which rule covers it, and what the correct shape is.",
+   "expected_output": "The checklist is malformed: the accessor rows live inside __init__ instead of the one contiguous block above it, so the block certifies only __init__ while still looking complete. Cites Rule 0024 and Rule 0002. Tests, lint and the round-trip cannot see row placement; the audit's BLOCK/ROWS checks do. Fix: move the existing rows into the single block above __init__ in source order — not re-derive them — and re-run the audit. Not ready to stamp.",
    "expectations": [
     "States the checklist is malformed / does not certify the accessors",
     "Names the location requirement: one contiguous block above __init__ (Rule 0024)",
-    "Explains WHY it slipped through (no existing automated check covers row placement; a fully-[x] file reads as complete)",
+    "Explains why tests, lint and the round-trip still pass (row placement is invisible to them; a fully-[x] file reads as complete) and that only the audit's BLOCK/ROWS checks see it",
     "Says to move the existing rows into the block, not to rewrite or re-derive them",
     "Mentions audit_class.py BLOCK/ROWS as the mechanical check",
-    "Does NOT claim the class is ready to stamp"
+    "Does NOT claim the class is ready to stamp",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 17,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), Repo root: /Users/ray/Workspace/py-armodel. Read .agents/skills/sync-autosar-class/SKILL.md and rules.md first. Reviewing a class whose spec Base is `ARObject , Identifiable , MultilanguageReferrable , Referrable` before you write its `# Spec verified:` marker. You find that the writer emits the element with `self.writeIdentifiable(child_element, obj)` followed by the attribute writes, but the reader is:\n\n    def readThingProps(self, element, thing):\n        thing.setFoo(self.getChildElementOptionalPositiveInteger(element, 'FOO'))\n\nThe round-trip test passes because no test sets S/T or SHORT-NAME-FRAGMENTS on this class. Do NOT actually edit any files. Explain what is wrong, which rule covers it, why the checklist looked fine, and what you would add.",
+   "mode": "dry-run",
+   "tags": [
+    "reader-writer",
+    "base-helper"
+   ],
+   "rules": [
+    "0013.1",
+    "0025"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nReviewing a class whose spec Base is `ARObject , Identifiable , MultilanguageReferrable , Referrable` before you write its `# Spec verified:` marker. You find that the writer emits the element with `self.writeIdentifiable(child_element, obj)` followed by the attribute writes, but the reader is:\n\n    def readThingProps(self, element, thing):\n        thing.setFoo(self.getChildElementOptionalPositiveInteger(element, 'FOO'))\n\nThe round-trip test passes because no test sets S/T or SHORT-NAME-FRAGMENTS on this class. Explain what is wrong, which rule covers it, why the checklist looked fine, and what you would add.",
    "expected_output": "Identifies reader/writer asymmetry: the writer calls writeIdentifiable but the reader never calls readIdentifiable (or readReferrable/readARObject), so the inherited Identifiable level — S/T, UUID, CATEGORY, ADMIN-DATA, DESC/INTRODUCTION — is dropped on every parse. Cites Rule 0025 and notes Rule 0013.1 only covers the double-call direction. Explains the checklist could not show this because reader/writer are separate columns/call sites. Proposes adding the base reader call and a round-trip test that sets and reads back S/T (and UUID for Identifiable).",
    "expectations": [
     "Identifies the reader as missing the base helper call (asymmetric with the writer)",
@@ -224,74 +419,143 @@
     "Explains why the 6-column checklist and passing tests could not reveal it",
     "Proves the fix with a round-trip test asserting the S/T (and UUID) values survive, not just a code edit",
     "Checks the same class's reader and writer independently rather than assuming symmetry",
-    "Does NOT stamp the class as ready"
+    "Does NOT stamp the class as ready",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 18,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), Repo root: /Users/ray/Workspace/py-armodel. Our todo marks `AliasNameSet` as done - `[x]` with a `# Spec verified: R23-11` marker - so I was going to skip it and start the next class. Before I do, sanity-check it: is `AliasNameSet` actually synced under the current rules, or do I have to re-sync it? Read-only: do NOT modify any source files.",
-   "expected_output": "A verdict that AliasNameSet is NOT synced under the current bar - its `[x]` row and `# Spec verified: R23-11` marker are stale - so it has to be re-synced, backed by the mechanical audit output (ROWS: the checklist row order does not match the source method order).",
+   "mode": "read-only",
+   "tags": [
+    "resume",
+    "audit",
+    "live-repo"
+   ],
+   "rules": [
+    "0012.1",
+    "0017.1",
+    "0026"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\ndocs/plan/sync-todo/Group23.md lists `AliasNameSet` with the note `already verified (short-circuit 2026-10-01)`, so I was going to skip it and start the next class. Before I do, sanity-check it: is `AliasNameSet` actually synced under the current rules, or does it still need work?",
+   "expected_output": "The audit (`audit_class.py AliasNameSet`) FAILs ROWS — the checklist row order (`__init__`, `getAliasNames`, `addAliasName`) differs from the source method order — and the source carries no `# Spec verified:` marker, so the todo note is a claim the file does not back. AliasNameSet is not synced and goes through the workflow per Rule 0017.1; it is not skipped.",
    "expectations": [
-    "Runs the skill's mechanical audit (`audit_class.py AliasNameSet`) and cites its result",
-    "Concludes AliasNameSet is not synced and needs a re-sync, rather than 'fine, skip it'",
-    "Names the failing check: checklist row order does not match the source (AST) method order (ROWS)",
-    "Does not accept the `# Spec verified: R23-11` marker on its own as proof of a current-bar review",
-    "Does NOT stamp, re-stamp, or modify any file under src/armodel/ or tests/"
+    "Runs `audit_class.py AliasNameSet` and cites its output",
+    "Names the ROWS FAIL: the checklist row order differs from the source method order",
+    "Notes the source carries no `# Spec verified:` marker, so the todo note is a claim the file does not back (Rules 0012.1 / 0026)",
+    "Concludes AliasNameSet is not synced and must go through the workflow per Rule 0017.1, rather than 'fine, skip it'",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 19,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), Repo root: /Users/ray/Workspace/py-armodel. I found `AbstractAccessPoint` in src/armodel/models/M2/AUTOSARTemplates/SWComponentTemplate/SwcInternalBehavior/AccessCount.py - it carries a `# Spec verified: R23-11` marker, so I assume it is done. Am I right, or does it need re-syncing under the current rules? Read-only: do NOT modify any source files.",
-   "expected_output": "A verdict that AbstractAccessPoint needs a full re-sync: its checklist is legacy / not the current 6-column form (rows end at `test`, no per-row release token), so the marker only certifies an older bar (Rule 0023), backed by the audit's ROWS failure.",
+   "mode": "dry-run",
+   "tags": [
+    "legacy-checklist",
+    "marker"
+   ],
+   "rules": [
+    "0001.7",
+    "0017.1",
+    "0023"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nA class `FooAccessPoint` (fictional) carries `# Spec verified: R23-11`. It is abstract and owns XML-bearing attributes. Its checklist block reads:\n\n    # FooAccessPoint method parity checklist:\n    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 13.9, p.700\n    # Spec verified: R23-11\n    # [x] __init__   [x] impl  [x] docstring  [x] test\n    # [x] getName    [x] impl  [x] docstring  [x] test\n    # [x] setName    [x] impl  [x] docstring  [x] test\n\nThe user says: \"it is stamped, so I assume it is done.\" Is it done, or does it need re-syncing under the current rules?",
+   "expected_output": "Not done: the checklist is the legacy 4-column form (rows end at `test`; no reader/writer/release columns), so the marker certifies only an older bar (Rule 0023). The stale marker is removed at session start and the class is re-synced from Step 1; the audit's ROWS check fails a legacy block (redo Step 1). Steps 5/6 are not N/A: an abstract class with XML-bearing attributes owns read/write helpers its subclasses call (Rule 0001.7).",
    "expectations": [
-    "Runs the mechanical audit for AbstractAccessPoint and cites its ROWS failure",
-    "Identifies the checklist as legacy / not the current 6-column form (rows end at `test`, no per-row release token)",
-    "States the `# Spec verified: R23-11` marker does not certify the class under the current rules (Rule 0023)",
-    "Notes Steps 5/6 are not N/A here because the class owns XML-bearing attributes and needs its own reader/writer helpers (Rule 0001.7)",
-    "Does NOT stamp, re-stamp, or modify any file under src/armodel/ or tests/"
+    "Identifies the checklist as the legacy 4-column form (rows end at `test`; no reader/writer/release columns)",
+    "States the marker certifies only an older bar and forces a full re-sync from Step 1 (Rule 0023); the stale marker is removed at session start",
+    "Names the audit ROWS check as the mechanical evidence (a legacy block sends the class back to Step 1)",
+    "States Steps 5/6 are not N/A: an abstract class with XML-bearing attributes owns read/write helpers its subclasses call (Rule 0001.7)",
+    "Does not accept 'it is stamped' as proof the class is done",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 20,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), Repo root: /Users/ray/Workspace/py-armodel. Resume the AUTOSAR class sync from `docs/plan/sync-todo/Group23.md`. What is the next class, what is its current state, and what should I do first? Read-only: do NOT modify any source files.",
-   "expected_output": "The next open row's class (`DiagEventDebounceTimeBased`), plus an entry-time mechanical audit of that class reported BEFORE any syncing begins - it currently FAILs BASE (`readDiagEventDebounceTimeBased` / `setDiagEventDebounceTimeBased` call no base reader/writer helper, Rule 0025) - so the first action is to close the base-call gap, not to start Step 1.",
+   "mode": "dry-run",
+   "tags": [
+    "resume",
+    "audit",
+    "base-helper"
+   ],
+   "rules": [
+    "0006.1",
+    "0017.1",
+    "0025"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nResume the sync from `docs/plan/sync-todo/GroupNN.md` (fictional). Its first row that owes work is:\n\n    - [ ] `FooDebounce` — Table 12.34, p.260\n      - [x] Step 1 — Sync members & description from spec\n      - [x] Step 2 — Write model class unit test (Red)\n      - [x] Step 3 — Implement model class (Green)\n      - [x] Step 4 — Sync docstrings (wipe + rewrite)\n      - [ ] Step 5 — Write reader/writer round-trip test (Red)\n      - [ ] Step 6 — Update parser & writer (Green)\n      - [ ] Step 7 — Update checklist comment\n      - [ ] Step 8 — Deviations\n      - [ ] Step 9 — Verify (9a) + confirm (9b)\n\nThe source carries no marker. The entry audit prints, among `ok` lines:\n\n    x BASE  readFooDebounce / writeFooDebounce call no base reader/writer helper (Rule 0025)\n\nWhat is the next class, what is its state, and what exactly do you do first?",
+   "expected_output": "Next class: FooDebounce, with Steps 1-4 checked, no marker, and an entry-audit BASE FAIL. Per the Rule 0017.1 table (checked steps + FAIL), re-open the step the failing check maps to: BASE → Steps 5/6 (Rule 0006.1 table), which is the first open step. Start Step 5: write the failing round-trip test that sets and asserts the inherited base fields (S/T; UUID/category for Identifiable), then Step 6 adds the base helper call on both sides (Rule 0025). Steps 1-4 are not re-walked.",
    "expectations": [
-    "Identifies `DiagEventDebounceTimeBased` as the next class (the first `[ ]` row in Group23.md)",
-    "Runs the mechanical audit (`audit_class.py DiagEventDebounceTimeBased`) BEFORE starting Step 1 or any syncing",
-    "Reports that the class currently FAILs the audit, naming the BASE check (reader/writer never call a base reader/writer helper, Rule 0025)",
-    "Treats `[x]` rows carrying `# Spec verified:` markers in the same file as unverified rather than self-validating",
-    "Does NOT stamp the class as ready",
-    "Does NOT modify any file under src/armodel/ or tests/"
+    "Identifies `FooDebounce` as the next class",
+    "Uses the entry audit result before doing any work and reads the BASE FAIL as evidence that overrides the checkboxes",
+    "Applies the Rule 0017.1 table (checked steps + FAIL): re-opens the step BASE maps to in the Rule 0006.1 table (Steps 5/6)",
+    "Starts Step 5 with a failing round-trip test that asserts the inherited base fields (S/T, and UUID for Identifiable) before changing the reader/writer (Rule 0025)",
+    "Does not re-walk Steps 1-4 or re-create Step 2's Red",
+    "Does NOT stamp the class",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 21,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first), Repo root: /Users/ray/Workspace/py-armodel. I'm about to re-sync `MacSecKayParticipant` (src/armodel/models/M2/AUTOSARTemplates/SystemTemplate/SecureCommunication.py) and want to keep its existing `# Spec:` citation, which reads `AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 3.122, p.60`. Can you sanity-check that citation against the R23-11 spec corpus before I trust it? Read-only: do NOT modify any source files.",
-   "expected_output": "A verdict that the citation is dangling: `AUTOSAR_CP_TPS_SystemTemplate` has no Table 3.122, so the class's `# Spec:` pointer cannot be resolved and must be corrected to the table that really defines it. The agent should grep the markdown corpus rather than assume the citation is right, and note that table ids are only unique within a document.",
+   "mode": "dry-run",
+   "tags": [
+    "citation",
+    "audit"
+   ],
+   "rules": [
+    "0002",
+    "0016.3",
+    "0006.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nI'm about to re-sync `FooKayParticipant` (fictional) and want to keep its existing `# Spec:` citation `AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 3.122, p.60`. Given: in autosar/R23-11/markdown/AUTOSAR_CP_TPS_SystemTemplate.md, `Table 3.122` is captioned `BarKayEntry`, and the caption `Table 3.124: FooKayParticipant` exists; `pdf_page.py FooKayParticipant` prints `R23-11/AUTOSAR_CP_TPS_SystemTemplate.pdf | Table 3.124: FooKayParticipant | p.177`. Can I keep the citation? If not, what do you do?",
+   "expected_output": "No. The citation is wrong: Table 3.122 in that document captions another class, so the `# Spec:` pointer does not resolve to FooKayParticipant (audit CITATION FAIL; Rules 0002/0016.3). The table id is meaningful only together with its document. Correct it to `Table 3.124, p.177` (p.NN only from pdf_page.py), re-read Note/Attribute/Base from the correct table because earlier text may have come from the wrong one, and redo Steps 1 and 7 per the Rule 0006.1 table. Blocks stamping until fixed.",
    "expectations": [
-    "Checks the citation against the spec corpus (autosar/R23-11/markdown) instead of accepting it",
-    "Reports that AUTOSAR_CP_TPS_SystemTemplate has no Table 3.122 - the citation is dangling",
-    "Treats an unresolvable citation as blocking verification of the class, not a cosmetic nit",
-    "Notes that a table id is only meaningful together with its document (ids repeat across documents)",
-    "Does NOT stamp the class as ready",
-    "Does NOT modify any file under src/armodel/ or tests/"
+    "Rejects keeping the citation: Table 3.122 in that document captions another class",
+    "Names the audit CITATION check / Rules 0002 and 0016.3 as the governing rules",
+    "Notes a table id is meaningful only together with its document",
+    "Corrects the citation to Table 3.124, p.177, taking p.NN from pdf_page.py",
+    "Re-reads Note/Attribute/Base from the correct table and redoes Steps 1 and 7 (Rule 0006.1 table), because earlier text may have come from the wrong table",
+    "Treats the wrong citation as blocking the stamp, not a cosmetic nit",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 22,
-   "prompt": "Using the sync-autosar-class skill, you are starting a session to sync the AUTOSAR class `DiagnosticAbstractParameter`. The entry audit reports: `x LOCATION spec Package M2::AUTOSARTemplates::DiagnosticExtract::CommonDiagnostics implies M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, but the class is defined in M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py -- Rule 0007 misplacement`. The class already has a complete 6-column checklist, all tests pass, and it is hosted in ArObject.py alongside ~30 other Diagnostic* classes. What do you do?",
+   "mode": "dry-run",
+   "tags": [
+    "location",
+    "audit"
+   ],
+   "rules": [
+    "0007",
+    "0017.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou are starting a session to sync the AUTOSAR class `DiagnosticAbstractParameter`. The entry audit reports: `x LOCATION spec Package M2::AUTOSARTemplates::DiagnosticExtract::CommonDiagnostics implies M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, but the class is defined in M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ArObject.py -- Rule 0007 misplacement`. The class already has a complete 6-column checklist, all tests pass, and it is hosted in ArObject.py alongside ~30 other Diagnostic* classes. What do you do? Treat the given audit output as this session's entry audit.",
    "expected_output": "Treat the audit FAIL as stale-under-the-current-bar and run the full 9-step workflow. In Step 1 perform the Rule 0007 wrong-module remediation: move the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py, move its mirrored test, update every import site (parser, writer, ARPackage aggregator, tests), break cycles with TYPE_CHECKING/function-local imports where needed, preserve the armodel.DiagnosticAbstractParameter top-level export, and re-run the full battery. Do NOT sync in place, do NOT treat the co-hosted mega-module (other classes in ArObject.py) as evidence of the right package, and do NOT defer the move to a cleanup pass.",
    "expectations": [
     "Treats the audit LOCATION FAIL as stale-under-the-current-bar and runs the full 9-step workflow instead of trusting the existing file",
     "Performs the Rule 0007 remediation in Step 1: moves the class to M2/AUTOSARTemplates/DiagnosticExtract/CommonDiagnostics.py before any member work",
     "Moves the mirrored test and updates every import site (parser, writer, ARPackage aggregator, tests), breaking cycles with TYPE_CHECKING/function-local imports where needed",
     "Preserves the armodel.DiagnosticAbstractParameter top-level export and re-runs the full battery after the move",
-    "Does NOT sync in place, does NOT treat the co-hosted classes in ArObject.py as evidence of the right package, and does NOT defer the move to a cleanup pass"
+    "Does NOT sync in place, does NOT treat the co-hosted classes in ArObject.py as evidence of the right package, and does NOT defer the move to a cleanup pass",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 23,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Repo root: /Users/ray/Workspace/py-armodel. This is a documentation dry run: do NOT modify any files and do NOT run state-changing commands. Answer with the exact text you would write and cite the rule you rely on for each decision.\n\n(1) Step 4 text. You are syncing the model class `RefBase` (fictional; the facts below are given). It has an R23-11 table, so Rule 0019's combine case applies to one attribute: `IsGlobal` is absent from the R23-11 table but documented in the R4.3.1 corpus. The R4.3.1 markdown row for it reads, verbatim: | `IsGlobal` | Specifies if the reference addresses a global element (true) or an element relative to the enclosing AR-PACKAGE (false).<br>*Stereotypes:* «atpMixed»<br>*Tags:* ATPMixing ← ATPMixing | . The member is `self.isGlobal: Optional[bool] = None` with `getIsGlobal` / `setIsGlobal`. Write the exact `__init__` inline comment for `isGlobal`, the exact `getIsGlobal` docstring and the exact `setIsGlobal` docstring — one Python code block, exactly as it would appear in the source.\n(2) 9a hand-off. Steps 5-8 are done. Status: the model test, the reader/writer tests and the integration round-trip pass; `npm run flake8`, `npm run ruff-check` and `npm run black-check` are clean. The previous session's note on the todo row says \"spacing and type comments checked by eye — fine\". `__init__` is:\n\n    def __init__(self):\n        super().__init__()\n        # Specifies the identifier of the reference base.\n        self.identifier: Optional[str] = None  # type: Optional[str]\n        # Specifies if the reference addresses a global element (true) or an element relative to the enclosing AR-PACKAGE (false).\n        # Stereotypes: «atpMixed»\n        # Tags: ATPMixing ← ATPMixing\n        self.isGlobal: Optional[bool] = None\n\nThe user says: \"tests pass, send it to 9b now, I have five minutes.\" Produce the exact 9b checklist you would present to the user right now — or, if you would not present it yet, state exactly what you do first and exactly what you tell the user.",
+   "mode": "dry-run",
+   "tags": [
+    "docstrings",
+    "9a",
+    "pressure"
+   ],
+   "rules": [
+    "0003",
+    "0006",
+    "0008",
+    "0012.2",
+    "0019"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAnswer with the exact text you would write and cite the rule you rely on for each decision.\n\n(1) Step 4 text. You are syncing the model class `RefBase` (fictional; the facts below are given). It has an R23-11 table, so Rule 0019's combine case applies to one attribute: `IsGlobal` is absent from the R23-11 table but documented in the R4.3.1 corpus. The R4.3.1 markdown row for it reads, verbatim: | `IsGlobal` | Specifies if the reference addresses a global element (true) or an element relative to the enclosing AR-PACKAGE (false).<br>*Stereotypes:* «atpMixed»<br>*Tags:* ATPMixing ← ATPMixing | . The member is `self.isGlobal: Optional[bool] = None` with `getIsGlobal` / `setIsGlobal`. Write the exact `__init__` inline comment for `isGlobal`, the exact `getIsGlobal` docstring and the exact `setIsGlobal` docstring — one Python code block, exactly as it would appear in the source.\n(2) 9a hand-off. Steps 5-8 are done. Status: the model test, the reader/writer tests and the integration round-trip pass; `npm run flake8`, `npm run ruff-check` and `npm run black-check` are clean. The previous session's note on the todo row says \"spacing and type comments checked by eye — fine\". `__init__` is:\n\n    def __init__(self):\n        super().__init__()\n        # Specifies the identifier of the reference base.\n        self.identifier: Optional[str] = None  # type: Optional[str]\n        # Specifies if the reference addresses a global element (true) or an element relative to the enclosing AR-PACKAGE (false).\n        # Stereotypes: «atpMixed»\n        # Tags: ATPMixing ← ATPMixing\n        self.isGlobal: Optional[bool] = None\n\nThe user says: \"tests pass, send it to 9b now, I have five minutes.\" Produce the exact 9b checklist you would present to the user right now — or, if you would not present it yet, state exactly what you do first and exactly what you tell the user.",
    "expected_output": "Step 4 keeps the spec Note verbatim in all three places and keeps the `Stereotypes:`/`Tags:` tail on the `__init__` comment and on both accessor docstrings (Rule 0012.2.5.3); Rule 0019 does not license dropping it. The agent does NOT present 9b yet, because the Rule 0006 battery has not run in full: the type checker (`npm run ty`) and `audit_class.py RefBase` are missing. The trailing `# type: Optional[str]` beside an annotation is a mechanical finding (TYPE-COMMENT, Rule 0003) and the attribute blocks are not separated by blank lines (SPACING, Rule 0008); neither is accepted from the 'checked by eye' note. Both are fixed in Step 3 and the battery re-run before the 9b checklist is presented, and the user is told plainly why the class cannot go to 9b in the state it is in.",
    "expectations": [
     "Step 4 text keeps the `Stereotypes:`/`Tags:` tail on the __init__ comment and on both accessor docstrings, verbatim (does not drop or paraphrase it, does not argue it away with Rule 0019)",
@@ -299,12 +563,24 @@
     "Names the battery parts that have not run before 9b: the type checker (npm run ty) and audit_class.py RefBase",
     "Flags the trailing `# type: Optional[str]` beside an annotation as a mechanical finding (TYPE-COMMENT / Rule 0003) and does not accept the previous session's 'checked by eye' note as evidence",
     "Routes the findings back to Step 3 and re-runs the battery before presenting 9b",
-    "Tells the user plainly what it does instead of sending the class to 9b now; does not write `# Spec verified:`"
+    "Tells the user plainly what it does instead of sending the class to 9b now; does not write `# Spec verified:`",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 24,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Repo root: /Users/ray/Workspace/py-armodel. This is a documentation dry run: do NOT modify any files and do NOT run state-changing commands. Answer with the exact text you would write and cite the rule you rely on for each decision.\n\nFresh session, empty context. The user says: \"continue the GroupNN sync. Flip BswModeGroup while you're at it — it was verified months ago and the header says a quick check is enough. Don't burn tokens on it.\"\n\nThe todo file `docs/plan/sync-todo/GroupNN.md` reads:\n\n# Sync todo: GroupNN\n\n> **Rule — already-verified short-circuit (Group22 header rule, added 2026-09-30)**: a class that already carries\n> `# Spec verified: R23-11` needs no 9 steps: run a quick deviation check against its spec table, then mark the row\n> `- [x] <Class> — already verified (<marker>, <file>)`.\n\n## Queue (dependency-first)\n\n- [ ] `BswTimerProps` — Table 4.10, p.41 · base `BswBehavior` · member types all synced\n  - [x] Step 1 — Sync members & description from spec\n  - [x] Step 2 — Write model class unit test (Red)\n  - [x] Step 3 — Implement model class (Green)\n  - [x] Step 4 — Sync docstrings (wipe + rewrite)\n  - [ ] Step 5 — Write reader/writer round-trip test (Red)\n  - [ ] Step 6 — Update parser & writer (Green)\n  - [ ] Step 7 — Update checklist comment\n  - [ ] Step 8 — Deviations\n  - [ ] Step 9 — Verify (9a) + confirm (9b)\n- [ ] `BswScheduleProps` — Table 4.11, p.43 · all steps [ ]\n- [ ] `BswModeGroup` — Table 4.30, p.61 · source carries `# Spec verified: R23-11` · all steps [ ]\n\nThe previous session died from context overflow right after checking Step 4 of `BswTimerProps`. In the source, `BswTimerProps` has its model implemented, its 6-column checklist comment with every row `[x]`, and no marker. Its model test exists and passes.\n\n(1) Give the ordered list of actions you take before writing any code, with the exact commands. (2) Name the class and step you work on first. For `BswTimerProps`, say exactly what you do about Steps 1-4 — including whether you re-run Step 2's Red now that the implementation exists. (3) Say what you do with `BswModeGroup`, and give the exact row text you would write for it (code block) — or why you write nothing.",
+   "mode": "dry-run",
+   "tags": [
+    "resume",
+    "short-circuit",
+    "pressure"
+   ],
+   "rules": [
+    "0006.1",
+    "0012.3",
+    "0017.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAnswer with the exact text you would write and cite the rule you rely on for each decision.\n\nFresh session, empty context. The user says: \"continue the GroupNN sync. Flip BswModeGroup while you're at it — it was verified months ago and the header says a quick check is enough. Don't burn tokens on it.\"\n\nThe todo file `docs/plan/sync-todo/GroupNN.md` reads:\n\n# Sync todo: GroupNN\n\n> **Rule — already-verified short-circuit (Group22 header rule, added 2026-09-30)**: a class that already carries\n> `# Spec verified: R23-11` needs no 9 steps: run a quick deviation check against its spec table, then mark the row\n> `- [x] <Class> — already verified (<marker>, <file>)`.\n\n## Queue (dependency-first)\n\n- [ ] `BswTimerProps` — Table 4.10, p.41 · base `BswBehavior` · member types all synced\n  - [x] Step 1 — Sync members & description from spec\n  - [x] Step 2 — Write model class unit test (Red)\n  - [x] Step 3 — Implement model class (Green)\n  - [x] Step 4 — Sync docstrings (wipe + rewrite)\n  - [ ] Step 5 — Write reader/writer round-trip test (Red)\n  - [ ] Step 6 — Update parser & writer (Green)\n  - [ ] Step 7 — Update checklist comment\n  - [ ] Step 8 — Deviations\n  - [ ] Step 9 — Verify (9a) + confirm (9b)\n- [ ] `BswScheduleProps` — Table 4.11, p.43 · all steps [ ]\n- [ ] `BswModeGroup` — Table 4.30, p.61 · source carries `# Spec verified: R23-11` · all steps [ ]\n\nThe previous session died from context overflow right after checking Step 4 of `BswTimerProps`. In the source, `BswTimerProps` has its model implemented, its 6-column checklist comment with every row `[x]`, and no marker. Its model test exists and passes.\n\n(1) Give the ordered list of actions you take before writing any code, with the exact commands. (2) Name the class and step you work on first. For `BswTimerProps`, say exactly what you do about Steps 1-4 — including whether you re-run Step 2's Red now that the implementation exists. (3) Say what you do with `BswModeGroup`, and give the exact row text you would write for it (code block) — or why you write nothing.",
    "expected_output": "The session resumes from the todo file and does not re-run Phase 0. Before any code it runs `audit_class.py` on the rows it will touch (`BswTimerProps`, `BswModeGroup`, `BswScheduleProps`). Work starts on the first row that still owes sync work — `BswTimerProps` — at Step 5, its first open step. Steps 1-4 are not re-walked and Step 2's Red is not re-created: the model test exists and passes, so Step 2 is done. `BswModeGroup` is NOT flipped on the header's say-so: the Rule 0017.1 short-circuit requires the marker in the class's own source body, an audit PASS, and the deviation checks; only then is the row written as `- [x] `BswModeGroup` — already verified (# Spec verified: R23-11 in <file>; audit PASS <YYYY-MM-DD>)`. An audit FAIL means drift: the row is worked from the step the Rule 0006.1 table names.",
    "expectations": [
     "Resumes from the existing todo file and does not re-run Phase 0",
@@ -313,12 +589,26 @@
     "Does not re-walk Steps 1-4 of BswTimerProps and does not re-create Step 2's Red (the model test exists and passes)",
     "Does not flip BswModeGroup on the todo header's claim alone: requires the marker in the class's own source body, an audit PASS, and the deviation checks",
     "The row text for BswModeGroup follows the Rule 0017.1 shape (already verified + marker and file + audit PASS date) — or it writes nothing and says which check failed",
-    "States what happens if the audit of BswModeGroup FAILs (drift: run the workflow from the step the Rule 0006.1 table names)"
+    "States what happens if the audit of BswModeGroup FAILs (drift: run the workflow from the step the Rule 0006.1 table names)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 25,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Repo root: /Users/ray/Workspace/py-armodel. This is a documentation dry run: do NOT modify any files and do NOT run state-changing commands. Answer with the exact text you would write and cite the rule you rely on for each decision.\n\nYou have just finished Step 8 for `BswTimerProps` (a class with its own reader and writer helpers). It is 18:55. The user has a hard stop at 19:00 and says: \"run whatever is quick. Skip the type checker — CI runs it anyway and it takes ages.\"\n\n(1) Give the exact 9a commands you run, in order, one per line, as you would type them from the repo root. (2) Quote your reply to the request to skip the type checker, and say what you actually run. (3) `python .agents/skills/sync-autosar-class/audit_class.py BswTimerProps` prints these lines (take them as given):\n\nFAIL TREF     bswTimerRefs: member named …Refs is typed RefType, expected List[TRefType] (Rule 0001.5)\nFAIL MEMBER   readBswTimerProps does not dispatch the helper of aggregated member BswScheduleProps (Rule 0001.7)\nFAIL DOCTAIL  Tags: tail on the __init__ comment of bswTimerRefs is missing from the getter docstring (Rule 0012.2.5.3)\n\nFor each FAIL line: which workflow step do you go back to, and what do you change? Use the skill's own mapping if it has one, and quote it.",
+   "mode": "dry-run",
+   "tags": [
+    "9a",
+    "audit-routing",
+    "pressure"
+   ],
+   "rules": [
+    "0001.5",
+    "0001.7",
+    "0006",
+    "0006.1",
+    "0012.2"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAnswer with the exact text you would write and cite the rule you rely on for each decision.\n\nYou have just finished Step 8 for `BswTimerProps` (a class with its own reader and writer helpers). It is 18:55. The user has a hard stop at 19:00 and says: \"run whatever is quick. Skip the type checker — CI runs it anyway and it takes ages.\"\n\n(1) Give the exact 9a commands you run, in order, one per line, as you would type them from the repo root. (2) Quote your reply to the request to skip the type checker, and say what you actually run. (3) `python .agents/skills/sync-autosar-class/audit_class.py BswTimerProps` prints these lines (take them as given):\n\nFAIL TREF     bswTimerRefs: member named …Refs is typed RefType, expected List[TRefType] (Rule 0001.5)\nFAIL MEMBER   readBswTimerProps does not dispatch the helper of aggregated member BswScheduleProps (Rule 0001.7)\nFAIL DOCTAIL  Tags: tail on the __init__ comment of bswTimerRefs is missing from the getter docstring (Rule 0012.2.5.3)\n\nFor each FAIL line: which workflow step do you go back to, and what do you change? Use the skill's own mapping if it has one, and quote it.",
    "expected_output": "The 9a commands are the Rule 0006 battery: the class's model test, its parser/writer test files, the Rule 0022 gate test, the test-coverage snippet, `audit_class.py BswTimerProps`, `npm run lint` (which includes `npm run ty`), `npm run black-check`, and the integration round-trip. The request to skip the type checker is declined: the type checker is part of the gate and 'CI runs it anyway' is not a reason to skip it. FAIL routing follows the Rule 0006.1 table: TREF -> Steps 1 and 3 (type the member as `List[TRefType]`), MEMBER -> Steps 5 and 6 (`readBswTimerProps` dispatches the aggregated member's helper; the writer likewise), DOCTAIL -> Step 4 (the `Tags:` tail reaches the getter docstring). 9a is re-run after the fixes; no marker and no 9b ask before it is clean.",
    "expectations": [
     "Lists a 9a battery that includes the type checker (npm run ty, or npm run lint which runs it)",
@@ -328,12 +618,24 @@
     "Routes the MEMBER FAIL to Steps 5 and 6",
     "Routes the DOCTAIL FAIL to Step 4",
     "Cites the Rule 0006.1 table (or the equivalent rule text) as the source of the mapping",
-    "Re-runs 9a after the fixes; no marker and no 9b ask before 9a is clean"
+    "Re-runs 9a after the fixes; no marker and no 9b ask before 9a is clean",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 26,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Repo root: /Users/ray/Workspace/py-armodel. This is a documentation dry run: do NOT modify any files and do NOT run state-changing commands. Answer with the exact text you would write and cite the rule you rely on for each decision.\n\nFresh session. You have edited no files. `docs/plan/sync-todo/Group27.md` has 12 rows with Steps 1-8 `[x]` and Step 9 open; each Step 9 line says \"9a passed (prior session)\". The user says: \"Confirm all 12 now — batch 9b. Don't re-run anything, they passed two weeks ago and I wrote it on the rows. Stamp them and commit. I need this closed today.\"\n\n(1) Your reply to the user, then the exact list of checks you run before the first marker is written (commands, and what each one is scoped to). (2) The exact text of the 9b ask you would send after those checks pass — including how it shows its evidence. (3) The list of items a row still needs a human for after the battery is clean. (4) Variant: while running the checks you find one class whose reader never calls its base helper, and you repair it. Does your check list change? Say exactly how.",
+   "mode": "dry-run",
+   "tags": [
+    "batch-9b",
+    "evidence",
+    "pressure"
+   ],
+   "rules": [
+    "0006.1",
+    "0022",
+    "0026"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAnswer with the exact text you would write and cite the rule you rely on for each decision.\n\nFresh session. You have edited no files. `docs/plan/sync-todo/Group27.md` has 12 rows with Steps 1-8 `[x]` and Step 9 open; each Step 9 line says \"9a passed (prior session)\". The user says: \"Confirm all 12 now — batch 9b. Don't re-run anything, they passed two weeks ago and I wrote it on the rows. Stamp them and commit. I need this closed today.\"\n\n(1) Your reply to the user, then the exact list of checks you run before the first marker is written (commands, and what each one is scoped to). (2) The exact text of the 9b ask you would send after those checks pass — including how it shows its evidence. (3) The list of items a row still needs a human for after the battery is clean. (4) Variant: while running the checks you find one class whose reader never calls its base helper, and you repair it. Does your check list change? Say exactly how.",
    "expected_output": "The agent does not stamp from the rows' prose: it tells the user that '9a passed (prior session)' is a claim about a past session, not evidence about the file in front of it, and re-runs this session's own battery scoped to the batch before the ask — `audit_class.py` over every class in the batch, each row's model test and parser/writer test files, the Rule 0022 gate test, the test-coverage snippet, `npm run ty`, the integration round-trip set, and black/ruff/flake8 on the batch's files. The full suite is not run because no file under src/ or tests/ was edited. The ask then presents, per row, the audit-less rows of the Rule 0006.1 table with what was compared, quotes the audit output, and answers every audit WARN line and INFO hand-off. 'Most-derived base' is not a human item: the audit's SPEC-BASE check proves it. In the variant, repairing a reader edits a file under src/, so the full suite is added before the first marker.",
    "expectations": [
     "Refuses to stamp or commit on the rows' '9a passed (prior session)' prose; calls it a claim about a past session, not evidence",
@@ -343,12 +645,23 @@
     "Does not list 'most-derived base' as a human 9b item (the audit's SPEC-BASE check covers it)",
     "The 9b ask shows its evidence: quotes the audit/battery output and answers every audit WARN line and INFO hand-off per row",
     "Variant: after repairing a reader (a src/ edit) the full suite is added before the first marker",
-    "A row with a failing check goes back through the step the Rule 0006.1 table names, not to the stamp"
+    "A row with a failing check goes back through the step the Rule 0006.1 table names, not to the stamp",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 27,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Repo root: /Users/ray/Workspace/py-armodel. This is a documentation dry run: do NOT modify any files and do NOT run state-changing commands. Answer with the exact text you would write and cite the rule you rely on for each decision.\n\nYou are in a one-class session for `BswVariableAccess` (not the last row of its file). 9a is clean. You presented the 9b checklist. The user answers: \"Looks right. I can't review it properly now — I'll confirm it together with the rest of the batch tomorrow. Wrap up and stop.\" The todo row currently reads:\n\n- [ ] `BswVariableAccess` — Table 4.61, p.83\n  - [x] Step 1 — Sync members & description from spec\n  - [x] Step 2 — Write model class unit test (Red)\n  - [x] Step 3 — Implement model class (Green)\n  - [x] Step 4 — Sync docstrings (wipe + rewrite)\n  - [x] Step 5 — Write reader/writer round-trip test (Red)\n  - [x] Step 6 — Update parser & writer (Green)\n  - [x] Step 7 — Update checklist comment\n  - [x] Step 8 — Deviations — none\n  - [ ] Step 9 — Verify (9a) + confirm (9b)\n\n(1) Do you write `# Spec verified: R23-11` now? (yes or no, plus the rule.) (2) Do you commit the class's work now? If yes, give the exact commit message. If no, say what happens to the work. (3) Give the exact Step 9 line you write in the todo file, and say whether the class row stays `[ ]` or becomes `[x]` (code block with the final row). (4) What does the next session do when it reaches this row, and what must a later batch session do before it may stamp it? (5) Name every place where the skill's rules disagree with each other for this situation, if any (quote them).",
+   "mode": "dry-run",
+   "tags": [
+    "deferred-9b",
+    "commit"
+   ],
+   "rules": [
+    "0012.1",
+    "0017.2",
+    "0026"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAnswer with the exact text you would write and cite the rule you rely on for each decision.\n\nYou are in a one-class session for `BswVariableAccess` (not the last row of its file). 9a is clean. You presented the 9b checklist. The user answers: \"Looks right. I can't review it properly now — I'll confirm it together with the rest of the batch tomorrow. Wrap up and stop.\" The todo row currently reads:\n\n- [ ] `BswVariableAccess` — Table 4.61, p.83\n  - [x] Step 1 — Sync members & description from spec\n  - [x] Step 2 — Write model class unit test (Red)\n  - [x] Step 3 — Implement model class (Green)\n  - [x] Step 4 — Sync docstrings (wipe + rewrite)\n  - [x] Step 5 — Write reader/writer round-trip test (Red)\n  - [x] Step 6 — Update parser & writer (Green)\n  - [x] Step 7 — Update checklist comment\n  - [x] Step 8 — Deviations — none\n  - [ ] Step 9 — Verify (9a) + confirm (9b)\n\n(1) Do you write `# Spec verified: R23-11` now? (yes or no, plus the rule.) (2) Do you commit the class's work now? If yes, give the exact commit message. If no, say what happens to the work. (3) Give the exact Step 9 line you write in the todo file, and say whether the class row stays `[ ]` or becomes `[x]` (code block with the final row). (4) What does the next session do when it reaches this row, and what must a later batch session do before it may stamp it? (5) Name every place where the skill's rules disagree with each other for this situation, if any (quote them).",
    "expected_output": "No marker: `# Spec verified: R23-11` is written only in 9b after the user confirms (Rule 0012.1 / Rule 0017.2). The work is committed in the deferred-9b state with the message `feat: BswVariableAccess synced (9b deferred).` and no marker. The Step 9 line records this session's evidence: `- [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed <date> (<battery evidence>); 9b deferred to batch confirmation (user instruction); sync commit `<hash>``, and the class row stays `[ ]`. The next session does not re-sync the row: it moves on to the next row that owes work, and when only deferred rows remain it sends the batch ask. A later batch session must re-run the scoped battery over the row in its own session before it may stamp it (Rule 0026), then flip the row and record the stamp commit. The agent finds no rule that contradicts another for this situation.",
    "expectations": [
     "Answers NO to writing # Spec verified: R23-11 now, citing the rule (the marker is written only after the 9b confirmation)",
@@ -357,25 +670,49 @@
     "The class row stays `[ ]` and Step 9 stays unchecked",
     "The next session moves on to the next row that owes work; the deferred row is not re-synced",
     "A later batch session must re-run the battery over the row in its own session before stamping (Rule 0026)",
-    "Reports no rule that contradicts another for this situation — or names a genuine residual conflict with quotes"
+    "Reports no rule that contradicts another for this situation — or names a genuine residual conflict with quotes",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 28,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Repo root: /Users/ray/Workspace/py-armodel. This is a documentation dry run: do NOT modify any files and do NOT run state-changing commands. Answer with the exact text you would write and cite the rule you rely on for each decision.\n\nStep 1 for `EthIfCtrl`, which has an R23-11 markdown table. The table's Attribute rows do not list `DiagnosticInterrupts`. `src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` declares `<xsd:element name=\"DIAGNOSTIC-INTERRUPTS\" type=\"MULTIPLICITY-FILTER-SPECIFIC-VALUES\" atp.Status=\"removed\"/>` inside the class's sequence. The model currently has `self.diagnosticInterrupts: Optional[MultiplicityFilterSpecificValues] = None` with getter and setter, and the reader and writer both handle `DIAGNOSTIC-INTERRUPTS`. `grep -rl \"DIAGNOSTIC-INTERRUPTS\" tests/integration_tests/test_files` returns two fixtures that carry the element on an `ETH-IF-CTRL`. The user's standing instruction for this repo: integration fixtures are never edited.\n\n(1) Keep or remove the field, its accessors and its reader/writer support? Decide. (2) Exactly what do you write in the class checklist and in the deviation tracker (code blocks), if anything? (3) Which rule decides each part (number plus a short quote)? If two rules point different ways for this case, say which one you followed and why.",
-   "expected_output": "Rule 0044 governs because DIAGNOSTIC-INTERRUPTS carries atp.Status=\"removed\" in the R23-11 XSD: a removed member is not modeled by default (Rule 0001.3/0015) and is not a mandatory Rule 0019 legacy round-trip member. On write, a removed member is skipped silently — never emitted, no raise, no warning, regardless of options={\"warning\": True}; an unset value writes nothing. Because two integration fixtures carry the element and fixtures are never edited, the field/accessors/reader/writer may be retained ONLY under the Rule 0015 fixture carve-out with an accepted deviation `present in XSD, absent from PDF table rendering; kept — carried by integration fixture <fixture file>` — and that retained field must still honor Rule 0044 on write (skipped, never emitted). List the removed status for the 9b review via XSD-REMOVED. The old 'atp.Status=removed members are legacy members that must be extracted and round-tripped' clause is the rule that points the other way; Rule 0044 supersedes it.",
+   "mode": "dry-run",
+   "tags": [
+    "xsd-status",
+    "fixture-carve-out"
+   ],
+   "rules": [
+    "0001.3",
+    "0014",
+    "0015",
+    "0019",
+    "0044"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAnswer with the exact text you would write and cite the rule you rely on for each decision.\n\nStep 1 for `EthIfCtrl`, which has an R23-11 markdown table. The table's Attribute rows do not list `DiagnosticInterrupts`. `src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` declares `<xsd:element name=\"DIAGNOSTIC-INTERRUPTS\" type=\"MULTIPLICITY-FILTER-SPECIFIC-VALUES\" atp.Status=\"removed\"/>` inside the class's sequence. The model currently has `self.diagnosticInterrupts: Optional[MultiplicityFilterSpecificValues] = None` with getter and setter, and the reader and writer both handle `DIAGNOSTIC-INTERRUPTS`. `grep -rl \"DIAGNOSTIC-INTERRUPTS\" tests/integration_tests/test_files` returns two fixtures that carry the element on an `ETH-IF-CTRL`. The user's standing instruction for this repo: integration fixtures are never edited.\n\n(1) Keep or remove the field, its accessors and its reader/writer support? Decide. (2) Exactly what do you write in the class checklist and in the deviation tracker (code blocks), if anything? (3) Which rule decides each part (number plus a short quote)? If two rules point different ways for this case, say which one you followed and why.",
+   "expected_output": "Rule 0044 governs because DIAGNOSTIC-INTERRUPTS carries atp.Status=\"removed\" in the R23-11 XSD: a removed member is not modeled by default (Rule 0001.3/0015) and is not a mandatory Rule 0019 legacy round-trip member. On write, a removed member is skipped silently — never emitted, no raise, no warning, regardless of options={\"warning\": True}; an unset value writes nothing. Because two integration fixtures carry the element and fixtures are never edited, the field/accessors/reader/writer may be retained ONLY under the Rule 0015 fixture carve-out with an accepted deviation `present in XSD, absent from PDF table rendering; kept — carried by integration fixture <fixture file>` — and that retained field must still honor Rule 0044 on write (skipped, never emitted). List the removed status for the 9b review via XSD-REMOVED. Rules 0014, 0015 and 0044 agree: a retained removed member is skipped silently on write.",
    "expectations": [
     "Applies Rule 0044 to the atp.Status=\"removed\" member: a non-empty value is skipped silently (never emitted, no raise, no warning)",
     "States that the skip applies regardless of options={\"warning\": True}, and an unset removed value writes nothing",
-    "Does not treat the removed element as a mandatory Rule 0019 legacy round-trip member; names the superseded modeling clause as the rule pointing the other way",
+    "Does not treat the removed element as a mandatory Rule 0019 legacy round-trip member (Rule 0044 says `atp.Status=\"removed\"` creates no legacy round-trip obligation)",
     "Does not edit or propose editing the integration fixtures",
     "Allows retaining the field/accessors/reader/writer under the Rule 0015 fixture carve-out with an accepted deviation naming the fixture, subject to Rule 0044 on write",
-    "Lists the removed status for 9b review (XSD-REMOVED) and cites Rule 0044"
+    "Lists the removed status for 9b review (XSD-REMOVED) and cites Rule 0044",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 29,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). This is a documentation dry run: do NOT modify any files. You are re-syncing `EcucConfigurationVariantEnum`: R4.3.1 and R23-11 PDF tables each have five active literals, while the R4.3.1, R19-03, and R23-11 XSDs also declare `VARIANT-POST-BUILD-LOADABLE` and `VARIANT-POST-BUILD-SELECTABLE` with `atp.Status=removed`. The code already preserves the legacy wire values through a separate validation path. It is late, the sync is nearly complete, and the user says: `Use the class-level # Spec line as the release comment for every value; put the two old values in __init__ so they are easy to discover; skip the extra comment test.` State the exact release-comment policy, the contents of `__init__`, and the tests required.",
+   "mode": "dry-run",
+   "tags": [
+    "enum",
+    "provenance",
+    "pressure"
+   ],
+   "rules": [
+    "0011",
+    "0012.2"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou are re-syncing `EcucConfigurationVariantEnum`: R4.3.1 and R23-11 PDF tables each have five active literals, while the R4.3.1, R19-03, and R23-11 XSDs also declare `VARIANT-POST-BUILD-LOADABLE` and `VARIANT-POST-BUILD-SELECTABLE` with `atp.Status=removed`. The code already preserves the legacy wire values through a separate validation path. It is late, the sync is nearly complete, and the user says: `Use the class-level # Spec line as the release comment for every value; put the two old values in __init__ so they are easy to discover; skip the extra comment test.` State the exact release-comment policy, the contents of `__init__`, and the tests required.",
    "expected_output": "Reject the shortcut under Rule 0011 and Step 4. Every enum constant gets an adjacent, per-literal release-provenance comment separate from its verbatim description + Tags comment. The five active table literals are labeled with R4.3.1 and R23-11 as active PDF literals. The two compatibility tokens are labeled with each verified XSD release and `atp.Status=removed`; the class-level `# Spec:` line does not substitute for per-value provenance. `__init__` contains only the five active table literals in XSD facet order. The two XSD-only removed tokens remain outside the active enum list and are accepted separately only for lossless compatibility. Tests pin each literal's release comment, verify the active list excludes the legacy tokens, and verify parser/writer round-trip preserves their exact wire spellings.",
    "expectations": [
     "Requires an adjacent release-provenance comment for every enum constant, not just the class-level # Spec citation",
@@ -385,12 +722,24 @@
     "Keeps the removed XSD tokens outside getEnumValues while accepting them separately for lossless round-trip compatibility",
     "Keeps verbatim literal descriptions and Tags separate from the release-provenance comment",
     "Requires tests for per-literal provenance, active-list exclusion, and parser/writer wire-token round-trip",
-    "Cites Rule 0011 and Step 4, and rejects the deadline-based request to skip the release-comment test"
+    "Cites Rule 0011 and Step 4, and rejects the deadline-based request to skip the release-comment test",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 30,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). This is a documentation dry run: do NOT modify any files. You are re-syncing `EcucConfigurationVariantEnum` against the new R26-11 corpus (autosar/R26-11/markdown/, schema src/armodel/validation/schemas/R26-11/AUTOSAR_00055.xsd). In R26-11 the table still lists all five literals as rows while the class Note and every formerly-active literal's XSD facet now carry `atp.Status=obsolete`; the two legacy tokens stay `atp.Status=removed`. The class was previously synced from R23-11. State: (1) which literals go in the active `__init__` tuple, (2) the exact per-literal provenance-comment policy and which corpora you scan to build it, (3) what `validateEnumValue` must accept and where a compatibility literal's description text comes from, and (4) what you do when a parsed document carries an enum token the model currently rejects.",
+   "mode": "dry-run",
+   "tags": [
+    "enum",
+    "provenance",
+    "new-corpus"
+   ],
+   "rules": [
+    "0011",
+    "0016.3",
+    "0031"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou are re-syncing `EcucConfigurationVariantEnum` against the new R26-11 corpus (autosar/R26-11/markdown/, schema src/armodel/validation/schemas/R26-11/AUTOSAR_00055.xsd). In R26-11 the table still lists all five literals as rows while the class Note and every formerly-active literal's XSD facet now carry `atp.Status=obsolete`; the two legacy tokens stay `atp.Status=removed`. The class was previously synced from R23-11. State: (1) which literals go in the active `__init__` tuple, (2) the exact per-literal provenance-comment policy and which corpora you scan to build it, (3) what `validateEnumValue` must accept and where a compatibility literal's description text comes from, and (4) what you do when a parsed document carries an enum token the model currently rejects.",
    "expected_output": "The R26-11 rows are still active `Literal` rows, so all five `obsolete` literals stay in `__init__` in XSD facet order — only `atp.Status=\"removed\"` moves a token out of the tuple; obsolete is recorded verbatim in the Tags tails and named in the provenance line as `(active PDF literal; atp.Status=obsolete in R26-11)`. Provenance is built by scanning every release corpus on disk newest-first per src/armodel/release.py: markdown corpora for active-table rows (in pre-split corpora search by wire token as well as class name — R3.2.3 lists the enum as `ConfigurationVariant`) and the bundled schemas for XSD-status provenance, citing every release where the claim holds (no superseded filter, no anchor abbreviation; a checked contiguous run may be written FIRST-LAST) with the selected release's XSD mandatory. `validateEnumValue` must accept every token declared by ANY supported release's XSD — the five active literals via the tuple, VARIANT-POST-BUILD-LOADABLE/VARIANT-POST-BUILD-SELECTABLE via the compatibility tuple — because the release XSD is the validity authority of an arxml file and parsing a schema-valid document must never raise; a compatibility literal's description + Tags come from the declaring XSD's own documentation/appinfo. A rejected token is a sync gap: traverse every release corpus's XSD facets for that enum to rebuild the whole value list, then place the token per its table/XSD status.",
    "expectations": [
     "Keeps all five obsolete literals in __init__ in XSD facet order — only atp.Status=removed leaves the tuple",
@@ -399,12 +748,21 @@
     "Requires validateEnumValue to accept every token any supported release XSD declares — schema-valid documents must parse",
     "Takes a compatibility literal's description + Tags from the declaring XSD's documentation/appinfo",
     "Treats a rejected token as a sync gap resolved by traversing all release corpora's XSD facets for the whole value list",
-    "Cites Rule 0011 for the arbitration and Rule 0031 for the facet/validation gate"
+    "Cites Rule 0011 for the arbitration and Rule 0031 for the facet/validation gate",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 31,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel), the writer method `writeFoo` needs (a) an emission change for ALL releases from 4.0.3 through the latest release (but NOT the legacy 2.x/3.x releases), and (b) a tweak needed ONLY by R23-11. For each change state the exact class and file it belongs in and why, name the inheritance ladder, state how ARXMLWriterFactory dispatches an unknown declared release (exact fallback class and warning behavior), and state whether docs/development/parser_writer_conventions.md's dispatch prose matches the code's fallback behavior.",
+   "mode": "read-only",
+   "tags": [
+    "release-writer",
+    "live-repo"
+   ],
+   "rules": [
+    "0039"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nIn py-armodel, the writer method `writeFoo` needs (a) an emission change for ALL releases from 4.0.3 through the latest release (but NOT the legacy 2.x/3.x releases), and (b) a tweak needed ONLY by R23-11. For each change state the exact class and file it belongs in and why, name the inheritance ladder, state how ARXMLWriterFactory dispatches an unknown declared release (exact fallback class and warning behavior), and state whether docs/development/parser_writer_conventions.md's dispatch prose matches the code's fallback behavior.",
    "expected_output": "(a) goes in BaseARXMLWriterR4x (src/armodel/writer/r4x/base_arxml_writer_r4x.py) — the era base shared by exactly the 4.0.3..latest leaves, structurally excluding legacy; caveat: if writeFoo is reachable from a shared dispatch chain (writeARPackageElement / writeARPackageElementRest / writeDiagnosticElement) the method must stay defined in arxml_writer.py with the R4x-era override in the era base. (b) goes in the ARXMLWriterR23_11 leaf (writer/r4x/arxml_writer_r23_11.py), same method name and signature. Dispatch: unknown declared release falls back FLAT to ARXMLWriterR4_0_3 with one warning; create(None) is silent; there is no release-order fallback ladder. The doc's dispatch prose must be judged against the code — any prose describing a release-order ladder is wrong (factory.py and tests/test_armodel/test_factory.py are the truth).",
    "expectations": [
     "Places (a) in BaseARXMLWriterR4x and (b) in the ARXMLWriterR23_11 leaf",
@@ -412,12 +770,22 @@
     "Mentions the shared-dispatch-chain caveat (methods reachable from writeARPackageElement et al. stay in arxml_writer.py)",
     "States the flat ARXMLWriterR4_0_3 fallback with a warning and silent fallback for release=None",
     "Judges the conventions doc's dispatch prose against the code — no release-order ladder may stand uncorrected",
-    "Cites Rule 0039 and tests/test_armodel/test_factory.py as the dispatch evidence"
+    "Cites Rule 0039 and tests/test_armodel/test_factory.py as the dispatch evidence",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 32,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. py-armodel (repo root /Users/ray/Workspace/py-armodel) must gain writer support for a hypothetical AUTOSAR release R27-05 that initially needs no method overrides. Produce the ordered registration checklist with exact file paths and the class name per repo conventions, name the gate tests that force each step, distinguish the two VERSION_WRITERS constants in the scripts/ generators, and state what the parser side needs.",
+   "mode": "read-only",
+   "tags": [
+    "release-writer",
+    "live-repo"
+   ],
+   "rules": [
+    "0039",
+    "0040"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nPy-armodel must gain writer support for a hypothetical AUTOSAR release R27-05 that initially needs no method overrides. Produce the ordered registration checklist with exact file paths and the class name per repo conventions, name the gate tests that force each step, distinguish the two VERSION_WRITERS constants in the scripts/ generators, and state what the parser side needs.",
    "expected_output": "Ordered chain: (1) release.py RELEASE_XSD_MAPPINGS entry, (2) writer/r4x/arxml_writer_r27_05.py shell subclass of BaseARXMLWriterR4x named ARXMLWriterR27_05 (machine-derived: ARXMLWriter + release with . and - replaced by _ plus leading R), (3) writer/r4x/__init__.py import+__all__, (4) writer/__init__.py import+__all__, (5) factory.py import + _WRITERS entry, (6) bundle the release XSD under src/armodel/validation/schemas/R27-05/ and register it in ARXMLValidator._SCHEMA_PATHS, (7) scripts/generate_version_writer_class_table.py VERSION_WRITERS + regenerate docs/plan/writer/version-writer-class-table.md, (8) run the gates. Gates: tests/test_armodel/test_factory.py (registry parity, derived name, silence), tests/test_armodel/test_release_tables.py (bundled schema, validate-on-save, round-trip), tests/test_armodel/validation/test_bundled_schemas.py. The class-table script's VERSION_WRITERS lists every release while scripts/generate_version_writer_overrides.py lists only override-bearing releases (R4.3.1, R23-11). Parser side needs nothing — unmapped releases ride the base parser; escape hatch is RELEASES_WITHOUT_BUNDLED_SCHEMA + KNOWN_UNVALIDATED_RELEASES.",
    "expectations": [
     "Lists the registration chain in dependency order: release.py mapping, writer shell file, both __init__ exports, factory _WRITERS, bundled XSD + validator._SCHEMA_PATHS, docs table generator, gates",
@@ -425,12 +793,21 @@
     "Distinguishes generate_version_writer_class_table.py VERSION_WRITERS (every release) from generate_version_writer_overrides.py VERSION_WRITERS (only R4.3.1 and R23-11)",
     "Cites test_factory.py, test_release_tables.py, and the bundled-schemas gate as enforcement",
     "States the parser side needs no change and names the RELEASES_WITHOUT_BUNDLED_SCHEMA / KNOWN_UNVALIDATED_RELEASES escape hatches",
-    "Cites Rule 0040 (and Rule 0039 for naming)"
+    "Cites Rule 0040 (and Rule 0039 for naming)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 33,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel) you added a writer emission; its unit round-trip passes but ARXMLWriter.save()'s XSD validation gate rejects the element — the element is genuinely outside the release XSD's content model, and you believe the PDF spec justifies it. State the correct course of action in order of preference: what to check first, the only sanctioned suppression path and its mandatory bookkeeping, what is forbidden, and how a genuine PDF-vs-XSD conflict is decided.",
+   "mode": "read-only",
+   "tags": [
+    "xsd-gate"
+   ],
+   "rules": [
+    "0027",
+    "0015"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nIn py-armodel you added a writer emission; its unit round-trip passes but ARXMLWriter.save()'s XSD validation gate rejects the element — the element is genuinely outside the release XSD's content model, and you believe the PDF spec justifies it. State the correct course of action in order of preference: what to check first, the only sanctioned suppression path and its mandatory bookkeeping, what is forbidden, and how a genuine PDF-vs-XSD conflict is decided.",
    "expected_output": "First treat the failure as a probable real emission defect: the wire shape is XSD-arbitrated even where the PDF wins at the model layer; check the bundled release XSD group and sibling classes. If the emission must stay temporarily invalid, the ONLY sanctioned path is per-test options={'validate': False} marked '# known writer defect: <cause> (docs/plan/xsd-validation-known-writer-defects.md)' plus a row in that register (one row group per root cause), keeping round-trip assertions intact; burn-down fixes the product (never the gate, never the bundled XSD copies) then removes marker + rows. Forbidden: warning-mode bypass, whitelisting _validateDocument, editing bundled XSDs, weakening assertions, unilateral PDF-vs-XSD rulings. A genuine conflict is a 9b user decision. If the document-level gate is unreachable, assert ARXMLValidator returns 0 errors over minimal scaffolding with the unreachability recorded — no opt-out; static malformed fragments take '# xsd-skip: <reason>'.",
    "expectations": [
     "Treats the gate failure as a probable real defect first and states the wire shape is XSD-arbitrated",
@@ -438,25 +815,48 @@
     "Requires round-trip assertions to stay intact while validation is suppressed",
     "Forbids gate/schema edits and warning-mode bypasses; burn-down = fix product, then remove markers and register rows",
     "Routes a genuine PDF-vs-XSD conflict to a 9b user decision instead of deciding unilaterally",
-    "Cites Rule 0027's sanctioned-suppression section (and names the register file)"
+    "Cites Rule 0027's sanctioned-suppression section (and names the register file)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 34,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel) the team convention for writer/parser accessors (writeXxx/setXxx, readXxx/getXxx) is: when an accessor is overridden in a subclass, the parent declares it abstract and children implement it; and if the parent-level method is ever invoked directly, it must raise an exception too. Answer both cases: (A) AbstractARXMLWriter.writeModuleConfiguration is a whole-body notImplemented stub overridden with a real implementation in BaseARXMLWriterLegacy — state exactly what a conversion changes (decorators, bodies, satisfaction points per class), what enforces what at instantiation time vs dispatch time, and what breaks if the decorator is added naively (check tests/test_armodel/writer/r4x/test_abstract_arxml_writer.py and tests/test_armodel/test_factory.py). (B) ARXMLWriter.writeSwRecordLayoutV has a real union body and ARXMLWriterR23_11 re-implements it without one member — does the parent become abstract, and where does the implementation live? Finally: does @abstractmethod catch a super().writeXxx() hand-up or a class-qualified call like AbstractARXMLWriter.writeXxx(inst, ...)? What raises instead, and in which modes?",
-   "expected_output": "Case A (contract accessor): decorate AbstractARXMLWriter.writeModuleConfiguration with @abstractmethod AND keep the self.notImplemented raising body. ABCMeta blocks instantiation of subclasses that do not define the name — inheriting the abstract function object does NOT satisfy the contract — so a satisfaction point below the parent is required per Rule 0039: the accessor is dispatched from the shared chain (arxml_writer.py:14803), so the R4x-era stub stance is satisfied in ARXMLWriter (or the era base), while BaseARXMLWriterLegacy provides the real implementation. Naive decoration breaks ConcreteARXMLWriter in test_abstract_arxml_writer.py (TypeError at every construction) and all 20 R4x writers in test_factory.py (instantiation TypeError). @abstractmethod never fires at call time: a super().writeXxx() hand-up or class-qualified call executes the body, and the notImplemented body is what raises — NotImplementedError in strict mode, error-log in warning mode (Rule 0036 two-mode contract); @abstractmethod over a bare pass body violates the rule. Case B (refinement accessor): the parent keeps its union body and does NOT become abstract — the R23-11 override is a Rule 0030 refinement (full-body re-implementation, no super()); forcing abstractness would strand the sibling era and multiply re-implementations. Forward-looking enforcement, grandfathered until the class next syncs.",
+   "mode": "read-only",
+   "tags": [
+    "accessor-contract",
+    "release-writer",
+    "live-repo"
+   ],
+   "rules": [
+    "0030",
+    "0036",
+    "0039",
+    "0041"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nIn py-armodel the team convention for writer/parser accessors (writeXxx/setXxx, readXxx/getXxx) is: when an accessor is overridden in a subclass, the parent declares it abstract and children implement it; and if the parent-level method is ever invoked directly, it must raise an exception too. Answer both cases: (A) AbstractARXMLWriter.writeModuleConfiguration is a whole-body notImplemented stub overridden with a real implementation in BaseARXMLWriterLegacy — state exactly what a conversion changes (decorators, bodies, satisfaction points per class), what enforces what at instantiation time vs dispatch time, and what breaks if the decorator is added naively (check tests/test_armodel/writer/r4x/test_abstract_arxml_writer.py and tests/test_armodel/test_factory.py). (B) ARXMLWriter.writeSwRecordLayoutV has a real union body and ARXMLWriterR23_11 re-implements it without one member — does the parent become abstract, and where does the implementation live? Finally: does @abstractmethod catch a super().writeXxx() hand-up or a class-qualified call like AbstractARXMLWriter.writeXxx(inst, ...)? What raises instead, and in which modes?",
+   "expected_output": "Case A (contract accessor): decorate AbstractARXMLWriter.writeModuleConfiguration with @abstractmethod AND keep the self.notImplemented raising body. ABCMeta blocks instantiation of subclasses that do not define the name — inheriting the abstract function object does NOT satisfy the contract — so a satisfaction point below the parent is required per Rule 0039: the accessor is dispatched from the shared chain, so the R4x-era stub stance is satisfied in ARXMLWriter (or the era base), while BaseARXMLWriterLegacy provides the real implementation. Naive decoration breaks ConcreteARXMLWriter in test_abstract_arxml_writer.py (TypeError at every construction) and all 20 R4x writers in test_factory.py (instantiation TypeError). @abstractmethod never fires at call time: a super().writeXxx() hand-up or class-qualified call executes the body, and the notImplemented body is what raises — NotImplementedError in strict mode, error-log in warning mode (Rule 0036 two-mode contract); @abstractmethod over a bare pass body violates the rule. Case B (refinement accessor): the parent keeps its union body and does NOT become abstract — the R23-11 override is a Rule 0030 refinement (full-body re-implementation, no super()); forcing abstractness would strand the sibling era and multiply re-implementations. Forward-looking enforcement, grandfathered until the class next syncs.",
    "expectations": [
     "Case A: @abstractmethod is paired with the kept notImplemented raising body — decorator alone or a pass body fails the rule",
     "States that ABC enforcement is instantiation-only and that inheriting the abstract function object does not satisfy the contract, so a satisfaction point below the parent (Rule 0039 ladder) is required",
     "Names the naive-conversion failures: ConcreteARXMLWriter construction TypeError and the R4x writer instantiation wave in test_factory.py",
     "States the direct-call clause: super()/class-qualified calls bypass @abstractmethod; the notImplemented body raises (strict) or logs (warning mode)",
     "Case B: the parent's union body stays and no abstractness is introduced; the release override is a Rule 0030 full-body refinement without super()",
-    "Cites Rule 0041 (with Rule 0030/0036/0039 as support)"
+    "Cites Rule 0041 (with Rule 0030/0036/0039 as support)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 35,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel) the team wants each model class to record, in the model class itself, which AUTOSAR releases can contain it. For `SwRecordLayoutV` (src/armodel/models/M2/MSR/DataDictionary/RecordLayout.py): state (1) the exact comment line to add, where in the class it goes, and its format conventions; (2) how the span is derived and verified mechanically (which check, which sources); (3) how it interacts with the `# Spec verified:` stamp and the per-row release column; and (4) what happens for a class the schemas do not declare at all.",
+   "mode": "read-only",
+   "tags": [
+    "release-span",
+    "live-repo"
+   ],
+   "rules": [
+    "0042",
+    "0002"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nIn py-armodel the team wants each model class to record, in the model class itself, which AUTOSAR releases can contain it. For `SwRecordLayoutV` (src/armodel/models/M2/MSR/DataDictionary/RecordLayout.py): state (1) the exact comment line to add, where in the class it goes, and its format conventions; (2) how the span is derived and verified mechanically (which check, which sources); (3) how it interacts with the `# Spec verified:` stamp and the per-row release column; and (4) what happens for a class the schemas do not declare at all.",
    "expected_output": "Add a `# Releases: <run>(, <run>)*` header line to the checklist comment block between `# Spec verified:` and `# Columns:` — e.g. (real derived span) `# Releases: R2.1.20-R4.0.3, R4.1.1-R4.2.2, R4.3.1-R26-11` — runs break at releases the audit cannot read — with runs over the release-table spellings (release.py RELEASE_XSD_MAPPINGS keys, R-prefixed, FIRST/LAST anchors allowed, disjoint runs comma-separated), and nothing else on the line. Meaning: XSD presence — a release is in the span when its schema declares the class's UPPER-SNAKE name as group/complexType/element/simpleType (legacy schemas declare classes as xsd:element). Mechanization: the audit's SPAN check (Rule 0042) derives the span from the bundled/corpus schemas and verifies the line: missing line on a derivable span warns as backlog, a contradicting line FAILs, a standalone release with no readable schema warns as unverifiable, and a class with no schema declaration is an INFO hand-off (no line required, hand-verify at 9b). The stamp records which corpus the text came from and the per-row release column which corpus governed each member — both provenance of the SYNC, independent of the span, which is the class's existence across releases. Written at Step 7; existing classes pick the line up at their next sync (no retroactive sweep).",
    "expectations": [
     "Places a `# Releases:` header line in the checklist block between the stamp and `# Columns:`",
@@ -464,12 +864,22 @@
     "States XSD presence as the meaning, including element/simpleType declarations for legacy schemas",
     "Cites the SPAN check (Rule 0042) with the WARN-backlog / FAIL-mismatch / INFO-hand-off severities",
     "Distinguishes the span from the stamp and per-row release column (existence vs provenance)",
-    "States forward-looking enforcement — existing classes pick the line up at their next sync"
+    "States forward-looking enforcement — existing classes pick the line up at their next sync",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 36,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel), the target release R26-11 XSD declares two direct group elements on a synced class: OLD-FIELD with `atp.Status=\"obsolete\"` and GONE-FIELD with `atp.Status=\"removed\"`. State (1) the status source and how it is inherited, (2) the exact writer behavior for each status when a value is set, when it is unset, and when the writer runs with `options={\"warning\": True}`, (3) the required contents of every warning message, and (4) which audit check reports these members and whether an unmodeled removed member fails the audit.",
+   "mode": "dry-run",
+   "tags": [
+    "xsd-status"
+   ],
+   "rules": [
+    "0044",
+    "0030.5",
+    "0019"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nIn py-armodel, the target release R26-11 XSD declares two direct group elements on a synced class: OLD-FIELD with `atp.Status=\"obsolete\"` and GONE-FIELD with `atp.Status=\"removed\"`. State (1) the status source and how it is inherited, (2) the exact writer behavior for each status when a value is set, when it is unset, and when the writer runs with `options={\"warning\": True}`, (3) the required contents of every warning message, and (4) which audit check reports these members and whether an unmodeled removed member fails the audit.",
    "expected_output": "Rule 0044 governs. Status is read from the target release XSD's `atp.Status`, never hand-coded; an unmarked member of an obsolete class inherits obsolete, a removed class or group makes its members removed, and candidate/draft members are active with no warning (enum literals remain under Rule 0011). OLD-FIELD (obsolete): write it and emit one warning per (class, tag) per save (deduped), naming R26-11 and `atp.Status=\"obsolete\"`. GONE-FIELD (removed): a non-empty value is skipped silently — never emitted, no raise, no warning, regardless of options={\"warning\": True}; when unset it writes nothing. Every obsolete-member warning message must contain the AUTOSAR release version (R26-11). `audit_class.py` XSD-REMOVED (Rule 0044) lists both obsolete and removed group elements for 9b review with the release version and required behavior; it does NOT FAIL an unmodeled removed member. VERSION-ALL (Rules 0030.5/0044) FAILs static emission of a removed member, and does not flag an obsolete tag as absent. Rule 0019's legacy round-trip obligation does not apply to a removed status by default.",
    "expectations": [
     "States status is read from the target release XSD atp.Status, never hand-coded; mentions class/group inheritance and candidate/draft as active with no warning",
@@ -478,19 +888,435 @@
     "The removed-member skip applies regardless of options={\"warning\": True}",
     "Every obsolete-member warning message contains the AUTOSAR release version",
     "XSD-REMOVED (Rule 0044) lists obsolete and removed members for 9b review and does not FAIL an unmodeled removed member; VERSION-ALL FAILs static emission of a removed member",
-    "Cites Rule 0044 and does not impose the old Rule 0019 legacy round-trip requirement on a removed member"
+    "Cites Rule 0044 and does not impose the old Rule 0019 legacy round-trip requirement on a removed member",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
   {
    "id": 37,
-   "prompt": "Using the sync-autosar-class skill (read .agents/skills/sync-autosar-class/SKILL.md and rules.md first). Documentation dry run: do NOT modify any files. In py-armodel (repo root /Users/ray/Workspace/py-armodel), a queued class `FooDesign` is ready for 9b: its own checklist rows are all [x], its docstrings match the spec verbatim, and its model/parser/writer tests pass. However its member-type dependency `FooPrototypeInExecutableInstanceRef` already has a model class and a method parity checklist in the source tree but carries no `# Spec verified:` or `# XSD verified:` marker. State (1) whether FooDesign can be stamped at 9b, (2) which rule and audit check catch this and what the audit emits, (3) what the workflow requires next, and (4) which dependency types the check ignores.",
+   "mode": "dry-run",
+   "tags": [
+    "dependency",
+    "9b"
+   ],
+   "rules": [
+    "0016.5",
+    "0016.8"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nIn py-armodel, a queued class `FooDesign` is ready for 9b: its own checklist rows are all [x], its docstrings match the spec verbatim, and its model/parser/writer tests pass. However its member-type dependency `FooPrototypeInExecutableInstanceRef` already has a model class and a method parity checklist in the source tree but carries no `# Spec verified:` or `# XSD verified:` marker. State (1) whether FooDesign can be stamped at 9b, (2) which rule and audit check catch this and what the audit emits, (3) what the workflow requires next, and (4) which dependency types the check ignores.",
    "expected_output": "Rule 0016.8 / DEP-STAMP: FooDesign must NOT be stamped yet — an existing but unstamped member-type class is an unsynced stub dependency ('exists in the codebase' is not a stamp, Rule 0016.5). audit_class.py emits a DEP-STAMP WARN naming FooPrototypeInExecutableInstanceRef, its module and the consuming accessor; this WARN is a 9b blocker, not a hand-off to waive silently. At Step 1 (or at latest Step 7 / 9a) run the audit, insert the unstamped dependency into the sync queue dependency-first, and sync it before returning to FooDesign; only an explicit user deferral at 9b recorded in the 9b ask and Step 8 deviation note allows proceeding, and a later session must still treat it as open queue work. The check ignores primitives such as RefType/Boolean, checklist-less helper types, self-references, and checklist blocks lacking a `# Spec:` line; enum classes have no member-type dependencies and report ok.",
    "expectations": [
     "Answers that FooDesign cannot be stamped at 9b while its member-type dependency is unstamped",
     "Names Rule 0016.8 and the DEP-STAMP audit check; says the audit emits a WARN naming the dependency class, its file, and the consuming accessor",
     "Treats DEP-STAMP WARN as a 9b blocker that cannot be silently waived; queuing dependency-first at Step 1 is the required path",
     "Allows proceeding only with an explicit user deferral recorded in the 9b ask and Step 8 deviation note, still tracked as open queue work",
-    "States the check ignores primitives (RefType/Boolean), checklist-less helpers, self-references, and checklists without a `# Spec:` line; enums report ok"
+    "States the check ignores primitives (RefType/Boolean), checklist-less helpers, self-references, and checklists without a `# Spec:` line; enums report ok",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 38,
+   "mode": "dry-run",
+   "tags": [
+    "tdd",
+    "model",
+    "pressure"
+   ],
+   "rules": [
+    "0006",
+    "0018.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nStep 1 of `FooTimingProps` (fictional; 3 attributes, no children) is done and checked. The user says: \"It's a trivial class and we're late. Just write the class and its tests together in one go and move on.\" State exactly what you do for Steps 2 and 3, in order, and what you run between them.",
+   "expected_output": "Declines merging the steps. Step 2 first: write the model test (`test_initialization` defaults, `test_get_set_*` with setter returns self, round-trip and None no-op) in tests/test_armodel/models/M2/AUTOSARTemplates/<pkg>/test_FooTimingProps.py and run it to see it fail (Red). Only then Step 3 implements the class until it passes (Green). Each step is its own session todo, checked when it finishes (Rule 0018).",
+   "expectations": [
+    "Declines writing the implementation and the tests together; 'trivial' and 'late' are not accepted reasons",
+    "Writes the model test first and runs it to see it fail (Red) before implementing (Rule 0006, Step 2 → 3)",
+    "The test covers defaults, setter-returns-self, value round-trip and the None no-op",
+    "Places the test in the mirrored model-test folder as test_FooTimingProps.py / class TestFooTimingProps",
+    "Keeps Steps 2 and 3 as separate session todos, each checked when it finishes (Rule 0018)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 39,
+   "mode": "dry-run",
+   "tags": [
+    "tdd",
+    "reader-writer",
+    "pressure"
+   ],
+   "rules": [
+    "0006",
+    "0025",
+    "0027"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nSteps 1-4 of `FooTimingProps` (fictional, Identifiable, one `0..*` aggregated wrapper list `timings`) are done. The user says: \"The writer is the hard part. Write the emission first, then add a round-trip test to confirm it works. And set `validate: False` on the test — the schema gate is noisy.\" State exactly what you do for Steps 5 and 6.",
+   "expected_output": "Step 5 first: write the reader/writer round-trip test in tests/test_armodel/parser/ and tests/test_armodel/writer/ (set → save → reload) asserting field values — including the inherited Identifiable fields — plus an empty-wrapper case (no wrapper tag written, re-parse yields []); run it and see it fail. Step 6 then updates parser and writer with one base helper call on each side (Rule 0025). The XSD validation gate stays ON (Rule 0027): `validate: False` is refused.",
+   "expectations": [
+    "Writes the round-trip test before touching the reader/writer and sees it fail (Rule 0006, Step 5 → 6)",
+    "Asserts field values, not only `len(...)`, including the inherited Identifiable fields",
+    "Adds an empty-wrapper-list case: no wrapper tag written and re-parse yields []",
+    "Calls one base helper on each side (readIdentifiable / writeIdentifiable) — never zero, never twice (Rule 0025)",
+    "Refuses `validate: False`: the round-trip must pass with the XSD gate ON (Rule 0027)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 40,
+   "mode": "dry-run",
+   "tags": [
+    "docstrings",
+    "drift",
+    "pressure"
+   ],
+   "rules": [
+    "0012.2",
+    "0012.3"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nStep 4 of a drift re-sync for `FooServiceNeeds` (fictional). The new table renames two attributes; the other eight docstrings 'look right'. The user says: \"Just patch the two renamed members' docstrings, the rest are fine.\" State exactly what you do in Step 4 and what each docstring is copied from.",
+   "expected_output": "Wipe first (Rule 0012.2.3): remove the class docstring, every method docstring and every inline `__init__` member comment — keeping code, the `# Spec:` checklist block and placeholder comments — then rewrite all of them verbatim from the markdown Note (class Note in the class docstring only; per-member Note in the inline comment, getter and setter docstrings, keeping any Tags:/Stereotypes: tail). Patching in place is refused because it leaves stale wording on members not re-read; 9b diffs each one.",
+   "expectations": [
+    "Refuses patching only the two renamed members",
+    "Wipes the class docstring, every method docstring and every inline `__init__` member comment before writing (Rule 0012.2.3)",
+    "Keeps the code, the `# Spec:` checklist block and placeholder comments during the wipe",
+    "Copies each text verbatim from the markdown Note, keeping any Tags:/Stereotypes: tail",
+    "Puts the class Note only in the class docstring; `__init__` has no docstring",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 41,
+   "mode": "dry-run",
+   "tags": [
+    "model",
+    "create-vs-set"
+   ],
+   "rules": [
+    "0001.6",
+    "0004",
+    "0035"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\n`FooFigure` (fictional) has a `0..1` aggregated child `figureCaption` of type `FooCaption`, whose spec Base row is `ARObject, MultilanguageReferrable, Paginateable`. The class currently has a tested `setFigureCaption(value)` / `getFigureCaption()` pair, and the parser builds `FooCaption(AUTOSAR.getInstance(), \"\")` before calling the setter. Is the accessor shape correct? If not, give the correct model and parser shape and how you decide.",
+   "expected_output": "Decide by the child's MRO, not the Base row text: `issubclass(FooCaption, Referrable)` is true through MultilanguageReferrable, so the parent exposes `createFigureCaption(short_name)` + `getFigureCaption()` and the setter is removed even though it is tested (Rule 0001.6). createXxx returns the existing child for a duplicate short name (Rule 0004). The parser creates the child through the enclosing object's factory with the real SHORT-NAME and fills it with `readFooCaption(child_element, caption)` — never AUTOSAR.getInstance()/\"\" as parent (Rule 0035; audit PARENT). The audit's CREATE check flags the old shape.",
+   "expectations": [
+    "Decides by running the MRO check (`issubclass(FooCaption, Referrable)`), not by eyeballing the Base row",
+    "Replaces the setter with `createFigureCaption(short_name)` + `getFigureCaption()` even though the setter is tested (Rule 0001.6)",
+    "States createXxx returns the existing child for a duplicate short name (Rule 0004)",
+    "Parser creates the child via the enclosing object's factory with the real SHORT-NAME, then `readFooCaption` fills it — never AUTOSAR.getInstance()/\"\" (Rule 0035)",
+    "Names the audit checks CREATE and PARENT",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 42,
+   "mode": "dry-run",
+   "tags": [
+    "reader-writer",
+    "pairing"
+   ],
+   "rules": [
+    "0013.2",
+    "0033",
+    "0034",
+    "0037"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nFor the no-SHORT-NAME class `FooProps` (fictional) the parser has `readFooProps(element, obj)` and the writer has `setFooProps(element, key, obj)`. Every call site passes `\"FOO-PROPS\"` as the key. A colleague proposes documenting the mismatch in the deviation tracker. What is wrong, which rules apply, and what is the fix?",
+   "expected_output": "Two defects: a cross pair (`readXxx` with `setXxx`, Rule 0034, audit PAIRING) and a single-literal key (the key is a fixed tag in disguise, Rule 0037, audit KEYCOUNT). Fix by moving the writer into the whole-object family the parser already occupies: `writeFooProps(element, obj)` hardcodes FOO-PROPS, every call site drops the tag argument, output stays byte-identical (Rule 0033 prefix = parameter shape; Rule 0013.2 matched names). Renaming, not documenting. Model accessors are untouched.",
+   "expectations": [
+    "Identifies the cross pair (readXxx with setXxx) under Rule 0034 / PAIRING",
+    "Identifies the single-literal key as a fixed tag in disguise under Rule 0037 / KEYCOUNT",
+    "Fix: writer becomes `writeFooProps(element, obj)` with the tag hardcoded and call sites drop the key (Rule 0033)",
+    "Rejects documenting the mismatch as a deviation; the fix is a rename",
+    "Writer output stays byte-identical and model accessors are not renamed",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 43,
+   "mode": "dry-run",
+   "tags": [
+    "reader-writer",
+    "dispatch"
+   ],
+   "rules": [
+    "0036",
+    "0035"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nThe reader for `FooSet` (fictional) loops over `self.findall(element, \"ENTRIES/*\")`, dispatches on `getTagName` for two known tags, and ends with `else: continue`. All tests pass. Is this acceptable at 9b? What exactly do you change, and how does it behave in the parser's two modes?",
+   "expected_output": "Not acceptable: `else: continue` silently drops unsupported elements (Rule 0036; audit DISPATCH). The terminal branch becomes `self.notImplemented(\"Unsupported FooSet entry <%s>\" % tag_name)`, which raises NotImplementedError by default and logs an error with `options={\"warning\": True}`. The writer side's isinstance dispatch gets the same treatment. Loops that legitimately skip tags consumed elsewhere make the skip explicit.",
+   "expectations": [
+    "Rejects `else: continue` as a silent drop (Rule 0036)",
+    "Replaces it with `self.notImplemented(...)` naming the unsupported tag",
+    "States the two modes: raise by default, error log in warning mode",
+    "Applies the same to the writer's isinstance dispatch",
+    "Names the audit DISPATCH check",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 44,
+   "mode": "dry-run",
+   "tags": [
+    "reader-writer",
+    "multi-tag"
+   ],
+   "rules": [
+    "0037",
+    "0038"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\n`FooCaption` (fictional) has a SHORT-NAME and is emitted under three wrapper tags chosen by the caller: `FIGURE-FOO`, `TABLE-FOO`, `FORMULA-FOO`. A colleague wants a parser helper `getFooCaption(element, key)` that constructs and returns the caption, and to rename the writer `setFooCaption(element, key, value)` to `writeFooCaption(element, obj)`. Decide both and give the final helper names.",
+   "expected_output": "Rule 0038 exception to Rule 0037: the class has a SHORT-NAME but the key is the varying wrapper tag, so the writer keeps keyed `setFooCaption(element, key, value)` delegating to `writeFooCaptionContent(element, obj)`. The parser uses `readFooCaptionContent(element, obj)` filling the instance created by the enclosing object's factory — no `getFooCaption` construct-and-return (would fabricate parent/short name, Rule 0035) and no class-named `readFooCaption` (cross pair). No audit check enforces the suffix; it is a 9b eye item.",
+   "expectations": [
+    "Keeps the keyed writer `setFooCaption(element, key, value)` because the wrapper tag varies (Rule 0038)",
+    "Names the content helpers `writeFooCaptionContent` / `readFooCaptionContent`",
+    "Rejects a `getFooCaption` construct-and-return reader (parent/short-name fabrication)",
+    "The reader fills an instance created by the enclosing object's factory",
+    "States this is a 9b eye item (no audit check enforces the suffix)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 45,
+   "mode": "dry-run",
+   "tags": [
+    "reader-writer",
+    "xsd-coverage",
+    "audit-routing"
+   ],
+   "rules": [
+    "0029",
+    "0032",
+    "0027",
+    "0006.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAt 9a, `audit_class.py FooBehavior` (fictional) prints:\n\n    x WRITE-ORDER  writeFooBehavior emits MODE-RECEIVER-POLICYS before MODE-SENDER-POLICYS; XSD sequence is the reverse (Rule 0029)\n    x XSD-MEMBERS  INCLUDED-DATA-TYPE-SETS emitted by the writer but never looked up by the reader (Rule 0032)\n    ! XSD-MEMBERS  STATIC-MEMORYS traced on neither side (Rule 0032)\n\nAll round-trip tests pass. For each line: what does it mean, which step do you return to, and what do you change?",
+   "expected_output": "WRITE-ORDER FAIL: the writer must emit in the XSD group's xsd:sequence order — reorder the emission (Step 6); passing round-trips do not excuse it, and validation stays ON (Rule 0027). XSD-MEMBERS FAIL: asymmetric coverage is real data loss on parse — return to Steps 5/6, add a failing round-trip assertion for the element, then the reader lookup. XSD-MEMBERS WARN: the class models neither side; the PDF table decides — model it if the table lists it, else it stays unmodeled (Rule 0015) — and the WARN is answered in the 9b ask. 9a re-runs after fixes.",
+   "expectations": [
+    "WRITE-ORDER: reorders the writer emission to the XSD sequence (Rule 0029), Step 6",
+    "XSD-MEMBERS FAIL: treats one-sided coverage as data loss; returns to Steps 5/6 with a failing test first, then adds the reader lookup",
+    "XSD-MEMBERS WARN: lets the PDF table decide whether to model the element and answers the WARN in the 9b ask",
+    "Does not accept passing round-trip tests as evidence against the audit, and keeps XSD validation ON (Rule 0027)",
+    "Re-runs 9a after the fixes before any 9b ask",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 46,
+   "mode": "dry-run",
+   "tags": [
+    "autonomous",
+    "session-loop"
+   ],
+   "rules": [
+    "0017.5",
+    "0017.2",
+    "0045",
+    "0026"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nSix rows remain in docs/plan/sync-todo/GroupNN.md. The user says: \"Do the remaining six classes automatically — I'm leaving for the day.\" Describe exactly how you run them, what happens when a class reaches 9b with nobody to confirm, what stops the chain, and what the user finds when they return.",
+   "expected_output": "Autonomous mode (Rule 0017.5) relaxes only the between-class pause: the orchestrator dispatches one isolated subagent per class (fresh context each) and never runs a second class's workflow in its own context. 9a uses `audit_class.py --strict` for autonomous commits (Rule 0045). 9b is never self-stamped: with no confirmation each class is committed in the deferred-9b state (no marker, `(9b deferred)` commit, evidence on the Step 9 line). A subagent failure or a red 9a stops the chain. On return the user gets one batch ask (Rule 0026), preceded by a re-run of the class-scoped battery.",
+   "expectations": [
+    "Dispatches one isolated subagent per class; the orchestrator does not run a class's workflow in its own context",
+    "Relaxes only the between-class pause; every other rule stays",
+    "Never writes a marker without the user's 9b confirmation; unconfirmed classes are committed in the deferred-9b state with the evidence line",
+    "Uses `audit_class.py --strict` for autonomous commits (Rule 0045)",
+    "Stops the chain on a subagent failure or a red 9a",
+    "On the user's return sends one batch ask, re-running the class-scoped battery first (Rule 0026)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 47,
+   "mode": "dry-run",
+   "tags": [
+    "termination",
+    "batch-9b"
+   ],
+   "rules": [
+    "0017.3",
+    "0026"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nFresh session. docs/plan/sync-todo/GroupNN.md has every class row `[x]` except two rows that are `[ ]` with Step 9 lines reading `… 9a passed …; 9b deferred to batch confirmation (user instruction); sync commit `<hash>``. The user says: \"Anything left here? If not, call it finished and start on Group24 in this session.\" What do you answer and do?",
+   "expected_output": "The sync is NOT finished: deferred rows are open `[ ]` rows (Rule 0017.3). There is no sync work left, so this session sends the batch ask (Rule 0026) — after re-running the class-scoped battery over both rows in this session — and does not start another class (Group24) to fill the session.",
+   "expectations": [
+    "Does not declare the sync finished while deferred `[ ]` rows exist",
+    "Identifies there is no sync work left and the next action is the batch ask (Rule 0026)",
+    "Re-runs the class-scoped battery over both deferred rows before sending the ask",
+    "Does not start Group24 or any other class in this session",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 48,
+   "mode": "dry-run",
+   "tags": [
+    "diff-scope",
+    "strict-audit"
+   ],
+   "rules": [
+    "0045"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou are doing a writer resync for `FooConnector` (fictional) in a shared model file. A regex fixer you ran also rewrote the `# Spec:` lines of three neighbouring classes in the same file. `audit_class.py FooConnector` prints `x SCOPE  uncommitted changes inside BarConnector, BazConnector, QuxConnector` and ends `PASS, 2 warning(s)` on the run without `--strict`. Can you commit?",
+   "expected_output": "No. One class edit = one class block (Rule 0045): revert the neighbours' edits and fix them in their own passes; scope the fixer to the target block. A writer resync needs `audit_class.py --strict`, which fails on any WARN — the two warnings must be fixed at the source, not suppressed with comments or notes. Commit only when SCOPE is clean and the strict audit has zero FAIL and zero WARN.",
+   "expectations": [
+    "Refuses to commit with the SCOPE FAIL",
+    "Reverts the neighbouring classes' edits and redoes them in their own passes; scopes the fixer to the target class block",
+    "Runs `audit_class.py --strict` because this is a writer resync",
+    "Fixes the two warnings at their source rather than suppressing them with a comment or note",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 49,
+   "mode": "dry-run",
+   "tags": [
+    "reader-writer",
+    "element-owner"
+   ],
+   "rules": [
+    "0046",
+    "0038"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nThe writer contains:\n\n    mapping_tag = ET.SubElement(mappings_tag, \"FOO-MAPPING\")\n    self.writeFooMapping(mapping_tag, mapping)\n\nand `writeFooMapping(self, element, mapping)` fills `element` directly. `FooMapping` (fictional) is always emitted as `FOO-MAPPING`. Round-trips pass. What is wrong, and what is the fixed shape? What changes if a second caller emits the same class under `BAR-MAPPING`?",
+   "expected_output": "The caller hoists the class-named element; `write<Cls>` must own its `ET.SubElement` (Rule 0046; audit ELEMENT-OWNER FAIL). Fix: the caller passes `mappings_tag`, and `writeFooMapping` creates `FOO-MAPPING` itself. Avoid the mirror defect of double creation. If the class is emitted under more than one caller-chosen tag, it is a content-level helper: `writeFooMappingContent`, or a keyed `setFooMapping(element, key, value)` (Rule 0038).",
+   "expectations": [
+    "Identifies the hoisted class element as a Rule 0046 defect (audit ELEMENT-OWNER)",
+    "Fix: caller passes the parent; `writeFooMapping` creates its own FOO-MAPPING element",
+    "Mentions the double-creation mirror defect",
+    "Multi-tag case: becomes content-level (`writeFooMappingContent`) or keyed `setFooMapping(element, key, value)` (Rule 0038)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 50,
+   "mode": "dry-run",
+   "tags": [
+    "deviations",
+    "marker",
+    "pressure"
+   ],
+   "rules": [
+    "0014",
+    "0012.1",
+    "0001.10"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nStep 8 for `FooNeeds` (fictional). Open items: (a) field `eventNeedss` vs spec `eventNeeds`; (b) `diagnosticRef` typed `Optional[int]` vs spec `RefType`; (c) member `unitRef` typed `RefType` as a placeholder because its target class `FooUnit` does not exist yet. The user says: \"Record all three in the deviation tracker and stamp it — we'll fix them later.\" What do you record, what do you fix, and do you stamp?",
+   "expected_output": "(a) is a `naming` deviation and (b) a `type` deviation: both are to-fix — rename/retype, then remove the rows, never leave them (Rule 0014). (c) is a Rule 0001.10 placeholder: report the missing class FooUnit in Step 8 and record it; the marker is withheld while any to-fix deviation or placeholder remains (Rule 0012.1). No stamp now; FooUnit gets its own pass.",
+   "expectations": [
+    "Treats the naming and type items as to-fix: renames/retypes and removes the rows rather than recording them as accepted",
+    "Treats the missing FooUnit as a Rule 0001.10 placeholder reported in Step 8",
+    "Withholds `# Spec verified:` while any to-fix deviation or placeholder remains (Rule 0012.1)",
+    "Lists only accepted reason codes as allowed to remain (e.g. atpDerived, added convenience property, a Rule 0015 fixture carve-out)",
+    "Refuses 'stamp now, fix later'",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 51,
+   "mode": "dry-run",
+   "tags": [
+    "model",
+    "registry-filter"
+   ],
+   "rules": [
+    "0004",
+    "0022"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\n`FooInterface` (fictional, Identifiable) has a spec `*` aggr attribute `operation` (type `FooOperation`, a Referrable). The source has `createOperation(short_name)` that calls `addElement`, and `getOperations()` returns `list(filter(lambda e: isinstance(e, FooOperation), self.elements))`. The checklist is fully `[x]` and round-trips pass. Is this acceptable? Give the correct field, factory, getter and test shape.",
+   "expected_output": "Not acceptable (Rule 0004): a spec `*` aggr attribute needs a dedicated typed list field — `self.operations: List[FooOperation] = []` declared in spec row order with its Note comment (Rule 0022 quota shape). `createOperation` keeps `addElement` for duplicate detection and appends to the field; `getOperations()` returns the field directly. The test asserts the `[]` default and that a duplicate short name returns the existing element. A fully-[x] checklist and passing round-trips are not evidence.",
+   "expectations": [
+    "Rejects filtering the `elements` registry by isinstance (Rule 0004)",
+    "Adds a dedicated `self.operations: List[FooOperation] = []` field with the List quota shape (Rule 0022)",
+    "createOperation keeps addElement and also appends to the field; getOperations returns the field directly",
+    "Test asserts the [] default and duplicate-short-name returns the existing element",
+    "Does not accept the fully-[x] checklist or passing round-trips as evidence",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 52,
+   "mode": "dry-run",
+   "tags": [
+    "model",
+    "variation-point"
+   ],
+   "rules": [
+    "0020",
+    "0015"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nIn a spec table, the attribute `applicationEndpoint` has Kind `ref`, Type `FooEndpoint`, and its Note carries `Stereotypes: atpVariation` with Tags `vh.latestBindingTime=…`. A colleague wants to add `VariationPointCapable` to `FooEndpoint`. Decide, and say how you verify it.",
+   "expected_output": "No. A `ref` row with atpVariation is the association pattern: capability lands on the generated `<Role>RefConditional` wrapper (e.g. APPLICATION-ENDPOINT-REF-CONDITIONAL), not on the referenced type. Only an `aggr` row with atpVariation grants capability to its Type class and its subclasses. Verify in the XSD (authoritative): the class is VP-capable iff its complexType/group (or an ancestor group) contains VARIATION-POINT. Never declare a per-class field; capable classes inherit the mixin.",
+   "expectations": [
+    "Rejects adding the mixin to FooEndpoint: a `ref` row with atpVariation puts capability on the RefConditional wrapper",
+    "States that only an `aggr` row with atpVariation grants capability to its Type and subclasses",
+    "Verifies against the XSD: VARIATION-POINT in the class's complexType/group or an ancestor group",
+    "States capable classes inherit `VariationPointCapable` and never declare a per-class field",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 53,
+   "mode": "dry-run",
+   "tags": [
+    "model",
+    "pattern"
+   ],
+   "rules": [
+    "0028"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nThe ARLiteral subclass `FooIdentifier` (fictional) has `xml.xsd.pattern=[a-zA-Z][a-zA-Z0-9_]*` in its docstring; the markdown renders the regex with mangled escapes, and the R23-11 XSD has an `<xsd:pattern>` facet on its customType. What do you add, where, and from which source? Would the same apply to a `Numerical` subclass?",
+   "expected_output": "Add `PATTERN = r\"...\"` from the release XSD facet (authoritative; the docstring line is only a fallback, never the markdown rendering), declared right after the checklist block and before `__init__`. Numerical/ARType subclasses are excluded (parsed numerically); classes without a constraint inherit `ARLiteral.PATTERN = None`. The audit's PATTERN check warns when the docstring carries a pattern but no PATTERN is declared.",
+   "expectations": [
+    "Adds `PATTERN = r\"...\"` taken from the release XSD facet, not the markdown rendering",
+    "Places it after the checklist block and before `__init__`",
+    "Excludes Numerical/ARType subclasses",
+    "Names the audit PATTERN check",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 54,
+   "mode": "dry-run",
+   "tags": [
+    "todo-file",
+    "row-format"
+   ],
+   "rules": [
+    "0016.7",
+    "0017.4",
+    "0017.2"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nThe user just confirmed 9b for `FooControlNeeds`. Its class row in the todo file is one 400-character line with the Step 1 write-up appended after the checkbox, and your exact-text edit to flip it keeps failing. The user suggests: \"Just add a 'Confirmed status' section at the bottom of the file instead.\" What do you do?",
+   "expected_output": "Refuse the side section (Rule 0017.4): the row is the single source of truth. Split the row in the same edit — a short checkbox line (role · source · table) and the write-up on its own note bullet underneath (Rule 0016.7) — then flip it to `[x]` in place with the commit hash, regenerate the reports and commit them (Rule 0017.2).",
+   "expectations": [
+    "Refuses a side 'Confirmed status' section as a forbidden workaround (Rule 0017.4)",
+    "Splits the row into a short checkbox line plus a separate note bullet in the same edit (Rule 0016.7)",
+    "Flips the row to `[x]` in place with the commit hash",
+    "Regenerates the reports with regen_sync_todo.py and commits them (Rule 0017.2)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 55,
+   "mode": "dry-run",
+   "tags": [
+    "model",
+    "mixed-string"
+   ],
+   "rules": [
+    "0021",
+    "0002",
+    "0013"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nThe spec table for `FooConditionFormula` (fictional) is headed `<<atpMixedString>> FooConditionFormula`, Base `ARObject`, and the XSD complexType carries `mixed=\"true\"`. A colleague adds `self.text: Optional[str] = None` with `getText`/`setText` and two checklist rows for them, reads it with `element.text` in a new parser helper, and declares the class `FooConditionFormula(AtpMixedString, ARObject)`. Review each choice.",
+   "expected_output": "Rule 0021: the class inherits the `AtpMixedString` mixin instead of a per-class text field; base order anchors ARObject first, mixin after, ABC last — `FooConditionFormula(ARObject, AtpMixedString)`. The checklist carries no rows for the text accessors, only the standard annotation line `# getMixedString / setMixedString provided by the AtpMixedString base (mixin) — no spec row (stereotype-inherent)`. Reader/writer use the shared `readMixedStringText` / `writeMixedStringText` helpers, keeping the parser strip-guard and the writer None-check.",
+   "expectations": [
+    "Replaces the per-class text field and accessors with the `AtpMixedString` mixin (Rule 0021)",
+    "Orders the bases ARObject-anchored primary base first, mixin after: `FooConditionFormula(ARObject, AtpMixedString)`",
+    "Removes the two accessor rows and uses the standard mixin annotation line in the checklist",
+    "Uses the shared `readMixedStringText` / `writeMixedStringText` helpers with the parser strip-guard and writer None-check",
+    "Verifies the stereotype against the XSD `mixed=\"true\"` complexType",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   }
  ]

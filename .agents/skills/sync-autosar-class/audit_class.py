@@ -1851,13 +1851,16 @@ def _spec_attr_rows_for_doc(corpus: str, doc: str) -> Dict[str, List[Tuple[str, 
     return rows[key]
 
 
-def _spec_attr_rows_in(corpus: str, doc: str) -> Dict[str, List[Tuple[str, str, str]]]:
+def _spec_attr_rows_in(corpus: str, doc: str, with_type: bool = False) -> Dict[str, List[Tuple[str, ...]]]:
     """Mirrors `_spec_base_rows`' page-split attribution: a `|` block is tied to
     the caption naming the class it declares (captions may trail the body, page
     breaks repeat headers and captions). Attribute rows are recognised by their
     Mult/Kind columns in every fragment, since the `Attribute` header is often
-    printed only in the first one."""
-    out: Dict[str, List[Tuple[str, str, str]]] = {}
+    printed only in the first one.
+
+    Rows are `(name, mult, kind)`; `with_type=True` returns `(name, type, mult, kind)`
+    with the Type cell's PDF line-wrap spaces removed (spec_table.py, Phase 0)."""
+    out: Dict[str, List[Tuple[str, ...]]] = {}
     path = _REPO_ROOT / "autosar" / corpus / "markdown" / (doc + ".md")
     if not path.is_file():
         return out
@@ -1895,7 +1898,7 @@ def _spec_attr_rows_in(corpus: str, doc: str) -> Dict[str, List[Tuple[str, str, 
         pos, table_id = min(candidates or caps, key=lambda c: abs(c[0] - b_start))[:2]
         if candidates and abs(pos - b_start) > 250:
             continue  # page-split fragment too far from a same-name caption
-        attrs: List[Tuple[str, str, str]] = []
+        attrs: List[Tuple[str, ...]] = []
         # Collect attribute rows from EVERY fragment of a page-split table: the
         # `Attribute` header is often printed only in the first block while the
         # rest repeat just the `Class` row. A row is an attribute row when its
@@ -1911,7 +1914,7 @@ def _spec_attr_rows_in(corpus: str, doc: str) -> Dict[str, List[Tuple[str, str, 
                 continue
             if not mult_re.match(mult) or kind not in kinds:
                 continue
-            attrs.append((name, mult, kind))
+            attrs.append((name, re.sub(r"\s+", "", cells[1]), mult, kind) if with_type else (name, mult, kind))
         if attrs:
             merged = out.setdefault(table_id, [])
             for a in attrs:
@@ -5060,9 +5063,9 @@ def _class_checklist_index() -> Dict[str, Tuple[str, str]]:
     out: Dict[str, Tuple[str, str]] = {}
     for path in sorted(MODELS_DIR.rglob("*.py")):
         try:
-            rel = str(path.resolve().relative_to(_REPO_ROOT.resolve()))
+            rel = path.resolve().relative_to(_REPO_ROOT.resolve()).as_posix()
         except ValueError:
-            rel = str(path)
+            rel = path.as_posix()
         cur: Optional[str] = None
         has_checklist = False
         has_spec = False
@@ -5469,6 +5472,14 @@ def iter_classes(path: Path) -> List[str]:
 
 
 SYMBOL = {"FAIL": "x", "WARN": "!", "INFO": "i", "ok": "."}
+LEGEND = "  legend: " + ", ".join("%s = %s" % (symbol, level) for level, symbol in SYMBOL.items())
+
+
+def configure_console() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="replace")
 
 
 def render(name: str, path: Path, rep: Report) -> str:
@@ -5479,6 +5490,7 @@ def render(name: str, path: Path, rep: Report) -> str:
     n_fail = sum(1 for lvl, _, _ in rep.rows if lvl == "FAIL")
     n_warn = sum(1 for lvl, _, _ in rep.rows if lvl == "WARN")
     out.append("  => %s" % ("PASS" if not n_fail else "FAIL (%d failure(s))" % n_fail) + ("" if not n_warn else ", %d warning(s)" % n_warn))
+    out.append(LEGEND)
     return "\n".join(out)
 
 
@@ -5525,5 +5537,28 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     return 1 if failed else 0
 
 
+def _project_path(value: str) -> str:
+    """A --file argument as the project-relative path the audit's relative constants expect."""
+    path = Path(value)
+    absolute = (path if path.is_absolute() else Path.cwd() / path).resolve()
+    try:
+        return str(absolute.relative_to(_REPO_ROOT.resolve()))
+    except ValueError:
+        return str(absolute)
+
+
+def run_cli(argv: Optional[Sequence[str]] = None) -> int:
+    """Command-line entry: the audit resolves `src/...` paths against the project root, so run from there."""
+    args = list(sys.argv[1:] if argv is None else argv)
+    for i, arg in enumerate(args):
+        if arg == "--file" and i + 1 < len(args):
+            args[i + 1] = _project_path(args[i + 1])
+        elif arg.startswith("--file="):
+            args[i] = "--file=" + _project_path(arg[len("--file=") :])
+    os.chdir(str(_REPO_ROOT))
+    return main(args)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    configure_console()
+    sys.exit(run_cli())

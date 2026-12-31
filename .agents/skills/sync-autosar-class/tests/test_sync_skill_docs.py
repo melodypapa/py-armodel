@@ -16,8 +16,8 @@ from typing import Dict, List, Set, Tuple
 
 import pytest
 
-ROOT = Path(__file__).parents[2]
-SKILL_DIR = ROOT / ".agents" / "skills" / "sync-autosar-class"
+ROOT = Path(__file__).resolve().parents[4]
+SKILL_DIR = Path(__file__).resolve().parents[1]
 AUDIT = SKILL_DIR / "audit_class.py"
 SKILL_MD = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
 RULES_MD = (SKILL_DIR / "rules.md").read_text(encoding="utf-8")
@@ -324,6 +324,15 @@ def test_rule_0019_does_not_drop_the_note_tail():
     assert not offenders, "a rule still says to drop the Tags:/Stereotypes: tail that 0012.2.5.3 keeps verbatim"
 
 
+def test_no_rule_says_a_removed_member_raises():
+    offenders = []
+    for name, text in (("SKILL.md", SKILL_MD), ("rules.md", RULES_MD)):
+        flat = re.sub(r"\s+", " ", text)
+        if re.search(r"removed[^.]{0,120}?non-empty value raises|non-empty value raises naming", flat, re.IGNORECASE):
+            offenders.append(name)
+    assert not offenders, "a rule still says a non-empty atp.Status=removed value raises; Rule 0044 skips it silently: %s" % offenders
+
+
 def test_9a_battery_runs_the_type_checker():
     step9 = re.search(r"^\s*- \*\*9\*\* — \*\*\(9a automated\)\*.*$", SKILL_MD, re.MULTILINE)
     assert step9 and re.search(r"\bty\b", step9.group(0)), "SKILL.md's Step 9a battery does not run ty"
@@ -354,6 +363,7 @@ def test_no_claude_skill_paths():
 
 def _report_generator():
     spec = importlib.util.spec_from_file_location("regen_sync_todo", ROOT / "scripts" / "regen_sync_todo.py")
+    assert spec is not None and spec.loader is not None
     generator = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(generator)
     return generator
@@ -399,7 +409,7 @@ def _format_literal(node: ast.expr) -> str:
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Mod):
         return _format_literal(node.left)
     if isinstance(node, ast.JoinedStr):
-        return "".join(value.value if isinstance(value, ast.Constant) else "%" for value in node.values)
+        return "".join(str(value.value) if isinstance(value, ast.Constant) else "%" for value in node.values)
     return ""
 
 
@@ -583,7 +593,9 @@ def test_rule_0006_battery_bullets_name_the_coverage_snippet():
 
 
 def test_coverage_snippet_gates_the_marker_assert_to_9b():
-    snippet = re.search(r"```python\n(.*?)```", _rule_section("0006"), re.S).group(1)
+    match = re.search(r"```python\n(.*?)```", _rule_section("0006"), re.S)
+    assert match, "Rule 0006 has no python coverage snippet"
+    snippet = match.group(1)
     assert "nine_b_done" in snippet, "the printed coverage snippet asserts the marker unconditionally, so a deviation-free class fails its own 9a run — the prose says the marker assert runs after 9b"
     assert re.search(r"#.*9b", snippet), "the printed coverage snippet carries no comment telling the reader to flip the 9b gate"
 

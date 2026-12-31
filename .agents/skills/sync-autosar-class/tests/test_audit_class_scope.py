@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT_PATH = Path(__file__).parents[2] / ".agents" / "skills" / "sync-autosar-class" / "audit_class.py"
+SCRIPT_PATH = Path(__file__).resolve().parents[1] / "audit_class.py"
 SPEC = importlib.util.spec_from_file_location("audit_class_scope", SCRIPT_PATH)
+assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
 
 
@@ -73,7 +73,7 @@ def test_strict_turns_warnings_into_exit_1(monkeypatch, tmp_path, strict, expect
 
 
 def test_help_documents_strict_and_scope():
-    result = subprocess.run([sys.executable, str(SCRIPT_PATH), "--help"], cwd=str(Path(__file__).parents[2]), capture_output=True, text=True)
+    result = subprocess.run([sys.executable, str(SCRIPT_PATH), "--help"], cwd=str(Path(__file__).resolve().parents[4]), capture_output=True, text=True)
     assert result.returncode == 0
     assert "--strict" in result.stdout
     assert "SCOPE" in result.stdout
