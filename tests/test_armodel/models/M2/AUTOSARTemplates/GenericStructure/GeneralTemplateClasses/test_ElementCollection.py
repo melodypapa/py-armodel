@@ -114,6 +114,17 @@ class TestCollectableElement:
         assert obj.getReferrableElements() == []
         assert obj.getTotalReferrableElement() == 0
 
+    R26_11_CLASS_NOTE = (
+        "This meta-class specifies the ability to be part of a specific AUTOSAR collection of ARPackages or ARElements. "
+        "The scope of collection has been extended beyond CollectableElement with Revision 4.0.3. "
+        "For compatibility reasons the name of this meta Class was not changed."
+    )
+
+    def test_r26_11_class_note_verbatim(self):
+        """R26-11 Table 13.3 (p.419) class Note verbatim; __init__ carries no docstring."""
+        assert CollectableElement.__doc__.strip() == self.R26_11_CLASS_NOTE
+        assert CollectableElement.__init__.__doc__ is None
+
     def test_concrete_subclass_element_round_trip(self):
         """
         The inherited element-collection registry round-trips through a concrete subclass.

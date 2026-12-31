@@ -44,9 +44,11 @@ class CollectableElement(Identifiable, ABC):
     """
 
     # CollectableElement method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 13.3, p.399
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 13.3, p.419
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is CollectableElement:
