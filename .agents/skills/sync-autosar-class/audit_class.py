@@ -2183,6 +2183,13 @@ def check_xsd_base(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
     if model_base == parent:
         rep.ok("XSD-BASE", "derives %s — the parent group the complexType sequences before the class's own" % parent)
         return
+    # Framework-layer bases: an intervening non-spec helper class that itself
+    # derives the spec Base and holds the class's spec attributes keeps the
+    # schema's parent group intact in the MRO (the R23-11 AUTOSAR sync's
+    # confirmed AbstractAUTOSAR(ARObject) layout).
+    if _model_base_map().get(model_base) == [parent]:
+        rep.ok("XSD-BASE", "derives framework base %s → %s (→ %s) — the spec Base and its group are inherited intact" % (model_base, parent, parent_tag))
+        return
     msg = "%s derives %s but the release schema sequences %s (→ %s) as the parent group — the model hierarchy contradicts the schema, so members sit one level away from where the class owns them" % (
         cls,
         model_base,

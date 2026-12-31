@@ -76,74 +76,79 @@ class AbstractAUTOSAR(ARObject):
     versioning.
     """
 
-    # AbstractAUTOSAR method parity checklist (framework layer; spec-derived rows below):
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.421 (R23-11)
-    # Spec verified: R23-11
+    # AbstractAUTOSAR method parity checklist:
+    # Framework layer; no spec table of its own. Holds the four Table E.1
+    # attributes of AUTOSAR; all methods below are internal framework members.
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAdminData                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setAdminData                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] removeAdminData              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getARPackages                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createARPackage              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getFileInfoComment           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setFileInfoComment           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIntroduction              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIntroduction              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] reload                       [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] full_name                    [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] clear                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getReferrableElement                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addReferrableElement                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] removeReferrableElement                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getReferrableElements                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getTotalReferrableElement              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] IsReferrableElementExists              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] find                         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDestType                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] findAtomicSwComponentType    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] findSystemSignal             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] findSystemSignalGroup        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] findPort                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] findVariableDataPrototype    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] findImplementationDataType   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDataType                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addDataTypeMap               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] convertToImplementationDataType [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] convertToApplicationDataType [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getRootSwCompositionPrototype [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setRootSwCompositionPrototype [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addImplementationBehaviorMap [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getBehavior                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getImplementation            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addSystem                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSystems                   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getCompositionSwComponentTypes [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getCompositionSwComponentType [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addCompositionSwComponentType [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getARObjectByUUID            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addARObject                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDuplicateUUIDs            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setARRelease                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     #
+    # Internal members (no spec counterpart — root framework API: package/attribute
+    # accessors, removeAdminData, reload/fullName/clear, element-collection registry,
+    # schema/release management, model lookup and UUID helpers; cf. the ARObject and
+    # Identifiable internal-member sections; release column = `framework`):
+    # [x] __init__     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getAdminData                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] setAdminData                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getARPackages                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] createARPackage              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getFileInfoComment           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] setFileInfoComment           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getIntroduction              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] setIntroduction              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] removeAdminData              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] reload                       [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] fullName                     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] full_name                    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] clear                        [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getReferrableElement                   [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] addReferrableElement                   [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] removeReferrableElement                [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getReferrableElements                  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getTotalReferrableElement              [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] IsReferrableElementExists              [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] find                         [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getDestType                  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] findAtomicSwComponentType    [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] findSystemSignal             [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] findSystemSignalGroup        [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] findPort                     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] findVariableDataPrototype    [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] findImplementationDataType   [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getDataType                  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] addDataTypeMap               [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] convertToImplementationDataType [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] convertToApplicationDataType [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getRootSwCompositionPrototype [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] setRootSwCompositionPrototype [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] addImplementationBehaviorMap [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getBehavior                  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getImplementation            [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] addSystem                    [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getSystems                   [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getCompositionSwComponentTypes [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getCompositionSwComponentType [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] addCompositionSwComponentType [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getARObjectByUUID            [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] addARObject                  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getDuplicateUUIDs            [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] getARRelease                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] setARRelease                 [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+    # [x] setSchemaLocation            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
     # Heritage (Rule 0001.2): spec Base = ARObject (Table E.1). The code was
     # AbstractAUTOSAR(CollectableElement); restructured to ARObject and the
-    # element-collection registry (elements/referrableElementMappings, addElement/
-    # getElement/removeElement/IsElementExists/getElements/getTotalElement) was
-    # reimplemented on the root so the framework keeps working without the
-    # CollectableElement base. This is a documented deviation (framework layer
-    # beyond the 4 spec attributes adminData/arPackage/fileInfoComment/introduction).
-    # arPackages is a List[ARPackage] with an internal _ar_package_index for
-    # O(1) short-name lookup (Rule 0001.5; consistent with ARPackage.arPackages).
-    # root-level serialization (Step 6 of this sync): the writer's save() and the
-    # parser's load() previously emitted/read only ADMIN-DATA and AR-PACKAGES at
-    # the AUTOSAR root. FILE-INFO-COMMENT and INTRODUCTION were NOT serialized,
-    # so those two spec attributes could not round-trip. Added root-level
-    # reader/writer support (writer.setFileInfoComment + INTRODUCTION; parser
-    # getFileInfoComment + INTRODUCTION) so all four spec attributes now round-trip.
+    # element-collection registry reimplemented on the root so the framework keeps
+    # working without the CollectableElement base (documented deviation: framework
+    # layer beyond the 4 spec attributes). arPackages is a List[ARPackage] with
+    # _ar_package_index for O(1) short-name lookup (Rule 0001.5). Root-level
+    # serialization: save()/load() delegate to writeAUTOSAR/readAUTOSAR with
+    # version-static bodies for the four XSD AUTOSAR group generations
+    # (R2.0; R2.1.18 - R3.2.3; R4.0.3 - R4.3.0; R4.3.1 - R26-11), so all four
+    # spec attributes round-trip in XSD group order.
 
     def __init__(self):
-        # Spec Base = ARObject (AUTOSAR_FO_TPS_GenericStructureTemplate, Table E.1, p.421, R23-11).
+        # Spec Base = ARObject (AUTOSAR_FO_TPS_GenericStructureTemplate, Table E.1, p.443, R26-11).
         # The element-collection registry (hierarchical `elements`/`referrableElementMappings`)
         # is reimplemented below because the root no longer derives from CollectableElement.
         super().__init__()
@@ -153,25 +158,21 @@ class AbstractAUTOSAR(ARObject):
         self.clear()
 
     def getAdminData(self) -> Optional[AdminData]:
-        """This represents the administrative data of an Autosar file."""
+        """This represents the administrative data of an Autosar file. Tags: atp.Splitkey=adminData xml.sequenceOffset=10"""
         return self.adminData
 
     def setAdminData(self, value: Optional[AdminData]) -> "AbstractAUTOSAR":
-        """This represents the administrative data of an Autosar file."""
+        """This represents the administrative data of an Autosar file. Tags: atp.Splitkey=adminData xml.sequenceOffset=10"""
         if value is not None:
             self.adminData: Optional[AdminData] = value
         return self
 
-    def removeAdminData(self) -> None:
-        """Removes the administrative data of an Autosar file."""
-        self.adminData = None
-
     def getARPackages(self) -> List[ARPackage]:
-        """This is the top level package in an AUTOSAR model."""
+        """This is the top level package in an AUTOSAR model. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30"""
         return list(self.arPackages)
 
     def createARPackage(self, short_name: str) -> ARPackage:
-        """This is the top level package in an AUTOSAR model."""
+        """This is the top level package in an AUTOSAR model. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30"""
         if short_name not in self._ar_package_index:
             ar_package = ARPackage(self, short_name)
             self.arPackages.append(ar_package)
@@ -179,22 +180,26 @@ class AbstractAUTOSAR(ARObject):
         return self._ar_package_index[short_name]
 
     def getFileInfoComment(self) -> Optional[FileInfoComment]:
-        """This represents a possibility to provide a structured comment in an AUTOSAR file."""
+        """This represents a possibility to provide a structured comment in an AUTOSAR file. Stereotypes: atpStructuredComment Tags: atp.Splitkey=fileInfoComment xml.roleElement=true xml.sequenceOffset=-10"""
         return self.fileInfoComment
 
     def setFileInfoComment(self, value: Optional[FileInfoComment]) -> "AbstractAUTOSAR":
-        """This represents a possibility to provide a structured comment in an AUTOSAR file."""
+        """This represents a possibility to provide a structured comment in an AUTOSAR file. Stereotypes: atpStructuredComment Tags: atp.Splitkey=fileInfoComment xml.roleElement=true xml.sequenceOffset=-10"""
         self.fileInfoComment = value
         return self
 
     def getIntroduction(self) -> Optional[DocumentationBlock]:
-        """This represents an introduction on the Autosar file. It is intended for example to represent disclaimers and legal notes."""
+        """This represents an introduction on the Autosar file. It is intended for example to represent disclaimers and legal notes. Tags: atp.Splitkey=introduction xml.sequenceOffset=20"""
         return self.introduction
 
     def setIntroduction(self, value: Optional[DocumentationBlock]) -> "AbstractAUTOSAR":
-        """This represents an introduction on the Autosar file. It is intended for example to represent disclaimers and legal notes."""
+        """This represents an introduction on the Autosar file. It is intended for example to represent disclaimers and legal notes. Tags: atp.Splitkey=introduction xml.sequenceOffset=20"""
         self.introduction = value
         return self
+
+    def removeAdminData(self) -> None:
+        """Removes the administrative data of an Autosar file."""
+        self.adminData = None
 
     def reload(self):
         pass
@@ -234,19 +239,19 @@ class AbstractAUTOSAR(ARObject):
 
         self.rootSwCompositionPrototype: Optional[RootSwCompositionPrototype] = None
 
-        # This represents the administrative data of an Autosar file.
+        # This represents the administrative data of an Autosar file. Tags: atp.Splitkey=adminData xml.sequenceOffset=10
         self.adminData: Optional[AdminData] = None
 
-        # This is the top level package in an AUTOSAR model.
+        # This is the top level package in an AUTOSAR model. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30
         self.arPackages: List[ARPackage] = []
 
         # Internal lookup index for O(1) short-name access into arPackages (performance).
         self._ar_package_index: Dict[str, ARPackage] = {}
 
-        # This represents a possibility to provide a structured comment in an AUTOSAR file.
+        # This represents a possibility to provide a structured comment in an AUTOSAR file. Stereotypes: atpStructuredComment Tags: atp.Splitkey=fileInfoComment xml.roleElement=true xml.sequenceOffset=-10
         self.fileInfoComment: Optional[FileInfoComment] = None
 
-        # This represents an introduction on the Autosar file. It is intended for example to represent disclaimers and legal notes.
+        # This represents an introduction on the Autosar file. It is intended for example to represent disclaimers and legal notes. Tags: atp.Splitkey=introduction xml.sequenceOffset=20
         self.introduction: Optional[DocumentationBlock] = None
 
         # Reimplemented hierarchical element-collection registry (was provided by
@@ -484,15 +489,21 @@ class AbstractAUTOSAR(ARObject):
 
 class AUTOSAR(AbstractAUTOSAR):
     """
-    Root element of an AUTOSAR description, also the root element in corresponding XML documents.
+    Root element of an AUTOSAR description, also the root element in corresponding XML documents. Tags: xml.globalElement=true
     """
 
-    # AUTOSAR method parity checklist (framework layer; extends AbstractAUTOSAR):
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.421 (R23-11)
+    # AUTOSAR method parity checklist:
+    # Framework layer; extends AbstractAUTOSAR which holds the four spec attributes.
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
+    # Heritage: AbstractAUTOSAR derives the spec Base ARObject and owns the four
+    # Table E.1 attributes (synced to R26-11 alongside this class); root
+    # serialization lives in writeAUTOSAR/readAUTOSAR.
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] getInstance  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] new          [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] __init__     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getInstance  [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] new          [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] __init__     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     __instance = None
 

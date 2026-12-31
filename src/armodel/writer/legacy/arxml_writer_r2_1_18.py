@@ -2,12 +2,22 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
 
 
 class ARXMLWriterR2_1_18(ARXMLWriterR2_0):
     """Writer for AUTOSAR R2.1.18."""
+
+    def writeAUTOSAR(self, element: ET.Element, document: AUTOSAR):
+        """
+        Writer for AUTOSAR versions:
+          - R2.1.18 - R3.2.3
+        """
+        self.writeARObject(element, document)
+        self.writeAdminData(element, document.getAdminData())
+        self.writeTopLevelARPackages(element, document.getARPackages())
 
     def writeApplicationErrorMapping(self, element: ET.Element, mapping: ApplicationErrorMapping):
         """

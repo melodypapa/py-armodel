@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
+from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortPrototypeBlueprint import (
     PortPrototypeBlueprintMapping,
 )
@@ -19,6 +20,16 @@ from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R4.0.3."""
+
+    def writeAUTOSAR(self, element: ET.Element, document: AUTOSAR):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.3.0
+        """
+        self.writeARObject(element, document)
+        self.writeAdminData(element, document.getAdminData())
+        self.setDocumentationBlock(element, "INTRODUCTION", document.getIntroduction())
+        self.writeARPackages(element, document.getARPackages())
 
     def writePackageableElement(self, parent: ET.Element, packageable_element: PackageableElement):
         """

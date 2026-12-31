@@ -10534,14 +10534,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         root.attrib["xmlns:xsi"] = "http://www.w3.org/2001/XMLSchema-instance"
         root.attrib["xsi:schemaLocation"] = schema_location
 
-        self.writeAdminData(root, document.getAdminData())
-        if self._legacy_namespace:
-            # Legacy R3.x root sequence is ADMIN-DATA -> TOP-LEVEL-PACKAGES only
-            self.writeTopLevelARPackages(root, document.getARPackages())
-        else:
-            self.writeFileInfoComment(root, document.getFileInfoComment())
-            self.setDocumentationBlock(root, "INTRODUCTION", document.getIntroduction())
-            self.writeARPackages(root, document.getARPackages())
+        self.writeAUTOSAR(root, document)
 
         self._validateDocument(root, filename)
         self.saveToFile(filename, root)

@@ -22656,6 +22656,17 @@ class ARXMLParser(AbstractARXMLParser):
         first = errors[0]
         raise ValueError("ARXML file <%s> failed schema validation with %d error(s) (first: line %s, col %s: %s)" % (filename, len(errors), first.line, first.column, first.message))
 
+    def readAUTOSAR(self, element: ET.Element, document: AUTOSAR):
+        self.readARObject(element, document)
+        document.setAdminData(self.readAdminData(element, AdminData()))
+        file_info_comment_element = self.find(element, "FILE-INFO-COMMENT")
+        if file_info_comment_element is not None:
+            file_info_comment = FileInfoComment()
+            self.readFileInfoComment(file_info_comment_element, file_info_comment)
+            document.setFileInfoComment(file_info_comment)
+        document.setIntroduction(self.getDocumentationBlock(element, "INTRODUCTION"))
+        self.readARPackages(element, cast(ARPackage, document))
+
     def load(self, filename, document: AUTOSAR):
         self.logger.info("Loading %s ..." % os.path.realpath(filename))
 
@@ -22669,13 +22680,6 @@ class ARXMLParser(AbstractARXMLParser):
 
             self.detectNamespace(root)
             self.getAUTOSARInfo(root, document)
-            document.setAdminData(self.readAdminData(root, AdminData()))
-            file_info_comment_element = self.find(root, "FILE-INFO-COMMENT")
-            if file_info_comment_element is not None:
-                file_info_comment = FileInfoComment()
-                self.readFileInfoComment(file_info_comment_element, file_info_comment)
-                document.setFileInfoComment(file_info_comment)
-            document.setIntroduction(self.getDocumentationBlock(root, "INTRODUCTION"))
-            self.readARPackages(root, cast(ARPackage, document))
+            self.readAUTOSAR(root, document)
 
             document.reload()

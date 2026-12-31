@@ -6,6 +6,7 @@ from typing import Optional, cast
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.General import RPortPrototypeInExecutableInstanceRef
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeployment.CryptoDeployment import CryptoKeySlot
 from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.SignalBasedCommunication import SignalBasedMethodToISignalTriggeringMapping
+from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.BswModuleTemplate.BswBehavior import BswDataSendPolicy, BswInternalBehavior, BswTriggerDirectImplementation
 from armodel.models.M2.AUTOSARTemplates.CommonStructure import (
     ApplicationRuleBasedValueSpecification,
@@ -204,6 +205,17 @@ from armodel.writer.r4x.arxml_writer_r4_3_0 import ARXMLWriterR4_3_0
 
 class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
     """Writer for AUTOSAR R4.3.1."""
+
+    def writeAUTOSAR(self, element: ET.Element, document: AUTOSAR):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1 - R26-11
+        """
+        self.writeARObject(element, document)
+        self.writeFileInfoComment(element, document.getFileInfoComment())
+        self.writeAdminData(element, document.getAdminData())
+        self.setDocumentationBlock(element, "INTRODUCTION", document.getIntroduction())
+        self.writeARPackages(element, document.getARPackages())
 
     def writeDiagnosticEventNeeds(self, element: ET.Element, needs: DiagnosticEventNeeds):
         child_element = ET.SubElement(element, "DIAGNOSTIC-EVENT-NEEDS")
