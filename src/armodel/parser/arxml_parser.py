@@ -1919,6 +1919,26 @@ from armodel.models.M2.MSR.Documentation.TextModel.LanguageDataModel import (
 from armodel.models.M2.MSR.Documentation.MsrQuery import MsrQueryArg, MsrQueryP1, MsrQueryP2, MsrQueryProps
 from armodel.models.M2.MSR.Documentation.TextModel.MultilanguageData import MultilanguageLongName, MultiLanguageOverviewParagraph, MultiLanguageParagraph, MultiLanguagePlainText, MultiLanguageVerbatim
 from armodel.models.M2.MSR.Documentation.TextModel.SingleLanguageData import SingleLanguageLongName, SlOverviewParagraph
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import XmlSpaceEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.Figure import AreaEnumNohref, AreaEnumShape, GraphicFitEnum, GraphicNotationEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ItemLabelPosEnum, ListEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.Note import NoteTypeEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum, FloatEnum, FrameEnum, OrientEnum, PgwideEnum, ValignEnum
+from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
+from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import (
+    EEnum,
+    EEnumFont,
+    ResolutionPolicyEnum,
+    ShowContentEnum,
+    ShowResourceAliasNameEnum,
+    ShowResourceCategoryEnum,
+    ShowResourceLongNameEnum,
+    ShowResourceNumberEnum,
+    ShowResourcePageEnum,
+    ShowResourceShortNameEnum,
+    ShowResourceTypeEnum,
+    ShowSeeEnum,
+)
 from armodel.parser.abstract_arxml_parser import AbstractARXMLParser
 
 _ReferrableT = TypeVar("_ReferrableT", bound=Referrable)
@@ -2886,36 +2906,16 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(child_element, xref)
         xref.setLabel1(self.getSingleLanguageLongName(child_element, "LABEL-1"))
         xref.setReferrableRef(self.getChildElementOptionalRefType(child_element, "REFERRABLE-REF"))
-        resolution_policy_value = self.getElementOptionalResolutionPolicyEnumAttrib(child_element, "RESOLUTION-POLICY")
-        if resolution_policy_value is not None:
-            xref.setResolutionPolicy(resolution_policy_value)
-        show_content_value = self.getElementOptionalShowContentEnumAttrib(child_element, "SHOW-CONTENT")
-        if show_content_value is not None:
-            xref.setShowContent(show_content_value)
-        show_resource_alias_name_value = self.getElementOptionalShowResourceAliasNameEnumAttrib(child_element, "SHOW-RESOURCE-ALIAS-NAME")
-        if show_resource_alias_name_value is not None:
-            xref.setShowResourceAliasName(show_resource_alias_name_value)
-        show_resource_category_value = self.getElementOptionalShowResourceCategoryEnumAttrib(child_element, "SHOW-RESOURCE-CATEGORY")
-        if show_resource_category_value is not None:
-            xref.setShowResourceCategory(show_resource_category_value)
-        show_resource_long_name_value = self.getElementOptionalShowResourceLongNameEnumAttrib(child_element, "SHOW-RESOURCE-LONG-NAME")
-        if show_resource_long_name_value is not None:
-            xref.setShowResourceLongName(show_resource_long_name_value)
-        show_resource_number_value = self.getElementOptionalShowResourceNumberEnumAttrib(child_element, "SHOW-RESOURCE-NUMBER")
-        if show_resource_number_value is not None:
-            xref.setShowResourceNumber(show_resource_number_value)
-        show_resource_page_value = self.getElementOptionalShowResourcePageEnumAttrib(child_element, "SHOW-RESOURCE-PAGE")
-        if show_resource_page_value is not None:
-            xref.setShowResourcePage(show_resource_page_value)
-        show_resource_short_name_value = self.getElementOptionalShowResourceShortNameEnumAttrib(child_element, "SHOW-RESOURCE-SHORT-NAME")
-        if show_resource_short_name_value is not None:
-            xref.setShowResourceShortName(show_resource_short_name_value)
-        show_resource_type_value = self.getElementOptionalShowResourceTypeEnumAttrib(child_element, "SHOW-RESOURCE-TYPE")
-        if show_resource_type_value is not None:
-            xref.setShowResourceType(show_resource_type_value)
-        show_see_value = self.getElementOptionalShowSeeEnumAttrib(child_element, "SHOW-SEE")
-        if show_see_value is not None:
-            xref.setShowSee(show_see_value)
+        xref.setResolutionPolicy(self.getElementOptionalEnumAttrib(child_element, "RESOLUTION-POLICY", ResolutionPolicyEnum))
+        xref.setShowContent(self.getElementOptionalEnumAttrib(child_element, "SHOW-CONTENT", ShowContentEnum))
+        xref.setShowResourceAliasName(self.getElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-ALIAS-NAME", ShowResourceAliasNameEnum))
+        xref.setShowResourceCategory(self.getElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-CATEGORY", ShowResourceCategoryEnum))
+        xref.setShowResourceLongName(self.getElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-LONG-NAME", ShowResourceLongNameEnum))
+        xref.setShowResourceNumber(self.getElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-NUMBER", ShowResourceNumberEnum))
+        xref.setShowResourcePage(self.getElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-PAGE", ShowResourcePageEnum))
+        xref.setShowResourceShortName(self.getElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-SHORT-NAME", ShowResourceShortNameEnum))
+        xref.setShowResourceType(self.getElementOptionalEnumAttrib(child_element, "SHOW-RESOURCE-TYPE", ShowResourceTypeEnum))
+        xref.setShowSee(self.getElementOptionalEnumAttrib(child_element, "SHOW-SEE", ShowSeeEnum))
         return xref
 
     def readMixedContentForParagraph(self, element: ET.Element, content):
@@ -2975,12 +2975,8 @@ class ARXMLParser(AbstractARXMLParser):
         color_value = self.getElementOptionalStringAttrib(element, "COLOR")
         if color_value is not None:
             emphasis.setColor(color_value)
-        font_value = self.getElementOptionalEEnumFontAttrib(element, "FONT")
-        if font_value is not None:
-            emphasis.setFont(font_value)
-        type_value = self.getElementOptionalEEnumAttrib(element, "TYPE")
-        if type_value is not None:
-            emphasis.setType(type_value)
+        emphasis.setFont(self.getElementOptionalEnumAttrib(element, "FONT", EEnumFont))
+        emphasis.setType(self.getElementOptionalEnumAttrib(element, "TYPE", EEnum))
         sup_element = self.find(element, "SUP")
         if sup_element is not None:
             emphasis.setSup(Superscript().setValue(sup_element.text))
@@ -7505,9 +7501,7 @@ class ARXMLParser(AbstractARXMLParser):
             specific.setL(cast(Optional[LEnum], l_value))
 
     def readWhitespaceControlled(self, element: ET.Element, specific: Union[Sd, WhitespaceControlled]):
-        xml_space = self.getElementOptionalXmlSpaceEnumAttrib(element, "{http://www.w3.org/XML/1998/namespace}space")
-        if xml_space is not None:
-            specific.setXmlSpace(xml_space)
+        specific.setXmlSpace(self.getElementOptionalEnumAttrib(element, "{http://www.w3.org/XML/1998/namespace}space", XmlSpaceEnum))
 
     def readLParagraphs(self, element: ET.Element, paragraph: MultiLanguageParagraph):
         for child_element in self.findall(element, "L-1"):
@@ -7549,9 +7543,7 @@ class ARXMLParser(AbstractARXMLParser):
         for child_element in self.findall(element, key):
             list = ARList()
             self.readPaginateable(child_element, list)
-            type_value = self.getElementOptionalListEnumAttrib(child_element, "TYPE")
-            if type_value is not None:
-                list.setType(type_value)
+            list.setType(self.getElementOptionalEnumAttrib(child_element, "TYPE", ListEnum))
             for item_element in self.findall(child_element, "ITEM"):
                 item = Item()
                 self.readPaginateable(item_element, item)
@@ -7570,9 +7562,7 @@ class ARXMLParser(AbstractARXMLParser):
         if child_element is None:
             return None
         if child_element is not None:
-            editfit_value = self.getElementOptionalGraphicFitEnumAttrib(child_element, "EDITFIT")
-            if editfit_value is not None:
-                graphic.setEditfit(editfit_value)
+            graphic.setEditfit(self.getElementOptionalEnumAttrib(child_element, "EDITFIT", GraphicFitEnum))
             edit_height_value = self.getElementOptionalStringAttrib(child_element, "EDIT-HEIGHT")
             if edit_height_value is not None:
                 graphic.setEditHeight(edit_height_value)
@@ -7585,18 +7575,14 @@ class ARXMLParser(AbstractARXMLParser):
             filename_value = self.getElementOptionalStringAttrib(child_element, "FILENAME")
             if filename_value is not None:
                 graphic.setFilename(filename_value)
-            fit_value = self.getElementOptionalGraphicFitEnumAttrib(child_element, "FIT")
-            if fit_value is not None:
-                graphic.setFit(fit_value)
+            graphic.setFit(self.getElementOptionalEnumAttrib(child_element, "FIT", GraphicFitEnum))
             generator_value = self.getElementOptionalNameTokenAttrib(child_element, "GENERATOR")
             if generator_value is not None:
                 graphic.setGenerator(generator_value)
             height_value = self.getElementOptionalStringAttrib(child_element, "HEIGHT")
             if height_value is not None:
                 graphic.setHeight(height_value)
-            html_fit_value = self.getElementOptionalGraphicFitEnumAttrib(child_element, "HTML-FIT")
-            if html_fit_value is not None:
-                graphic.setHtmlFit(html_fit_value)
+            graphic.setHtmlFit(self.getElementOptionalEnumAttrib(child_element, "HTML-FIT", GraphicFitEnum))
             html_height_value = self.getElementOptionalStringAttrib(child_element, "HTML-HEIGHT")
             if html_height_value is not None:
                 graphic.setHtmlHeight(html_height_value)
@@ -7606,9 +7592,7 @@ class ARXMLParser(AbstractARXMLParser):
             html_width_value = self.getElementOptionalStringAttrib(child_element, "HTML-WIDTH")
             if html_width_value is not None:
                 graphic.setHtmlWidth(html_width_value)
-            notation_value = self.getElementOptionalGraphicNotationEnumAttrib(child_element, "NOTATION")
-            if notation_value is not None:
-                graphic.setNotation(notation_value)
+            graphic.setNotation(self.getElementOptionalEnumAttrib(child_element, "NOTATION", GraphicNotationEnum))
             scale_value = self.getElementOptionalStringAttrib(child_element, "SCALE")
             if scale_value is not None:
                 graphic.setScale(scale_value)
@@ -7634,9 +7618,7 @@ class ARXMLParser(AbstractARXMLParser):
         href_value = self.getElementOptionalStringAttrib(element, "HREF")
         if href_value is not None:
             area.setHref(href_value)
-        nohref_value = self.getElementOptionalAreaEnumNohrefAttrib(element, "NOHREF")
-        if nohref_value is not None:
-            area.setNohref(nohref_value)
+        area.setNohref(self.getElementOptionalEnumAttrib(element, "NOHREF", AreaEnumNohref))
         onblur_value = self.getElementOptionalStringAttrib(element, "ONBLUR")
         if onblur_value is not None:
             area.setOnblur(onblur_value)
@@ -7673,9 +7655,7 @@ class ARXMLParser(AbstractARXMLParser):
         onmouseup_value = self.getElementOptionalStringAttrib(element, "ONMOUSEUP")
         if onmouseup_value is not None:
             area.setOnmouseup(onmouseup_value)
-        shape_value = self.getElementOptionalAreaEnumShapeAttrib(element, "SHAPE")
-        if shape_value is not None:
-            area.setShape(shape_value)
+        area.setShape(self.getElementOptionalEnumAttrib(element, "SHAPE", AreaEnumShape))
         style_value = self.getElementOptionalStringAttrib(element, "STYLE")
         if style_value is not None:
             area.setStyle(style_value)
@@ -7774,9 +7754,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readColspec(self, element: ET.Element, colspec: Colspec):
         self.readARObject(element, colspec)
-        align_value = self.getElementOptionalAlignEnumAttrib(element, "ALIGN")
-        if align_value is not None:
-            colspec.setAlign(align_value)
+        colspec.setAlign(self.getElementOptionalEnumAttrib(element, "ALIGN", AlignEnum))
         colname_value = self.getElementOptionalStringAttrib(element, "COLNAME")
         if colname_value is not None:
             colspec.setColname(colname_value)
@@ -7795,9 +7773,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readEntry(self, element: ET.Element, entry: Entry):
         self.readARObject(element, entry)
-        align_value = self.getElementOptionalAlignEnumAttrib(element, "ALIGN")
-        if align_value is not None:
-            entry.setAlign(align_value)
+        entry.setAlign(self.getElementOptionalEnumAttrib(element, "ALIGN", AlignEnum))
         bgcolor_value = self.getElementOptionalStringAttrib(element, "BGCOLOR")
         if bgcolor_value is not None:
             entry.setBgcolor(bgcolor_value)
@@ -7826,9 +7802,7 @@ class ARXMLParser(AbstractARXMLParser):
         spanname_value = self.getElementOptionalStringAttrib(element, "SPANNAME")
         if spanname_value is not None:
             entry.setSpanname(spanname_value)
-        valign_value = self.getElementOptionalValignEnumAttrib(element, "VALIGN")
-        if valign_value is not None:
-            entry.setValign(valign_value)
+        entry.setValign(self.getElementOptionalEnumAttrib(element, "VALIGN", ValignEnum))
 
     def readRow(self, element: ET.Element, row: Row):
         self.readPaginateable(element, row)
@@ -7839,9 +7813,7 @@ class ARXMLParser(AbstractARXMLParser):
         rowsep_value = self.getElementOptionalTableSeparatorStringAttrib(element, "ROWSEP")
         if rowsep_value is not None:
             row.setRowsep(rowsep_value)
-        valign_value = self.getElementOptionalValignEnumAttrib(element, "VALIGN")
-        if valign_value is not None:
-            row.setValign(valign_value)
+        row.setValign(self.getElementOptionalEnumAttrib(element, "VALIGN", ValignEnum))
 
     def readTbody(self, element: ET.Element, tbody: Tbody):
         self.readARObject(element, tbody)
@@ -7849,9 +7821,7 @@ class ARXMLParser(AbstractARXMLParser):
             row = Row()
             self.readRow(child_element, row)
             tbody.addRow(row)
-        valign_value = self.getElementOptionalValignEnumAttrib(element, "VALIGN")
-        if valign_value is not None:
-            tbody.setValign(valign_value)
+        tbody.setValign(self.getElementOptionalEnumAttrib(element, "VALIGN", ValignEnum))
 
     def readTgroup(self, element: ET.Element, tgroup: Tgroup):
         self.readARObject(element, tgroup)
@@ -7874,9 +7844,7 @@ class ARXMLParser(AbstractARXMLParser):
             tbody = Tbody()
             self.readTbody(tbody_element, tbody)
             tgroup.setTbody(tbody)
-        align_value = self.getElementOptionalAlignEnumAttrib(element, "ALIGN")
-        if align_value is not None:
-            tgroup.setAlign(align_value)
+        tgroup.setAlign(self.getElementOptionalEnumAttrib(element, "ALIGN", AlignEnum))
         cols_value = self.getElementOptionalIntegerAttrib(element, "COLS")
         if cols_value is not None:
             tgroup.setCols(cols_value)
@@ -7899,18 +7867,12 @@ class ARXMLParser(AbstractARXMLParser):
         colsep_value = self.getElementOptionalTableSeparatorStringAttrib(element, "COLSEP")
         if colsep_value is not None:
             table.setColsep(colsep_value)
-        float_value = self.getElementOptionalFloatEnumAttrib(element, "FLOAT")
-        if float_value is not None:
-            table.setFloat(float_value)
-        frame_value = self.getElementOptionalFrameEnumAttrib(element, "FRAME")
-        if frame_value is not None:
-            table.setFrame(frame_value)
+        table.setFloat(self.getElementOptionalEnumAttrib(element, "FLOAT", FloatEnum))
+        table.setFrame(self.getElementOptionalEnumAttrib(element, "FRAME", FrameEnum))
         help_entry_value = self.getElementOptionalStringAttrib(element, "HELP-ENTRY")
         if help_entry_value is not None:
             table.setHelpEntry(help_entry_value)
-        orient_value = self.getElementOptionalOrientEnumAttrib(element, "ORIENT")
-        if orient_value is not None:
-            table.setOrient(orient_value)
+        table.setOrient(self.getElementOptionalEnumAttrib(element, "ORIENT", OrientEnum))
         pgwide_value = self.getElementOptionalNameTokenAttrib(element, "PGWIDE")
         if pgwide_value is not None:
             table.setPgwide(pgwide_value)
@@ -7923,24 +7885,16 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readPaginateable(self, element: ET.Element, paginateable: Paginateable):
         self.readDocumentViewSelectable(element, paginateable)
-        break_value = self.getElementOptionalChapterEnumBreakAttrib(element, "BREAK")
-        if break_value is not None:
-            paginateable.setBreak(break_value)
-        keep_with_previous_value = self.getElementOptionalKeepWithPreviousEnumAttrib(element, "KEEP-WITH-PREVIOUS")
-        if keep_with_previous_value is not None:
-            paginateable.setKeepWithPrevious(keep_with_previous_value)
+        paginateable.setBreak(self.getElementOptionalEnumAttrib(element, "BREAK", ChapterEnumBreak))
+        paginateable.setKeepWithPrevious(self.getElementOptionalEnumAttrib(element, "KEEP-WITH-PREVIOUS", KeepWithPreviousEnum))
 
     def readMlFigure(self, element: ET.Element, figure: MlFigure):
         self.readPaginateable(element, figure)
-        frame_value = self.getElementOptionalFrameEnumAttrib(element, "FRAME")
-        if frame_value is not None:
-            figure.setFrame(frame_value)
+        figure.setFrame(self.getElementOptionalEnumAttrib(element, "FRAME", FrameEnum))
         help_entry_value = self.getElementOptionalStringAttrib(element, "HELP-ENTRY")
         if help_entry_value is not None:
             figure.setHelpEntry(help_entry_value)
-        pgwide_value = self.getElementOptionalPgwideEnumAttrib(element, "PGWIDE")
-        if pgwide_value is not None:
-            figure.setPgwide(pgwide_value)
+        figure.setPgwide(self.getElementOptionalEnumAttrib(element, "PGWIDE", PgwideEnum))
         caption_element = self.find(element, "FIGURE-CAPTION")
         if caption_element is not None:
             self.readCaptionContent(caption_element, figure.createFigureCaption(self.getShortName(caption_element)))
@@ -7974,9 +7928,7 @@ class ARXMLParser(AbstractARXMLParser):
         block = DocumentationBlock()
         self.readDocumentationBlockContent(element, block)
         note.setNoteText(block)
-        note_type_value = self.getElementOptionalNoteTypeEnumAttrib(element, "NOTE-TYPE")
-        if note_type_value is not None:
-            note.setNoteType(note_type_value)
+        note.setNoteType(self.getElementOptionalEnumAttrib(element, "NOTE-TYPE", NoteTypeEnum))
         self.readVariationPointCapable(element, note)
 
     def readTraceableLevel(self, element: ET.Element, traceable: Traceable):
@@ -8008,12 +7960,8 @@ class ARXMLParser(AbstractARXMLParser):
             traceable_table.setView(view_value)
         self.readIdentifiable(element, traceable_table)
         self.readTraceableLevel(element, traceable_table)
-        break_value = self.getElementOptionalChapterEnumBreakAttrib(element, "BREAK")
-        if break_value is not None:
-            traceable_table.setBreak(break_value)
-        keep_with_previous_value = self.getElementOptionalKeepWithPreviousEnumAttrib(element, "KEEP-WITH-PREVIOUS")
-        if keep_with_previous_value is not None:
-            traceable_table.setKeepWithPrevious(keep_with_previous_value)
+        traceable_table.setBreak(self.getElementOptionalEnumAttrib(element, "BREAK", ChapterEnumBreak))
+        traceable_table.setKeepWithPrevious(self.getElementOptionalEnumAttrib(element, "KEEP-WITH-PREVIOUS", KeepWithPreviousEnum))
         table_element = self.find(element, "TABLE")
         if table_element is not None:
             table = Table()
@@ -8054,12 +8002,8 @@ class ARXMLParser(AbstractARXMLParser):
         view_value = self.getElementOptionalViewTokensAttrib(element, "VIEW")
         if view_value is not None:
             def_item.setView(view_value)
-        break_value = self.getElementOptionalChapterEnumBreakAttrib(element, "BREAK")
-        if break_value is not None:
-            def_item.setBreak(break_value)
-        keep_with_previous_value = self.getElementOptionalKeepWithPreviousEnumAttrib(element, "KEEP-WITH-PREVIOUS")
-        if keep_with_previous_value is not None:
-            def_item.setKeepWithPrevious(keep_with_previous_value)
+        def_item.setBreak(self.getElementOptionalEnumAttrib(element, "BREAK", ChapterEnumBreak))
+        def_item.setKeepWithPrevious(self.getElementOptionalEnumAttrib(element, "KEEP-WITH-PREVIOUS", KeepWithPreviousEnum))
         def_item.setDef(self.getDocumentationBlock(element, "DEF"))
         help_entry_value = self.getElementOptionalStringAttrib(element, "HELP-ENTRY")
         if help_entry_value is not None:
@@ -8075,9 +8019,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readIndentSample(self, element: ET.Element, indent_sample: IndentSample):
         self.readARObject(element, indent_sample)
-        item_label_pos_value = self.getElementOptionalItemLabelPosEnumAttrib(element, "ITEM-LABEL-POS")
-        if item_label_pos_value is not None:
-            indent_sample.setItemLabelPos(item_label_pos_value)
+        indent_sample.setItemLabelPos(self.getElementOptionalEnumAttrib(element, "ITEM-LABEL-POS", ItemLabelPosEnum))
         for l2 in self.getLOverviewParagraphs(element, "L-2"):
             indent_sample.addL2(l2)
 
@@ -8128,15 +8070,11 @@ class ARXMLParser(AbstractARXMLParser):
             allow_break_value = self.getElementOptionalNameTokenAttrib(child_element, "ALLOW-BREAK")
             if allow_break_value is not None:
                 verbatim.setAllowBreak(allow_break_value)
-            float_value = self.getElementOptionalFloatEnumAttrib(child_element, "FLOAT")
-            if float_value is not None:
-                verbatim.setFloat(float_value)
+            verbatim.setFloat(self.getElementOptionalEnumAttrib(child_element, "FLOAT", FloatEnum))
             help_entry_value = self.getElementOptionalStringAttrib(child_element, "HELP-ENTRY")
             if help_entry_value is not None:
                 verbatim.setHelpEntry(help_entry_value)
-            pgwide_value = self.getElementOptionalPgwideEnumAttrib(child_element, "PGWIDE")
-            if pgwide_value is not None:
-                verbatim.setPgwide(pgwide_value)
+            verbatim.setPgwide(self.getElementOptionalEnumAttrib(child_element, "PGWIDE", PgwideEnum))
             for l5 in self.findall(child_element, "L-5"):
                 verbatim_l5 = LVerbatim()
                 self.readLanguageSpecificContent(l5, verbatim_l5)

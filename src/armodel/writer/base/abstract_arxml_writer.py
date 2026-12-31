@@ -2,12 +2,11 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple, Union
 from xml.dom import minidom
 
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import BindingTimeEnum, XmlSpaceEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Address,
     AlignmentType,
@@ -21,7 +20,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagRequirementIdString,
     Identifier,
     Integer,
-    IntervalTypeEnum,
     Ip4AddressString,
     Ip6AddressString,
     MacAddressString,
@@ -47,25 +45,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     ViewTokens,
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
-from armodel.models.M2.MSR.Documentation.BlockElements.Figure import AreaEnumNohref, AreaEnumShape, GraphicFitEnum, GraphicNotationEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ItemLabelPosEnum, ListEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.Note import NoteTypeEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum, FloatEnum, FrameEnum, OrientEnum, PgwideEnum, TableSeparatorString, ValignEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
-from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import (
-    EEnum,
-    EEnumFont,
-    ResolutionPolicyEnum,
-    ShowContentEnum,
-    ShowResourceAliasNameEnum,
-    ShowResourceCategoryEnum,
-    ShowResourceLongNameEnum,
-    ShowResourceNumberEnum,
-    ShowResourcePageEnum,
-    ShowResourceShortNameEnum,
-    ShowResourceTypeEnum,
-    ShowSeeEnum,
-)
+from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import TableSeparatorString
 
 
 class AbstractARXMLWriter(ABC):
@@ -189,6 +169,12 @@ class AbstractARXMLWriter(ABC):
         if value:
             element.attrib[key] = value
 
+    def setElementOptionalEnumAttrib(self, element: ET.Element, key: str, value: Optional[Union[ARLiteral, str]]):
+        if isinstance(value, str):
+            self.setElementOptionalStrAttrib(element, key, value)
+        else:
+            self._setElementOptionalAttribValue(element, key, value)
+
     def setElementOptionalBooleanAttrib(self, element: ET.Element, key: str, value: Optional[Boolean]):
         if value is not None and value.getValue() is not None:
             self.setElementOptionalStrAttrib(element, key, value.getText())
@@ -200,55 +186,10 @@ class AbstractARXMLWriter(ABC):
     def setElementOptionalIntegerAttrib(self, element: ET.Element, key: str, value: Optional[Integer]):
         self.setElementOptionalNumericalAttrib(element, key, value)
 
-    def setElementOptionalAlignEnumAttrib(self, element: ET.Element, key: str, value: Optional[AlignEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalAreaEnumNohrefAttrib(self, element: ET.Element, key: str, value: Optional[AreaEnumNohref]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalAreaEnumShapeAttrib(self, element: ET.Element, key: str, value: Optional[AreaEnumShape]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalBindingTimeEnumAttrib(self, element: ET.Element, key: str, value: Optional[BindingTimeEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalChapterEnumBreakAttrib(self, element: ET.Element, key: str, value: Optional[ChapterEnumBreak]):
-        self._setElementOptionalAttribValue(element, key, value)
-
     def setElementOptionalDateTimeAttrib(self, element: ET.Element, key: str, value: Optional[DateTime]):
         self._setElementOptionalAttribValue(element, key, value)
 
-    def setElementOptionalEEnumAttrib(self, element: ET.Element, key: str, value: Optional[EEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalEEnumFontAttrib(self, element: ET.Element, key: str, value: Optional[EEnumFont]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalFloatEnumAttrib(self, element: ET.Element, key: str, value: Optional[FloatEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalFrameEnumAttrib(self, element: ET.Element, key: str, value: Optional[FrameEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalGraphicFitEnumAttrib(self, element: ET.Element, key: str, value: Optional[GraphicFitEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalGraphicNotationEnumAttrib(self, element: ET.Element, key: str, value: Optional[GraphicNotationEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
     def setElementOptionalIdentifierAttrib(self, element: ET.Element, key: str, value: Optional[Identifier]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalIntervalTypeEnumAttrib(self, element: ET.Element, key: str, value: Optional[IntervalTypeEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalItemLabelPosEnumAttrib(self, element: ET.Element, key: str, value: Optional[ItemLabelPosEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalKeepWithPreviousEnumAttrib(self, element: ET.Element, key: str, value: Optional[KeepWithPreviousEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalListEnumAttrib(self, element: ET.Element, key: str, value: Optional[ListEnum]):
         self._setElementOptionalAttribValue(element, key, value)
 
     def setElementOptionalMimeTypeStringAttrib(self, element: ET.Element, key: str, value: Optional[MimeTypeString]):
@@ -260,61 +201,16 @@ class AbstractARXMLWriter(ABC):
     def setElementOptionalNameTokensAttrib(self, element: ET.Element, key: str, value: Optional[NameTokens]):
         self._setElementOptionalAttribValue(element, key, value)
 
-    def setElementOptionalNoteTypeEnumAttrib(self, element: ET.Element, key: str, value: Optional[NoteTypeEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalOrientEnumAttrib(self, element: ET.Element, key: str, value: Optional[OrientEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalPgwideEnumAttrib(self, element: ET.Element, key: str, value: Optional[PgwideEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
     def setElementOptionalPrimitiveIdentifierAttrib(self, element: ET.Element, key: str, value: Optional[PrimitiveIdentifier]):
         self._setElementOptionalAttribValue(element, key, value)
 
     def setElementOptionalRefAttrib(self, element: ET.Element, key: str, value: Optional[Ref]):
         self._setElementOptionalAttribValue(element, key, value)
 
-    def setElementOptionalResolutionPolicyEnumAttrib(self, element: ET.Element, key: str, value: Optional[ResolutionPolicyEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowContentEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowContentEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowResourceAliasNameEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowResourceAliasNameEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowResourceCategoryEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowResourceCategoryEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowResourceLongNameEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowResourceLongNameEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowResourceNumberEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowResourceNumberEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowResourcePageEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowResourcePageEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowResourceShortNameEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowResourceShortNameEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowResourceTypeEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowResourceTypeEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalShowSeeEnumAttrib(self, element: ET.Element, key: str, value: Optional[ShowSeeEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
     def setElementOptionalTableSeparatorStringAttrib(self, element: ET.Element, key: str, value: Optional[TableSeparatorString]):
         self._setElementOptionalAttribValue(element, key, value)
 
-    def setElementOptionalValignEnumAttrib(self, element: ET.Element, key: str, value: Optional[ValignEnum]):
-        self._setElementOptionalAttribValue(element, key, value)
-
     def setElementOptionalViewTokensAttrib(self, element: ET.Element, key: str, value: Optional[ViewTokens]):
-        self._setElementOptionalAttribValue(element, key, value)
-
-    def setElementOptionalXmlSpaceEnumAttrib(self, element: ET.Element, key: str, value: Optional[XmlSpaceEnum]):
         self._setElementOptionalAttribValue(element, key, value)
 
     def setChildElementOptionalValue(self, element: ET.Element, key: str, value: str):

@@ -8,7 +8,6 @@ from colorama import Fore
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Enumerations import BindingTimeEnum, XmlSpaceEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Address,
     AlignmentType,
@@ -51,25 +50,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     ViewTokens,
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
-from armodel.models.M2.MSR.Documentation.BlockElements.Figure import AreaEnumNohref, AreaEnumShape, GraphicFitEnum, GraphicNotationEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.ListElements import ItemLabelPosEnum, ListEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.Note import NoteTypeEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum, FloatEnum, FrameEnum, OrientEnum, PgwideEnum, TableSeparatorString, ValignEnum
-from armodel.models.M2.MSR.Documentation.BlockElements.PaginationAndView import ChapterEnumBreak, KeepWithPreviousEnum
-from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import (
-    EEnum,
-    EEnumFont,
-    ResolutionPolicyEnum,
-    ShowContentEnum,
-    ShowResourceAliasNameEnum,
-    ShowResourceCategoryEnum,
-    ShowResourceLongNameEnum,
-    ShowResourceNumberEnum,
-    ShowResourcePageEnum,
-    ShowResourceShortNameEnum,
-    ShowResourceTypeEnum,
-    ShowSeeEnum,
-)
+from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import TableSeparatorString
 
 _EnumT = TypeVar("_EnumT", bound=ARLiteral)
 _AttribT = TypeVar("_AttribT", bound=ARType)
@@ -713,6 +694,9 @@ class AbstractARXMLParser(ABC):
     def getElementOptionalStrAttrib(self, element: ET.Element, key: str) -> Optional[str]:
         return element.attrib.get(key)
 
+    def getElementOptionalEnumAttrib(self, element: ET.Element, key: str, enum_cls: Type[_EnumT]) -> Optional[_EnumT]:
+        return self._getElementOptionalAttribValue(element, key, enum_cls)
+
     def getElementOptionalBooleanAttrib(self, element: ET.Element, key: str) -> Optional[Boolean]:
         return self._getElementOptionalAttribValue(element, key, Boolean)
 
@@ -722,56 +706,11 @@ class AbstractARXMLParser(ABC):
     def getElementOptionalNumericalAttrib(self, element: ET.Element, key: str) -> Optional[Numerical]:
         return self._getElementOptionalAttribValue(element, key, Numerical)
 
-    def getElementOptionalAlignEnumAttrib(self, element: ET.Element, key: str) -> Optional[AlignEnum]:
-        return self._getElementOptionalAttribValue(element, key, AlignEnum)
-
-    def getElementOptionalAreaEnumNohrefAttrib(self, element: ET.Element, key: str) -> Optional[AreaEnumNohref]:
-        return self._getElementOptionalAttribValue(element, key, AreaEnumNohref)
-
-    def getElementOptionalAreaEnumShapeAttrib(self, element: ET.Element, key: str) -> Optional[AreaEnumShape]:
-        return self._getElementOptionalAttribValue(element, key, AreaEnumShape)
-
-    def getElementOptionalBindingTimeEnumAttrib(self, element: ET.Element, key: str) -> Optional[BindingTimeEnum]:
-        return self._getElementOptionalAttribValue(element, key, BindingTimeEnum)
-
-    def getElementOptionalChapterEnumBreakAttrib(self, element: ET.Element, key: str) -> Optional[ChapterEnumBreak]:
-        return self._getElementOptionalAttribValue(element, key, ChapterEnumBreak)
-
     def getElementOptionalDateTimeAttrib(self, element: ET.Element, key: str) -> Optional[DateTime]:
         return self._getElementOptionalAttribValue(element, key, DateTime)
 
-    def getElementOptionalEEnumAttrib(self, element: ET.Element, key: str) -> Optional[EEnum]:
-        return self._getElementOptionalAttribValue(element, key, EEnum)
-
-    def getElementOptionalEEnumFontAttrib(self, element: ET.Element, key: str) -> Optional[EEnumFont]:
-        return self._getElementOptionalAttribValue(element, key, EEnumFont)
-
-    def getElementOptionalFloatEnumAttrib(self, element: ET.Element, key: str) -> Optional[FloatEnum]:
-        return self._getElementOptionalAttribValue(element, key, FloatEnum)
-
-    def getElementOptionalFrameEnumAttrib(self, element: ET.Element, key: str) -> Optional[FrameEnum]:
-        return self._getElementOptionalAttribValue(element, key, FrameEnum)
-
-    def getElementOptionalGraphicFitEnumAttrib(self, element: ET.Element, key: str) -> Optional[GraphicFitEnum]:
-        return self._getElementOptionalAttribValue(element, key, GraphicFitEnum)
-
-    def getElementOptionalGraphicNotationEnumAttrib(self, element: ET.Element, key: str) -> Optional[GraphicNotationEnum]:
-        return self._getElementOptionalAttribValue(element, key, GraphicNotationEnum)
-
     def getElementOptionalIdentifierAttrib(self, element: ET.Element, key: str) -> Optional[Identifier]:
         return self._getElementOptionalAttribValue(element, key, Identifier)
-
-    def getElementOptionalIntervalTypeEnumAttrib(self, element: ET.Element, key: str) -> Optional[IntervalTypeEnum]:
-        return self._getElementOptionalAttribValue(element, key, IntervalTypeEnum)
-
-    def getElementOptionalItemLabelPosEnumAttrib(self, element: ET.Element, key: str) -> Optional[ItemLabelPosEnum]:
-        return self._getElementOptionalAttribValue(element, key, ItemLabelPosEnum)
-
-    def getElementOptionalKeepWithPreviousEnumAttrib(self, element: ET.Element, key: str) -> Optional[KeepWithPreviousEnum]:
-        return self._getElementOptionalAttribValue(element, key, KeepWithPreviousEnum)
-
-    def getElementOptionalListEnumAttrib(self, element: ET.Element, key: str) -> Optional[ListEnum]:
-        return self._getElementOptionalAttribValue(element, key, ListEnum)
 
     def getElementOptionalMimeTypeStringAttrib(self, element: ET.Element, key: str) -> Optional[MimeTypeString]:
         return self._getElementOptionalAttribValue(element, key, MimeTypeString)
@@ -782,62 +721,17 @@ class AbstractARXMLParser(ABC):
     def getElementOptionalNameTokensAttrib(self, element: ET.Element, key: str) -> Optional[NameTokens]:
         return self._getElementOptionalAttribValue(element, key, NameTokens)
 
-    def getElementOptionalNoteTypeEnumAttrib(self, element: ET.Element, key: str) -> Optional[NoteTypeEnum]:
-        return self._getElementOptionalAttribValue(element, key, NoteTypeEnum)
-
-    def getElementOptionalOrientEnumAttrib(self, element: ET.Element, key: str) -> Optional[OrientEnum]:
-        return self._getElementOptionalAttribValue(element, key, OrientEnum)
-
-    def getElementOptionalPgwideEnumAttrib(self, element: ET.Element, key: str) -> Optional[PgwideEnum]:
-        return self._getElementOptionalAttribValue(element, key, PgwideEnum)
-
     def getElementOptionalPrimitiveIdentifierAttrib(self, element: ET.Element, key: str) -> Optional[PrimitiveIdentifier]:
         return self._getElementOptionalAttribValue(element, key, PrimitiveIdentifier)
 
     def getElementOptionalRefAttrib(self, element: ET.Element, key: str) -> Optional[Ref]:
         return self._getElementOptionalAttribValue(element, key, Ref)
 
-    def getElementOptionalResolutionPolicyEnumAttrib(self, element: ET.Element, key: str) -> Optional[ResolutionPolicyEnum]:
-        return self._getElementOptionalAttribValue(element, key, ResolutionPolicyEnum)
-
-    def getElementOptionalShowContentEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowContentEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowContentEnum)
-
-    def getElementOptionalShowResourceAliasNameEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceAliasNameEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowResourceAliasNameEnum)
-
-    def getElementOptionalShowResourceCategoryEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceCategoryEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowResourceCategoryEnum)
-
-    def getElementOptionalShowResourceLongNameEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceLongNameEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowResourceLongNameEnum)
-
-    def getElementOptionalShowResourceNumberEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceNumberEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowResourceNumberEnum)
-
-    def getElementOptionalShowResourcePageEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourcePageEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowResourcePageEnum)
-
-    def getElementOptionalShowResourceShortNameEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceShortNameEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowResourceShortNameEnum)
-
-    def getElementOptionalShowResourceTypeEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowResourceTypeEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowResourceTypeEnum)
-
-    def getElementOptionalShowSeeEnumAttrib(self, element: ET.Element, key: str) -> Optional[ShowSeeEnum]:
-        return self._getElementOptionalAttribValue(element, key, ShowSeeEnum)
-
     def getElementOptionalTableSeparatorStringAttrib(self, element: ET.Element, key: str) -> Optional[TableSeparatorString]:
         return self._getElementOptionalAttribValue(element, key, TableSeparatorString)
 
-    def getElementOptionalValignEnumAttrib(self, element: ET.Element, key: str) -> Optional[ValignEnum]:
-        return self._getElementOptionalAttribValue(element, key, ValignEnum)
-
     def getElementOptionalViewTokensAttrib(self, element: ET.Element, key: str) -> Optional[ViewTokens]:
         return self._getElementOptionalAttribValue(element, key, ViewTokens)
-
-    def getElementOptionalXmlSpaceEnumAttrib(self, element: ET.Element, key: str) -> Optional[XmlSpaceEnum]:
-        return self._getElementOptionalAttribValue(element, key, XmlSpaceEnum)
 
     def readARObject(self, element: ET.Element, ar_object: ARObject):
         checksum = self.getElementOptionalStringAttrib(element, "S")

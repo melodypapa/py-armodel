@@ -418,15 +418,19 @@ class TestUtilityMethods:
         assert value.getValue() == 1.5
         assert parser.getElementOptionalNumericalAttrib(element, "MISSING") is None
 
-    def test_getElementOptionalAlignEnumAttrib(self, parser):
+    def test_getElementOptionalEnumAttrib(self, parser):
         from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum
+        from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
 
-        root = _snip('<X ALIGN="LEFT"/>')
+        root = _snip('<X ALIGN="LEFT" RESOLUTION-POLICY="SLOPPY"/>')
         element = parser.find(root, "X")
-        value = parser.getElementOptionalAlignEnumAttrib(element, "ALIGN")
-        assert isinstance(value, AlignEnum)
-        assert value.getValue() == "LEFT"
-        assert parser.getElementOptionalAlignEnumAttrib(element, "MISSING") is None
+        align = parser.getElementOptionalEnumAttrib(element, "ALIGN", AlignEnum)
+        assert isinstance(align, AlignEnum)
+        assert align.getValue() == "LEFT"
+        policy = parser.getElementOptionalEnumAttrib(element, "RESOLUTION-POLICY", ResolutionPolicyEnum)
+        assert isinstance(policy, ResolutionPolicyEnum)
+        assert policy.getValue() == "SLOPPY"
+        assert parser.getElementOptionalEnumAttrib(element, "MISSING", AlignEnum) is None
 
     def test_getElementOptionalTypedAttribs(self, parser):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
@@ -437,16 +441,6 @@ class TestUtilityMethods:
         assert isinstance(cols, Integer)
         assert cols.getValue() == 3
         assert parser.getElementOptionalIntegerAttrib(element, "MISSING") is None
-
-    def test_getElementOptionalResolutionPolicyEnumAttrib(self, parser):
-        from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
-
-        root = _snip('<X RESOLUTION-POLICY="SLOPPY"/>')
-        element = parser.find(root, "X")
-        value = parser.getElementOptionalResolutionPolicyEnumAttrib(element, "RESOLUTION-POLICY")
-        assert isinstance(value, ResolutionPolicyEnum)
-        assert value.getValue() == "SLOPPY"
-        assert parser.getElementOptionalResolutionPolicyEnumAttrib(element, "MISSING") is None
 
     def test_getPureTagName_strips_namespace(self, parser):
         assert parser.getPureTagName(f"{{{NS}}}SHORT-NAME") == "SHORT-NAME"

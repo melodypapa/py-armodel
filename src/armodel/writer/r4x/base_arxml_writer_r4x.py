@@ -647,7 +647,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
     def writeEntry(self, element: ET.Element, entry: Entry):
         child_element = ET.SubElement(element, "ENTRY")
         self.writeARObject(child_element, entry)
-        self.setElementOptionalAlignEnumAttrib(child_element, "ALIGN", entry.getAlign())
+        self.setElementOptionalEnumAttrib(child_element, "ALIGN", entry.getAlign())
         self.setElementOptionalStringAttrib(child_element, "BGCOLOR", entry.getBgcolor())
         self.setElementOptionalStringAttrib(child_element, "COLNAME", entry.getColname())
         self.setElementOptionalTableSeparatorStringAttrib(child_element, "COLSEP", entry.getColsep())
@@ -658,7 +658,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setElementOptionalStringAttrib(child_element, "ROTATE", entry.getRotate())
         self.setElementOptionalTableSeparatorStringAttrib(child_element, "ROWSEP", entry.getRowsep())
         self.setElementOptionalStringAttrib(child_element, "SPANNAME", entry.getSpanname())
-        self.setElementOptionalValignEnumAttrib(child_element, "VALIGN", entry.getValign())
+        self.setElementOptionalEnumAttrib(child_element, "VALIGN", entry.getValign())
 
     def writeISignalMapping(self, element: ET.Element, mapping: ISignalMapping):
         child_element = ET.SubElement(element, "I-SIGNAL-MAPPING")
@@ -1332,7 +1332,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
     def writeColspec(self, element: ET.Element, colspec: Colspec):
         child_element = ET.SubElement(element, "COLSPEC")
         self.writeARObject(child_element, colspec)
-        self.setElementOptionalAlignEnumAttrib(child_element, "ALIGN", colspec.getAlign())
+        self.setElementOptionalEnumAttrib(child_element, "ALIGN", colspec.getAlign())
         self.setElementOptionalStringAttrib(child_element, "COLNAME", colspec.getColname())
         self.setElementOptionalStringAttrib(child_element, "COLNUM", colspec.getColnum())
         self.setElementOptionalTableSeparatorStringAttrib(child_element, "COLSEP", colspec.getColsep())
@@ -1345,14 +1345,14 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         for entry in row.getEntries():
             self.writeEntry(child_element, entry)
         self.setElementOptionalTableSeparatorStringAttrib(child_element, "ROWSEP", row.getRowsep())
-        self.setElementOptionalValignEnumAttrib(child_element, "VALIGN", row.getValign())
+        self.setElementOptionalEnumAttrib(child_element, "VALIGN", row.getValign())
 
     def writeTbody(self, element: ET.Element, tbody: Optional[Tbody]):
         if tbody is not None:
             self.writeARObject(element, tbody)
             for row in tbody.getRows():
                 self.writeRow(element, row)
-            self.setElementOptionalValignEnumAttrib(element, "VALIGN", tbody.getValign())
+            self.setElementOptionalEnumAttrib(element, "VALIGN", tbody.getValign())
 
     def writeTgroup(self, element: ET.Element, tgroup: Tgroup):
         class_element = ET.SubElement(element, "TGROUP")
@@ -1371,7 +1371,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         if tbody_value is not None:
             child_element = ET.SubElement(class_element, "TBODY")
             self.writeTbody(child_element, tbody_value)
-        self.setElementOptionalAlignEnumAttrib(class_element, "ALIGN", tgroup.getAlign())
+        self.setElementOptionalEnumAttrib(class_element, "ALIGN", tgroup.getAlign())
         self.setElementOptionalIntegerAttrib(class_element, "COLS", tgroup.getCols())
         self.setElementOptionalTableSeparatorStringAttrib(class_element, "COLSEP", tgroup.getColsep())
         self.setElementOptionalTableSeparatorStringAttrib(class_element, "ROWSEP", tgroup.getRowsep())
@@ -1384,10 +1384,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             for tgroup in table.getTgroups():
                 self.writeTgroup(child_element, tgroup)
             self.setElementOptionalTableSeparatorStringAttrib(child_element, "COLSEP", table.getColsep())
-            self.setElementOptionalFloatEnumAttrib(child_element, "FLOAT", table.getFloat())
-            self.setElementOptionalFrameEnumAttrib(child_element, "FRAME", table.getFrame())
+            self.setElementOptionalEnumAttrib(child_element, "FLOAT", table.getFloat())
+            self.setElementOptionalEnumAttrib(child_element, "FRAME", table.getFrame())
             self.setElementOptionalStringAttrib(child_element, "HELP-ENTRY", table.getHelpEntry())
-            self.setElementOptionalOrientEnumAttrib(child_element, "ORIENT", table.getOrient())
+            self.setElementOptionalEnumAttrib(child_element, "ORIENT", table.getOrient())
             self.setElementOptionalNameTokenAttrib(child_element, "PGWIDE", table.getPgwide())
             self.setElementOptionalTableSeparatorStringAttrib(child_element, "ROWSEP", table.getRowsep())
             self.setElementOptionalNameTokenAttrib(child_element, "TABSTYLE", table.getTabstyle())
@@ -1713,12 +1713,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
 
     def writeAttributeValueVariationPoint(self, element: ET.Element, avp: AttributeValueVariationPoint):
         self.writeARObject(element, avp)
-        self.setElementOptionalBindingTimeEnumAttrib(element, "BINDING-TIME", avp.getBindingTime())
+        self.setElementOptionalEnumAttrib(element, "BINDING-TIME", avp.getBindingTime())
         self.setElementOptionalStringAttrib(element, "BLUEPRINT-VALUE", avp.getBlueprintValue())
         self.setElementOptionalStringAttrib(element, "SD", avp.getSd())
         self.setElementOptionalPrimitiveIdentifierAttrib(element, "SHORT-LABEL", avp.getShortLabel())
         if isinstance(avp, LimitValueVariationPoint):
-            self.setElementOptionalIntervalTypeEnumAttrib(element, "INTERVAL-TYPE", avp.getIntervalType())
+            self.setElementOptionalEnumAttrib(element, "INTERVAL-TYPE", avp.getIntervalType())
         text = avp.getMixedString()
         if text is not None:
             element.text = text
