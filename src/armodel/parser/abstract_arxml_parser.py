@@ -11,7 +11,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Address,
     AlignmentType,
-    AREnum,
     ARLiteral,
     ARType,
     Boolean,
@@ -694,11 +693,6 @@ class AbstractARXMLParser(ABC):
 
     def getElementOptionalStrAttrib(self, element: ET.Element, key: str) -> Optional[str]:
         return element.attrib.get(key)
-
-    def readElementOptionalEnumAttrib(self, element: ET.Element, key: str, enum: AREnum):
-        value = self.getElementOptionalStrAttrib(element, key)
-        if value is not None:
-            enum.setValue(value)
 
     def getElementOptionalBooleanAttrib(self, element: ET.Element, key: str) -> Optional[Boolean]:
         return self._getElementOptionalAttribValue(element, key, Boolean)

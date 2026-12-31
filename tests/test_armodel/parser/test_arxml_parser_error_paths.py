@@ -418,22 +418,6 @@ class TestUtilityMethods:
         assert value.getValue() == 1.5
         assert parser.getElementOptionalNumericalAttrib(element, "MISSING") is None
 
-    def test_readElementOptionalEnumAttrib(self, parser):
-        from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import AlignEnum
-        from armodel.models.M2.MSR.Documentation.TextModel.InlineAttributeEnums import ResolutionPolicyEnum
-
-        root = _snip('<X ALIGN="LEFT" RESOLUTION-POLICY="SLOPPY"/>')
-        element = parser.find(root, "X")
-        align = AlignEnum()
-        assert parser.readElementOptionalEnumAttrib(element, "ALIGN", align) is None
-        assert align.getValue() == "LEFT"
-        policy = ResolutionPolicyEnum()
-        parser.readElementOptionalEnumAttrib(element, "RESOLUTION-POLICY", policy)
-        assert policy.getValue() == "SLOPPY"
-        missing = AlignEnum()
-        parser.readElementOptionalEnumAttrib(element, "MISSING", missing)
-        assert missing.getValue() == ""
-
     def test_getElementOptionalTypedAttribs(self, parser):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Integer
 
