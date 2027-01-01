@@ -232,3 +232,24 @@ class TestReadModePortAnnotation:
         ARXMLParser().readModePortAnnotation(element, annotation)
 
         assert annotation.getModeGroupRef() is None
+
+
+class TestReadNvDataPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<NV-DATA-PORT-ANNOTATION xmlns='%s'>" "<VARIABLE-REF DEST='VARIABLE-DATA-PROTOTYPE'>/Swc/Var</VARIABLE-REF>" "</NV-DATA-PORT-ANNOTATION>" % self.NS)
+        annotation = NvDataPortAnnotation()
+        ARXMLParser().readNvDataPortAnnotation(element, annotation)
+
+        assert annotation.getVariableRef().getValue() == "/Swc/Var"
+        assert annotation.getVariableRef().getDest() == "VARIABLE-DATA-PROTOTYPE"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<NV-DATA-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = NvDataPortAnnotation()
+        ARXMLParser().readNvDataPortAnnotation(element, annotation)
+
+        assert annotation.getVariableRef() is None

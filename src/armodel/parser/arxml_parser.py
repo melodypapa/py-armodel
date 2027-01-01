@@ -8862,9 +8862,7 @@ class ARXMLParser(AbstractARXMLParser):
             prototype.addModePortAnnotation(mode_annotation)
         for child in self.findall(element, "NV-DATA-PORT-ANNOTATIONS/NV-DATA-PORT-ANNOTATION"):
             nv_annotation = NvDataPortAnnotation()
-            self.readARObject(child, nv_annotation)
-            self.readGeneralAnnotation(child, nv_annotation)
-            nv_annotation.setVariableRef(self.getChildElementOptionalRefType(child, "VARIABLE-REF"))
+            self.readNvDataPortAnnotation(child, nv_annotation)
             prototype.addNvDataPortAnnotation(nv_annotation)
         for child in self.findall(element, "PARAMETER-PORT-ANNOTATIONS/PARAMETER-PORT-ANNOTATION"):
             prm_annotation = ParameterPortAnnotation()
@@ -8920,6 +8918,11 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, annotation)
         self.readGeneralAnnotation(element, annotation)
         annotation.setModeGroupRef(self.getChildElementOptionalRefType(element, "MODE-GROUP-REF"))
+
+    def readNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setVariableRef(self.getChildElementOptionalRefType(element, "VARIABLE-REF"))
 
     def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         self.readARObject(element, annotation)
