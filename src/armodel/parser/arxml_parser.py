@@ -46,6 +46,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 )
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import (
     AtpBlueprintMapping,
+    BlueprintPolicy,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
 from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
@@ -22217,6 +22218,10 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readAtpBlueprintMapping(self, element: ET.Element, blueprint_map: AtpBlueprintMapping):
         self.readARObject(element, blueprint_map)
+
+    def readBlueprintPolicy(self, element: ET.Element, policy: BlueprintPolicy):
+        self.readARObject(element, policy)
+        policy.setAttributeName(self.getChildElementOptionalString(element, "ATTRIBUTE-NAME"))
 
     def readBlueprintMapping(self, element: ET.Element, blueprint_map: BlueprintMapping):
         self.readAtpBlueprintMapping(element, blueprint_map)

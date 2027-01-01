@@ -357,15 +357,14 @@ class TestBlueprintPolicy:
 
     def test_attribute_name_docstrings_verbatim(self):
         """
-        Rule 0001.4 / 0012.2.5: get/set docstrings start with the spec attribute Note
-        verbatim ("This identifies the related attribute of a BlueprintPolicy. For
-        navigation over the model a subset of xpath expressions is used.").
+        Rule 0001.4 / 0012.2.5: get/set docstrings copy the R26-11 Table 5.1 Note verbatim
+        including the `Stereotypes: atpIdentityContributor` tail; the setter appends the
+        None-no-op sentence.
         """
-        note = "This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used."
-        assert BlueprintPolicy.setAttributeName.__doc__ is not None
-        assert BlueprintPolicy.setAttributeName.__doc__.startswith(note)
-        assert BlueprintPolicy.getAttributeName.__doc__ is not None
-        assert BlueprintPolicy.getAttributeName.__doc__.startswith(note)
+        note = "This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used. Stereotypes: atpIdentityContributor"
+        assert " ".join(BlueprintPolicy.getAttributeName.__doc__.split()) == note
+        assert " ".join(BlueprintPolicy.setAttributeName.__doc__.split()) == note + " A None value is a no-op and is not set."
+        assert "# " + note in inspect.getsource(BlueprintPolicy.__init__)
 
 
 class ConcreteAtpBlueprintable(AtpBlueprintable):

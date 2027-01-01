@@ -44,26 +44,32 @@ class BlueprintPolicy(ARObject, ABC):
     """This meta-class represents the ability to indicate whether blueprintable elements will be modifiable or not modifiable."""
 
     # BlueprintPolicy method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.18, p.164 (R23-11)
+    # Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table 5.1, p.46
+    # Releases: R4.2.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAttributeName     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setAttributeName     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAttributeName     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setAttributeName     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         if type(self) is BlueprintPolicy:
             raise TypeError("BlueprintPolicy is an abstract class.")
         super().__init__()
 
-        # This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used.
+        # This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used. Stereotypes: atpIdentityContributor
         self.attributeName: Optional[String] = None
 
     def getAttributeName(self) -> Optional[String]:
-        """This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used."""
+        """
+        This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used. Stereotypes: atpIdentityContributor
+        """
         return self.attributeName
 
     def setAttributeName(self, attributeName: Optional[String]) -> "BlueprintPolicy":
-        """This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used. A None value is a no-op and is not set."""
+        """
+        This identifies the related attribute of a BlueprintPolicy. For navigation over the model a subset of xpath expressions is used. Stereotypes: atpIdentityContributor
+        A None value is a no-op and is not set.
+        """
         if attributeName is not None:
             self.attributeName = attributeName
         return self
