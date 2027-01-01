@@ -764,7 +764,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, 0 WARNs recorded (5 INFOs: STAMP pre-9b, LOCATION unindexed Package row, DOC Tags tails, WRITE-ORDER/XSD-MEMBERS deferred to 9b eye check); model test + parser/writer tests 136 passed; integration 55 passed; npm run lint incl. ty clean; black clean — no Python files touched); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `f2d78fca3`; 9b deferred to batch confirmation
   - note (Step 1): p.160 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
-- [ ] `NvDataPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.53, p.160 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.56, p.165)
+- [x] `NvDataPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.53, p.160 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.56, p.165)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -776,6 +776,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — reader-extraction fix 2027-01-01 (one-by-one queue: readNvDataPortAnnotation(element, obj) extracted from readPortPrototype inline block and dispatch wired, symmetric with writeNvDataPortAnnotation in base_arxml_writer_r4x; audit now traces VARIABLE-REF on both sides, PAIRING read↔write, 0 WARNs); 9a passed (audit PASS; model 8 + parser/writer/Components 221 + integration 55; npm run lint incl. ty clean; black clean); #1197 resync; sync commit `52d105b87`; 9b deferred to individual confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (individual ask) — `# Spec verified: R26-11` written (STAMP 3 rows all [x]); commit `ffc739798`
   - note (Step 1): p.160 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `DelegatedPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.54, p.162 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.58, p.167)
