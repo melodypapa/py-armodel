@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **11/75** completed
+Status: **12/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1412,7 +1412,7 @@ Status: **11/75** completed
 | `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b74624dd56 |
 | `ParameterPortAnnotation`                   | R26-11         | [x] Done        | aa5c796a78 |
 | `ModePortAnnotation`                        | R26-11         | [x] Done        | fe20eaecb0 |
-| `TriggerPortAnnotation`                     | R23-11         | [ ] Pending*    | 9f4edba2c6 |
+| `TriggerPortAnnotation`                     | R26-11         | [x] Done        | 9f4edba2c6 |
 | `NvDataPortAnnotation`                      | R26-11         | [x] Done        | 52d105b870 |
 | `DelegatedPortAnnotation`                   | R23-11         | [ ] Pending*    | 1461e45c24 |
 | `SignalFanEnum`                             | R23-11         | [ ] Pending*    | 332ce34385 |
