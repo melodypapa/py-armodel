@@ -46,7 +46,7 @@ Status: **90/90** completed
 | `SwComponentPrototype`                  | R26-11         | [x] Done  | ab70b21ad4 |
 | `AtpStructureElement`                   | R23-11         | [x] Done* | 35c7fe15e5 |
 | `AtpDefinition`                         | R23-11         | [x] Done* | 37ff06a0d5 |
-| `BlueprintPolicy`                       | R23-11         | [x] Done* | f5f5084e36 |
+| `BlueprintPolicy`                       | R23-11         | [x] Done* | 6c900debf1 |
 | `AtpBlueprint`                          | R23-11         | [x] Done* | 043de7436d |
 | `AtpBlueprintable`                      | R23-11         | [x] Done* | b7cf03094f |
 | `AtpBlueprintMapping`                   | R26-11         | [x] Done* | 493e272da6 |

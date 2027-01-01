@@ -153,7 +153,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BlueprintGenerator`                                    | R23-11               | [x] Done    | 246fc98452                               | Group8           |
 | `BlueprintMapping`                                      | R23-11               | [x] Done    | a6fa7b8c18                               | Group8           |
 | `BlueprintMappingSet`                                   | R26-11               | [x] Done    | aec046b9cc                               | Group1           |
-| `BlueprintPolicy`                                       | R23-11               | [x] Deferred| f5f5084e36                               | Group1           |
+| `BlueprintPolicy`                                       | R23-11               | [x] Deferred| 6c900debf1                               | Group1           |
 | `BooleanValueVariationPoint`                            | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `Br`                                                    | R23-11               | [x] Done    | c2a85e6f8f                               | Group3           |
 | `BswApiOptions`                                         | AUTOSAR_00052.xsd    | [ ] Implemented| 816c64f3d0                               | Group13          |
