@@ -40,7 +40,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AbstractEthernetFrame`                                 | R23-11               | [x] Done    | cba67817b3                               | Group6           |
 | `AbstractEvent`                                         | R23-11               | [ ] Deferred| 7d8fb2e207                               | Group28          |
 | `AbstractGlobalTimeDomainProps`                         | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `AbstractImplementationDataType`                        | R23-11               | [x] Deferred| 9b5379d3e3                               | Group1           |
+| `AbstractImplementationDataType`                        | R23-11               | [x] Deferred| 6c64f09e57                               | Group1           |
 | `AbstractImplementationDataTypeElement`                 | R23-11               | [x] Deferred| cabd5469e9                               | Group1           |
 | `AbstractMultiplicityRestriction`                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AbstractNumericalVariationPoint`                       | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
