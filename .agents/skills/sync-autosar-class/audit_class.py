@@ -500,7 +500,6 @@ def _cache_read(domain: str) -> Optional[Dict[str, object]]:
 def _cache_merge(domain: str, kind: str, payload: object) -> None:
     if not _cache_enabled:
         return
-    global _CACHE_DOC, _CACHE_DOC_STAMP
     fingerprint = _DOMAINS[domain]()
     raw = _cache_load()
     if raw.get("version") != _CACHE_VERSION:
@@ -574,7 +573,6 @@ def _files_section(domain: str, kind: str) -> Dict[str, list]:
 def _files_merge(domain: str, kind: str, partials: Dict[str, list]) -> None:
     if not _cache_enabled:
         return
-    global _CACHE_DOC, _CACHE_DOC_STAMP
     raw = _cache_load()
     if raw.get("version") != _CACHE_VERSION:
         raw = {"version": _CACHE_VERSION, "fingerprints": {}, "data": {}, "files": {}}
