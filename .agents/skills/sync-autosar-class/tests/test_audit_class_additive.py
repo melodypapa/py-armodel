@@ -101,6 +101,48 @@ class TestCheckAdditive:
         assert len(rows) == 1 and rows[0][0] == "FAIL"
         assert "redundant duplicate" in rows[0][1]
 
+    def test_keyed_set_writer_is_recognized(self, monkeypatch):
+        releases = ("R2.1.18", "R4.0.3", "R26-11")
+        spans = {"SdgOptIn": set(releases)}
+        leaf_legacy = "src/armodel/writer/legacy/arxml_writer_r2_1_18.py"
+        leaf_active = "src/armodel/writer/r4x/arxml_writer_r4_0_3.py"
+        set_stub = tuple(line.replace("writeSdgOptIn", "setSdgOptIn") for line in STUB)
+        set_real = tuple(line.replace("writeSdgOptIn", "setSdgOptIn") for line in REAL)
+        defs = {}
+        for r in releases:
+            if r == "R2.1.18":
+                defs[r] = ((leaf_legacy, set_real), (BASE, set_stub))
+            else:
+                defs[r] = ((leaf_active, set_real), (BASE, set_stub))
+
+        def fake_mro(release, method):
+            if not method.startswith("set"):
+                return ()
+            return defs[CANON_BY_RAW.get(release, release)]
+
+        def fake_eff(release, method):
+            if not method.startswith("set"):
+                return None
+            return defs[CANON_BY_RAW.get(release, release)][0]
+
+        MODULE._MEMOS.clear()
+        monkeypatch.setattr(MODULE, "_release_span_index", lambda: spans)
+        monkeypatch.setattr(MODULE, "_xsd_group_has_members", lambda group: True)
+        monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: releases)
+        monkeypatch.setattr(MODULE, "_span_checked_releases", lambda: releases)
+        monkeypatch.setattr(MODULE, "_release_order", lambda: releases)
+        monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: {r: {"SDG-OPT-IN": (("A",), ())} for r in releases})
+        monkeypatch.setattr(MODULE, "_all_release_obsolete_tags", lambda: {})
+        monkeypatch.setattr(MODULE, "_xsd_schema", lambda release: {"declared": {r: {"SDG-OPT-IN"} for r in releases}.get(release, set())})
+        monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
+        monkeypatch.setattr(MODULE, "_writer_mro_definitions", fake_mro)
+        monkeypatch.setattr(MODULE, "_effective_writer_definition", fake_eff)
+        for check, code in ((MODULE.check_additive, "ADDITIVE"), (MODULE.check_xsd_activation, "ACTIVATION")):
+            report = Report()
+            check(report, "SdgOptIn", False)
+            rows = [(level, msg) for level, c, msg in report.rows if c == code]
+            assert len(rows) == 1 and rows[0][0] == "ok", rows
+
     def test_one_real_body_per_writer_family_is_ok(self, monkeypatch):
         legacy_releases = ("R2.1.18", "R3.2.3")
         releases = legacy_releases + RELEASES

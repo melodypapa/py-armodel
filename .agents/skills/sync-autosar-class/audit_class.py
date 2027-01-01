@@ -3095,6 +3095,7 @@ def _emitted_tags(
             container = m.group(1) if m else None
     out: List[str] = []
     creation_index = -1
+    direct_hit = False
     if depth == 0:
         creation_index = next(
             (i for i, line in enumerate(body) if (m := re.match(r"\s*(\w+)\s*=\s*ET\.SubElement\(", line)) and (container is None or m.group(1) == container)),
@@ -3107,11 +3108,15 @@ def _emitted_tags(
         if m:
             if container is None or m.group(1) == container:
                 out.append(m.group(2))
+                if container is not None:
+                    direct_hit = True
             continue
         m = re.search(r'self\.(\w+)\(\s*(\w+)\s*,\s*"([A-Z][A-Z0-9-]*)"', line)
         if m:
             if container is None or m.group(2) == container:
                 out.append(m.group(3))
+                if container is not None:
+                    direct_hit = True
             continue
         m = re.search(r"self\.(\w+)\(\s*(\w+)", line)
         if m and (m.group(1).startswith("write" + cls) or m.group(1).startswith("set" + cls)):
@@ -3119,7 +3124,7 @@ def _emitted_tags(
                 out.extend(_emitted_tags(m.group(1), cls, depth + 1, seen, container, lookup, include_children))
     if include_children:
         out.extend(_child_object_tags(body, container, lookup or _writer_method_body))
-    if depth == 0 and len(out) < 2 and container is not None:
+    if depth == 0 and len(out) < 2 and container is not None and not direct_hit:
         # A caller-created class element with a nested ET.SubElement assignment
         # can make _class_element_var pick the child's variable; retry unscoped.
         return _emitted_tags(method, cls, depth, set(), None, lookup, include_children, force_unscoped=True)
@@ -3556,7 +3561,7 @@ def _is_additive_opt_in_contract(cls: str, name: str, base: _AbsDef, subs: Seque
     """Rule 0039.3 / 0041: a raising stub in a shared base with real bodies only
     in XSD-active release leaves is an opt-in contract, intentionally undecorated
     (so inactive leaves stay instantiable)."""
-    if name != "write" + cls or base.decorated or base.body != "stub" or base.rank > 2 or not subs:
+    if name not in ("write" + cls, "set" + cls) or base.decorated or base.body != "stub" or base.rank > 2 or not subs:
         return False
     if any(d.body != "real" or d.rank != 3 or not re.match(r"arxml_writer_r[^/]+\.py$", d.file) for d in subs):
         return False
@@ -4769,7 +4774,11 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
     for release in _span_canonical_releases():
         if _xsd_path(release) is None:
             continue
-        defs = _writer_mro_definitions(raw_by_canonical.get(release, release), method)
+        raw = raw_by_canonical.get(release, release)
+        release_method = method
+        if not _writer_mro_definitions(raw, release_method) and _writer_mro_definitions(raw, "set" + cls):
+            release_method = "set" + cls
+        defs = _writer_mro_definitions(raw, release_method)
         real_defs = [(p, b) for p, b in defs if not _is_writer_suppression(b)]
         stub_defs = [(p, b) for p, b in defs if _is_writer_suppression(b)]
         for p, _ in stub_defs:
@@ -4809,7 +4818,11 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         for release in _release_order():
             if release not in active or _xsd_path(release) is None:
                 continue
-            defs = _writer_mro_definitions(raw_by_canonical.get(release, release), method)
+            raw = raw_by_canonical.get(release, release)
+            release_method = method
+            if not _writer_mro_definitions(raw, release_method) and _writer_mro_definitions(raw, "set" + cls):
+                release_method = "set" + cls
+            defs = _writer_mro_definitions(raw, release_method)
             real = [p for p, b in defs if not _is_writer_suppression(b)]
             if not real:
                 continue
@@ -4856,7 +4869,10 @@ def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[
     for release in _span_canonical_releases():
         if _xsd_path(release) is None:
             continue
-        definition = _effective_writer_definition(raw_by_canonical.get(release, release), method)
+        raw = raw_by_canonical.get(release, release)
+        definition = _effective_writer_definition(raw, method)
+        if definition is None:
+            definition = _effective_writer_definition(raw, "set" + cls)
         suppressed = definition is None or _is_writer_suppression(definition[1])
         if release in active:
             if suppressed:
