@@ -197,9 +197,10 @@ class AtpStructureElement(AtpClassifier, AtpFeature, ABC):
     """A structure element is both a classifier and a feature. As a feature, its structure is given by the feature it owns as a classifier."""
 
     # AtpStructureElement method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 5.5, p.175 (R23-11)
+    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 5.5, p.194
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
     #
     # Table 5.5 lists no Attribute rows; the XSD group ATP-STRUCTURE-ELEMENT is an
     # empty <xsd:sequence/>, so the class reduces to __init__ alone (inherited
