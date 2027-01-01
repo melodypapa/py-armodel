@@ -1925,7 +1925,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TriggerInterfaceMapping`                               | R23-11               | [x] Deferred| 49f19e8feb                               | Group1           |
 | `TriggerMapping`                                        | R23-11               | [x] Deferred| 905c48d323                               | Group1           |
 | `TriggerMode`                                           | R23-11               | [x] Done    | 2c2e102933                               | Group15          |
-| `TriggerPortAnnotation`                                 | R23-11               | [ ] Deferred| f2d78fca39                               | Group27          |
+| `TriggerPortAnnotation`                                 | R23-11               | [ ] Deferred| 9f4edba2c6                               | Group27          |
 | `TriggerToSignalMapping`                                | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `Tt`                                                    | R23-11               | [x] Done    | 8e22590f3d                               | Group21          |
 | `TtcanAbsolutelyScheduledTiming`                        | R23-11               | [ ] Deferred| N/A                                      | Group32          |
