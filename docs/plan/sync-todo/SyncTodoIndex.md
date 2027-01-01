@@ -1464,7 +1464,7 @@ Status: **2/75** completed
 | `AutosarDataPrototype`                       | R23-11         | [ ] Pending* | N/A        |
 | `ParameterInAtomicSWCTypeInstanceRef`        | R23-11         | [ ] Pending* | N/A        |
 | `ArParameterInImplementationDataInstanceRef` | R23-11         | [ ] Pending* | N/A        |
-| `SwDataDefProps`                             | R23-11         | [x] Done*    | 17f1cad4bb |
+| `SwDataDefProps`                             | R26-11         | [x] Done     | 7f216f982f |
 | `SwBitRepresentation`                        | R23-11         | [ ] Pending* | N/A        |
 | `SwCalibrationAccessEnum`                    | R23-11         | [ ] Pending* | N/A        |
 | `SwCalprmAxis`                               | R23-11         | [ ] Pending* | N/A        |
