@@ -1,3 +1,4 @@
+import inspect
 import typing
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
@@ -5,7 +6,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
 from armodel.models.M2.MSR.Documentation.Annotation import GeneralAnnotation
 
 CLASS_NOTE = "Annotation to a port used for calibration regarding a certain Trigger."
-TRIGGER_NOTE = "The instance of annotated trigger."
+TRIGGER_NOTE = "The instance of annotated trigger. Tags: atp.Splitkey=trigger"
 
 
 class TestTriggerPortAnnotation:
@@ -46,3 +47,16 @@ class TestTriggerPortAnnotation:
         hints = typing.get_type_hints(TriggerPortAnnotation.setTriggerRef)
         assert hints.get("value") == typing.Optional[RefType]
         assert hints.get("return") is TriggerPortAnnotation
+
+    def test_init_comment_verbatim(self):
+        source = inspect.getsource(TriggerPortAnnotation)
+        assert "# " + TRIGGER_NOTE in source
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.55 (p.164) is the newest carrying corpus."""
+        source = inspect.getsource(TriggerPortAnnotation)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.55, p.164\n" in source
+        assert "# Releases: R4.0.3 - R26-11\n" in source
+        rows = [line for line in source.splitlines() if line.strip().startswith("# [x] ")]
+        assert len(rows) == 3
+        assert all(line.rstrip().endswith("R26-11") for line in rows)

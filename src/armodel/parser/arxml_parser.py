@@ -8816,44 +8816,48 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readPPortPrototype(self, element: ET.Element, prototype: PPortPrototype):
         # self.logger.debug("Read PPortPrototype %s" % prototype.getShortName())
-        self.readIdentifiable(element, prototype)
+        self.readPortPrototype(element, prototype)
         self.readAbstractProvidedPortPrototype(element, prototype)
         prototype.setProvidedInterfaceTRef(cast(Optional[TRefType], self.getChildElementOptionalRefType(element, "PROVIDED-INTERFACE-TREF")))
-        self.readPortPrototype(element, prototype)
 
     def readAbstractProvidedPortPrototype(self, element: ET.Element, prototype: AbstractProvidedPortPrototype):
         self.readProvidedComSpec(element, cast(PPortPrototype, prototype))
 
     def readRPortPrototype(self, element: ET.Element, prototype: RPortPrototype):
         # self.logger.debug("Read RPortPrototype %s" % prototype.getShortName())
-        self.readIdentifiable(element, prototype)
+        self.readPortPrototype(element, prototype)
         self.readAbstractRequiredPortPrototype(element, prototype)
         prototype.setMayBeUnconnected(self.getChildElementOptionalBooleanValue(element, "MAY-BE-UNCONNECTED"))
         prototype.setRequiredInterfaceTRef(cast(Optional[TRefType], self.getChildElementOptionalRefType(element, "REQUIRED-INTERFACE-TREF")))
-        self.readPortPrototype(element, prototype)
 
     def readPRPortPrototype(self, element: ET.Element, prototype: PRPortPrototype):
         # self.logger.debug("Read PRPortPrototype %s" % prototype.getShortName())
-        self.readIdentifiable(element, prototype)
+        self.readPortPrototype(element, prototype)
         self.readAbstractRequiredPortPrototype(element, prototype)
         self.readAbstractProvidedPortPrototype(element, prototype)
         prototype.setProvidedRequiredInterfaceTRef(cast(Optional[TRefType], self.getChildElementOptionalRefType(element, "PROVIDED-REQUIRED-INTERFACE-TREF")))
-        self.readPortPrototype(element, prototype)
 
     def readPortPrototype(self, element: ET.Element, prototype: PortPrototype):
+        self.readIdentifiable(element, prototype)
         for child in self.findall(element, "CLIENT-SERVER-ANNOTATIONS/CLIENT-SERVER-ANNOTATION"):
             cs_annotation = ClientServerAnnotation()
+            self.readARObject(child, cs_annotation)
+            self.readGeneralAnnotation(child, cs_annotation)
             cs_annotation.setOperationRef(self.getChildElementOptionalRefType(child, "OPERATION-REF"))
             prototype.addClientServerAnnotation(cs_annotation)
         delegated_element = self.find(element, "DELEGATED-PORT-ANNOTATION")
         if delegated_element is not None:
             dp_annotation = DelegatedPortAnnotation()
+            self.readARObject(delegated_element, dp_annotation)
+            self.readGeneralAnnotation(delegated_element, dp_annotation)
             signal_fan = self.getChildElementOptionalLiteral(delegated_element, "SIGNAL-FAN")
             if signal_fan is not None:
                 dp_annotation.setSignalFan(SignalFanEnum().setValue(signal_fan.getValue()))
             prototype.setDelegatedPortAnnotation(dp_annotation)
         for child in self.findall(element, "IO-HW-ABSTRACTION-SERVER-ANNOTATIONS/IO-HW-ABSTRACTION-SERVER-ANNOTATION"):
             io_annotation = IoHwAbstractionServerAnnotation()
+            self.readARObject(child, io_annotation)
+            self.readGeneralAnnotation(child, io_annotation)
             filtering_debouncing = self.getChildElementOptionalLiteral(child, "FILTERING-DEBOUNCING")
             if filtering_debouncing is not None:
                 io_annotation.setFilteringDebouncing(FilterDebouncingEnum().setValue(filtering_debouncing.getValue()))
@@ -8873,31 +8877,41 @@ class ARXMLParser(AbstractARXMLParser):
             prototype.addIoHwAbstractionServerAnnotation(io_annotation)
         for child in self.findall(element, "MODE-PORT-ANNOTATIONS/MODE-PORT-ANNOTATION"):
             mode_annotation = ModePortAnnotation()
+            self.readARObject(child, mode_annotation)
+            self.readGeneralAnnotation(child, mode_annotation)
             mode_annotation.setModeGroupRef(self.getChildElementOptionalRefType(child, "MODE-GROUP-REF"))
             prototype.addModePortAnnotation(mode_annotation)
         for child in self.findall(element, "NV-DATA-PORT-ANNOTATIONS/NV-DATA-PORT-ANNOTATION"):
             nv_annotation = NvDataPortAnnotation()
+            self.readARObject(child, nv_annotation)
+            self.readGeneralAnnotation(child, nv_annotation)
             nv_annotation.setVariableRef(self.getChildElementOptionalRefType(child, "VARIABLE-REF"))
             prototype.addNvDataPortAnnotation(nv_annotation)
         for child in self.findall(element, "PARAMETER-PORT-ANNOTATIONS/PARAMETER-PORT-ANNOTATION"):
             prm_annotation = ParameterPortAnnotation()
+            self.readARObject(child, prm_annotation)
+            self.readGeneralAnnotation(child, prm_annotation)
             prm_annotation.setParameterRef(self.getChildElementOptionalRefType(child, "PARAMETER-REF"))
             prototype.addParameterPortAnnotation(prm_annotation)
         for child in self.findall(element, "SENDER-RECEIVER-ANNOTATIONS/SENDER-ANNOTATION"):
             sender_annotation = SenderAnnotation()
-            self.readSenderReceiverAnnotation(child, sender_annotation)
+            self.readSenderAnnotation(child, sender_annotation)
             prototype.addSenderReceiverAnnotation(sender_annotation)
         for child in self.findall(element, "SENDER-RECEIVER-ANNOTATIONS/RECEIVER-ANNOTATION"):
             receiver_annotation = ReceiverAnnotation()
-            self.readSenderReceiverAnnotation(child, receiver_annotation)
             self.readReceiverAnnotation(child, receiver_annotation)
             prototype.addSenderReceiverAnnotation(receiver_annotation)
         for child in self.findall(element, "TRIGGER-PORT-ANNOTATIONS/TRIGGER-PORT-ANNOTATION"):
             trigger_annotation = TriggerPortAnnotation()
+            self.readARObject(child, trigger_annotation)
+            self.readGeneralAnnotation(child, trigger_annotation)
             trigger_annotation.setTriggerRef(self.getChildElementOptionalRefType(child, "TRIGGER-REF"))
             prototype.addTriggerPortAnnotation(trigger_annotation)
+        self.readVariationPointCapable(element, prototype)
 
     def readSenderReceiverAnnotation(self, element: ET.Element, annotation: SenderReceiverAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
         annotation.setComputed(self.getChildElementOptionalBooleanValue(element, "COMPUTED"))
         annotation.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
         limit_kind = self.getChildElementOptionalLiteral(element, "LIMIT-KIND")
@@ -8908,11 +8922,15 @@ class ARXMLParser(AbstractARXMLParser):
             annotation.setProcessingKind(ProcessingKindEnum().setValue(processing_kind.getValue()))
 
     def readReceiverAnnotation(self, element: ET.Element, annotation: ReceiverAnnotation):
+        self.readSenderReceiverAnnotation(element, annotation)
         signal_age_element = self.find(element, "SIGNAL-AGE")
         if signal_age_element is not None:
             signal_age = MultidimensionalTime()
             self.readMultidimensionalTimeContent(signal_age_element, signal_age)
             annotation.setSignalAge(signal_age)
+
+    def readSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
+        self.readSenderReceiverAnnotation(element, annotation)
 
     def readParameterSwComponentTypeConstantMappingRefs(self, element: ET.Element, parent: ParameterSwComponentType):
         for ref in self.getChildElementOptionalRefTypeList(element, "CONSTANT-MAPPING-REF"):

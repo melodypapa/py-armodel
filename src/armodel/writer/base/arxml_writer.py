@@ -919,7 +919,7 @@ from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData, DocRevision, Modi
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Timing.TimingConstraint.AgeConstraint import AgeConstraint
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.FlatMap import FlatInstanceDescriptor, FlatMap
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ResourceConsumption.ExecutionTime import AnalyzedExecutionTime, MeasuredExecutionTime, RoughEstimateOfExecutionTime, SimulatedExecutionTime
-from armodel.models.M2.MSR.Documentation.Annotation import Annotation
+from armodel.models.M2.MSR.Documentation.Annotation import Annotation, GeneralAnnotation
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes import DataTypeMappingSet
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Fibex.Fibex4Lin.LinCommunication import (
     ApplicationEntry,
@@ -1266,6 +1266,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     IoHwAbstractionServerAnnotation,
     NvDataPortAnnotation,
     ReceiverAnnotation,
+    SenderAnnotation,
     SenderReceiverAnnotation,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Describable, MultilanguageReferrable, SingleLanguageReferrable
@@ -2262,12 +2263,10 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writePRPortPrototype(self, ports_tag: ET.Element, prototype: PRPortPrototype):
         self.logger.debug("write PRPortPrototype %s", prototype.getShortName())
         prototype_tag = ET.SubElement(ports_tag, "PR-PORT-PROTOTYPE")
-        self.writeIdentifiable(prototype_tag, prototype)
+        self.writePortPrototype(prototype_tag, prototype)
         self.writeAbstractProvidedPortPrototype(prototype_tag, prototype)
         self.writeAbstractRequiredPortPrototype(prototype_tag, prototype)
         self.setChildElementOptionalRefType(prototype_tag, "PROVIDED-REQUIRED-INTERFACE-TREF", prototype.getProvidedRequiredInterfaceTRef())
-        self.writePortPrototype(prototype_tag, prototype)
-        self.writeVariationPointCapable(prototype_tag, prototype)
 
     def writeSwComponentTypeSwcMappingConstraints(self, element: ET.Element, parent: SwComponentType):
         self.setChildElementOptionalRefTypeList(element, "SWC-MAPPING-CONSTRAINT-REF", parent.getSwcMappingConstraintsRefs())
@@ -14786,6 +14785,11 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalRefType(child_element, "UNIT-REF", constrs.getUnitRef())
 
     def writePortPrototype(self, element: ET.Element, prototype: PortPrototype):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        self.writeIdentifiable(element, prototype)
         client_server_annotations = prototype.getClientServerAnnotations()
         if len(client_server_annotations) > 0:
             annotations_tag = ET.SubElement(element, "CLIENT-SERVER-ANNOTATIONS")
@@ -14818,12 +14822,18 @@ class ARXMLWriter(AbstractARXMLWriter):
         if len(sender_receiver_annotations) > 0:
             annotations_tag = ET.SubElement(element, "SENDER-RECEIVER-ANNOTATIONS")
             for sender_receiver_annotation in sender_receiver_annotations:
-                self.writeSenderReceiverAnnotation(annotations_tag, sender_receiver_annotation)
+                if isinstance(sender_receiver_annotation, SenderAnnotation):
+                    self.writeSenderAnnotation(annotations_tag, sender_receiver_annotation)
+                elif isinstance(sender_receiver_annotation, ReceiverAnnotation):
+                    self.writeReceiverAnnotation(annotations_tag, sender_receiver_annotation)
+                else:
+                    self.notImplemented("Unsupported SenderReceiverAnnotation <%s>" % type(sender_receiver_annotation).__name__)
         trigger_annotations = prototype.getTriggerPortAnnotations()
         if len(trigger_annotations) > 0:
             annotations_tag = ET.SubElement(element, "TRIGGER-PORT-ANNOTATIONS")
             for trigger_annotation in trigger_annotations:
                 self.writeTriggerPortAnnotation(annotations_tag, trigger_annotation)
+        self.writeVariationPointCapable(element, prototype)
 
     def writeResourceConsumption(self, element: ET.Element, consumption: Optional[ResourceConsumption]):
         if consumption is not None:
@@ -15692,8 +15702,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalIntegerValue(child_element, "ELEMENT-POSITION", default_value.getElementPosition())
 
     def writeDelegatedPortAnnotation(self, element: ET.Element, annotation: DelegatedPortAnnotation):
-        child_element = ET.SubElement(element, "DELEGATED-PORT-ANNOTATION")
-        self.setChildElementOptionalLiteral(child_element, "SIGNAL-FAN", annotation.getSignalFan())
+        self.notImplemented("Unsupported DelegatedPortAnnotation in releases before R3.0.1")
 
     def writeDescribable(self, element: ET.Element, desc: Describable):
         self.writeARObject(element, desc)
@@ -16096,7 +16105,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setISignalMappings(child_element, "SIGNAL-MAPPINGS", gateway.getSignalMappings())
         self.writeVariationPointCapable(child_element, gateway)
 
-    def writeGeneralAnnotation(self, element: ET.Element, annotation: Annotation):
+    def writeGeneralAnnotation(self, element: ET.Element, annotation: GeneralAnnotation):
         self.setMultilanguageLongName(element, "LABEL", annotation.getLabel())
         self.setChildElementOptionalString(element, "ANNOTATION-ORIGIN", annotation.getAnnotationOrigin())
         self.setDocumentationBlock(element, "ANNOTATION-TEXT", annotation.getAnnotationText())
@@ -16261,7 +16270,13 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeInternalBehaviorStaticMemories(element, behavior)
 
     def writeIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "IO-HW-ABSTRACTION-SERVER-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
         self.setMultidimensionalTime(child_element, "AGE", annotation.getAge())
         self.setChildElementOptionalRefType(child_element, "ARGUMENT-REF", annotation.getArgumentRef())
         self.setChildElementOptionalFloatValue(child_element, "BSW-RESOLUTION", annotation.getBswResolution())
@@ -16638,8 +16653,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeNvDataInterfaceNvDatas(child_element, interface)
 
     def writeNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
-        child_element = ET.SubElement(element, "NV-DATA-PORT-ANNOTATION")
-        self.setChildElementOptionalRefType(child_element, "VARIABLE-REF", annotation.getVariableRef())
+        self.notImplemented("Unsupported NvDataPortAnnotation in releases before R3.2.2")
 
     def writeNvProvideComSpec(self, com_specs_tag: ET.Element, com_spec: NvProvideComSpec):
         if com_spec is not None:
@@ -16708,12 +16722,10 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writePPortPrototype(self, ports_tag: ET.Element, prototype: PPortPrototype):
         prototype_tag = ET.SubElement(ports_tag, "P-PORT-PROTOTYPE")
 
-        self.writeIdentifiable(prototype_tag, prototype)
         self.logger.debug("write PPortPrototype %s", prototype.getShortName())
+        self.writePortPrototype(prototype_tag, prototype)
         self.writeAbstractProvidedPortPrototype(prototype_tag, prototype)
         self.setChildElementOptionalRefType(prototype_tag, "PROVIDED-INTERFACE-TREF", prototype.getProvidedInterfaceTRef())
-        self.writePortPrototype(prototype_tag, prototype)
-        self.writeVariationPointCapable(prototype_tag, prototype)
 
     def writeParameterProvideComSpec(self, element: ET.Element, com_spec: ParameterProvideComSpec):
         self.logger.debug("writeParameterProvideComSpec")
@@ -16846,12 +16858,10 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeRPortPrototype(self, ports_tag: ET.Element, prototype: RPortPrototype):
         self.logger.debug("write RPortPrototype %s", prototype.getShortName())
         prototype_tag = ET.SubElement(ports_tag, "R-PORT-PROTOTYPE")
-        self.writeIdentifiable(prototype_tag, prototype)
+        self.writePortPrototype(prototype_tag, prototype)
         self.writeAbstractRequiredPortPrototype(prototype_tag, prototype)
         self.setChildElementOptionalBooleanValue(prototype_tag, "MAY-BE-UNCONNECTED", prototype.getMayBeUnconnected())
         self.setChildElementOptionalRefType(prototype_tag, "REQUIRED-INTERFACE-TREF", prototype.getRequiredInterfaceTRef())
-        self.writePortPrototype(prototype_tag, prototype)
-        self.writeVariationPointCapable(prototype_tag, prototype)
 
     def writeRTEEvent(self, element: ET.Element, event: RTEEvent):
         self.writeAbstractEvent(element, event)
@@ -17023,17 +17033,34 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeSenderRecCompositeTypeMapping(child_element, mapping)
             self.writeSenderRecArrayTypeMappingRecordElementMapping(child_element, mapping)
 
+    def writeReceiverAnnotation(self, element: ET.Element, annotation: ReceiverAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20
+        """
+        child_element = ET.SubElement(element, "RECEIVER-ANNOTATION")
+        self.writeSenderReceiverAnnotation(child_element, annotation)
+        signal_age = annotation.getSignalAge()
+        if signal_age is not None:
+            signal_age_element = ET.SubElement(child_element, "SIGNAL-AGE")
+            self.writeMultidimensionalTimeContent(signal_age_element, signal_age)
+
+    def writeSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20
+        """
+        child_element = ET.SubElement(element, "SENDER-ANNOTATION")
+        self.writeSenderReceiverAnnotation(child_element, annotation)
+
     def writeSenderReceiverAnnotation(self, element: ET.Element, annotation: SenderReceiverAnnotation):
-        if isinstance(annotation, ReceiverAnnotation):
-            child_element = ET.SubElement(element, "RECEIVER-ANNOTATION")
-        else:
-            child_element = ET.SubElement(element, "SENDER-ANNOTATION")
-        self.setChildElementOptionalBooleanValue(child_element, "COMPUTED", annotation.getComputed())
-        self.setChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF", annotation.getDataElementRef())
-        self.setChildElementOptionalLiteral(child_element, "LIMIT-KIND", annotation.getLimitKind())
-        self.setChildElementOptionalLiteral(child_element, "PROCESSING-KIND", annotation.getProcessingKind())
-        if isinstance(annotation, ReceiverAnnotation):
-            self.setMultidimensionalTime(child_element, "SIGNAL-AGE", annotation.getSignalAge())
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20
+        """
+        self.writeARObject(element, annotation)
+        self.writeGeneralAnnotation(element, annotation)
+        self.setChildElementOptionalBooleanValue(element, "COMPUTED", annotation.getComputed())
 
     def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
         self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())

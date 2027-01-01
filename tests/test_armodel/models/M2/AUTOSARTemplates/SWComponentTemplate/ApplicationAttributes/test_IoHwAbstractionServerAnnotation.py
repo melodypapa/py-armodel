@@ -1,3 +1,4 @@
+import inspect
 import typing
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.MultidimensionalTime import MultidimensionalTime
@@ -7,21 +8,23 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     IoHwAbstractionServerAnnotation,
     PulseTestEnum,
 )
+from armodel.models.M2.MSR.Documentation.Annotation import GeneralAnnotation
 
 CLASS_NOTE = 'The IoHwAbstractionServerAnnotation will only be used from a sensor- or an actuator component while interacting with the IoHwAbstraction layer. Note that the "server" in the name of this meta-class is not meant to restrict the usage to ClientServer Interfaces.'
-AGE_NOTE = "In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer"
-ARGUMENT_NOTE = "Reference to the corresponding ArgumentDataPrototype."
-BSW_RESOLUTION_NOTE = "This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1)"
-DATA_ELEMENT_NOTE = "Reference to the corresponding VariableDataPrototype."
-FAILURE_MONITORING_NOTE = "This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component."
-FILTERING_NOTE = "This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time"
-PULSE_TEST_NOTE = (
-    "This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer"
-)
-TRIGGER_NOTE = "Reference to the corresponding Trigger."
+AGE_NOTE = "In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer Tags: atp.Splitkey=age xml.sequenceOffset=10"
+ARGUMENT_NOTE = "Reference to the corresponding ArgumentDataPrototype. Tags: atp.Splitkey=argument xml.sequenceOffset=20"
+BSW_RESOLUTION_NOTE = "This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1) Tags: xml.sequenceOffset=30"
+DATA_ELEMENT_NOTE = "Reference to the corresponding VariableDataPrototype. Tags: atp.Splitkey=dataElement xml.sequenceOffset=40"
+FAILURE_MONITORING_NOTE = "This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component. Tags: atp.Splitkey=failureMonitoring xml.sequenceOffset=50"
+FILTERING_NOTE = "This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time Tags: xml.sequenceOffset=60"
+PULSE_TEST_NOTE = "This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer Tags: xml.sequenceOffset=70"
+TRIGGER_NOTE = "Reference to the corresponding Trigger. Tags: atp.Splitkey=trigger xml.sequenceOffset=80"
 
 
 class TestIoHwAbstractionServerAnnotation:
+    def test_heritage(self):
+        assert issubclass(IoHwAbstractionServerAnnotation, GeneralAnnotation)
+
     def test_initialization(self):
         annotation = IoHwAbstractionServerAnnotation()
 
@@ -162,3 +165,17 @@ class TestIoHwAbstractionServerAnnotation:
 
         hints = typing.get_type_hints(IoHwAbstractionServerAnnotation.getPulseTest)
         assert hints.get("return") == typing.Optional[PulseTestEnum]
+
+    def test_init_comment_verbatim(self):
+        source = inspect.getsource(IoHwAbstractionServerAnnotation)
+        for note in (AGE_NOTE, ARGUMENT_NOTE, BSW_RESOLUTION_NOTE, DATA_ELEMENT_NOTE, FAILURE_MONITORING_NOTE, FILTERING_NOTE, PULSE_TEST_NOTE, TRIGGER_NOTE):
+            assert "# " + note in source
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.50 (p.161) is the newest carrying corpus."""
+        source = inspect.getsource(IoHwAbstractionServerAnnotation)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.50, p.161\n" in source
+        assert "# Releases: R2.0 - R26-11\n" in source
+        rows = [line for line in source.splitlines() if line.strip().startswith("# [x] ")]
+        assert len(rows) == 17
+        assert all(line.rstrip().endswith("R26-11") for line in rows)

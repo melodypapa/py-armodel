@@ -1,3 +1,4 @@
+import inspect
 import typing
 
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import (
@@ -47,3 +48,16 @@ class TestDelegatedPortAnnotation:
         hints = typing.get_type_hints(DelegatedPortAnnotation.setSignalFan)
         assert hints.get("value") == typing.Optional[SignalFanEnum]
         assert hints.get("return") is DelegatedPortAnnotation
+
+    def test_init_comment_verbatim(self):
+        source = inspect.getsource(DelegatedPortAnnotation)
+        assert "# " + SIGNAL_FAN_NOTE in source
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.58 (p.167) is the newest carrying corpus."""
+        source = inspect.getsource(DelegatedPortAnnotation)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.58, p.167\n" in source
+        assert "# Releases: R3.0.1 - R26-11\n" in source
+        rows = [line for line in source.splitlines() if line.strip().startswith("# [x] ")]
+        assert len(rows) == 3
+        assert all(line.rstrip().endswith("R26-11") for line in rows)

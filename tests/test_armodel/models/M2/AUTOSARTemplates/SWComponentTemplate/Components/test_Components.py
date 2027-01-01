@@ -1691,3 +1691,46 @@ class Test_NvBlockSwComponentType_Spec:
         hints = typing.get_type_hints(NvBlockSwComponentType.createNvBlockDescriptor)
         assert hints["short_name"] is str
         assert hints["return"] is NvBlockDescriptor
+
+
+class TestPortPrototypeVerbatimNotesR26_11:
+    NOTES = {
+        "clientServerAnnotations": (
+            "getClientServerAnnotations",
+            "addClientServerAnnotation",
+            "Annotation of this PortPrototype with respect to client/ server communication. Tags: atp.Splitkey=clientServerAnnotation",
+        ),
+        "delegatedPortAnnotation": ("getDelegatedPortAnnotation", "setDelegatedPortAnnotation", "Annotations on this delegated port. Tags: atp.Splitkey=delegatedPortAnnotation"),
+        "ioHwAbstractionServerAnnotations": (
+            "getIoHwAbstractionServerAnnotations",
+            "addIoHwAbstractionServerAnnotation",
+            "Annotations on this IO Hardware Abstraction port. Tags: atp.Splitkey=ioHwAbstractionServerAnnotation",
+        ),
+        "modePortAnnotations": ("getModePortAnnotations", "addModePortAnnotation", "Annotations on this mode port. Tags: atp.Splitkey=modePortAnnotation"),
+        "nvDataPortAnnotations": ("getNvDataPortAnnotations", "addNvDataPortAnnotation", "Annotations on this non voilatile data port. Tags: atp.Splitkey=nvDataPortAnnotation"),
+        "parameterPortAnnotations": ("getParameterPortAnnotations", "addParameterPortAnnotation", "Annotations on this parameter port. Tags: atp.Splitkey=parameterPortAnnotation"),
+        "senderReceiverAnnotations": (
+            "getSenderReceiverAnnotations",
+            "addSenderReceiverAnnotation",
+            "Collection of annotations of this ports sender/receiver communication. Tags: atp.Splitkey=senderReceiverAnnotation",
+        ),
+        "triggerPortAnnotations": ("getTriggerPortAnnotations", "addTriggerPortAnnotation", "Annotations on this trigger port. Tags: atp.Splitkey=triggerPortAnnotation"),
+    }
+
+    def test_verbatim_notes_with_tags_tails(self):
+        import ast
+
+        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate import Components
+
+        src = open(Components.__file__, encoding="utf-8").read()
+        lines = src.splitlines()
+        cls = next(n for n in ast.parse(src).body if isinstance(n, ast.ClassDef) and n.name == "PortPrototype")
+        init = next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "__init__")
+        methods = {n.name: ast.get_docstring(n) or "" for n in cls.body if isinstance(n, ast.FunctionDef)}
+        init_lines = lines[init.lineno - 1 : init.end_lineno]
+
+        for field, (getter, mutator, note) in self.NOTES.items():
+            comment_lines = [line.strip().lstrip("#").strip() for line in init_lines if line.strip().startswith("#")]
+            assert note in comment_lines, "missing verbatim inline comment for %s" % field
+            assert note in methods[getter], "missing verbatim getter note for %s" % field
+            assert note in methods[mutator], "missing verbatim mutator note for %s" % field

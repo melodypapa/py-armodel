@@ -1,3 +1,5 @@
+import inspect
+
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import PulseTestEnum
 
@@ -23,3 +25,13 @@ class TestPulseTestEnum:
 
     def test_class_docstring_verbatim(self):
         assert PulseTestEnum.__doc__.strip() == CLASS_NOTE
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.52 (p.162) is the newest carrying corpus."""
+        source = inspect.getsource(PulseTestEnum)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.52, p.162" in source
+        assert "R26-11" in source.split("# Columns:")[1]
+        enum = PulseTestEnum()
+        for literal in (PulseTestEnum.DISABLE, PulseTestEnum.ENABLE):
+            assert enum.setValue(literal) is enum
+            assert enum.getValue() == literal

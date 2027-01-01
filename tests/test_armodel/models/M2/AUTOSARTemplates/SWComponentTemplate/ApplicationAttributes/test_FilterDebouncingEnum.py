@@ -1,3 +1,5 @@
+import inspect
+
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import FilterDebouncingEnum
 
@@ -24,3 +26,13 @@ class TestFilterDebouncingEnum:
 
     def test_class_docstring_verbatim(self):
         assert FilterDebouncingEnum.__doc__.strip() == CLASS_NOTE
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.51 (p.162) is the newest carrying corpus."""
+        source = inspect.getsource(FilterDebouncingEnum)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.51, p.162" in source
+        assert "R26-11" in source.split("# Columns:")[1]
+        enum = FilterDebouncingEnum()
+        for literal in (FilterDebouncingEnum.DEBOUNCE_DATA, FilterDebouncingEnum.RAW_DATA, FilterDebouncingEnum.WAIT_TIME_DATE):
+            assert enum.setValue(literal) is enum
+            assert enum.getValue() == literal
