@@ -632,7 +632,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `f2020f54b`
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, no WARNs recorded; model test 7 passed; parser/writer tests 156 passed; npm run lint incl. ty clean; black clean — no files touched; integration 55 passed); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `f2020f54b`; 9b deferred to batch confirmation
   - note (Step 1): concrete Class, Base SenderReceiverAnnotation; attr signalAge (MultidimensionalTime 0..1 aggr) — was entirely missing (bare pass subclass); SIGNAL-AGE read/written after base group per XSD l.95956; no deviations; no stamp; tracked in #1197
 
 - [ ] `ProcessingKindEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.44, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.158)
