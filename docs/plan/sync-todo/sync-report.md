@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 884 | 44.7% |
-| [x] Deferred | 74 | 3.7% |
+| [x] Done | 885 | 44.7% |
+| [x] Deferred | 73 | 3.7% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -123,7 +123,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AttributeCondition`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AttributeTailoring`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AttributeValueVariationPoint`                          | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
-| `AutoCollectEnum`                                       | R23-11               | [x] Deferred| 75f4005552                               | Group1           |
+| `AutoCollectEnum`                                       | R26-11               | [x] Done    | af32e1b2a6                               | Group1           |
 | `AutosarDataPrototype`                                  | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `AutosarDataType`                                       | R23-11               | [x] Deferred| a5f99df464                               | Group1           |
 | `AutosarEngineeringObject`                              | R23-11               | [x] Done    | e485a5bcb2                               | Group22          |
