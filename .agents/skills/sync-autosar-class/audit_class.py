@@ -411,7 +411,7 @@ def _fingerprint_tree(base: Path, pattern: str) -> str:
             parts.append("%s:%d:%d" % (path.relative_to(_REPO_ROOT), st.st_mtime_ns, st.st_size))
     import hashlib
 
-    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
+    return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
 
 
 @_cached_arg("script_stamp")
@@ -1497,28 +1497,14 @@ def check_doc_tail(rep: Report, node: ast.ClassDef, lines: Sequence[str], start:
         rep.ok("DOCTAIL", "`Tags:`/`Stereotypes:` tails reach every accessor docstring")
 
 
-@_cached("spec_tables", domain="corpus")
+@_cached("spec_tables")
 def _spec_tables() -> Dict[str, Dict[str, List[str]]]:
-    """{corpus: {document: {table id: [captions]}}} built from the markdown corpus.
+    """`{corpus: {document: {table id: [captions]}}}` from the shared markdown index.
 
-    Table ids are only unique *within* a document — E.38 is `EnumerationMappingTable`
-    in GenericStructureTemplate and `Referrable` in SoftwareComponentTemplate — so a
-    citation can only be validated as a (document, table id) pair.
+    Table IDs are unique only within a document; retain release and document identity
+    in the outer mapping used by citation checks.
     """
-    out: Dict[str, Dict[str, List[str]]] = {}
-    for corpus in _corpora():
-        base = _REPO_ROOT / "autosar" / corpus / "markdown"
-        docs: Dict[str, List[str]] = {}
-        if not base.is_dir():
-            out[corpus] = {}
-            continue
-        for path in sorted(base.glob("*.md")):
-            found: Dict[str, List[str]] = {}
-            for m in re.finditer(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$", path.read_text(encoding="utf-8", errors="replace"), re.M):
-                found.setdefault(m.group(1), []).append(m.group(2).strip())
-            docs[path.stem] = found
-        out[corpus] = docs
-    return out
+    return {corpus: {doc: payload["tables"] for doc, payload in docs.items()} for corpus, docs in _markdown_corpus_index().items()}
 
 
 _CAPTION_TAG_RE = re.compile(r"<<[^>]*>>")
@@ -1533,77 +1519,133 @@ def _norm_caption(name: str) -> str:
     return _CAPTION_SPACE_RE.sub("", name).strip().lower()
 
 
-@_cached("spec_package_rows", domain="corpus", encode=_cache_rows_encode, decode=lambda v: _cache_rows_decode(v, tuple_values=False))
-def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
-    """{(corpus, doc, table id): spec `Package` row} for tables declaring a class.
+_MARKDOWN_CAPTION_RE = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
+_MARKDOWN_DECL_RE = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
+_MARKDOWN_PACKAGE_RE = re.compile(r"^\s*\|\s*Package\s*\|\s*([^|]+)")
 
-    Same attribution stance as `_spec_base_rows`: a markdown block is tied to the
-    caption that names the class the block declares (page-split rendering repeats
-    captions and puts them after the body). Segment spellings keep the spec's
-    rendering (`Data FormatTailoring`, `Protoype`); comparison strips spaces so
-    `TimingDescription Events` maps to the repo's `TimingDescriptionEvents`.
-    """
-    out: Dict[Tuple[str, str, str], str] = {}
-    caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
-    decl_re = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
-    pkg_re = re.compile(r"^\s*\|\s*Package\s*\|\s*([^|]+)")
+
+def _markdown_files() -> List[Path]:
+    """Markdown paths in `_corpora()` release order, then filename order."""
+    out: List[Path] = []
     for corpus in _corpora():
         base = _REPO_ROOT / "autosar" / corpus / "markdown"
-        if not base.is_dir():
+        if base.is_dir():
+            out.extend(path.relative_to(_REPO_ROOT) for path in sorted(base.glob("*.md")))
+    return out
+
+
+def _markdown_file_partial(path: Path) -> Dict[str, object]:
+    """One read of a corpus markdown document extracts captions, Package and Base rows.
+
+    Attribution deliberately mirrors the former independent builders; the returned
+    payload is JSON-native for `_file_index` persistence.
+    """
+    lines = read(_REPO_ROOT / path).splitlines()
+    captions: List[Tuple[int, str, str]] = []
+    tables: Dict[str, List[str]] = {}
+    for line_num, line in enumerate(lines):
+        match = _MARKDOWN_CAPTION_RE.match(line)
+        if match:
+            table_id, title = match.group(1), match.group(2).strip()
+            captions.append((line_num, table_id, title))
+            tables.setdefault(table_id, []).append(title)
+    normalized_captions = [(line, table_id, title, _norm_caption(title)) for line, table_id, title in captions]
+
+    blocks: List[Tuple[int, int, str, Optional[str], Optional[str]]] = []
+    i = 0
+    while i < len(lines):
+        if not lines[i].lstrip().startswith("|"):
+            i += 1
             continue
-        for path in sorted(base.glob("*.md")):
-            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-            blocks: List[Tuple[int, int, str, Optional[str]]] = []
-            i = 0
-            while i < len(lines):
-                if lines[i].lstrip().startswith("|"):
-                    j = i
-                    cls_name: Optional[str] = None
-                    pkg: Optional[str] = None
-                    while j < len(lines) and lines[j].lstrip().startswith("|"):
-                        if cls_name is None:
-                            m = decl_re.match(lines[j])
-                            if m:
-                                cls_name = m.group(1)
-                        m = pkg_re.match(lines[j])
-                        if m and pkg is None:
-                            pkg = m.group(1).strip()
-                        j += 1
-                    blocks.append((i, j, cls_name or "", pkg))
-                    i = j
-                else:
-                    i += 1
-            caps: List[Tuple[int, str, str]] = []
-            for k, line in enumerate(lines):
-                m = caption_re.match(line)
-                if m:
-                    caps.append((k, m.group(1), m.group(2)))
-            # normalizing every caption against every declared name made this
-            # builder the #2 audit hot spot (12M regex calls); normalize once
-            ncaps = [(cap[0], cap[1], cap[2], _norm_caption(cap[2])) for cap in caps]
-            for idx, (b_start, b_end, cls_name, pkg) in enumerate(blocks):
-                if pkg is None:
-                    continue
-                # An image/blank line can split the declaration from the Package
-                # row into two '|' runs. Let the orphaned Package fragment reuse
-                # the declaration of the immediately preceding nearby run.
-                declared = cls_name
-                if not declared:
-                    for prev_start, prev_end, prev_cls, _ in reversed(blocks[:idx]):
-                        if prev_cls and b_start - prev_end <= 5:
-                            declared = prev_cls
-                            break
-                if not declared:
-                    continue
-                target = _norm_caption(declared)
-                best: Optional[Tuple[int, str, str]] = None
-                for cap in ncaps:
-                    if cap[3] == target:
-                        dist = abs(cap[0] - b_start)
-                        if best is None or dist < best[0]:
-                            best = (dist, cap[1], cap[2])
-                if best is not None:
-                    out.setdefault((corpus, path.stem, best[1]), pkg)
+        j = i
+        class_name: Optional[str] = None
+        base_declared: Optional[str] = None
+        package: Optional[str] = None
+        while j < len(lines) and lines[j].lstrip().startswith("|"):
+            class_match = _MARKDOWN_DECL_RE.match(lines[j])
+            if class_name is None and class_match:
+                class_name = class_match.group(1)
+            cells = [cell.strip() for cell in lines[j].strip().strip("|").split("|")]
+            if base_declared is None and len(cells) > 1 and cells[0].lower() in ("class", "enumeration", "primitive"):
+                base_declared = cells[1]
+            package_match = _MARKDOWN_PACKAGE_RE.match(lines[j])
+            if package is None and package_match:
+                package = package_match.group(1).strip()
+            j += 1
+        blocks.append((i, j, class_name or "", package, base_declared))
+        i = j
+
+    package_rows: Dict[str, str] = {}
+    for block_index, (start, end, class_name, package, _base_declared) in enumerate(blocks):
+        if package is None:
+            continue
+        declared = class_name
+        if not declared:
+            for previous_start, previous_end, previous_class, _previous_package, _previous_base in reversed(blocks[:block_index]):
+                if previous_class and start - previous_end <= 5:
+                    declared = previous_class
+                    break
+        if not declared:
+            continue
+        target = _norm_caption(declared)
+        best: Optional[Tuple[int, str, str]] = None
+        for caption_line, table_id, title, normalized in normalized_captions:
+            if normalized == target:
+                distance = abs(caption_line - start)
+                if best is None or distance < best[0]:
+                    best = (distance, table_id, title)
+        if best is not None:
+            package_rows.setdefault(best[1], package)
+
+    base_rows: Dict[str, List[str]] = {}
+    by_title: Dict[str, List[Tuple[int, str, str]]] = {}
+    for line_num, table_id, title in captions:
+        by_title.setdefault(_norm_caption(title), []).append((line_num, table_id, title))
+    for start, end, _class_name, _package, declared in blocks:
+        if not captions:
+            break
+        middle = (start + end - 1) / 2
+        candidates = by_title.get(_norm_caption(declared)) if declared else None
+        caption_line, table_id, _title = min(candidates or captions, key=lambda cap: abs(cap[0] - middle))
+        if candidates and abs(caption_line - start) > 250:
+            continue
+        for line in lines[start:end]:
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if not cells or cells[0].lower() != "base":
+                continue
+            for cell in cells[1:]:
+                for name in cell.split(","):
+                    name = name.strip()
+                    if name and name != "-":
+                        names = base_rows.setdefault(table_id, [])
+                        if name not in names:
+                            names.append(name)
+    return {"tables": tables, "packages": package_rows, "bases": base_rows}
+
+
+def _markdown_index_fold(parts: Sequence[Tuple[str, dict]]) -> Dict[str, Dict[str, Dict[str, object]]]:
+    out: Dict[str, Dict[str, Dict[str, object]]] = {}
+    for rel, payload in parts:
+        path = Path(rel)
+        release = path.parts[1]
+        out.setdefault(release, {})[path.stem] = payload
+    return out
+
+
+@_cached("markdown_corpus_index")
+def _markdown_corpus_index() -> Dict[str, Dict[str, Dict[str, object]]]:
+    """Per-document captions, Package and Base indexes from one markdown read."""
+    return _file_index("corpus", "markdown_tables", _markdown_files(), _markdown_file_partial, _markdown_index_fold)
+
+
+@_cached("spec_package_rows")
+def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
+    """`{(corpus, document, table ID): Package row}` projected from the shared file index."""
+    out: Dict[Tuple[str, str, str], str] = {}
+    for corpus, documents in _markdown_corpus_index().items():
+        for document, payload in documents.items():
+            for table_id, package in payload["packages"].items():
+                out.setdefault((corpus, document, table_id), package)
     return out
 
 
@@ -1879,75 +1921,14 @@ def check_location(rep: Report, cls: str, blk_lines: Sequence[str], path: Path) 
     )
 
 
-@_cached("spec_base_rows", domain="corpus", encode=_cache_rows_encode, decode=lambda v: _cache_rows_decode(v, tuple_values=True))
+@_cached("spec_base_rows")
 def _spec_base_rows() -> Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]]:
-    """{(corpus, doc, table id): Base-row class names} extracted from the corpus.
-
-    Page-split rendering repeats a table's caption around page-break images and
-    may split the body into several '|' blocks. A block is attributed to the
-    caption whose title matches the class the block declares (normalised for
-    '<<...>>' prefixes / '(abstract)'), falling back to the nearest caption when
-    the block has no declaring Class/Enumeration/Primitive row. That prevents a
-    trailing-caption table from absorbing the following table's Base row (e.g.
-    Table 9.39 Tt absorbing Xdoc's row). A table id's Base row is the merge of its
-    attributed blocks' rows. Tables with no attributed Base row map to None.
-    """
-
-    def norm(name: str) -> str:
-        name = re.sub(r"<<[^>]*>>", "", name)
-        name = re.sub(r"\(abstract\)", "", name, flags=re.I)
-        return re.sub(r"\s+", "", name).strip().lower()
-
+    """`{(corpus, document, table ID): Base row}` projected from the shared markdown index."""
     out: Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]] = {}
-    caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
-    for corpus in _corpora():
-        base = _REPO_ROOT / "autosar" / corpus / "markdown"
-        if not base.is_dir():
-            continue
-        for path in sorted(base.glob("*.md")):
-            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-            blocks: List[Tuple[int, int]] = []
-            i = 0
-            while i < len(lines):
-                if lines[i].lstrip().startswith("|"):
-                    j = i
-                    while j < len(lines) and lines[j].lstrip().startswith("|"):
-                        j += 1
-                    blocks.append((i, j))
-                    i = j
-                else:
-                    i += 1
-            caps: List[Tuple[int, str, str]] = []
-            for k, line in enumerate(lines):
-                m = caption_re.match(line)
-                if m:
-                    caps.append((k, m.group(1), m.group(2)))
-            by_title: Dict[str, List[Tuple[int, str, str]]] = {}
-            for cap in caps:
-                by_title.setdefault(norm(cap[2]), []).append(cap)
-            attributed: Dict[str, List[str]] = {}
-            for b_start, b_end in blocks:
-                if not caps:
-                    break
-                mid = (b_start + b_end - 1) / 2
-                declared = None
-                for line in lines[b_start:b_end]:
-                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                    if cells and cells[0].lower() in ("class", "enumeration", "primitive") and len(cells) > 1:
-                        declared = cells[1]
-                        break
-                candidates = by_title.get(norm(declared)) if declared else None
-                pos, table_id, _ = min(candidates or caps, key=lambda c: abs(c[0] - mid))
-                for line in lines[b_start:b_end]:
-                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                    if cells and cells[0].lower() == "base":
-                        for cell in cells[1:]:
-                            for n in cell.split(","):
-                                n = n.strip()
-                                if n and n != "-" and n not in attributed.setdefault(table_id, []):
-                                    attributed[table_id].append(n)
-            for table_id, names in attributed.items():
-                out[(corpus, path.stem, table_id)] = tuple(names) if names else None
+    for corpus, documents in _markdown_corpus_index().items():
+        for document, payload in documents.items():
+            for table_id, names in payload["bases"].items():
+                out[(corpus, document, table_id)] = tuple(names) if names else None
     return out
 
 
@@ -5689,7 +5670,8 @@ def render(name: str, path: Path, rep: Report) -> str:
     out = ["%s  (%s)" % (name, path)]
     width = max((len(c) for _, c, _ in rep.rows), default=0)
     for lvl, code, msg in rep.rows:
-        out.append("  %s %-*s %s" % (SYMBOL.get(lvl, "?"), width, code, msg))
+        symbol = SYMBOL.get(lvl, "?")
+        out.append(f"  {symbol} {code:<{width}} {msg}")
     n_fail = sum(1 for lvl, _, _ in rep.rows if lvl == "FAIL")
     n_warn = sum(1 for lvl, _, _ in rep.rows if lvl == "WARN")
     out.append("  => %s" % ("PASS" if not n_fail else "FAIL (%d failure(s))" % n_fail) + ("" if not n_warn else ", %d warning(s)" % n_warn))

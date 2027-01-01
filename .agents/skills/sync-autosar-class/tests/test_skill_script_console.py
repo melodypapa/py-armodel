@@ -56,6 +56,8 @@ def test_audit_report_ends_with_a_symbol_legend():
     rep.fail("BASE", "reader never calls a base helper")
     rep.warn("SPAN", "no `# Releases:` line")
     text = audit.render("FooDebounce", Path("foo.py"), rep)
+    assert "  x BASE reader never calls a base helper" in text
+    assert "  ! SPAN no `# Releases:` line" in text
     legend = text.splitlines()[-1]
     for symbol, level in (("x", "FAIL"), ("!", "WARN"), ("i", "INFO"), (".", "ok")):
         assert "%s = %s" % (symbol, level) in legend, "the audit report's last line must explain %r; got %r" % (symbol, legend)

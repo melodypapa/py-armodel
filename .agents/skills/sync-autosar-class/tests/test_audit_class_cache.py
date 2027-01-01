@@ -50,6 +50,10 @@ class TestCorpusFingerprint:
     def test_stable_for_unchanged_corpus(self):
         assert MODULE._corpus_fingerprint() == MODULE._corpus_fingerprint()
 
+    @pytest.mark.usefixtures("corpus_root")
+    def test_fingerprint_uses_a_256_bit_digest(self):
+        assert len(MODULE._fingerprint_tree(MODULE._REPO_ROOT / "autosar", "*.md")) == 64
+
     def test_sensitive_to_mtime(self, corpus_root):
         first = MODULE._corpus_fingerprint()
         _touch(corpus_root / "autosar/R23-11/markdown/AUTOSAR_TPS_GenericStructureTemplate.md")
@@ -203,15 +207,17 @@ class TestBuilderIntegration:
     @pytest.mark.usefixtures("corpus_root")
     def test_spec_tables_result_is_cached(self):
         MODULE._spec_tables()
-        data = MODULE._cache_read("corpus")
-        assert data is not None and "spec_tables" in data
+        files = MODULE._files_section("corpus", "markdown_tables")
+        assert len(files) == 2
+        assert all("tables" in partial[1] for partial in files.values())
 
     @pytest.mark.usefixtures("corpus_root")
     def test_spec_package_rows_tuple_keys(self):
         rows = MODULE._spec_package_rows()
         assert rows[("R23-11", "AUTOSAR_TPS_GenericStructureTemplate", "4.5")] == "GeneralTemplateClasses"
-        cached = MODULE._cache_read("corpus")
-        assert ["R23-11", "AUTOSAR_TPS_GenericStructureTemplate", "4.5", "GeneralTemplateClasses"] in cached["spec_package_rows"]
+        cached = MODULE._files_section("corpus", "markdown_tables")
+        package_partial = next(partial[1] for path, partial in cached.items() if "R23-11" in path)
+        assert package_partial["packages"]["4.5"] == "GeneralTemplateClasses"
         MODULE._INDEXES.clear()
         assert MODULE._spec_package_rows() == rows
 
@@ -220,7 +226,7 @@ class TestBuilderIntegration:
         first = MODULE._spec_tables()
         assert MODULE._spec_tables() is first
         merges = []
-        monkeypatch.setattr(MODULE, "_cache_merge", lambda *args: merges.append(args))
+        monkeypatch.setattr(MODULE, "_files_merge", lambda *args: merges.append(args))
         MODULE._INDEXES.clear()
         assert MODULE._spec_tables() == first
-        assert merges == []  # served from the cache file, not rebuilt
+        assert merges == []  # served from the per-file cache, not rebuilt
