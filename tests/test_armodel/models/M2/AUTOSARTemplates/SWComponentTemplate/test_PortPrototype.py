@@ -3,6 +3,7 @@ import pytest
 from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpPrototype
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import PPortComSpec, RPortComSpec
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import PortPrototype
 
@@ -28,12 +29,12 @@ class TestPortPrototypeHeritage:
     def test_mro_reaches_atp_prototype_first(self):
         assert PortPrototype.__mro__[1] is AtpPrototype
 
-    def test_mro_reaches_atp_blueprintable(self):
-        # Table 3.2 Base closure names AtpBlueprintable; the compensating parallel
-        # base restores it after AtpPrototype dropped AtpBlueprintable in favor of
-        # AtpFeature. It must remain reachable in the MRO.
-        assert AtpBlueprintable in PortPrototype.__mro__
-        assert issubclass(PortPrototype, AtpBlueprintable)
+    def test_mro_excludes_atp_blueprintable(self):
+        # R26-11 Table 3.2 Base closure is ARObject, AtpFeature, AtpPrototype,
+        # Identifiable, MultilanguageReferrable, Referrable — AtpBlueprintable was
+        # dropped from the spec Base row (present in R23-11 only).
+        assert AtpBlueprintable not in PortPrototype.__mro__
+        assert not issubclass(PortPrototype, AtpBlueprintable)
 
     def test_concrete_subclass_initialization(self):
         class ConcretePort(PortPrototype):
@@ -43,5 +44,5 @@ class TestPortPrototypeHeritage:
         pp = ConcretePort(parent, "myPort")
         assert pp.getShortName() == "myPort"
         assert pp.parent is parent
-        assert isinstance(pp, AtpBlueprintable)
         assert isinstance(pp, AtpPrototype)
+        assert isinstance(pp, Identifiable)
