@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **10/75** completed
+Status: **11/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1410,7 +1410,7 @@ Status: **10/75** completed
 | `IoHwAbstractionServerAnnotation`           | R26-11         | [x] Done        | a6cf07e4fc |
 | `FilterDebouncingEnum`                      | R23-11         | [ ] Pending*    | c23b544607 |
 | `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b74624dd56 |
-| `ParameterPortAnnotation`                   | R23-11         | [ ] Pending*    | aa5c796a78 |
+| `ParameterPortAnnotation`                   | R26-11         | [x] Done        | aa5c796a78 |
 | `ModePortAnnotation`                        | R26-11         | [x] Done        | fe20eaecb0 |
 | `TriggerPortAnnotation`                     | R23-11         | [ ] Pending*    | f2d78fca39 |
 | `NvDataPortAnnotation`                      | R26-11         | [x] Done        | 52d105b870 |
