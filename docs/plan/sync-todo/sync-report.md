@@ -1430,7 +1430,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ParameterDataPrototype`                                | R23-11               | [x] Done    | 70ce06f500                               | Group22          |
 | `ParameterInAtomicSWCTypeInstanceRef`                   | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `ParameterInterface`                                    | R23-11               | [x] Deferred| 6bf99879eb                               | Group1           |
-| `ParameterPortAnnotation`                               | R23-11               | [ ] Deferred| 9d56752e39                               | Group27          |
+| `ParameterPortAnnotation`                               | R23-11               | [ ] Deferred| aa5c796a78                               | Group27          |
 | `ParameterProvideComSpec`                               | R23-11               | [ ] Deferred| e41ac253ae                               | Group27          |
 | `ParameterRequireComSpec`                               | R23-11               | [x] Done    | 6cf8476adb                               | Group10          |
 | `ParameterSwComponentType`                              | R23-11               | [ ] Deferred| e82f0ed83e                               | Group27          |
