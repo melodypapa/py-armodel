@@ -440,7 +440,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataLimitKindEnum`                                     | R26-11               | [x] Done    | 87507e7bed                               | Group27          |
 | `DataLinkLayerRule`                                     | R26-11               | [x] Done    | e65b8c621c                               | Group1           |
 | `DataMapping`                                           | R23-11               | [x] Done    | dc0553786f                               | Group17          |
-| `DataPrototype`                                         | R23-11               | [x] Deferred| 9175595d88                               | Group1           |
+| `DataPrototype`                                         | R23-11               | [x] Deferred| d74b0f9e33                               | Group1           |
 | `DataPrototypeGroup`                                    | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `DataPrototypeInClientServerInterfaceInstanceRef`       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeInPortInterfaceRef`                       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
@@ -1426,7 +1426,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PTriggerInAtomicSwcTypeInstanceRef`                    | R23-11               | [x] Done    | dc2297cba8                               | Group11          |
 | `PackageableElement`                                    | R26-11               | [x] Done    | 8116bcfbea                               | Group1           |
 | `Paginateable`                                          | R23-11               | [x] Done    | 20e6ee88d0                               | Group3           |
-| `ParameterAccess`                                       | R23-11               | [x] Done    | 3b9f111270                               | Group12          |
+| `ParameterAccess`                                       | R23-11               | [x] Done    | N/A                                      | Group12          |
 | `ParameterDataPrototype`                                | R23-11               | [x] Done    | 70ce06f500                               | Group22          |
 | `ParameterInAtomicSWCTypeInstanceRef`                   | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `ParameterInterface`                                    | R23-11               | [x] Deferred| 6bf99879eb                               | Group1           |
@@ -1969,9 +1969,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ValueList`                                             | R23-11               | [ ] Deferred| bc05b153d3                               | Group28          |
 | `ValueRestrictionWithSeverity`                          | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `ValueSpecification`                                    | R23-11               | [ ] Deferred| ac709a6d45                               | Group28          |
-| `VariableAccess`                                        | R23-11               | [x] Done    | 12e743cc9b                               | Group12          |
+| `VariableAccess`                                        | R23-11               | [x] Done    | N/A                                      | Group12          |
 | `VariableAccessInEcuInstanceRef`                        | AUTOSAR_00052.xsd    | [ ] Implemented| b52183a6b4                               | Group12          |
-| `VariableAccessScopeEnum`                               | R23-11               | [x] Done    | 12e743cc9b                               | Group12          |
+| `VariableAccessScopeEnum`                               | R23-11               | [x] Done    | N/A                                      | Group12          |
 | `VariableAndParameterInterfaceMapping`                  | R23-11               | [x] Done    | 0e87cc4bb9                               | Group11          |
 | `VariableDataPrototype`                                 | R23-11               | [x] Done    | d3b5d680e2                               | Group2           |
 | `VariableDataPrototypeInSystemInstanceRef`              | R23-11               | [x] Done    | 1b3d673dac                               | Group7           |

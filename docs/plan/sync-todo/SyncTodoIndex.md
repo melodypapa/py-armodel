@@ -40,7 +40,7 @@ Status: **90/90** completed
 | `AtpType`                               | R26-11         | [x] Done  | 451ad38330 |
 | `AtpPrototype`                          | R26-11         | [x] Done  | eb4c4bf308 |
 | `PortPrototype`                         | R23-11         | [x] Done* | 74e4c8242f |
-| `DataPrototype`                         | R23-11         | [x] Done* | 9175595d88 |
+| `DataPrototype`                         | R23-11         | [x] Done* | d74b0f9e33 |
 | `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done* | 51f2e1155f |
 | `RootSwCompositionPrototype`            | R23-11         | [x] Done* | 671dfc3835 |
 | `SwComponentPrototype`                  | R23-11         | [x] Done* | ff993a74c8 |
@@ -626,9 +626,9 @@ Status: **13/15** completed
 
 | Class Name                           | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------ | ----------------- | --------------- | ---------- |
-| `ParameterAccess`                    | R23-11            | [x] Done        | 3b9f111270 |
-| `VariableAccessScopeEnum`            | R23-11            | [x] Done        | 12e743cc9b |
-| `VariableAccess`                     | R23-11            | [x] Done        | 12e743cc9b |
+| `ParameterAccess`                    | R23-11            | [x] Done        | N/A        |
+| `VariableAccessScopeEnum`            | R23-11            | [x] Done        | N/A        |
+| `VariableAccess`                     | R23-11            | [x] Done        | N/A        |
 | `InternalTriggeringPoint`            | R23-11            | [x] Done        | 96033eb3fe |
 | `ModeAccessPoint`                    | R23-11            | [x] Done        | 543d9df4e7 |
 | `ModeSwitchPoint`                    | R23-11            | [x] Done        | 1037222ee7 |
