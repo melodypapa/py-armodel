@@ -51,6 +51,19 @@ class TestAutoCollectEnum:
         """
         assert AutoCollectEnum.__doc__.strip() == ("This enumerator defines the possible approaches to determine the final set of elements in a collection.")
 
+    def test_r26_11_provenance(self):
+        """
+        R26-11 Table 13.2 (p.418) is the newest carrying corpus; the XSD span
+        of AUTO-COLLECT-ENUM is R19-03 - R26-11.
+        """
+        import inspect
+
+        source = inspect.getsource(AutoCollectEnum)
+        assert "# Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 13.2, p.418" in source
+        assert "# Spec verified: R26-11" in source
+        assert "# Releases: R19-03 - R26-11" in source
+        assert "R26-11" in source.split("# Columns:")[1]
+
 
 class TestCollectableElement:
     """
