@@ -23,37 +23,29 @@ class SwComponentPrototype(AtpPrototype, VariationPointCapable):
     """
 
     # SwComponentPrototype method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.11, p.77
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.11, p.77
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getTypeTRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTypeTRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getTypeTRef       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTypeTRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # Type of the instance.
+        # Type of the instance. Stereotypes: isOfType Tags: atp.Splitkey=type
         self.typeTRef: Optional[TRefType] = None
 
     def getTypeTRef(self) -> Optional[TRefType]:
         """
-        Type of the instance.
-
-        Returns:
-            TRefType referencing the SwComponentType, or None if not set
+        Type of the instance. Stereotypes: isOfType Tags: atp.Splitkey=type
         """
         return self.typeTRef
 
     def setTypeTRef(self, value: Optional[TRefType]) -> "SwComponentPrototype":
         """
-        Type of the instance. A None value is a no-op and does not overwrite an existing reference.
-
-        Args:
-            value: The SwComponentType reference to set
-
-        Returns:
-            self for method chaining
+        Type of the instance. Stereotypes: isOfType Tags: atp.Splitkey=type
+        A None value is a no-op and does not overwrite an existing reference.
         """
         if value is not None:
             self.typeTRef = value
