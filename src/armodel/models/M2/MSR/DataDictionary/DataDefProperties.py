@@ -261,6 +261,7 @@ class SwDataDefProps(ARObject):
 
     # SwDataDefProps method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.39, p.341
+    # Spec verified: R26-11
     # Releases: R2.1.18 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
