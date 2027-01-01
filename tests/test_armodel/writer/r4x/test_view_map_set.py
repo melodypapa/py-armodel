@@ -9,6 +9,8 @@ import os
 import tempfile
 import xml.etree.ElementTree as ET
 
+import pytest
+
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
     Identifier,
@@ -19,11 +21,11 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import (
     ViewMapSet,
 )
 from armodel.writer.base.arxml_writer import ARXMLWriter
-from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
 
 
 def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
+    writer = ARXMLWriterR4_1_1.__new__(ARXMLWriterR4_1_1)
     writer.logger = logging.getLogger("test.writer")
     return writer
 
@@ -85,7 +87,7 @@ class TestWriteViewMapSet:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriterR4_0_3().save(file_path, document)
+            ARXMLWriterR4_1_1().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
@@ -143,3 +145,17 @@ class TestWriteViewMap:
         assert view_map_tag.find("SECOND-ELEMENT-REFS") is None
         assert view_map_tag.find("FIRST-ELEMENT-INSTANCE-IREFS") is None
         assert view_map_tag.find("SECOND-ELEMENT-INSTANCE-IREFS") is None
+
+
+def test_view_map_writer_activation():
+    """ViewMap is XSD-active from R4.1.1; earlier release writers reject it (Rule 0039.3)."""
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
+
+    view_map = ViewMap(AUTOSAR.getInstance(), "Map1")
+    with pytest.raises(NotImplementedError, match="Unsupported ViewMap"):
+        ARXMLWriterR4_0_3().writeViewMap(ET.Element("PARENT"), view_map)
+    for writer_cls in (ARXMLWriterR4_1_1, ARXMLWriterR26_11):
+        parent = ET.Element("PARENT")
+        writer_cls().writeViewMap(parent, view_map)
+        assert parent.find("VIEW-MAP") is not None

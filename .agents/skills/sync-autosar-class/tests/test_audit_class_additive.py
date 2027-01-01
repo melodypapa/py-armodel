@@ -32,6 +32,7 @@ def _stub_defs(cls, monkeypatch, defs_by_release, spans=None, releases=None):
     monkeypatch.setattr(MODULE, "_span_canonical_releases", lambda: releases)
     monkeypatch.setattr(MODULE, "_release_order", lambda: releases)
     monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: {r: {"SDG-OPT-IN": (("A",), ())} for r in RELEASES})
+    monkeypatch.setattr(MODULE, "_all_release_obsolete_tags", lambda: {})
     monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
     monkeypatch.setattr(MODULE, "_writer_mro_definitions", lambda release, method: defs_by_release.get(release, ()))
     report = Report()
@@ -149,6 +150,7 @@ class TestCheckAdditive:
         monkeypatch.setattr(MODULE, "_span_checked_releases", lambda: releases)
         monkeypatch.setattr(MODULE, "_release_order", lambda: releases)
         monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: groups)
+        monkeypatch.setattr(MODULE, "_all_release_obsolete_tags", lambda: {})
         monkeypatch.setattr(MODULE, "_xsd_schema", lambda release: {"declared": declared.get(release, set())})
         monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
 
@@ -183,6 +185,7 @@ class TestCheckAdditive:
         monkeypatch.setattr(MODULE, "_span_checked_releases", lambda: releases)
         monkeypatch.setattr(MODULE, "_release_order", lambda: releases)
         monkeypatch.setattr(MODULE, "_all_release_group_members", lambda: groups)
+        monkeypatch.setattr(MODULE, "_all_release_obsolete_tags", lambda: {})
         monkeypatch.setattr(MODULE, "_xsd_schema", lambda release: {"declared": declared.get(release, set())})
         monkeypatch.setattr(MODULE, "_xsd_path", lambda release: Path("x.xsd"))
 

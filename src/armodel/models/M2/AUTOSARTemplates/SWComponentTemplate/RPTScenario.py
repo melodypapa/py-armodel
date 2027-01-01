@@ -233,17 +233,19 @@ class RptHook(ARObject, VariationPointCapable):
     """
 
     # RptHook method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.3, p.848
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.3, p.886
+    # Spec verified: R26-11
+    # Releases: R4.1.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getCodeLabel        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setCodeLabel        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMcdIdentifier    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMcdIdentifier    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRptArHookIRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRptArHookIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addSdg              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSdgs             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getCodeLabel        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setCodeLabel        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMcdIdentifier    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMcdIdentifier    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRptArHookIRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRptArHookIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] addSdg              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSdgs             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
     # reader/writer: dedicated helpers readRptHook/writeRptHook (readARObject/writeARObject
     # once each, Rule 0025; element <RPT-HOOK>, group RPT-HOOK XSD AUTOSAR_00052.xsd
     # l.100040, sequenceOffset order CODE-LABEL, MCD-IDENTIFIER, RPT-AR-HOOK-IREF, SDGS,
@@ -262,10 +264,10 @@ class RptHook(ARObject, VariationPointCapable):
         # This attribute provides an identifier which shall be used in a MCD System to display the Rpt Hook.
         self.mcdIdentifier: Optional[NameToken] = None
 
-        # This describes the hook with the means of another AUTOSAR system. InstanceRef implemented by: AnyInstanceRef
+        # This describes the hook with the means of another AUTOSAR system. Tags: atp.Splitkey=rptArHook, rptArHook.contextElement, rptArHook.target InstanceRef implemented by: AnyInstanceRef
         self.rptArHookIRef: Optional[AnyInstanceRef] = None
 
-        # This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data.
+        # This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data. Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName
         self.sdgs: List[Sdg] = []
 
     def getCodeLabel(self) -> Optional[CIdentifier]:
@@ -300,13 +302,13 @@ class RptHook(ARObject, VariationPointCapable):
 
     def getRptArHookIRef(self) -> Optional[AnyInstanceRef]:
         """
-        This describes the hook with the means of another AUTOSAR system. InstanceRef implemented by: AnyInstanceRef
+        This describes the hook with the means of another AUTOSAR system. Tags: atp.Splitkey=rptArHook, rptArHook.contextElement, rptArHook.target InstanceRef implemented by: AnyInstanceRef
         """
         return self.rptArHookIRef
 
     def setRptArHookIRef(self, value: Optional[AnyInstanceRef]) -> "RptHook":
         """
-        This describes the hook with the means of another AUTOSAR system. InstanceRef implemented by: AnyInstanceRef
+        This describes the hook with the means of another AUTOSAR system. Tags: atp.Splitkey=rptArHook, rptArHook.contextElement, rptArHook.target InstanceRef implemented by: AnyInstanceRef
         A None value is a no-op and does not overwrite an existing rptArHookIRef.
         """
         if value is not None:
@@ -315,7 +317,7 @@ class RptHook(ARObject, VariationPointCapable):
 
     def addSdg(self, sdg: Optional[Sdg]) -> "RptHook":
         """
-        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data.
+        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data. Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName
         A None value is a no-op and is not appended.
         """
         if sdg is not None:
@@ -324,7 +326,7 @@ class RptHook(ARObject, VariationPointCapable):
 
     def getSdgs(self) -> List[Sdg]:
         """
-        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data.
+        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data. Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName
         """
         return self.sdgs
 
@@ -455,23 +457,25 @@ class RptContainer(Identifiable, VariationPointCapable):
     """
 
     # RptContainer method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.2, p.847
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.2, p.885
+    # Spec verified: R26-11
+    # Releases: R4.1.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addByPassPointIRef                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getByPassPointIRefs                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addExplicitRptProfileSelectionRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getExplicitRptProfileSelectionRefs [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createRptContainer                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRptContainers                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getRptExecutableEntityProperties   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRptExecutableEntityProperties   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRptHook                         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRptHook                         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRptImplPolicy                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRptImplPolicy                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRptSwPrototypingAccess          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRptSwPrototypingAccess          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addByPassPointIRef                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getByPassPointIRefs                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addExplicitRptProfileSelectionRef  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getExplicitRptProfileSelectionRefs [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createRptContainer                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRptContainers                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getRptExecutableEntityProperties   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRptExecutableEntityProperties   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRptHook                         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRptHook                         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRptImplPolicy                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRptImplPolicy                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRptSwPrototypingAccess          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRptSwPrototypingAccess          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     # reader/writer: dedicated helpers readRptContainer/writeRptContainer (readIdentifiable/
     # writeIdentifiable once each, Rule 0025; element <RPT-CONTAINER>, group RPT-CONTAINER
     # XSD AUTOSAR_00052.xsd l.99633, sequenceOffset order BY-PASS-POINT-IREFS,
@@ -486,30 +490,30 @@ class RptContainer(Identifiable, VariationPointCapable):
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # byPassPoint describes the required preparation of the host ECU. At a byPassPoint the host ECU shall be capable to communicate with a RPT System in order to support the execution of the rapid prototyping algorithms with the original data calculated by the host system and to replace dedicated results of the host system by the results of the rapid prototyping algorithm. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=byPassPoint.contextElement, byPass Point.target, byPassPoint.variationPoint.shortLabel vh.latestBindingTime=preCompileTime InstanceRef implemented by: AnyInstanceRef
+        # byPassPoint describes the required preparation of the host ECU. At a byPassPoint the host ECU shall be capable to communicate with a RPT System in order to support the execution of the rapid prototyping algorithms with the original data calculated by the host system and to replace dedicated results of the host system by the results of the rapid prototyping algorithm. Stereotypes: atpVariation Tags: atp.Splitkey=byPassPoint, byPassPoint.contextElement, byPassPoint.target, byPassPoint.variationPoint.shortLabel vh.latestBindingTime=preCompileTime InstanceRef implemented by: AnyInstanceRef
         self.byPassPointIRefs: List[AnyInstanceRef] = []
 
-        # This attribute defines the applicable RptProfiles for the specific RptContainer. If not any references to a specific RptProfile is defined, all RptProfiles defined in the Rapid PrototypingScenario are applicable. Stereotypes: atpSplitable Tags: atp.Splitkey=explicitRptProfileSelection
+        # This attribute defines the applicable RptProfiles for the specific RptContainer. If not any references to a specific RptProfile is defined, all RptProfiles defined in the Rapid PrototypingScenario are applicable. Tags: atp.Splitkey=explicitRptProfileSelection atp.Status=obsolete
         self.explicitRptProfileSelectionRefs: List[RefType] = []
 
-        # Sub-level rptContainer definitions of this specific rapid prototyping scenario. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=rptContainer.shortName, rpt Container.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        # Sub-level rptContainer definitions of this specific rapid prototyping scenario. Stereotypes: atpVariation Tags: atp.Splitkey=rptContainer, rptContainer.shortName, rptContainer.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         self.rptContainers: List[RptContainer] = []
 
-        # Describes the required code preparation for rapid prototyping at ExecutableEntity invocation.
+        # Describes the required code preparation for rapid prototyping at ExecutableEntity invocation. Tags: atp.Splitkey=rptExecutableEntityProperties atp.Status=obsolete
         self.rptExecutableEntityProperties: Optional[RptExecutableEntityProperties] = None
 
-        # The rptHook describes the link between a byPassPoint and the rapid prototyping algorithm. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=rptHook, rptHook.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        # The rptHook describes the link between a byPassPoint and the rapid prototyping algorithm. Stereotypes: atpVariation Tags: atp.Splitkey=rptHook, rptHook.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         self.rptHook: Optional[RptHook] = None
 
-        # Describes the required code preparation for rapid prototyping at data accesses.
+        # Describes the required code preparation for rapid prototyping at data accesses. Tags: atp.Splitkey=rptImplPolicy atp.Status=obsolete
         self.rptImplPolicy: Optional[RptImplPolicy] = None
 
-        # Describes the required accessibility of data and modes by the rapid prototyping tooling.
+        # Describes the required accessibility of data and modes by the rapid prototyping tooling. Tags: atp.Splitkey=rptSwPrototypingAccess atp.Status=obsolete
         self.rptSwPrototypingAccess: Optional[RptSwPrototypingAccess] = None
 
     def addByPassPointIRef(self, iref: Optional[AnyInstanceRef]) -> "RptContainer":
         """
-        byPassPoint describes the required preparation of the host ECU. At a byPassPoint the host ECU shall be capable to communicate with a RPT System in order to support the execution of the rapid prototyping algorithms with the original data calculated by the host system and to replace dedicated results of the host system by the results of the rapid prototyping algorithm. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=byPassPoint.contextElement, byPass Point.target, byPassPoint.variationPoint.shortLabel vh.latestBindingTime=preCompileTime InstanceRef implemented by: AnyInstanceRef
+        byPassPoint describes the required preparation of the host ECU. At a byPassPoint the host ECU shall be capable to communicate with a RPT System in order to support the execution of the rapid prototyping algorithms with the original data calculated by the host system and to replace dedicated results of the host system by the results of the rapid prototyping algorithm. Stereotypes: atpVariation Tags: atp.Splitkey=byPassPoint, byPassPoint.contextElement, byPassPoint.target, byPassPoint.variationPoint.shortLabel vh.latestBindingTime=preCompileTime InstanceRef implemented by: AnyInstanceRef
         A None value is a no-op and is not appended.
         """
         if iref is not None:
@@ -518,13 +522,13 @@ class RptContainer(Identifiable, VariationPointCapable):
 
     def getByPassPointIRefs(self) -> List[AnyInstanceRef]:
         """
-        byPassPoint describes the required preparation of the host ECU. At a byPassPoint the host ECU shall be capable to communicate with a RPT System in order to support the execution of the rapid prototyping algorithms with the original data calculated by the host system and to replace dedicated results of the host system by the results of the rapid prototyping algorithm. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=byPassPoint.contextElement, byPass Point.target, byPassPoint.variationPoint.shortLabel vh.latestBindingTime=preCompileTime InstanceRef implemented by: AnyInstanceRef
+        byPassPoint describes the required preparation of the host ECU. At a byPassPoint the host ECU shall be capable to communicate with a RPT System in order to support the execution of the rapid prototyping algorithms with the original data calculated by the host system and to replace dedicated results of the host system by the results of the rapid prototyping algorithm. Stereotypes: atpVariation Tags: atp.Splitkey=byPassPoint, byPassPoint.contextElement, byPassPoint.target, byPassPoint.variationPoint.shortLabel vh.latestBindingTime=preCompileTime InstanceRef implemented by: AnyInstanceRef
         """
         return self.byPassPointIRefs
 
     def addExplicitRptProfileSelectionRef(self, ref: Optional[RefType]) -> "RptContainer":
         """
-        This attribute defines the applicable RptProfiles for the specific RptContainer. If not any references to a specific RptProfile is defined, all RptProfiles defined in the Rapid PrototypingScenario are applicable. Stereotypes: atpSplitable Tags: atp.Splitkey=explicitRptProfileSelection
+        This attribute defines the applicable RptProfiles for the specific RptContainer. If not any references to a specific RptProfile is defined, all RptProfiles defined in the Rapid PrototypingScenario are applicable. Tags: atp.Splitkey=explicitRptProfileSelection atp.Status=obsolete
         A None value is a no-op and is not appended.
         """
         if ref is not None:
@@ -533,13 +537,13 @@ class RptContainer(Identifiable, VariationPointCapable):
 
     def getExplicitRptProfileSelectionRefs(self) -> List[RefType]:
         """
-        This attribute defines the applicable RptProfiles for the specific RptContainer. If not any references to a specific RptProfile is defined, all RptProfiles defined in the Rapid PrototypingScenario are applicable. Stereotypes: atpSplitable Tags: atp.Splitkey=explicitRptProfileSelection
+        This attribute defines the applicable RptProfiles for the specific RptContainer. If not any references to a specific RptProfile is defined, all RptProfiles defined in the Rapid PrototypingScenario are applicable. Tags: atp.Splitkey=explicitRptProfileSelection atp.Status=obsolete
         """
         return self.explicitRptProfileSelectionRefs
 
     def createRptContainer(self, short_name: str) -> "RptContainer":
         """
-        Sub-level rptContainer definitions of this specific rapid prototyping scenario. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=rptContainer.shortName, rpt Container.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        Sub-level rptContainer definitions of this specific rapid prototyping scenario. Stereotypes: atpVariation Tags: atp.Splitkey=rptContainer, rptContainer.shortName, rptContainer.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         The existing sub container is returned when the short name already exists (no duplicate creation).
         """
         if not self.IsReferrableElementExists(short_name, RptContainer):
@@ -550,19 +554,19 @@ class RptContainer(Identifiable, VariationPointCapable):
 
     def getRptContainers(self) -> "List[RptContainer]":
         """
-        Sub-level rptContainer definitions of this specific rapid prototyping scenario. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=rptContainer.shortName, rpt Container.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        Sub-level rptContainer definitions of this specific rapid prototyping scenario. Stereotypes: atpVariation Tags: atp.Splitkey=rptContainer, rptContainer.shortName, rptContainer.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         """
         return self.rptContainers
 
     def getRptExecutableEntityProperties(self) -> Optional[RptExecutableEntityProperties]:
         """
-        Describes the required code preparation for rapid prototyping at ExecutableEntity invocation.
+        Describes the required code preparation for rapid prototyping at ExecutableEntity invocation. Tags: atp.Splitkey=rptExecutableEntityProperties atp.Status=obsolete
         """
         return self.rptExecutableEntityProperties
 
     def setRptExecutableEntityProperties(self, value: Optional[RptExecutableEntityProperties]) -> "RptContainer":
         """
-        Describes the required code preparation for rapid prototyping at ExecutableEntity invocation.
+        Describes the required code preparation for rapid prototyping at ExecutableEntity invocation. Tags: atp.Splitkey=rptExecutableEntityProperties atp.Status=obsolete
         A None value is a no-op and does not overwrite an existing rptExecutableEntityProperties.
         """
         if value is not None:
@@ -571,13 +575,13 @@ class RptContainer(Identifiable, VariationPointCapable):
 
     def getRptHook(self) -> Optional[RptHook]:
         """
-        The rptHook describes the link between a byPassPoint and the rapid prototyping algorithm. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=rptHook, rptHook.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        The rptHook describes the link between a byPassPoint and the rapid prototyping algorithm. Stereotypes: atpVariation Tags: atp.Splitkey=rptHook, rptHook.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         """
         return self.rptHook
 
     def setRptHook(self, value: Optional[RptHook]) -> "RptContainer":
         """
-        The rptHook describes the link between a byPassPoint and the rapid prototyping algorithm. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=rptHook, rptHook.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
+        The rptHook describes the link between a byPassPoint and the rapid prototyping algorithm. Stereotypes: atpVariation Tags: atp.Splitkey=rptHook, rptHook.variationPoint.shortLabel vh.latestBindingTime=preCompileTime
         A None value is a no-op and does not overwrite an existing rptHook.
         """
         if value is not None:
@@ -586,13 +590,13 @@ class RptContainer(Identifiable, VariationPointCapable):
 
     def getRptImplPolicy(self) -> Optional[RptImplPolicy]:
         """
-        Describes the required code preparation for rapid prototyping at data accesses.
+        Describes the required code preparation for rapid prototyping at data accesses. Tags: atp.Splitkey=rptImplPolicy atp.Status=obsolete
         """
         return self.rptImplPolicy
 
     def setRptImplPolicy(self, value: Optional[RptImplPolicy]) -> "RptContainer":
         """
-        Describes the required code preparation for rapid prototyping at data accesses.
+        Describes the required code preparation for rapid prototyping at data accesses. Tags: atp.Splitkey=rptImplPolicy atp.Status=obsolete
         A None value is a no-op and does not overwrite an existing rptImplPolicy.
         """
         if value is not None:
@@ -601,13 +605,13 @@ class RptContainer(Identifiable, VariationPointCapable):
 
     def getRptSwPrototypingAccess(self) -> Optional[RptSwPrototypingAccess]:
         """
-        Describes the required accessibility of data and modes by the rapid prototyping tooling.
+        Describes the required accessibility of data and modes by the rapid prototyping tooling. Tags: atp.Splitkey=rptSwPrototypingAccess atp.Status=obsolete
         """
         return self.rptSwPrototypingAccess
 
     def setRptSwPrototypingAccess(self, value: Optional[RptSwPrototypingAccess]) -> "RptContainer":
         """
-        Describes the required accessibility of data and modes by the rapid prototyping tooling.
+        Describes the required accessibility of data and modes by the rapid prototyping tooling. Tags: atp.Splitkey=rptSwPrototypingAccess atp.Status=obsolete
         A None value is a no-op and does not overwrite an existing rptSwPrototypingAccess.
         """
         if value is not None:

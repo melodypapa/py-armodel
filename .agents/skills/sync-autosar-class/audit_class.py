@@ -4792,6 +4792,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         # version deviation); an identical duplicate is redundant.
         group = _upper_group_name(cls)
         group_members = _all_release_group_members()
+        group_obsolete = _all_release_obsolete_tags()
         segments = _active_span_segments(cls)
         segment_of = {rel: i for i, seg in enumerate(segments) for rel in seg}
         inherited: Dict[Tuple[int, str, Tuple[Tuple[str, ...], Tuple[str, ...]], str], Tuple[str, str]] = {}
@@ -4803,7 +4804,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
             real = [p for p, b in defs if not _is_writer_suppression(b)]
             if not real:
                 continue
-            signature = group_members.get(release, {}).get(group, ((), ()))
+            signature = (group_members.get(release, {}).get(group, ((), ())), tuple(sorted(group_obsolete.get(release, {}).get(group, ()))))
             owner = real[0]
             family = "legacy" if release.startswith(("R2.", "R3.")) else "r4x"
             key = (segment_of.get(release, 0), family, signature, _xsd_group_status(release, group))

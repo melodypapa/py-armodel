@@ -24,20 +24,21 @@ class ViewMap(Identifiable):
     """
 
     # ViewMap method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 14.2, p.401
-    # Spec verified: R23-11
+    # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table F.153, p.2151
+    # Spec verified: R26-11
+    # Releases: R4.1.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getFirstElementRefs    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addFirstElementRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getFirstElementInstanceIRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addFirstElementInstanceIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRole                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRole                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSecondElementRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addSecondElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSecondElementInstanceIRefs  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addSecondElementInstanceIRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getFirstElementRefs    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addFirstElementRef     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getFirstElementInstanceIRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addFirstElementInstanceIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRole                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRole                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSecondElementRefs   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addSecondElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSecondElementInstanceIRefs  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addSecondElementInstanceIRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

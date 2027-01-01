@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptContainer
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeInSystemRef, DataPrototypeWithApplicationDataTypeInSystemRef, ImplementationDataTypeElementInSystemRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import ApplicationDataPrototypeInSystemInstanceRef
@@ -116,3 +117,32 @@ class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
+
+    def writeRptContainer(self, element: ET.Element, container: Optional[RptContainer]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.0 - R26-11
+        """
+        if container is not None:
+            child_element = ET.SubElement(element, "RPT-CONTAINER")
+            self.writeIdentifiable(child_element, container)
+            self.setAnyInstanceRefList(child_element, "BY-PASS-POINT-IREF", container.getByPassPointIRefs())
+            self.setChildElementOptionalRefTypeList(child_element, "EXPLICIT-RPT-PROFILE-SELECTION-REF", container.getExplicitRptProfileSelectionRefs())
+            sub_containers = container.getRptContainers()
+            if len(sub_containers) > 0:
+                containers_element = ET.SubElement(child_element, "RPT-CONTAINERS")
+                for sub_container in sub_containers:
+                    self.writeRptContainer(containers_element, sub_container)
+            properties = container.getRptExecutableEntityProperties()
+            if properties is not None:
+                self.writeRptExecutableEntityProperties(child_element, properties)
+            hook = container.getRptHook()
+            if hook is not None:
+                self.writeRptHook(ET.SubElement(child_element, "RPT-HOOKS"), hook)
+            policy = container.getRptImplPolicy()
+            if policy is not None:
+                self.writeRptImplPolicy(ET.SubElement(child_element, "RPT-IMPL-POLICY"), policy)
+            access = container.getRptSwPrototypingAccess()
+            if access is not None:
+                self.writeRptSwPrototypingAccess(ET.SubElement(child_element, "RPT-SW-PROTOTYPING-ACCESS"), access)
+            self.writeVariationPointCapable(child_element, container)

@@ -3265,43 +3265,10 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalLiteral(child_element, "RPT-SERVICE-POINT", properties.getRptServicePoint())
 
     def writeRptContainer(self, element: ET.Element, container: Optional[RptContainer]):
-        if container is not None:
-            child_element = ET.SubElement(element, "RPT-CONTAINER")
-            self.writeIdentifiable(child_element, container)
-            self.setAnyInstanceRefList(child_element, "BY-PASS-POINT-IREF", container.getByPassPointIRefs())
-            self.setChildElementOptionalRefTypeList(child_element, "EXPLICIT-RPT-PROFILE-SELECTION-REF", container.getExplicitRptProfileSelectionRefs())
-            sub_containers = container.getRptContainers()
-            if len(sub_containers) > 0:
-                containers_element = ET.SubElement(child_element, "RPT-CONTAINERS")
-                for sub_container in sub_containers:
-                    self.writeRptContainer(containers_element, sub_container)
-            properties = container.getRptExecutableEntityProperties()
-            if properties is not None:
-                self.writeRptExecutableEntityProperties(child_element, properties)
-            hook = container.getRptHook()
-            if hook is not None:
-                self.writeRptHook(ET.SubElement(child_element, "RPT-HOOKS"), hook)
-            policy = container.getRptImplPolicy()
-            if policy is not None:
-                self.writeRptImplPolicy(ET.SubElement(child_element, "RPT-IMPL-POLICY"), policy)
-            access = container.getRptSwPrototypingAccess()
-            if access is not None:
-                self.writeRptSwPrototypingAccess(ET.SubElement(child_element, "RPT-SW-PROTOTYPING-ACCESS"), access)
-            self.writeVariationPointCapable(child_element, container)
+        self.notImplemented("Unsupported RptContainer in release <%s>" % self._release_label())
 
     def writeRptHook(self, element: ET.Element, hook: Optional[RptHook]):
-        if hook is not None:
-            child_element = ET.SubElement(element, "RPT-HOOK")
-            self.writeARObject(child_element, hook)
-            self.setChildElementOptionalCIdentifier(child_element, "CODE-LABEL", hook.getCodeLabel())
-            self.setChildElementOptionalNameToken(child_element, "MCD-IDENTIFIER", hook.getMcdIdentifier())
-            self.setAnyInstanceRef(child_element, "RPT-AR-HOOK-IREF", hook.getRptArHookIRef())
-            sdgs = hook.getSdgs()
-            if len(sdgs) > 0:
-                sdgs_element = ET.SubElement(child_element, "SDGS")
-                for sdg in sdgs:
-                    self.writeSdg(sdgs_element, sdg)
-            self.writeVariationPointCapable(child_element, hook)
+        self.notImplemented("Unsupported RptHook in release <%s>" % self._release_label())
 
     def writeRptProfile(self, element: ET.Element, profile: Optional[RptProfile]):
         if profile is not None:
@@ -10379,15 +10346,7 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeVariationPointCapable(child_element, group)
 
     def writeViewMap(self, element: ET.Element, view_map: ViewMap):
-        if view_map is not None:
-            self.logger.debug("Write ViewMap <%s>", view_map.getShortName())
-            child_element = ET.SubElement(element, "VIEW-MAP")
-            self.writeIdentifiable(child_element, view_map)
-            self.setChildElementOptionalIdentifier(child_element, "ROLE", view_map.getRole())
-            self.setChildElementOptionalRefTypeList(child_element, "FIRST-ELEMENT-REF", view_map.getFirstElementRefs())
-            self.setChildElementOptionalRefTypeList(child_element, "SECOND-ELEMENT-REF", view_map.getSecondElementRefs())
-            self.setAnyInstanceRefList(child_element, "FIRST-ELEMENT-INSTANCE-IREF", view_map.getFirstElementInstanceIRefs())
-            self.setAnyInstanceRefList(child_element, "SECOND-ELEMENT-INSTANCE-IREF", view_map.getSecondElementInstanceIRefs())
+        self.notImplemented("Unsupported ViewMap in release <%s>" % self._release_label())
 
     def writeViewMapSetViewMaps(self, element: ET.Element, view_map_set: ViewMapSet):
         view_maps = view_map_set.getViewMaps()

@@ -5,6 +5,8 @@ from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import FMFeatureModel, ReferenceBase
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import ViewMap
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptContainer, RptHook
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
@@ -60,3 +62,55 @@ class ARXMLWriterR4_1_1(ARXMLWriterR4_0_3):
                 for global_element in global_elements:
                     self.setChildElementOptionalLiteral(elements_tag, "GLOBAL-ELEMENT", global_element)
             self.setChildElementOptionalRefType(child_element, "PACKAGE-REF", base.getPackageRef())
+
+    def writeViewMap(self, element: ET.Element, view_map: ViewMap):
+        """
+        Writer for AUTOSAR versions:
+          - R4.1.1 - R26-11
+        """
+        if view_map is not None:
+            self.logger.debug("Write ViewMap <%s>", view_map.getShortName())
+            child_element = ET.SubElement(element, "VIEW-MAP")
+            self.writeIdentifiable(child_element, view_map)
+            self.setChildElementOptionalIdentifier(child_element, "ROLE", view_map.getRole())
+            self.setChildElementOptionalRefTypeList(child_element, "FIRST-ELEMENT-REF", view_map.getFirstElementRefs())
+            self.setChildElementOptionalRefTypeList(child_element, "SECOND-ELEMENT-REF", view_map.getSecondElementRefs())
+            self.setAnyInstanceRefList(child_element, "FIRST-ELEMENT-INSTANCE-IREF", view_map.getFirstElementInstanceIRefs())
+            self.setAnyInstanceRefList(child_element, "SECOND-ELEMENT-INSTANCE-IREF", view_map.getSecondElementInstanceIRefs())
+
+    def writeRptContainer(self, element: ET.Element, container: Optional[RptContainer]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.1.1 - R4.2.2
+        """
+        if container is not None:
+            child_element = ET.SubElement(element, "RPT-CONTAINER")
+            self.writeIdentifiable(child_element, container)
+            self.setAnyInstanceRefList(child_element, "BY-PASS-POINT-IREF", container.getByPassPointIRefs())
+            sub_containers = container.getRptContainers()
+            if len(sub_containers) > 0:
+                containers_element = ET.SubElement(child_element, "RPT-CONTAINERS")
+                for sub_container in sub_containers:
+                    self.writeRptContainer(containers_element, sub_container)
+            hook = container.getRptHook()
+            if hook is not None:
+                self.writeRptHook(ET.SubElement(child_element, "RPT-HOOKS"), hook)
+            self.writeVariationPointCapable(child_element, container)
+
+    def writeRptHook(self, element: ET.Element, hook: Optional[RptHook]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.1.1 - R26-11
+        """
+        if hook is not None:
+            child_element = ET.SubElement(element, "RPT-HOOK")
+            self.writeARObject(child_element, hook)
+            self.setChildElementOptionalCIdentifier(child_element, "CODE-LABEL", hook.getCodeLabel())
+            self.setChildElementOptionalNameToken(child_element, "MCD-IDENTIFIER", hook.getMcdIdentifier())
+            self.setAnyInstanceRef(child_element, "RPT-AR-HOOK-IREF", hook.getRptArHookIRef())
+            sdgs = hook.getSdgs()
+            if len(sdgs) > 0:
+                sdgs_element = ET.SubElement(child_element, "SDGS")
+                for sdg in sdgs:
+                    self.writeSdg(sdgs_element, sdg)
+            self.writeVariationPointCapable(child_element, hook)
