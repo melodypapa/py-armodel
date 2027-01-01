@@ -47,16 +47,14 @@ class TestGetApplicationCompositeElementInPortInterfaceInstanceRef:
         Test that all ref fields (root, multiple contexts, target) are populated
         in order with DEST attributes.
         """
-        element = ET.fromstring(
-            f"""<PARENT xmlns='{NS}'>
+        element = ET.fromstring(f"""<PARENT xmlns='{NS}'>
                 <LEAF-ELEMENT-IREF>
                     <ROOT-DATA-PROTOTYPE-REF DEST='AUTOSAR-DATA-PROTOTYPE'>/pkg/root</ROOT-DATA-PROTOTYPE-REF>
                     <CONTEXT-DATA-PROTOTYPE-REF DEST='APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE'>/pkg/ctx1</CONTEXT-DATA-PROTOTYPE-REF>
                     <CONTEXT-DATA-PROTOTYPE-REF DEST='APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE'>/pkg/ctx2</CONTEXT-DATA-PROTOTYPE-REF>
                     <TARGET-DATA-PROTOTYPE-REF DEST='APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE'>/pkg/target</TARGET-DATA-PROTOTYPE-REF>
                 </LEAF-ELEMENT-IREF>
-            </PARENT>"""
-        )
+            </PARENT>""")
 
         iref = parser.getApplicationCompositeElementInPortInterfaceInstanceRef(element, "LEAF-ELEMENT-IREF")
 
@@ -77,11 +75,9 @@ class TestGetApplicationCompositeElementInPortInterfaceInstanceRef:
         """
         Test that S/T attributes on LEAF-ELEMENT-IREF are read onto the iref itself.
         """
-        element = ET.fromstring(
-            f"""<PARENT xmlns='{NS}'>
+        element = ET.fromstring(f"""<PARENT xmlns='{NS}'>
                 <LEAF-ELEMENT-IREF S='chk-iref' T='2023-11-01T10:00:00Z'/>
-            </PARENT>"""
-        )
+            </PARENT>""")
 
         iref = parser.getApplicationCompositeElementInPortInterfaceInstanceRef(element, "LEAF-ELEMENT-IREF")
 
