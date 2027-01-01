@@ -1322,7 +1322,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ModeActivationKind`                                    | R23-11               | [x] Done    | 1625966930                               | Group11          |
 | `ModeDeclaration`                                       | R23-11               | [x] Done    | e3d79f89ca                               | Group22          |
 | `ModeDeclarationGroup`                                  | R23-11               | [x] Done    | e3d79f89ca                               | Group22          |
-| `ModeDeclarationGroupPrototype`                         | R23-11               | [x] Deferred| 51f2e1155f                               | Group1           |
+| `ModeDeclarationGroupPrototype`                         | R23-11               | [x] Deferred| da40b4e852                               | Group1           |
 | `ModeDeclarationGroupPrototypeInExecutableInstanceRef`  | R22-11               | [ ] Pending | N/A                                      | Group37          |
 | `ModeDeclarationGroupPrototypeMapping`                  | R23-11               | [x] Done    | 96e9f073a2                               | Group11          |
 | `ModeDeclarationMapping`                                | R23-11               | [ ] Deferred| 9df12a627d                               | Group27          |

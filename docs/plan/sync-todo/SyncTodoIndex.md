@@ -41,7 +41,7 @@ Status: **90/90** completed
 | `AtpPrototype`                          | R26-11         | [x] Done  | eb4c4bf308 |
 | `PortPrototype`                         | R23-11         | [x] Done* | 74e4c8242f |
 | `DataPrototype`                         | R23-11         | [x] Done* | d74b0f9e33 |
-| `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done* | 51f2e1155f |
+| `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done* | da40b4e852 |
 | `RootSwCompositionPrototype`            | R23-11         | [x] Done* | 671dfc3835 |
 | `SwComponentPrototype`                  | R23-11         | [x] Done* | ff993a74c8 |
 | `AtpStructureElement`                   | R23-11         | [x] Done* | 5eff088fa5 |
