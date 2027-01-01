@@ -568,27 +568,29 @@ class TriggerPortAnnotation(GeneralAnnotation):
     """
 
     # TriggerPortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.52, p.160 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.55, p.164
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getTriggerRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTriggerRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getTriggerRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTriggerRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The instance of annotated trigger.
+        # The instance of annotated trigger. Tags: atp.Splitkey=trigger
         self.triggerRef: Optional[RefType] = None
 
     def getTriggerRef(self) -> Optional[RefType]:
         """
-        The instance of annotated trigger.
+        The instance of annotated trigger. Tags: atp.Splitkey=trigger
         """
         return self.triggerRef
 
     def setTriggerRef(self, value: Optional[RefType]) -> "TriggerPortAnnotation":
         """
-        The instance of annotated trigger.
+        The instance of annotated trigger. Tags: atp.Splitkey=trigger
         A None value is a no-op and does not overwrite an existing triggerRef.
         """
         if value is not None:
