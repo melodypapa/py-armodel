@@ -792,7 +792,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, 1 WARN recorded: DEP-STAMP SignalFanEnum, in-batch; model test 8 + parser/writer tests 23 + integration 55 passed; npm run lint incl. ty clean; black clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `1461e45c2`; 9b deferred to batch confirmation
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — reader-extraction fix 2027-01-01 (one-by-one queue: readDelegatedPortAnnotation(element, obj) extracted from readPortPrototype inline block and dispatch wired, symmetric with writeDelegatedPortAnnotation in arxml_writer_r4_0_3; audit now traces SIGNAL-FAN on both sides, PAIRING read↔write); 9a passed (audit PASS, 1 WARN [DEP-STAMP SignalFanEnum — same-batch dep]; model 8 + parser/writer 45 + integration 55; npm run lint incl. ty clean; black clean); #1197 resync; sync commit `20e4b4949`; 9b deferred to individual confirmation
   - note (Step 1): p.162 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `SignalFanEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.55, p.162 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.57, p.166)

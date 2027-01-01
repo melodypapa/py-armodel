@@ -500,7 +500,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DefList`                                               | R23-11               | [x] Done    | 2e0c250abe                               | Group21          |
 | `DefaultValueApplicationStrategyEnum`                   | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `DefaultValueElement`                                   | R23-11               | [x] Done    | 721cca6400                               | Group17          |
-| `DelegatedPortAnnotation`                               | R23-11               | [ ] Deferred| 1461e45c24                               | Group27          |
+| `DelegatedPortAnnotation`                               | R23-11               | [ ] Deferred| 20e4b49498                               | Group27          |
 | `DelegationSwConnector`                                 | R23-11               | [x] Done    | 503344170e                               | Group2           |
 | `DependencyOnArtifact`                                  | R23-11               | [x] Deferred| 25211e56ca                               | Group1           |
 | `DependencyUsageEnum`                                   | R23-11               | [x] Done    | 9a8c86ae9a                               | Group10          |
