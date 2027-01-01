@@ -114,7 +114,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AsynchronousServerCallReturnsEvent`                    | R23-11               | [x] Done    | a706fd368b                               | Group12          |
 | `AtomicSwComponentType`                                 | R23-11               | [ ] Deferred| 184f2d7e82                               | Group27          |
 | `AtpBlueprint`                                          | R26-11               | [x] Done    | 043de7436d                               | Group1           |
-| `AtpBlueprintMapping`                                   | R26-11               | [x] Deferred| 493e272da6                               | Group1           |
+| `AtpBlueprintMapping`                                   | R26-11               | [x] Deferred| 47d9e596a4                               | Group1           |
 | `AtpBlueprintable`                                      | R23-11               | [x] Done    | 3e1f21da8c                               | Group1           |
 | `AtpDefinition`                                         | R26-11               | [x] Done    | 3e1f21da8c                               | Group1           |
 | `AtpPrototype`                                          | R26-11               | [x] Done    | eb4c4bf308                               | Group1           |
