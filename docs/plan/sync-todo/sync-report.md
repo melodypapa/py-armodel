@@ -13,9 +13,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | Status | Classes | Percent |
 | --- | --- | --- |
 | [x] Done | 915 | 46.3% |
-| [x] Deferred | 60 | 3.0% |
+| [x] Deferred | 61 | 3.1% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 913 | 46.2% |
+| [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -1745,7 +1745,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwComponentPrototypeAssignment`                        | R23-11               | [x] Done    | 88070878ea                               | Group5           |
 | `SwComponentType`                                       | R23-11               | [ ] Deferred| 9e3500a78f                               | Group27          |
 | `SwConnector`                                           | R23-11               | [ ] Deferred| 9c9cfd33ef                               | Group27          |
-| `SwDataDefProps`                                        | R23-11               | [ ] Deferred| N/A                                      | Group28          |
+| `SwDataDefProps`                                        | R23-11               | [x] Deferred| 17f1cad4bb                               | Group28          |
 | `SwDataDependency`                                      | R23-11               | [ ] Deferred| 31a72c8fa3                               | Group28          |
 | `SwDataDependencyArgs`                                  | R23-11               | [ ] Deferred| 31a3396687                               | Group28          |
 | `SwGenericAxisParam`                                    | R23-11               | [ ] Deferred| 13be19a5bd                               | Group28          |

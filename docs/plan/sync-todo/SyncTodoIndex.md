@@ -1437,7 +1437,7 @@ Status: **21/75** completed
 
 ## Group28
 
-Status: **1/75** completed
+Status: **2/75** completed
 
 | Class Name                                   | Standard / XSD | Status       | Commit ID  |
 | -------------------------------------------- | -------------- | ------------ | ---------- |
@@ -1464,7 +1464,7 @@ Status: **1/75** completed
 | `AutosarDataPrototype`                       | R23-11         | [ ] Pending* | N/A        |
 | `ParameterInAtomicSWCTypeInstanceRef`        | R23-11         | [ ] Pending* | N/A        |
 | `ArParameterInImplementationDataInstanceRef` | R23-11         | [ ] Pending* | N/A        |
-| `SwDataDefProps`                             | R23-11         | [ ] Pending* | N/A        |
+| `SwDataDefProps`                             | R23-11         | [x] Done*    | 17f1cad4bb |
 | `SwBitRepresentation`                        | R23-11         | [ ] Pending* | N/A        |
 | `SwCalibrationAccessEnum`                    | R23-11         | [ ] Pending* | N/A        |
 | `SwCalprmAxis`                               | R23-11         | [ ] Pending* | N/A        |
