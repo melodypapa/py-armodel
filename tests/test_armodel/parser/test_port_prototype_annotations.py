@@ -253,3 +253,24 @@ class TestReadNvDataPortAnnotation:
         ARXMLParser().readNvDataPortAnnotation(element, annotation)
 
         assert annotation.getVariableRef() is None
+
+
+class TestReadParameterPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<PARAMETER-PORT-ANNOTATION xmlns='%s'>" "<PARAMETER-REF DEST='PARAMETER-DATA-PROTOTYPE'>/Swc/Param</PARAMETER-REF>" "</PARAMETER-PORT-ANNOTATION>" % self.NS)
+        annotation = ParameterPortAnnotation()
+        ARXMLParser().readParameterPortAnnotation(element, annotation)
+
+        assert annotation.getParameterRef().getValue() == "/Swc/Param"
+        assert annotation.getParameterRef().getDest() == "PARAMETER-DATA-PROTOTYPE"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<PARAMETER-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = ParameterPortAnnotation()
+        ARXMLParser().readParameterPortAnnotation(element, annotation)
+
+        assert annotation.getParameterRef() is None

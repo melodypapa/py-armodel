@@ -8866,9 +8866,7 @@ class ARXMLParser(AbstractARXMLParser):
             prototype.addNvDataPortAnnotation(nv_annotation)
         for child in self.findall(element, "PARAMETER-PORT-ANNOTATIONS/PARAMETER-PORT-ANNOTATION"):
             prm_annotation = ParameterPortAnnotation()
-            self.readARObject(child, prm_annotation)
-            self.readGeneralAnnotation(child, prm_annotation)
-            prm_annotation.setParameterRef(self.getChildElementOptionalRefType(child, "PARAMETER-REF"))
+            self.readParameterPortAnnotation(child, prm_annotation)
             prototype.addParameterPortAnnotation(prm_annotation)
         for child in self.findall(element, "SENDER-RECEIVER-ANNOTATIONS/SENDER-ANNOTATION"):
             sender_annotation = SenderAnnotation()
@@ -8923,6 +8921,11 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, annotation)
         self.readGeneralAnnotation(element, annotation)
         annotation.setVariableRef(self.getChildElementOptionalRefType(element, "VARIABLE-REF"))
+
+    def readParameterPortAnnotation(self, element: ET.Element, annotation: ParameterPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setParameterRef(self.getChildElementOptionalRefType(element, "PARAMETER-REF"))
 
     def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         self.readARObject(element, annotation)
