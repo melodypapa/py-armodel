@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 882 | 44.6% |
-| [x] Deferred | 76 | 3.8% |
+| [x] Done | 883 | 44.6% |
+| [x] Deferred | 75 | 3.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -25,7 +25,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ARElement`                                             | R23-11               | [x] Done    | 61c85fa794                               | Group1           |
 | `ARObject`                                              | R23-11               | [x] Done    | 78ae363c75                               | Group1           |
 | `ARPackage`                                             | R26-11               | [x] Done    | 761f36c3c6                               | Group1           |
-| `AUTOSAR`                                               | R23-11               | [x] Deferred| 74f4d3c80a                               | Group1           |
+| `AUTOSAR`                                               | R26-11               | [x] Done    | 62fce7ea07                               | Group1           |
 | `AbsoluteTolerance`                                     | R23-11               | [ ] Deferred| a371d1ab84                               | Group31          |
 | `AbstractAccessPoint`                                   | R23-11               | [x] Done    | e3d1262da1                               | Group22          |
 | `AbstractCanCluster`                                    | R23-11               | [ ] Deferred| b9599507f4                               | Group29          |

@@ -33,7 +33,7 @@ Status: **90/90** completed
 | `CollectableElement`                    | R26-11         | [x] Done  | d98c7b982c |
 | `PackageableElement`                    | R26-11         | [x] Done  | 8116bcfbea |
 | `ARPackage`                             | R26-11         | [x] Done  | 761f36c3c6 |
-| `AUTOSAR`                               | R23-11         | [x] Done* | 74f4d3c80a |
+| `AUTOSAR`                               | R26-11         | [x] Done  | 62fce7ea07 |
 | `FileInfoComment`                       | R23-11         | [x] Done* | c62e1c8943 |
 | `AutoCollectEnum`                       | R23-11         | [x] Done* | 75f4005552 |
 | `Collection`                            | R23-11         | [x] Done* | 75f4005552 |
