@@ -38,6 +38,18 @@ class TestFileInfoComment:
         assert FileInfoComment.__doc__ is not None
         assert FileInfoComment.__doc__.strip() == expected
 
+    def test_r26_11_sdg_note_tail_verbatim(self):
+        """R26-11 Table 2.1 sdg Note tail reaches the __init__ comment and every accessor."""
+        import inspect
+
+        tail = "Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName"
+        source = inspect.getsource(FileInfoComment)
+        assert source.count(tail) == 4
+        for fn in (FileInfoComment.getSdgs, FileInfoComment.setSdgs, FileInfoComment.addSdg):
+            assert tail in (fn.__doc__ or "")
+        assert "# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 2.1, p.32" in source
+        assert "# Releases: R4.3.1 - R26-11" in source
+
     def test_file_info_comment_initialization(self):
         """Test that FileInfoComment initializes with an empty sdgs list."""
         comment = FileInfoComment()

@@ -2188,14 +2188,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeSlParagraphContent(element, paragraph)
 
     def writeFileInfoComment(self, element: ET.Element, file_info_comment: Optional[FileInfoComment]):
-        if file_info_comment is not None:
-            child_element = ET.SubElement(element, "FILE-INFO-COMMENT")
-            self.writeARObject(child_element, file_info_comment)
-            sdgs = file_info_comment.getSdgs()
-            if len(sdgs) > 0:
-                sdgs_tag = ET.SubElement(child_element, "SDGS")
-                for sdg in sdgs:
-                    self.writeSdg(sdgs_tag, sdg)
+        self.notImplemented("Unsupported FileInfoComment in release <%s>" % self._release_label())
 
     def writeTransmissionComSpecProps(self, element: ET.Element, props: Optional[TransmissionComSpecProps]):
         if props is not None:
