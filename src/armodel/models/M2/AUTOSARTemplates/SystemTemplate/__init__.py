@@ -790,35 +790,35 @@ class RootSwCompositionPrototype(AtpPrototype, VariationPointCapable):
     # Spec: AUTOSAR_CP_TPS_SystemTemplate.pdf, Table 4.1, p.186
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getCalibrationParameterValueSetRefs [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addCalibrationParameterValueSetRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getFlatMapRef                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setFlatMapRef                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSoftwareCompositionTRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSoftwareCompositionTRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getCalibrationParameterValueSetRefs [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addCalibrationParameterValueSetRef [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getFlatMapRef                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setFlatMapRef                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSoftwareCompositionTRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSoftwareCompositionTRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # Used CalibrationParameterValueSet for instance specific initialization of calibration parameters.
+        # Used CalibrationParameterValueSet for instance specific initialization of calibration parameters. Tags: atp.Splitkey=calibrationParameterValueSet This Attribute is only used by the AUTOSAR Classic Platform.
         self.calibrationParameterValueSetRefs: List[RefType] = []
 
-        # The FlatMap used in the scope of this RootSw CompositionPrototype.
+        # The FlatMap used in the scope of this RootSw CompositionPrototype. Tags: atp.Splitkey=flatMap This Attribute is only used by the AUTOSAR Classic Platform.
         self.flatMapRef: Optional[RefType] = None
 
-        # We assume that there is exactly one top-level composition that includes all Component instances of the system.
+        # We assume that there is exactly one top-level composition that includes all Component instances of the system. Stereotypes: isOfType Tags: atp.Splitkey=softwareComposition
         self.softwareCompositionTRef: Optional[TRefType] = None
 
     def getCalibrationParameterValueSetRefs(self) -> List[RefType]:
         """
-        Used CalibrationParameterValueSet for instance specific initialization of calibration parameters.
+        Used CalibrationParameterValueSet for instance specific initialization of calibration parameters. Tags: atp.Splitkey=calibrationParameterValueSet This Attribute is only used by the AUTOSAR Classic Platform.
         """
         return self.calibrationParameterValueSetRefs
 
     def addCalibrationParameterValueSetRef(self, value: Optional[RefType]) -> "RootSwCompositionPrototype":
         """
-        Used CalibrationParameterValueSet for instance specific initialization of calibration parameters.
+        Used CalibrationParameterValueSet for instance specific initialization of calibration parameters. Tags: atp.Splitkey=calibrationParameterValueSet This Attribute is only used by the AUTOSAR Classic Platform.
         A None value is a no-op and does not add to calibrationParameterValueSetRefs.
         """
         if value is not None:
@@ -827,13 +827,13 @@ class RootSwCompositionPrototype(AtpPrototype, VariationPointCapable):
 
     def getFlatMapRef(self) -> Optional[RefType]:
         """
-        The FlatMap used in the scope of this RootSw CompositionPrototype.
+        The FlatMap used in the scope of this RootSw CompositionPrototype. Tags: atp.Splitkey=flatMap This Attribute is only used by the AUTOSAR Classic Platform.
         """
         return self.flatMapRef
 
     def setFlatMapRef(self, value: Optional[RefType]) -> "RootSwCompositionPrototype":
         """
-        The FlatMap used in the scope of this RootSw CompositionPrototype.
+        The FlatMap used in the scope of this RootSw CompositionPrototype. Tags: atp.Splitkey=flatMap This Attribute is only used by the AUTOSAR Classic Platform.
         A None value is a no-op and does not overwrite an existing flatMapRef.
         """
         if value is not None:
@@ -842,13 +842,13 @@ class RootSwCompositionPrototype(AtpPrototype, VariationPointCapable):
 
     def getSoftwareCompositionTRef(self) -> Optional[TRefType]:
         """
-        We assume that there is exactly one top-level composition that includes all Component instances of the system.
+        We assume that there is exactly one top-level composition that includes all Component instances of the system. Stereotypes: isOfType Tags: atp.Splitkey=softwareComposition
         """
         return self.softwareCompositionTRef
 
     def setSoftwareCompositionTRef(self, value: Optional[TRefType]) -> "RootSwCompositionPrototype":
         """
-        We assume that there is exactly one top-level composition that includes all Component instances of the system.
+        We assume that there is exactly one top-level composition that includes all Component instances of the system. Stereotypes: isOfType Tags: atp.Splitkey=softwareComposition
         A None value is a no-op and does not overwrite an existing softwareCompositionTRef.
         """
         if value is not None:

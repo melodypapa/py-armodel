@@ -1,3 +1,5 @@
+import inspect
+
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpPrototype
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
@@ -267,6 +269,24 @@ class TestSystemTemplate:
         assert prototype == prototype.setSoftwareCompositionTRef("/t/f/CompositionSwComponentType")
         prototype.setSoftwareCompositionTRef(None)
         assert prototype.getSoftwareCompositionTRef() == "/t/f/CompositionSwComponentType"
+
+    def test_root_sw_composition_prototype_docstrings_are_verbatim_r26_11_notes(self):
+        """Inline comments and accessor docstrings carry the R26-11 Table 4.1 Notes with their tails."""
+        calibration_note = "Used CalibrationParameterValueSet for instance specific initialization of calibration parameters. Tags: atp.Splitkey=calibrationParameterValueSet This Attribute is only used by the AUTOSAR Classic Platform."
+        flat_map_note = "The FlatMap used in the scope of this RootSw CompositionPrototype. Tags: atp.Splitkey=flatMap This Attribute is only used by the AUTOSAR Classic Platform."
+        software_composition_note = (
+            "We assume that there is exactly one top-level composition that includes all Component instances of the system. Stereotypes: isOfType Tags: atp.Splitkey=softwareComposition"
+        )
+        init_source = inspect.getsource(RootSwCompositionPrototype.__init__)
+        assert "# " + calibration_note in init_source
+        assert "# " + flat_map_note in init_source
+        assert "# " + software_composition_note in init_source
+        assert " ".join(RootSwCompositionPrototype.getCalibrationParameterValueSetRefs.__doc__.split()) == calibration_note
+        assert " ".join(RootSwCompositionPrototype.addCalibrationParameterValueSetRef.__doc__.split()).startswith(calibration_note)
+        assert " ".join(RootSwCompositionPrototype.getFlatMapRef.__doc__.split()) == flat_map_note
+        assert " ".join(RootSwCompositionPrototype.setFlatMapRef.__doc__.split()).startswith(flat_map_note)
+        assert " ".join(RootSwCompositionPrototype.getSoftwareCompositionTRef.__doc__.split()) == software_composition_note
+        assert " ".join(RootSwCompositionPrototype.setSoftwareCompositionTRef.__doc__.split()).startswith(software_composition_note)
 
     def test_j1939_shared_address_cluster(self):
         """
