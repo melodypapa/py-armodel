@@ -182,6 +182,7 @@ class AbstractImplementationDataType(AutosarDataType, ABC):
 
     # AbstractImplementationDataType method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.14, p.272
+    # Spec verified: R26-11
     # Releases: R4.4.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11

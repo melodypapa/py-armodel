@@ -12,6 +12,7 @@ class ApplicationDeferredDataType(ApplicationDataType):
 
     # ApplicationDeferredDataType method parity checklist:
     # Spec: AUTOSAR_FO_TPS_AbstractPlatformSpecification.pdf, Table 3.17, p.39
+    # Spec verified: R26-11
     # Releases: R20-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R26-11
