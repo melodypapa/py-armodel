@@ -48,7 +48,7 @@ Status: **90/90** completed
 | `AtpDefinition`                         | R23-11         | [x] Done* | 37ff06a0d5 |
 | `BlueprintPolicy`                       | R23-11         | [x] Done* | 6c900debf1 |
 | `AtpBlueprint`                          | R23-11         | [x] Done* | 043de7436d |
-| `AtpBlueprintable`                      | R23-11         | [x] Done* | b7cf03094f |
+| `AtpBlueprintable`                      | R23-11         | [x] Done* | 5be8a3312c |
 | `AtpBlueprintMapping`                   | R26-11         | [x] Done* | 493e272da6 |
 | `ApplicationDeferredDataType`           | R23-11         | [x] Done* | abdfbf1d96 |
 | `PortInterfaceMapping`                  | R23-11         | [x] Done* | ca6a372382 |

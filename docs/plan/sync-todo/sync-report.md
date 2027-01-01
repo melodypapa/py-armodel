@@ -115,7 +115,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AtomicSwComponentType`                                 | R23-11               | [ ] Deferred| 184f2d7e82                               | Group27          |
 | `AtpBlueprint`                                          | R23-11               | [x] Deferred| 043de7436d                               | Group1           |
 | `AtpBlueprintMapping`                                   | R26-11               | [x] Deferred| 493e272da6                               | Group1           |
-| `AtpBlueprintable`                                      | R23-11               | [x] Deferred| b7cf03094f                               | Group1           |
+| `AtpBlueprintable`                                      | R23-11               | [x] Deferred| 5be8a3312c                               | Group1           |
 | `AtpDefinition`                                         | R23-11               | [x] Deferred| 37ff06a0d5                               | Group1           |
 | `AtpPrototype`                                          | R26-11               | [x] Done    | eb4c4bf308                               | Group1           |
 | `AtpStructureElement`                                   | R23-11               | [x] Deferred| 35c7fe15e5                               | Group1           |
