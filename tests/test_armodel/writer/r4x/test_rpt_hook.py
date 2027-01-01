@@ -20,7 +20,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import 
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptHook
 from armodel.models.M2.MSR.AsamHdo.SpecialData import Sd, Sdg, SdgContents
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -69,7 +69,7 @@ def _full_hook():
 
 def _write_rpt_hook(hook):
     parent = ET.Element("PARENT")
-    ARXMLWriterR4_0_3().writeRptHook(parent, hook)
+    ARXMLWriterR4_1_1().writeRptHook(parent, hook)
     return parent
 
 
@@ -148,3 +148,17 @@ class TestWriteRptHook:
         assert reloaded.getRptArHookIRef() is None
         assert reloaded.getSdgs() == []
         assert reloaded.getVariationPoint() is None
+
+
+def test_rpt_hook_writer_activation():
+    """RptHook is XSD-active from R4.1.1; earlier release writers reject it (Rule 0039.3)."""
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
+
+    hook = RptHook()
+    with pytest.raises(NotImplementedError, match="Unsupported RptHook"):
+        ARXMLWriterR4_0_3().writeRptHook(ET.Element("PARENT"), hook)
+    for writer_cls in (ARXMLWriterR4_1_1, ARXMLWriterR26_11):
+        parent = ET.Element("PARENT")
+        writer_cls().writeRptHook(parent, hook)
+        assert parent.find("RPT-HOOK") is not None

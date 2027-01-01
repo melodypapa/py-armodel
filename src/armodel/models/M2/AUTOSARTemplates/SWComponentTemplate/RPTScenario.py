@@ -233,17 +233,19 @@ class RptHook(ARObject, VariationPointCapable):
     """
 
     # RptHook method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.3, p.848
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 14.3, p.886
+    # Spec verified: R26-11
+    # Releases: R4.1.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getCodeLabel        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setCodeLabel        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMcdIdentifier    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setMcdIdentifier    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRptArHookIRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRptArHookIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addSdg              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSdgs             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getCodeLabel        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setCodeLabel        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMcdIdentifier    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setMcdIdentifier    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRptArHookIRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRptArHookIRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] addSdg              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSdgs             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
     # reader/writer: dedicated helpers readRptHook/writeRptHook (readARObject/writeARObject
     # once each, Rule 0025; element <RPT-HOOK>, group RPT-HOOK XSD AUTOSAR_00052.xsd
     # l.100040, sequenceOffset order CODE-LABEL, MCD-IDENTIFIER, RPT-AR-HOOK-IREF, SDGS,
@@ -262,10 +264,10 @@ class RptHook(ARObject, VariationPointCapable):
         # This attribute provides an identifier which shall be used in a MCD System to display the Rpt Hook.
         self.mcdIdentifier: Optional[NameToken] = None
 
-        # This describes the hook with the means of another AUTOSAR system. InstanceRef implemented by: AnyInstanceRef
+        # This describes the hook with the means of another AUTOSAR system. Tags: atp.Splitkey=rptArHook, rptArHook.contextElement, rptArHook.target InstanceRef implemented by: AnyInstanceRef
         self.rptArHookIRef: Optional[AnyInstanceRef] = None
 
-        # This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data.
+        # This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data. Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName
         self.sdgs: List[Sdg] = []
 
     def getCodeLabel(self) -> Optional[CIdentifier]:
@@ -300,13 +302,13 @@ class RptHook(ARObject, VariationPointCapable):
 
     def getRptArHookIRef(self) -> Optional[AnyInstanceRef]:
         """
-        This describes the hook with the means of another AUTOSAR system. InstanceRef implemented by: AnyInstanceRef
+        This describes the hook with the means of another AUTOSAR system. Tags: atp.Splitkey=rptArHook, rptArHook.contextElement, rptArHook.target InstanceRef implemented by: AnyInstanceRef
         """
         return self.rptArHookIRef
 
     def setRptArHookIRef(self, value: Optional[AnyInstanceRef]) -> "RptHook":
         """
-        This describes the hook with the means of another AUTOSAR system. InstanceRef implemented by: AnyInstanceRef
+        This describes the hook with the means of another AUTOSAR system. Tags: atp.Splitkey=rptArHook, rptArHook.contextElement, rptArHook.target InstanceRef implemented by: AnyInstanceRef
         A None value is a no-op and does not overwrite an existing rptArHookIRef.
         """
         if value is not None:
@@ -315,7 +317,7 @@ class RptHook(ARObject, VariationPointCapable):
 
     def addSdg(self, sdg: Optional[Sdg]) -> "RptHook":
         """
-        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data.
+        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data. Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName
         A None value is a no-op and is not appended.
         """
         if sdg is not None:
@@ -324,7 +326,7 @@ class RptHook(ARObject, VariationPointCapable):
 
     def getSdgs(self) -> List[Sdg]:
         """
-        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data.
+        This property allows to keep special data which is not represented by the standard model. It can be utilized to keep e.g. tool specific data. Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName
         """
         return self.sdgs
 
