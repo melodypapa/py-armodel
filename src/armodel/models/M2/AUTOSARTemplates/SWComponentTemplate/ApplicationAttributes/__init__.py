@@ -286,6 +286,7 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     # IoHwAbstractionServerAnnotation method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.50, p.161
+    # Spec verified: R26-11
     # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
