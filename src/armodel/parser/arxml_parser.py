@@ -8858,9 +8858,7 @@ class ARXMLParser(AbstractARXMLParser):
             prototype.addIoHwAbstractionServerAnnotation(io_annotation)
         for child in self.findall(element, "MODE-PORT-ANNOTATIONS/MODE-PORT-ANNOTATION"):
             mode_annotation = ModePortAnnotation()
-            self.readARObject(child, mode_annotation)
-            self.readGeneralAnnotation(child, mode_annotation)
-            mode_annotation.setModeGroupRef(self.getChildElementOptionalRefType(child, "MODE-GROUP-REF"))
+            self.readModePortAnnotation(child, mode_annotation)
             prototype.addModePortAnnotation(mode_annotation)
         for child in self.findall(element, "NV-DATA-PORT-ANNOTATIONS/NV-DATA-PORT-ANNOTATION"):
             nv_annotation = NvDataPortAnnotation()
@@ -8917,6 +8915,11 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, annotation)
         self.readGeneralAnnotation(element, annotation)
         annotation.setOperationRef(self.getChildElementOptionalRefType(element, "OPERATION-REF"))
+
+    def readModePortAnnotation(self, element: ET.Element, annotation: ModePortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setModeGroupRef(self.getChildElementOptionalRefType(element, "MODE-GROUP-REF"))
 
     def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         self.readARObject(element, annotation)

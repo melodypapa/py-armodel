@@ -211,3 +211,24 @@ class TestReadClientServerAnnotation:
         ARXMLParser().readClientServerAnnotation(element, annotation)
 
         assert annotation.getOperationRef() is None
+
+
+class TestReadModePortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<MODE-PORT-ANNOTATION xmlns='%s'>" "<MODE-GROUP-REF DEST='MODE-GROUP'>/Swc/Mg</MODE-GROUP-REF>" "</MODE-PORT-ANNOTATION>" % self.NS)
+        annotation = ModePortAnnotation()
+        ARXMLParser().readModePortAnnotation(element, annotation)
+
+        assert annotation.getModeGroupRef().getValue() == "/Swc/Mg"
+        assert annotation.getModeGroupRef().getDest() == "MODE-GROUP"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<MODE-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = ModePortAnnotation()
+        ARXMLParser().readModePortAnnotation(element, annotation)
+
+        assert annotation.getModeGroupRef() is None
