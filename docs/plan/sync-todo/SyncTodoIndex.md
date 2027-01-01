@@ -49,11 +49,11 @@ Status: **90/90** completed
 | `BlueprintPolicy`                       | R26-11         | [x] Done  | 3e1f21da8c |
 | `AtpBlueprint`                          | R26-11         | [x] Done  | 043de7436d |
 | `AtpBlueprintable`                      | R23-11         | [x] Done  | 3e1f21da8c |
-| `AtpBlueprintMapping`                   | R26-11         | [x] Done* | 47d9e596a4 |
-| `ApplicationDeferredDataType`           | R23-11         | [x] Done* | db784f6719 |
-| `PortInterfaceMapping`                  | R23-11         | [x] Done* | cef0e26a76 |
-| `AutosarDataType`                       | R23-11         | [x] Done* | d7c74af77f |
-| `AbstractImplementationDataType`        | R23-11         | [x] Done* | 6c64f09e57 |
+| `AtpBlueprintMapping`                   | R26-11         | [x] Done  | 13b3f79811 |
+| `ApplicationDeferredDataType`           | R26-11         | [x] Done  | 13b3f79811 |
+| `PortInterfaceMapping`                  | R26-11         | [x] Done  | 13b3f79811 |
+| `AutosarDataType`                       | R26-11         | [x] Done  | 13b3f79811 |
+| `AbstractImplementationDataType`        | R26-11         | [x] Done  | 13b3f79811 |
 | `AbstractImplementationDataTypeElement` | R23-11         | [x] Done* | cabd5469e9 |
 | `DataInterface`                         | R23-11         | [x] Done* | d838fd43f4 |
 | `ParameterInterface`                    | R23-11         | [x] Done* | 6bf99879eb |

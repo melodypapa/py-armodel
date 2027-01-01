@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 916 | 46.3% |
-| [x] Deferred | 60 | 3.0% |
+| [x] Done | 921 | 46.6% |
+| [x] Deferred | 55 | 2.8% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 70 | 3.5% |
@@ -40,7 +40,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AbstractEthernetFrame`                                 | R23-11               | [x] Done    | cba67817b3                               | Group6           |
 | `AbstractEvent`                                         | R23-11               | [ ] Deferred| 7d8fb2e207                               | Group28          |
 | `AbstractGlobalTimeDomainProps`                         | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `AbstractImplementationDataType`                        | R23-11               | [x] Deferred| 6c64f09e57                               | Group1           |
+| `AbstractImplementationDataType`                        | R26-11               | [x] Done    | 13b3f79811                               | Group1           |
 | `AbstractImplementationDataTypeElement`                 | R23-11               | [x] Deferred| cabd5469e9                               | Group1           |
 | `AbstractMultiplicityRestriction`                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AbstractNumericalVariationPoint`                       | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
@@ -78,7 +78,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ApplicationCompositeElementInPortInterfaceInstanceRef` | R23-11               | [x] Done    | 399b647757                               | Group2           |
 | `ApplicationDataPrototypeInSystemInstanceRef`           | R4.3.1               | [x] Done    | 9743bd6287                               | Group37          |
 | `ApplicationDataType`                                   | R23-11               | [x] Done    | b8d0878d98                               | Group2           |
-| `ApplicationDeferredDataType`                           | R23-11               | [x] Deferred| db784f6719                               | Group1           |
+| `ApplicationDeferredDataType`                           | R26-11               | [x] Done    | 13b3f79811                               | Group1           |
 | `ApplicationEndpoint`                                   | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `ApplicationEntry`                                      | R23-11               | [x] Done    | 8a6c27cb1c                               | Group17          |
 | `ApplicationError`                                      | R23-11               | [x] Done    | 10a69b5248                               | Group27          |
@@ -114,7 +114,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AsynchronousServerCallReturnsEvent`                    | R23-11               | [x] Done    | a706fd368b                               | Group12          |
 | `AtomicSwComponentType`                                 | R23-11               | [ ] Deferred| 184f2d7e82                               | Group27          |
 | `AtpBlueprint`                                          | R26-11               | [x] Done    | 043de7436d                               | Group1           |
-| `AtpBlueprintMapping`                                   | R26-11               | [x] Deferred| 47d9e596a4                               | Group1           |
+| `AtpBlueprintMapping`                                   | R26-11               | [x] Done    | 13b3f79811                               | Group1           |
 | `AtpBlueprintable`                                      | R23-11               | [x] Done    | 3e1f21da8c                               | Group1           |
 | `AtpDefinition`                                         | R26-11               | [x] Done    | 3e1f21da8c                               | Group1           |
 | `AtpPrototype`                                          | R26-11               | [x] Done    | eb4c4bf308                               | Group1           |
@@ -125,7 +125,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AttributeValueVariationPoint`                          | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `AutoCollectEnum`                                       | R26-11               | [x] Done    | af32e1b2a6                               | Group1           |
 | `AutosarDataPrototype`                                  | R23-11               | [ ] Deferred| N/A                                      | Group28          |
-| `AutosarDataType`                                       | R23-11               | [x] Deferred| d7c74af77f                               | Group1           |
+| `AutosarDataType`                                       | R26-11               | [x] Done    | 13b3f79811                               | Group1           |
 | `AutosarEngineeringObject`                              | R23-11               | [x] Done    | e485a5bcb2                               | Group22          |
 | `AutosarOperationArgumentInstance`                      | R23-11               | [x] Done    | b8cce0057f                               | Group8           |
 | `AutosarParameterRef`                                   | R23-11               | [x] Done    | b530f7e446                               | Group10          |
@@ -1467,7 +1467,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortInCompositionTypeInstanceRef`                      | R23-11               | [x] Done    | a6d84b2601                               | Group2           |
 | `PortInterface`                                         | R23-11               | [ ] Deferred| ea81891ead                               | Group27          |
 | `PortInterfaceBlueprintMapping`                         | R4.1.3               | [x] Done    | aec046b9cc                               | Group1           |
-| `PortInterfaceMapping`                                  | R23-11               | [x] Deferred| cef0e26a76                               | Group1           |
+| `PortInterfaceMapping`                                  | R26-11               | [x] Done    | 13b3f79811                               | Group1           |
 | `PortInterfaceMappingSet`                               | R23-11               | [x] Done    | 5aa1b7460c                               | Group2           |
 | `PortPrototype`                                         | R26-11               | [x] Done    | ab70b21ad4                               | Group1           |
 | `PortPrototypeBlueprint`                                | R23-11               | [x] Done    | 8782a8ffe8                               | Group7           |
