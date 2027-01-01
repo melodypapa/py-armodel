@@ -607,6 +607,7 @@ class DelegatedPortAnnotation(GeneralAnnotation):
 
     # DelegatedPortAnnotation method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.58, p.167
+    # Spec verified: R26-11
     # Releases: R3.0.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
