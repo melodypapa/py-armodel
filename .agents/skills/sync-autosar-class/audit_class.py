@@ -301,13 +301,14 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import json
 import os
 import re
 import subprocess
 import sys
 from pathlib import Path
-from typing import Callable, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, FrozenSet, Iterator, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
@@ -360,6 +361,8 @@ _INDEXES: Dict[str, object] = {}
 _MEMOS: Dict[str, Dict[tuple, object]] = {}
 _CACHE_DOC: Optional[Dict[str, object]] = None
 _CACHE_DOC_STAMP: Optional[Tuple[str, int, int]] = None
+_CACHE_DIRTY = False
+_CACHE_DEFER_DEPTH = 0
 
 
 def _cached_arg(kind: str):
@@ -440,6 +443,8 @@ def _cache_load() -> Dict[str, object]:
     global _CACHE_DOC, _CACHE_DOC_STAMP
     if not _cache_enabled:
         return {}
+    if _CACHE_DIRTY and _CACHE_DOC is not None:
+        return _CACHE_DOC  # unflushed merges are newer than the file
     try:
         stat = AUDIT_CACHE_FILE.stat()
         stamp = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
@@ -490,16 +495,46 @@ def _cache_merge(domain: str, kind: str, payload: object) -> None:
     fresh = dict(raw)
     fresh["fingerprints"] = fingerprints
     fresh["data"] = data
+    _cache_store(fresh)
+
+
+def _cache_store(doc: Dict[str, object]) -> None:
+    """Adopt `doc` as the cache document: write it now, or — inside
+    `deferred_cache_writes()` — keep it in memory for the block's single flush."""
+    global _CACHE_DOC, _CACHE_DOC_STAMP, _CACHE_DIRTY
+    _CACHE_DOC, _CACHE_DOC_STAMP = doc, None
+    if _CACHE_DEFER_DEPTH:
+        _CACHE_DIRTY = True
+        return
+    _cache_write(doc)
+
+
+def _cache_write(doc: Dict[str, object]) -> None:
+    global _CACHE_DOC_STAMP
     tmp = AUDIT_CACHE_FILE.with_name(AUDIT_CACHE_FILE.name + ".tmp")
-    _CACHE_DOC, _CACHE_DOC_STAMP = fresh, None
     try:
         tmp.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(fresh, separators=(",", ":")), encoding="utf-8")
+        tmp.write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
         os.replace(tmp, AUDIT_CACHE_FILE)
         stat = AUDIT_CACHE_FILE.stat()
         _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
     except OSError:
         pass  # a read-only or vanished cache location must never fail the audit
+
+
+@contextlib.contextmanager
+def deferred_cache_writes() -> Iterator[None]:
+    """Hold cache merges in memory and write the file once when the outermost block
+    ends — one audit run used to rewrite the multi-MB file once per rebuilt index."""
+    global _CACHE_DEFER_DEPTH, _CACHE_DIRTY
+    _CACHE_DEFER_DEPTH += 1
+    try:
+        yield
+    finally:
+        _CACHE_DEFER_DEPTH -= 1
+        if not _CACHE_DEFER_DEPTH and _CACHE_DIRTY and _CACHE_DOC is not None:
+            _CACHE_DIRTY = False
+            _cache_write(_CACHE_DOC)
 
 
 def _files_section(domain: str, kind: str) -> Dict[str, list]:
@@ -528,16 +563,7 @@ def _files_merge(domain: str, kind: str, partials: Dict[str, list]) -> None:
     files[domain] = stored
     fresh = dict(raw)
     fresh["files"] = files
-    tmp = AUDIT_CACHE_FILE.with_name(AUDIT_CACHE_FILE.name + ".tmp")
-    _CACHE_DOC, _CACHE_DOC_STAMP = fresh, None
-    try:
-        tmp.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(fresh, separators=(",", ":")), encoding="utf-8")
-        os.replace(tmp, AUDIT_CACHE_FILE)
-        stat = AUDIT_CACHE_FILE.stat()
-        _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
-    except OSError:
-        pass
+    _cache_store(fresh)
 
 
 def _file_stamp(path: Path) -> str:
@@ -661,11 +687,13 @@ def _cached(kind: str, *, domain: Optional[str] = None, encode=None, decode=None
 def reset_caches() -> None:
     """Drop every in-process index, argument memo and the loaded cache document.
     The single reset seam for tests and `--refresh`."""
-    global _CACHE_DOC, _CACHE_DOC_STAMP
+    global _CACHE_DOC, _CACHE_DOC_STAMP, _CACHE_DIRTY, _CLASS_CHECKLIST_INDEX
     _INDEXES.clear()
     for memo in _MEMOS.values():
         memo.clear()
     _CACHE_DOC = _CACHE_DOC_STAMP = None
+    _CACHE_DIRTY = False
+    _CLASS_CHECKLIST_INDEX = None
 
 
 def _cache_rows_encode(rows: Dict[Tuple[str, str, str], object]) -> List:
@@ -3622,6 +3650,19 @@ def _keycount_partial(path: Path) -> Dict[str, List[list]]:
     return out
 
 
+_SKIPPED_DIRS = frozenset({".venv", "build", ".git", "__pycache__", "node_modules"})
+
+
+def _project_python_files() -> List[Path]:
+    """Every project `*.py`, skipping tool and VCS directories without walking into them
+    (a repo-wide `rglob` used to enumerate all of `.venv` and `.git` before filtering)."""
+    out: List[Path] = []
+    for dirpath, dirnames, filenames in os.walk(str(_REPO_ROOT)):
+        dirnames[:] = [name for name in dirnames if name not in _SKIPPED_DIRS]
+        out.extend(Path(dirpath) / name for name in filenames if name.endswith(".py"))
+    return sorted(out)
+
+
 @_cached("keycount_hits")
 def _keycount_hits() -> Dict[str, List[str]]:
     """Rule 0037 / KEYCOUNT: single-literal-key class helpers, by class name."""
@@ -3659,7 +3700,7 @@ def _keycount_hits() -> Dict[str, List[str]]:
                     calls.setdefault(called, []).append(actual)
         return {}
 
-    paths = [path for path in _REPO_ROOT.rglob("*.py") if not any(part in (".venv", "build", ".git", "__pycache__") for part in path.parts)]
+    paths = _project_python_files()
     _file_index("source", "keycount_hits", paths, _keycount_partial, flatten)
     hits: Dict[str, List[str]] = {}
     for name, (prefix, cls, _) in sorted(keyed.items()):
@@ -3773,53 +3814,62 @@ def _element_owner_arg0_creation(fn: Optional[ast.FunctionDef], line: int, arg0:
 
 @_cached("element_owner_hits")
 def _element_owner_hits() -> Dict[str, List[str]]:
-    """Rule 0046 / ELEMENT-OWNER: hoisted or double-created class tags, by class name."""
-    defs: Dict[str, List[Tuple[str, ast.FunctionDef, List[Tuple[int, str, str, str]]]]] = {}
-    calls: List[Tuple[str, int, str, str, List[Tuple[int, str, str, str]], ast.expr]] = []
-    lines_by_rel: Dict[str, Tuple[str, ...]] = {}
-    for path in sorted((_REPO_ROOT / "src/armodel/writer").rglob("*.py")):
-        rel = path.relative_to(_REPO_ROOT).as_posix()
-        try:
-            source = read(path)
-            tree = ast.parse(source)
-        except SyntaxError:
+    """Rule 0046 / ELEMENT-OWNER: hoisted or double-created class tags, by class name.
+
+    The per-module facts come from `_element_owner_partial`, cached per file, so an
+    unchanged writer tree re-parses nothing and an edit re-parses one module."""
+
+    def fold(parts: Sequence[Tuple[str, dict]]) -> Dict[str, List[str]]:
+        own_tags: Dict[str, Set[str]] = {}
+        for _rel, payload in parts:
+            for name, tags in payload["defs"]:
+                own_tags.setdefault(name, set()).update(tags)
+        hoisted: Dict[str, List[Tuple[str, int, str, str]]] = {}
+        polymorphic: Set[str] = set()
+        for rel, payload in parts:
+            for line, caller, callee, created in payload["calls"]:
+                canonical = _camel_to_xml_tag(callee[len("write") :])
+                if created != canonical:
+                    polymorphic.add(callee)
+                    continue
+                hoisted.setdefault(callee, []).append((rel, line, caller, canonical))
+        hits: Dict[str, List[str]] = {}
+        for callee, sites in hoisted.items():
+            if callee in polymorphic:
+                continue
+            for rel, line, caller, tag in sites:
+                double = tag in own_tags.get(callee, set())
+                kind = "both caller and %s create <%s>" % (callee, tag) if double else "caller creates <%s> but %s does not" % (tag, callee)
+                hits.setdefault(callee[len("write") :], []).append("%s:%d (%s) — %s; %s must own its class-named ET.SubElement (Rule 0046)" % (rel, line, caller, kind, callee))
+        return hits
+
+    return _file_index("source", "element_owner", _relative_rglob(Path("src/armodel/writer")), _element_owner_partial, fold)
+
+
+def _element_owner_partial(path: Path) -> Dict[str, list]:
+    """One writer module's ELEMENT-OWNER facts, JSON-native: `defs` = [write method, tags it
+    creates on its own element] (none for a suppression stub); `calls` = [line, caller,
+    callee, literal tag of a freshly created first argument or None] per `self.write*` call."""
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return {"defs": [], "calls": []}
+    lines = read(_REPO_ROOT / path).splitlines()
+    defs: List[list] = []
+    calls: List[list] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.ClassDef):
             continue
-        lines_by_rel[rel] = tuple(source.splitlines())
-        for node in ast.walk(tree):
-            if isinstance(node, ast.ClassDef):
-                for fn in node.body:
-                    if not isinstance(fn, ast.FunctionDef):
-                        continue
-                    events, fn_calls = _element_owner_scan_fn(fn)
-                    if fn.name.startswith("write"):
-                        defs.setdefault(fn.name, []).append((rel, fn, events))
-                    for line, callee, arg0 in fn_calls:
-                        calls.append((rel, line, fn.name, callee, events, arg0))
-    own_tags: Dict[str, Set[str]] = {}
-    for name, places in defs.items():
-        tags: Set[str] = set()
-        for p, fn, events in places:
-            if not _is_writer_suppression("\n".join(lines_by_rel[p][fn.lineno - 1 : fn.end_lineno])):
-                tags |= _element_owner_own_tags(fn, events)
-        own_tags[name] = tags
-    hoisted: Dict[str, List[Tuple[str, int, str, str]]] = {}
-    polymorphic: Set[str] = set()
-    for rel, line, caller, callee, events, arg0 in calls:
-        canonical = _camel_to_xml_tag(callee[len("write") :])
-        creation = _element_owner_arg0_creation(None, line, arg0, events)
-        if creation is None or creation[1] != canonical:
-            polymorphic.add(callee)
-            continue
-        hoisted.setdefault(callee, []).append((rel, line, caller, canonical))
-    hits: Dict[str, List[str]] = {}
-    for callee, sites in hoisted.items():
-        if callee in polymorphic:
-            continue
-        for rel, line, caller, tag in sites:
-            double = tag in own_tags.get(callee, set())
-            kind = "both caller and %s create <%s>" % (callee, tag) if double else "caller creates <%s> but %s does not" % (tag, callee)
-            hits.setdefault(callee[len("write") :], []).append("%s:%d (%s) — %s; %s must own its class-named ET.SubElement (Rule 0046)" % (rel, line, caller, kind, callee))
-    return hits
+        for fn in node.body:
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            events, fn_calls = _element_owner_scan_fn(fn)
+            if fn.name.startswith("write"):
+                stub = _is_writer_suppression(lines[fn.lineno - 1 : fn.end_lineno])
+                defs.append([fn.name, [] if stub else sorted(_element_owner_own_tags(fn, events))])
+            for line, callee, arg0 in fn_calls:
+                creation = _element_owner_arg0_creation(None, line, arg0, events)
+                calls.append([line, fn.name, callee, creation[1] if creation else None])
+    return {"defs": defs, "calls": calls}
 
 
 def check_element_owner(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
@@ -4433,6 +4483,8 @@ def check_writer_release_doc(rep: Report, cls: str, enum: bool, blk_lines: Seque
 
 
 def _is_writer_suppression(lines: Sequence[str]) -> bool:
+    if isinstance(lines, str):
+        lines = lines.splitlines()
     code = [line for line in lines if line.strip() and not line.strip().startswith("#")]
     if not any("notImplemented(" in line for line in code):
         return False
@@ -5056,42 +5108,53 @@ _CLASS_CHECKLIST_INDEX: Optional[Dict[str, Tuple[str, str]]] = None
 
 
 def _class_checklist_index() -> Dict[str, Tuple[str, str]]:
-    """Map every model class with a parity checklist to (file, provenance marker)."""
+    """Map every model class with a parity checklist to (file, provenance marker).
+
+    Per-module facts come from `_class_checklist_partial`, cached per file; the
+    model tree is resolved against the project root, not the working directory."""
     global _CLASS_CHECKLIST_INDEX
     if _CLASS_CHECKLIST_INDEX is not None:
         return _CLASS_CHECKLIST_INDEX
-    out: Dict[str, Tuple[str, str]] = {}
-    for path in sorted(MODELS_DIR.rglob("*.py")):
-        try:
-            rel = path.resolve().relative_to(_REPO_ROOT.resolve()).as_posix()
-        except ValueError:
-            rel = path.as_posix()
-        cur: Optional[str] = None
-        has_checklist = False
-        has_spec = False
-        marker = ""
-        for line in read(path).splitlines():
-            found = re.match(r"^class\s+(\w+)\b", line)
-            if found:
-                if cur is not None and has_checklist and has_spec:
-                    out.setdefault(cur, (rel, marker))
-                cur = found.group(1)
-                has_checklist = False
-                has_spec = False
-                marker = ""
-                continue
-            if cur is None:
-                continue
-            if "method parity checklist" in line:
-                has_checklist = True
-            stripped = line.strip()
-            if stripped.startswith("# Spec:"):
-                has_spec = True
-            if stripped.startswith(("# Spec verified:", "# XSD verified:")):
-                marker = stripped
-        if cur is not None and has_checklist and has_spec:
-            out.setdefault(cur, (rel, marker))
-    _CLASS_CHECKLIST_INDEX = out
+
+    def fold(parts: Sequence[Tuple[str, list]]) -> Dict[str, Tuple[str, str]]:
+        out: Dict[str, Tuple[str, str]] = {}
+        for rel, payload in parts:
+            for cls, marker in payload:
+                out.setdefault(cls, (rel, marker))
+        return out
+
+    _CLASS_CHECKLIST_INDEX = _file_index("source", "class_checklists", _relative_rglob(MODELS_DIR), _class_checklist_partial, fold)
+    return _CLASS_CHECKLIST_INDEX
+
+
+def _class_checklist_partial(path: Path) -> List[list]:
+    """One model module's [class, provenance marker] pairs for classes carrying a parity checklist with a `# Spec:` line."""
+    out: List[list] = []
+    cur: Optional[str] = None
+    has_checklist = False
+    has_spec = False
+    marker = ""
+    for line in read(_REPO_ROOT / path).splitlines():
+        found = re.match(r"^class\s+(\w+)\b", line)
+        if found:
+            if cur is not None and has_checklist and has_spec:
+                out.append([cur, marker])
+            cur = found.group(1)
+            has_checklist = False
+            has_spec = False
+            marker = ""
+            continue
+        if cur is None:
+            continue
+        if "method parity checklist" in line:
+            has_checklist = True
+        stripped = line.strip()
+        if stripped.startswith("# Spec:"):
+            has_spec = True
+        if stripped.startswith(("# Spec verified:", "# XSD verified:")):
+            marker = stripped
+    if cur is not None and has_checklist and has_spec:
+        out.append([cur, marker])
     return out
 
 
@@ -5521,15 +5584,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     results: Dict[str, object] = {}
     failed = 0
-    for cls, p in targets:
-        rep = audit_one(cls, p)
-        results[cls] = rep.as_dict()
-        has_warnings = any(lvl == "WARN" for lvl, _, _ in rep.rows)
-        if rep.failed or (args.strict and has_warnings):
-            failed += 1
-        if not args.json:
-            print(render(cls, p, rep))
-            print()
+    with deferred_cache_writes():
+        for cls, p in targets:
+            rep = audit_one(cls, p)
+            results[cls] = rep.as_dict()
+            has_warnings = any(lvl == "WARN" for lvl, _, _ in rep.rows)
+            if rep.failed or (args.strict and has_warnings):
+                failed += 1
+            if not args.json:
+                print(render(cls, p, rep))
+                print()
     if args.json:
         print(json.dumps(results, indent=2))
     else:

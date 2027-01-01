@@ -46,7 +46,8 @@ def _touch(path):
 
 
 class TestCorpusFingerprint:
-    def test_stable_for_unchanged_corpus(self, corpus_root):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_stable_for_unchanged_corpus(self):
         assert MODULE._corpus_fingerprint() == MODULE._corpus_fingerprint()
 
     def test_sensitive_to_mtime(self, corpus_root):
@@ -63,7 +64,8 @@ class TestCorpusFingerprint:
 
 
 class TestCacheMechanics:
-    def test_merge_and_read_roundtrip(self, corpus_root):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_merge_and_read_roundtrip(self):
         MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
         MODULE._cache_merge("corpus", "spec_package_rows", [["R23-11", "doc", "4.5", "Pkg"]])
         data = MODULE._cache_read("corpus")
@@ -75,12 +77,14 @@ class TestCacheMechanics:
         _touch(corpus_root / "autosar/R23-11/markdown/AUTOSAR_TPS_GenericStructureTemplate.md")
         assert MODULE._cache_read("corpus") is None
 
-    def test_rejects_wrong_version(self, corpus_root):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_rejects_wrong_version(self):
         MODULE.AUDIT_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
         MODULE.AUDIT_CACHE_FILE.write_text(json.dumps({"version": 999, "fingerprints": {"corpus": MODULE._corpus_fingerprint()}, "data": {"corpus": {"x": 1}}}), encoding="utf-8")
         assert MODULE._cache_read("corpus") is None
 
-    def test_survives_corrupt_file_and_heals(self, corpus_root):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_survives_corrupt_file_and_heals(self):
         MODULE.AUDIT_CACHE_FILE.parent.mkdir(parents=True, exist_ok=True)
         MODULE.AUDIT_CACHE_FILE.write_text("{not json", encoding="utf-8")
         assert MODULE._cache_read("corpus") is None
@@ -100,10 +104,80 @@ class TestCacheMechanics:
         MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
         assert (cache_dir / "audit_class_cache.json").is_file()
 
-    def test_disabled_cache_reads_nothing(self, corpus_root, monkeypatch):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_disabled_cache_reads_nothing(self, monkeypatch):
         MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
         monkeypatch.setattr(MODULE, "_cache_enabled", False)
         assert MODULE._cache_read("corpus") is None
+
+
+class TestDeferredWrites:
+    """One audit run used to rewrite the whole multi-MB cache file once per rebuilt index (9 times after a single writer edit)."""
+
+    def _count_replaces(self, monkeypatch):
+        calls = []
+        real = MODULE.os.replace
+        monkeypatch.setattr(MODULE.os, "replace", lambda src, dst: (calls.append(dst), real(src, dst)))
+        return calls
+
+    @pytest.mark.usefixtures("corpus_root")
+    def test_merges_stay_in_memory_until_the_block_ends(self, monkeypatch):
+        calls = self._count_replaces(monkeypatch)
+        with MODULE.deferred_cache_writes():
+            MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
+            MODULE._cache_merge("corpus", "spec_package_rows", [["R23-11", "doc", "4.5", "Pkg"]])
+            MODULE._files_merge("source", "method_spans", {"a.py": ["stamp", {}]})
+            assert calls == []
+            assert not MODULE.AUDIT_CACHE_FILE.exists()
+            data = MODULE._cache_read("corpus")
+            assert data["spec_tables"] == {"R23-11": {}} and data["spec_package_rows"] == [["R23-11", "doc", "4.5", "Pkg"]]
+            assert MODULE._files_section("source", "method_spans") == {"a.py": ["stamp", {}]}
+        assert len(calls) == 1
+        MODULE.reset_caches()
+        data = MODULE._cache_read("corpus")
+        assert data["spec_tables"] == {"R23-11": {}} and data["spec_package_rows"] == [["R23-11", "doc", "4.5", "Pkg"]]
+        assert MODULE._files_section("source", "method_spans") == {"a.py": ["stamp", {}]}
+
+    @pytest.mark.usefixtures("corpus_root")
+    def test_nothing_is_written_when_nothing_changed(self, monkeypatch):
+        calls = self._count_replaces(monkeypatch)
+        with MODULE.deferred_cache_writes():
+            MODULE._cache_read("corpus")
+        assert calls == []
+
+    @pytest.mark.usefixtures("corpus_root")
+    def test_writes_are_immediate_outside_the_block(self, monkeypatch):
+        calls = self._count_replaces(monkeypatch)
+        MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
+        assert len(calls) == 1
+
+    @pytest.mark.usefixtures("corpus_root")
+    def test_main_writes_the_cache_once(self, monkeypatch):
+        calls = self._count_replaces(monkeypatch)
+
+        def fake_audit(_cls, _path):
+            MODULE._cache_merge("corpus", "spec_tables", {"R23-11": {}})
+            MODULE._cache_merge("corpus", "spec_base_rows", [])
+            MODULE._files_merge("source", "method_spans", {})
+            return MODULE.Report()
+
+        monkeypatch.setattr(MODULE, "resolve_targets", lambda _classes, _path, _all: [("Alpha", Path("alpha.py")), ("Beta", Path("beta.py"))])
+        monkeypatch.setattr(MODULE, "audit_one", fake_audit)
+        assert MODULE.main(["Alpha", "Beta"]) == 0
+        assert len(calls) == 1
+
+
+class TestWriterSuppression:
+    STUB = ("def writeFoo(self, element, obj):", '    self.notImplemented("Unsupported Foo")')
+
+    def test_lines_stub_is_a_suppression(self):
+        assert MODULE._is_writer_suppression(self.STUB)
+
+    def test_text_stub_is_a_suppression(self):
+        assert MODULE._is_writer_suppression("\n".join(self.STUB))
+
+    def test_real_body_is_not(self):
+        assert not MODULE._is_writer_suppression(["def writeFoo(self, element, obj):", '    child = ET.SubElement(element, "FOO")'])
 
     def test_rows_encode_is_json_safe(self):
         encoded = MODULE._cache_rows_encode({("R23-11", "doc", "4.5"): "Pkg"})
@@ -120,17 +194,20 @@ class TestCacheMechanics:
 
 
 class TestBuilderIntegration:
-    def test_spec_tables_builds_from_corpus(self, corpus_root):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_spec_tables_builds_from_corpus(self):
         tables = MODULE._spec_tables()
         assert tables["R23-11"]["AUTOSAR_TPS_GenericStructureTemplate"]["4.5"] == ["Referrable"]
         assert tables["R4.3.1"]["AUTOSAR_TPS_GenericStructureTemplate"]["4.5"] == ["Referrable"]
 
-    def test_spec_tables_result_is_cached(self, corpus_root):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_spec_tables_result_is_cached(self):
         MODULE._spec_tables()
         data = MODULE._cache_read("corpus")
         assert data is not None and "spec_tables" in data
 
-    def test_spec_package_rows_tuple_keys(self, corpus_root):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_spec_package_rows_tuple_keys(self):
         rows = MODULE._spec_package_rows()
         assert rows[("R23-11", "AUTOSAR_TPS_GenericStructureTemplate", "4.5")] == "GeneralTemplateClasses"
         cached = MODULE._cache_read("corpus")
@@ -138,7 +215,8 @@ class TestBuilderIntegration:
         MODULE._INDEXES.clear()
         assert MODULE._spec_package_rows() == rows
 
-    def test_registry_memoizes_within_process(self, corpus_root, monkeypatch):
+    @pytest.mark.usefixtures("corpus_root")
+    def test_registry_memoizes_within_process(self, monkeypatch):
         first = MODULE._spec_tables()
         assert MODULE._spec_tables() is first
         merges = []

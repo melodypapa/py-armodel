@@ -44,6 +44,8 @@ This file is the map. The rules live in **`rules.md`** in this skill folder (*Ru
 
 **Reading `audit_class.py` output:** each line starts with a symbol — `x` = FAIL, `!` = WARN, `i` = INFO, `.` = ok (the report's last line repeats this legend). A `x` line is a failure, whatever its message says. The Rule 0006.1 table maps every check code to the workflow step a failure sends you back to.
 
+**Run the skill's scripts in the project environment** — `uv run python .agents/skills/sync-autosar-class/audit_class.py <ClassName>` (or an activated `.venv`). Some checks import `armodel` itself, which needs the project's dependencies (`lxml`); a bare system Python fails once an index has to be rebuilt. The audit caches its indexes in `.cache/audit_class_cache.json`: the first run, or the first after `audit_class.py` changes, takes about a minute; later runs take seconds.
+
 ## Core Principle
 
 The AUTOSAR PDF spec table is the source of truth. A class is **reviewed only** when its source carries `# Spec verified: <RELEASE>` (or `# XSD verified: <xsd-file>` for an XSD-only class) — written in Step 9b after the user confirms, never earlier. Passing tests, a full `[x]` checklist or a clean round-trip certify nothing (*Rule 0012.1*). A marker is honored only after this session's `audit_class.py` PASS (*Rule 0012.3*).
