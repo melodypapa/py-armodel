@@ -660,7 +660,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `87507e7be`
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS; model test 6 passed; parser/writer tests 154 passed; npm run lint incl. ty clean; black clean; integration 55 passed); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed (literal values "MAX"/"MIN"/"NONE" match XSD DATA-LIMIT-KIND-ENUM--SIMPLE enumeration values; TPS table lowercase names are mmt.qualifiedName only); sync commit `87507e7be`; 9b deferred to batch confirmation
   - note (Step 1): Enumeration: MAX="max", MIN="min", NONE="none" (idx 0-2); stale checklist page citation corrected p.153→p.154 via pdf_page.py; Steps 5/6 N/A (LIMIT-KIND value); no deviations; no stamp; tracked in #1197
 
 - [ ] `ClientServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.155 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.160)
