@@ -604,8 +604,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-05 (whole unit tree 17,879/0; integration 11; ruff/black/mypy clean); 9b deferred to batch confirmation (user instruction); sync commit `21808a1f7`
-  - note (Step 1): abstract Class, Base GeneralAnnotation; attrs computed (0..1 attr), dataElement (0..1 ref), limitKind/processingKind (0..1 attr enums); abstract base owns reusable read/write helpers (Rule 0001.7); KEY FIX: writer emitted XSD-nonexistent <SENDER-RECEIVER-ANNOTATION> child — now isinstance-dispatches RECEIVER-ANNOTATION/SENDER-ANNOTATION inside the wrapper, parser dispatches on XSD tags; legacy direct-constructor tests re-pinned; no deviations; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-05 (whole unit tree 17,879/0; integration 11; ruff/black/mypy clean); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `21808a1f7`
+  - note (Step 1): abstract Class, Base GeneralAnnotation; attrs computed (0..1 attr), dataElement (0..1 ref), limitKind/processingKind (0..1 attr enums); abstract base owns reusable read/write helpers (Rule 0001.7); KEY FIX: writer emitted XSD-nonexistent <SENDER-RECEIVER-ANNOTATION> child — now isinstance-dispatches RECEIVER-ANNOTATION/SENDER-ANNOTATION inside the wrapper, parser dispatches on XSD tags; legacy direct-constructor tests re-pinned; no deviations; no stamp; tracked in #1197
 
 - [ ] `SenderAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.42, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.45, p.157)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -618,8 +618,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); 9b deferred to batch confirmation (user instruction); sync commit `f0a69daa6`
-  - note (Step 1): concrete Class, Base SenderReceiverAnnotation; zero own attributes (XSD group empty, l.104235); round-trips via base dispatch; no deviations; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `f0a69daa6`
+  - note (Step 1): concrete Class, Base SenderReceiverAnnotation; zero own attributes (XSD group empty, l.104235); round-trips via base dispatch; no deviations; no stamp; tracked in #1197
 
 - [ ] `ReceiverAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.43, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.157)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -632,8 +632,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); 9b deferred to batch confirmation (user instruction); sync commit `f2020f54b`
-  - note (Step 1): concrete Class, Base SenderReceiverAnnotation; attr signalAge (MultidimensionalTime 0..1 aggr) — was entirely missing (bare pass subclass); SIGNAL-AGE read/written after base group per XSD l.95956; no deviations; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `f2020f54b`
+  - note (Step 1): concrete Class, Base SenderReceiverAnnotation; attr signalAge (MultidimensionalTime 0..1 aggr) — was entirely missing (bare pass subclass); SIGNAL-AGE read/written after base group per XSD l.95956; no deviations; no stamp; tracked in #1197
 
 - [ ] `ProcessingKindEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.44, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.158)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -646,8 +646,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); 9b deferred to batch confirmation (user instruction); sync commit `97030aba6`
-  - note (Step 1): Enumeration: FILTERED="filtered", NONE="none", RAW="raw" (idx 0-2); Steps 5/6 N/A (PROCESSING-KIND value on consuming class); no deviations; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `97030aba6`
+  - note (Step 1): Enumeration: FILTERED="filtered", NONE="none", RAW="raw" (idx 0-2); Steps 5/6 N/A (PROCESSING-KIND value on consuming class); no deviations; no stamp; tracked in #1197
 
 - [ ] `DataLimitKindEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.45, p.154 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.158)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -660,8 +660,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); 9b deferred to batch confirmation (user instruction); sync commit `87507e7be`
-  - note (Step 1): Enumeration: MAX="max", MIN="min", NONE="none" (idx 0-2); stale checklist page citation corrected p.153→p.154 via pdf_page.py; Steps 5/6 N/A (LIMIT-KIND value); no deviations; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `87507e7be`
+  - note (Step 1): Enumeration: MAX="max", MIN="min", NONE="none" (idx 0-2); stale checklist page citation corrected p.153→p.154 via pdf_page.py; Steps 5/6 N/A (LIMIT-KIND value); no deviations; no stamp; tracked in #1197
 
 - [ ] `ClientServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.155 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.160)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -674,8 +674,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); 9b deferred to batch confirmation (user instruction); sync commit `a5e2f7c62`
-  - note (Step 1): concrete Class, Base GeneralAnnotation; attr operation (0..1 ref → operationRef); OPERATION-REF verified in XSD order; checklist reader/writer columns re-split (both were [x] on both rows); no deviations; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `a5e2f7c62`
+  - note (Step 1): concrete Class, Base GeneralAnnotation; attr operation (0..1 ref → operationRef); OPERATION-REF verified in XSD order; checklist reader/writer columns re-split (both were [x] on both rows); no deviations; no stamp; tracked in #1197
 
 - [ ] `IoHwAbstractionServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.50, p.161)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -688,8 +688,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); 9b deferred to batch confirmation (user instruction); sync commit `315b01de9`
-  - note (Step 1): concrete Class, Base GeneralAnnotation; 8 attrs in display order (age aggr, argument/bswResolution/dataElement/failureMonitoring/filteringDebouncing/pulseTest/trigger); XSD order AGE→ARGUMENT-REF→BSW-RESOLUTION→DATA-ELEMENT-REF→FAILURE-MONITORING-REF→FILTERING-DEBOUNCING→PULSE-TEST→TRIGGER-REF verified; sequenceOffset Tags tails dropped per Rule 0012.2.5.2; no deviations; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `315b01de9`
+  - note (Step 1): concrete Class, Base GeneralAnnotation; 8 attrs in display order (age aggr, argument/bswResolution/dataElement/failureMonitoring/filteringDebouncing/pulseTest/trigger); XSD order AGE→ARGUMENT-REF→BSW-RESOLUTION→DATA-ELEMENT-REF→FAILURE-MONITORING-REF→FILTERING-DEBOUNCING→PULSE-TEST→TRIGGER-REF verified; sequenceOffset Tags tails dropped per Rule 0012.2.5.2; no deviations; no stamp; tracked in #1197
 
 - [ ] `FilterDebouncingEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.162)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -702,8 +702,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `c23b54460`
-  - note (Step 1): p.157 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `c23b54460`
+  - note (Step 1): p.157 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `PulseTestEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.52, p.162)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -716,8 +716,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `b532d9a21`
-  - note (Step 1): p.157 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `b532d9a21`
+  - note (Step 1): p.157 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `ParameterPortAnnotation` — ARObject — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.50, p.159 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.53, p.163)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -730,8 +730,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `9d56752e3`
-  - note (Step 1): split table pp.158-159; PDF p.158 Base row = ARObject, GeneralAnnotation (markdown render drops the header block) — GeneralAnnotation base kept; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `9d56752e3`
+  - note (Step 1): split table pp.158-159; PDF p.158 Base row = ARObject, GeneralAnnotation (markdown render drops the header block) — GeneralAnnotation base kept; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `ModePortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.159 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.54, p.164)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -744,8 +744,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `2849ecb9c`
-  - note (Step 1): p.159 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `2849ecb9c`
+  - note (Step 1): p.159 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `TriggerPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.52, p.160 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.55, p.164)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -758,8 +758,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `f2d78fca3`
-  - note (Step 1): p.160 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `f2d78fca3`
+  - note (Step 1): p.160 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `NvDataPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.53, p.160 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.56, p.165)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -772,8 +772,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `b0ec28fdd`
-  - note (Step 1): p.160 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `b0ec28fdd`
+  - note (Step 1): p.160 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `DelegatedPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.54, p.162 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.58, p.167)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -786,8 +786,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `1461e45c2`
-  - note (Step 1): p.162 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `1461e45c2`
+  - note (Step 1): p.162 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `SignalFanEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.55, p.162 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.57, p.166)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
@@ -800,8 +800,8 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); 9b deferred to batch confirmation (user instruction); sync commit `332ce3438`
-  - note (Step 1): p.162 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp (batch 9b)
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `332ce3438`
+  - note (Step 1): p.162 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `PPortComSpec` — ARObject — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.58, p.166 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.61, p.171)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/Communication.py

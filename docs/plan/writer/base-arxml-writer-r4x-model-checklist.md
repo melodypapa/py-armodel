@@ -1510,7 +1510,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRIGGER-IREF` | `writeRTriggerInAtomicSwcInstanceRef()` | `RTriggerInAtomicSwcInstanceRef` | R23-11 | 4.0.3 | correct |
 | `DATA-IREF` | `writeRVariableInAtomicSwcInstanceRef()` | `RVariableInAtomicSwcInstanceRef` | R23-11 | 2.0 | correct |
 | `RAPID-PROTOTYPING-SCENARIO` | `writeRapidPrototypingScenario()` | `RapidPrototypingScenario` | R23-11 | 4.1.1 | correct |
-| `RECEIVER-ANNOTATION` | `writeReceiverAnnotation()` | `ReceiverAnnotation` | R23-11 | 2.0 | correct |
+| `RECEIVER-ANNOTATION` | `writeReceiverAnnotation()` | `ReceiverAnnotation` | R26-11 | 2.0 | correct |
 | `COMPOSITE-NETWORK-REPRESENTATIONS`, `DATA-ELEMENT-REF`, `HANDLE-OUT-OF-RANGE`, `HANDLE-OUT-OF-RANGE-STATUS`, `MAX-DELTA-COUNTER-INIT`, `MAX-NO-NEW-OR-REPEATED-DATA`, `NETWORK-REPRESENTATION`, `REPLACE-WITH`, `SYNC-COUNTER-INIT`, `USES-END-TO-END-PROTECTION` | `writeReceiverComSpec()` | `ReceiverComSpec` | R23-11 | 2.0 | correct |
 | `RECEPTION-PROPS` | `writeReceptionComSpecProps()` | `ReceptionComSpecProps` | R23-11 | R20-11 | correct |
 | `RECORD-VALUE-SPECIFICATION` | `writeRecordValueSpecification()` | `RecordValueSpecification` | R23-11 | 4.0.3 | correct |
@@ -1632,7 +1632,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `STATE` | `writeSecurityEventStateFilter()` | `SecurityEventStateFilter` | R23-11 | 2.0 | correct |
 | `THRESHOLD` | `writeSecurityEventThresholdFilter()` | `SecurityEventThresholdFilter` | R23-11 | 4.2.1 | correct |
 | `SEGMENT-POSITION` | `writeSegmentPosition()` | `SegmentPosition` | R23-11 | 3.0.6 | correct |
-| `SENDER-ANNOTATION` | `writeSenderAnnotation()` | `SenderAnnotation` | R23-11 | 2.0 | correct |
+| `SENDER-ANNOTATION` | `writeSenderAnnotation()` | `SenderAnnotation` | R26-11 | 2.0 | correct |
 | `COMPOSITE-NETWORK-REPRESENTATIONS`, `DATA-ELEMENT-REF`, `HANDLE-OUT-OF-RANGE`, `NETWORK-REPRESENTATION`, `USES-END-TO-END-PROTECTION` | `writeSenderComSpec()` | `SenderComSpec` | R23-11 | 2.0 | correct |
 | `SENDER-REC-ARRAY-ELEMENT-MAPPING` | `writeSenderRecArrayElementMapping()` | `SenderRecArrayElementMapping` | R23-11 | 2.1.18 | correct |
 | `SENDER-REC-ARRAY-TYPE-MAPPING` | `writeSenderRecArrayTypeMapping()` | `SenderRecArrayTypeMapping` | R23-11 | 2.1.18 | correct |
