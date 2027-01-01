@@ -534,27 +534,29 @@ class ParameterPortAnnotation(GeneralAnnotation):
     """
 
     # ParameterPortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.50, pp.158-159 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.53, p.163
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getParameterRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setParameterRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getParameterRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setParameterRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The instance of annotated ParameterDataPrototype.
+        # The instance of annotated ParameterDataPrototype. Tags: atp.Splitkey=parameter
         self.parameterRef: Optional[RefType] = None
 
     def getParameterRef(self) -> Optional[RefType]:
         """
-        The instance of annotated ParameterDataPrototype.
+        The instance of annotated ParameterDataPrototype. Tags: atp.Splitkey=parameter
         """
         return self.parameterRef
 
     def setParameterRef(self, value: Optional[RefType]) -> "ParameterPortAnnotation":
         """
-        The instance of annotated ParameterDataPrototype.
+        The instance of annotated ParameterDataPrototype. Tags: atp.Splitkey=parameter
         A None value is a no-op and does not overwrite an existing parameterRef.
         """
         if value is not None:
