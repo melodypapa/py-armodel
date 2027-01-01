@@ -730,7 +730,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,919/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `9d56752e3`
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, no WARNs; model test 8 passed + parser/writer tests 125 passed + integration 55 passed; npm run lint incl. ty clean; black clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `9d56752e3`; 9b deferred to batch confirmation
   - note (Step 1): split table pp.158-159; PDF p.158 Base row = ARObject, GeneralAnnotation (markdown render drops the header block) — GeneralAnnotation base kept; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `ModePortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.159 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.54, p.164)
