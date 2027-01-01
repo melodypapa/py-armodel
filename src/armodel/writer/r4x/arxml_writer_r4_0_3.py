@@ -23,6 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     SenderAnnotation,
     SenderReceiverAnnotation,
 )
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import PortInterfaceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
@@ -30,6 +31,13 @@ from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R4.0.3."""
+
+    def writePortInterfaceMapping(self, element: ET.Element, mapping: PortInterfaceMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3
+        """
+        self.writeIdentifiable(element, mapping)
 
     def writeAtpBlueprint(self, element: ET.Element, blueprint: AtpBlueprint):
         """

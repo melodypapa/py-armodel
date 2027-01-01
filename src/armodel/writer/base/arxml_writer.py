@@ -945,6 +945,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     ModeInterfaceMapping,
     ModeSwitchInterface,
     NvDataInterface,
+    PortInterfaceMapping,
     PortInterfaceMappingSet,
     TriggerInterface,
     TriggerInterfaceMapping,
@@ -13320,6 +13321,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "TRIGGER-MAPPINGS")
             for trigger_mapping in trigger_mappings:
                 self.writeTriggerMapping(child_element, trigger_mapping)
+
+    def writePortInterfaceMapping(self, element: ET.Element, mapping: PortInterfaceMapping):
+        self.notImplemented("Unsupported PortInterfaceMapping in release <%s>" % self._release_label())
 
     def writePortInterfaceMappings(self, element: ET.Element, mapping_set: PortInterfaceMappingSet):
         mappings = mapping_set.getPortInterfaceMappings()

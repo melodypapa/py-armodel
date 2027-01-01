@@ -1170,6 +1170,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     NvDataInterface,
     ParameterInterface,
     PortInterface,
+    PortInterfaceMapping,
     PortInterfaceMappingSet,
     SenderReceiverInterface,
     ServerArgumentImplPolicyEnum,
@@ -20731,6 +20732,9 @@ class ARXMLParser(AbstractARXMLParser):
         # self.logger.debug("Read TriggerInterfaceMapping %s" % mapping.getShortName())
         self.readIdentifiable(element, mapping)
         self.readTriggerInterfaceMappingTriggerMappings(element, mapping)
+
+    def readPortInterfaceMapping(self, element: ET.Element, mapping: PortInterfaceMapping):
+        self.readIdentifiable(element, mapping)
 
     def readPortInterfaceMappings(self, element: ET.Element, mapping_set: PortInterfaceMappingSet):
         for child_element in self.findall(element, "PORT-INTERFACE-MAPPINGS/*"):

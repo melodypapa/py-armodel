@@ -582,3 +582,47 @@ class TestWriteVariableAndParameterInterfaceMapping:
         vpm_tag = element.find("PORT-INTERFACE-MAPPING-SET/PORT-INTERFACE-MAPPINGS/VARIABLE-AND-PARAMETER-INTERFACE-MAPPING")
         assert vpm_tag is not None
         assert vpm_tag.find("DATA-MAPPINGS") is None
+
+
+class TestWritePortInterfaceMappingContentHelper:
+    """R26-11 Table 4.23 / XSD group PORT-INTERFACE-MAPPING: VARIATION-POINT active from R4.1.1."""
+
+    def _mapping_with_vp(self):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
+
+        mapping_set = _mapping_set()
+        mapping = mapping_set.createClientServerInterfaceMapping("CSIM")
+        mapping.setVariationPoint(VariationPoint().setShortLabel(String().setValue("vpLabel")))
+        return mapping
+
+    def test_r4_0_3_writes_identifiable_only(self):
+        mapping = self._mapping_with_vp()
+        element = ET.Element("PARENT")
+        ARXMLWriterR4_0_3().writePortInterfaceMapping(element, mapping)
+        assert [c.tag for c in element] == ["SHORT-NAME"]
+        assert element.find("SHORT-NAME").text == "CSIM"
+
+    def test_r4_1_1_writes_variation_point_after_identifiable(self):
+        from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
+
+        mapping = self._mapping_with_vp()
+        element = ET.Element("PARENT")
+        ARXMLWriterR4_1_1().writePortInterfaceMapping(element, mapping)
+        assert [c.tag for c in element] == ["SHORT-NAME", "VARIATION-POINT"]
+        assert element.find("VARIATION-POINT/SHORT-LABEL").text == "vpLabel"
+
+    def test_legacy_writer_raises_not_implemented(self):
+        from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
+
+        mapping = self._mapping_with_vp()
+        with pytest.raises(NotImplementedError):
+            ARXMLWriterR2_0().writePortInterfaceMapping(ET.Element("PARENT"), mapping)
+
+    def test_release_docstrings(self):
+        import inspect
+
+        from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
+
+        assert inspect.cleandoc(ARXMLWriterR4_0_3.writePortInterfaceMapping.__doc__ or "") == "Writer for AUTOSAR versions:\n  - R4.0.3"
+        assert inspect.cleandoc(ARXMLWriterR4_1_1.writePortInterfaceMapping.__doc__ or "") == "Writer for AUTOSAR versions:\n  - R4.1.1 - R26-11"

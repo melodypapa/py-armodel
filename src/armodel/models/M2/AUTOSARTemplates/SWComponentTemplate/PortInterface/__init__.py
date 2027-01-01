@@ -21,7 +21,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import Serv
 if TYPE_CHECKING:
     from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import HandleInvalidEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement, AtpType
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
@@ -716,15 +716,23 @@ class ModeSwitchInterface(PortInterface):
         return self.modeGroup
 
 
-class PortInterfaceMapping(AtpBlueprintable, VariationPointCapable, ABC):
+class PortInterfaceMapping(AtpBlueprint, VariationPointCapable, ABC):
     """
-    Specifies one PortInterfaceMapping to support the connection of Ports typed by two different Port Interfaces with PortInterface elements having unequal names and/or unequal semantic (resolution or range).
+    Specifies one PortInterfaceMapping to support the connection of Ports typed by two different PortInterfaces with PortInterface elements having unequal names and/or unequal semantic (resolution or range).
     """
 
     # PortInterfaceMapping method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.20, p.119 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.23, p.120
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    #
+    # R26-11 Table 4.23 Base closure drops AtpBlueprintable and lists AtpBlueprint
+    # (XSD concrete complexTypes ref AR:IDENTIFIABLE + AR:ATP-BLUEPRINT + AR:PORT-INTERFACE-MAPPING).
+    # The abstract class owns no attribute rows; its only own XML element is VARIATION-POINT
+    # (atpVariation on PortInterfaceMappingSet.portInterfaceMapping, XSD group PORT-INTERFACE-MAPPING,
+    # empty in R4.0.3 and VARIATION-POINT from R4.1.1 onward) — inherited via VariationPointCapable
+    # and serialized by the content helpers readPortInterfaceMapping/writePortInterfaceMapping.
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is PortInterfaceMapping:

@@ -7,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import TextValueSpecification
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ModeDeclaration import ModeDeclarationGroupPrototypeMapping
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import ServiceProviderEnum
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.TriggerDeclaration import Trigger
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpClassifier, AtpFeature, AtpStructureElement, AtpType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
@@ -53,28 +53,36 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
 
     def test_PortInterfaceMapping_abstract(self):
         """
-        PortInterfaceMapping is abstract (Table 4.20) — direct instantiation fails.
+        PortInterfaceMapping is abstract (R26-11 Table 4.23) — direct instantiation fails.
 
-        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.20, p.119 (R23-11)
+        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.23, p.120 (R26-11)
         """
         with pytest.raises(TypeError) as err:
             PortInterfaceMapping(AUTOSAR.getInstance(), "PortInterfaceMapping")
         assert str(err.value) == "PortInterfaceMapping is an abstract class."
 
+    def test_PortInterfaceMapping_class_docstring_verbatim_r26_11(self):
+        """Rule 0012.2.4: class docstring == R26-11 Table 4.23 Note verbatim."""
+        assert PortInterfaceMapping.__doc__.strip() == (
+            "Specifies one PortInterfaceMapping to support the connection of Ports typed by two different PortInterfaces "
+            "with PortInterface elements having unequal names and/or unequal semantic (resolution or range)."
+        )
+
     def test_PortInterfaceMapping_concrete_subclass_inheritance(self):
         """
-        Concrete subclasses derive from PortInterfaceMapping (Base chain:
-        ARObject, AtpBlueprint, AtpBlueprintable, Identifiable, MultilanguageReferrable,
-        Referrable — Python base = AtpBlueprintable role branch).
+        Concrete subclasses derive from PortInterfaceMapping (R26-11 Table 4.23 Base
+        chain: ARObject, AtpBlueprint, Identifiable, MultilanguageReferrable, Referrable —
+        Python base = AtpBlueprint role branch; AtpBlueprintable dropped in R26-11).
 
-        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.20, p.119 (R23-11)
+        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.23, p.120 (R26-11)
         """
         document = AUTOSAR.getInstance()
         ar_root = document.createARPackage("AUTOSAR")
         mapping = ClientServerInterfaceMapping(ar_root, "cs_mapping")
 
         assert isinstance(mapping, ARObject)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
+        assert not isinstance(mapping, AtpBlueprintable)
         assert isinstance(mapping, Identifiable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Referrable)
@@ -796,7 +804,7 @@ class TestClientServerInterfaceMappingSpecContract:
         assert isinstance(mapping, Referrable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Identifiable)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
         assert isinstance(mapping, ARObject)
 
     def test_add_get_error_mappings(self):
@@ -874,7 +882,7 @@ class TestModeInterfaceMappingSpecContract:
         assert isinstance(mapping, Referrable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Identifiable)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
         assert isinstance(mapping, ARObject)
 
     def test_get_set_mode_mapping(self):
@@ -929,7 +937,7 @@ class TestVariableAndParameterInterfaceMappingSpecContract:
         assert isinstance(mapping, Referrable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Identifiable)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
         assert isinstance(mapping, ARObject)
 
     def test_add_get_data_mappings(self):
