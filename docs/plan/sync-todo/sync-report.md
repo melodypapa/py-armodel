@@ -1176,7 +1176,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `IntervalTypeEnum`                                      | R23-11               | [ ] Deferred| 016c698ca5                               | Group28          |
 | `InvalidationPolicy`                                    | R23-11               | [x] Deferred| 1000053d88                               | Group1           |
 | `InvertCondition`                                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
-| `IoHwAbstractionServerAnnotation`                       | R23-11               | [ ] Deferred| 315b01de98                               | Group27          |
+| `IoHwAbstractionServerAnnotation`                       | R23-11               | [ ] Deferred| cddcf3cab7                               | Group27          |
 | `Ip4AddressString`                                      | R23-11               | [x] Done    | 6262697a38                               | Group21          |
 | `Ip6AddressString`                                      | R23-11               | [x] Done    | 9abf35e87e                               | Group21          |
 | `IpAddressKeepEnum`                                     | R23-11               | [x] Done    | 161a1b8215                               | Group16          |

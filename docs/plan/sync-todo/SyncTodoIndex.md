@@ -1407,7 +1407,7 @@ Status: **6/75** completed
 | `ProcessingKindEnum`                        | R23-11         | [ ] Pending*    | 97030aba64 |
 | `DataLimitKindEnum`                         | R23-11         | [ ] Pending*    | 87507e7bed |
 | `ClientServerAnnotation`                    | R23-11         | [ ] Pending*    | a5e2f7c628 |
-| `IoHwAbstractionServerAnnotation`           | R23-11         | [ ] Pending*    | 315b01de98 |
+| `IoHwAbstractionServerAnnotation`           | R23-11         | [ ] Pending*    | cddcf3cab7 |
 | `FilterDebouncingEnum`                      | R23-11         | [ ] Pending*    | c23b544607 |
 | `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b74624dd56 |
 | `ParameterPortAnnotation`                   | R23-11         | [ ] Pending*    | 9d56752e39 |
