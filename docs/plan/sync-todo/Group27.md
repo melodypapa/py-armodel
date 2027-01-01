@@ -688,7 +688,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `315b01de9`
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, 1 WARN recorded [DEP-STAMP FilterDebouncingEnum, PulseTestEnum — both in #1197 batch, deferred-9b]; model test 15 passed + parser/writer tests 61 passed + integration 55 passed; npm run lint incl. ty clean; black clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `315b01de9`; 9b deferred to batch confirmation
   - note (Step 1): concrete Class, Base GeneralAnnotation; 8 attrs in display order (age aggr, argument/bswResolution/dataElement/failureMonitoring/filteringDebouncing/pulseTest/trigger); XSD order AGE→ARGUMENT-REF→BSW-RESOLUTION→DATA-ELEMENT-REF→FAILURE-MONITORING-REF→FILTERING-DEBOUNCING→PULSE-TEST→TRIGGER-REF verified; sequenceOffset Tags tails dropped per Rule 0012.2.5.2; no deviations; no stamp; tracked in #1197
 
 - [ ] `FilterDebouncingEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.162)
