@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 883 | 44.6% |
-| [x] Deferred | 75 | 3.8% |
+| [x] Done | 884 | 44.7% |
+| [x] Deferred | 74 | 3.7% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -971,7 +971,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `FMFormulaByFeaturesAndAttributes`                      | R23-11               | [x] Done    | d69232bdf4                               | Group8           |
 | `FMFormulaByFeaturesAndSwSystemconsts`                  | R23-11               | [x] Done    | d69232bdf4                               | Group8           |
 | `Field`                                                 | R23-11               | [x] Done    | d31cad4d7e                               | Group11          |
-| `FileInfoComment`                                       | R23-11               | [x] Deferred| c62e1c8943                               | Group1           |
+| `FileInfoComment`                                       | R26-11               | [x] Done    | 6ce667fc08                               | Group1           |
 | `FilterDebouncingEnum`                                  | R23-11               | [ ] Deferred| c23b544607                               | Group27          |
 | `FirewallActionEnum`                                    | R26-11               | [x] Done    | ab2daa7785                               | Group3           |
 | `FirewallRule`                                          | R26-11               | [x] Done    | 9c0a9860a8                               | Group1           |
