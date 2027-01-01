@@ -455,14 +455,14 @@ class ModeDeclarationGroupPrototype(AtpPrototype, VariationPointCapable):
     """
 
     # ModeDeclarationGroupPrototype method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.9, p.42
+    # Spec: AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.9, p.42
     # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSwCalibrationAccess  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwCalibrationAccess  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTypeTRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTypeTRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getSwCalibrationAccess  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwCalibrationAccess  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTypeTRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTypeTRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     #
     # Heritage drift (2026-09-02, AtpPrototype re-parent AtpBlueprintable -> AtpFeature):
     # ModeDeclarationGroupPrototype's spec Base closure (BSW Table 4.9) is ARObject, AtpFeature,
@@ -474,30 +474,22 @@ class ModeDeclarationGroupPrototype(AtpPrototype, VariationPointCapable):
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # This allows for specifying whether or not the enclosing ModeDeclarationGroupPrototype can be measured at run-time.
+        # This allows for specifying whether or not the enclosing ModeDeclarationGroupPrototype can be measured at run-time. This Attribute is only used by the AUTOSAR Classic Platform.
         self.swCalibrationAccess: Optional[SwCalibrationAccessEnum] = None
 
-        # The "collection of ModeDeclarations" ( = ModeDeclarationGroup) supported by a component
+        # The "collection of ModeDeclarations" ( = ModeDeclaration Group) supported by a component Stereotypes: isOfType Tags: atp.Splitkey=type
         self.typeTRef: Optional[TRefType] = None
 
     def getSwCalibrationAccess(self) -> Optional[SwCalibrationAccessEnum]:
         """
-        This allows for specifying whether or not the enclosing ModeDeclarationGroupPrototype can be measured at run-time.
-
-        Returns:
-            SwCalibrationAccessEnum representing the calibration access, or None if not set
+        This allows for specifying whether or not the enclosing ModeDeclarationGroupPrototype can be measured at run-time. This Attribute is only used by the AUTOSAR Classic Platform.
         """
         return self.swCalibrationAccess
 
     def setSwCalibrationAccess(self, value: Optional[SwCalibrationAccessEnum]) -> ModeDeclarationGroupPrototype:
         """
-        This allows for specifying whether or not the enclosing ModeDeclarationGroupPrototype can be measured at run-time. A None value is a no-op and does not overwrite an existing calibration access.
-
-        Args:
-            value: The SwCalibrationAccessEnum to set
-
-        Returns:
-            self for method chaining
+        This allows for specifying whether or not the enclosing ModeDeclarationGroupPrototype can be measured at run-time. This Attribute is only used by the AUTOSAR Classic Platform.
+        A None value is a no-op and does not overwrite an existing calibration access.
         """
         if value is not None:
             self.swCalibrationAccess = value
@@ -505,22 +497,14 @@ class ModeDeclarationGroupPrototype(AtpPrototype, VariationPointCapable):
 
     def getTypeTRef(self) -> Optional[TRefType]:
         """
-        The "collection of ModeDeclarations" ( = ModeDeclarationGroup) supported by a component.
-
-        Returns:
-            TRefType referencing the ModeDeclarationGroup, or None if not set
+        The "collection of ModeDeclarations" ( = ModeDeclaration Group) supported by a component Stereotypes: isOfType Tags: atp.Splitkey=type
         """
         return self.typeTRef
 
     def setTypeTRef(self, value: Optional[TRefType]) -> ModeDeclarationGroupPrototype:
         """
-        The "collection of ModeDeclarations" ( = ModeDeclarationGroup) supported by a component. A None value is a no-op and does not overwrite an existing typeTRef.
-
-        Args:
-            value: The ModeDeclarationGroup type reference to set
-
-        Returns:
-            self for method chaining
+        The "collection of ModeDeclarations" ( = ModeDeclaration Group) supported by a component Stereotypes: isOfType Tags: atp.Splitkey=type
+        A None value is a no-op and does not overwrite an existing typeTRef.
         """
         if value is not None:
             self.typeTRef = value

@@ -3,6 +3,7 @@
 import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.ModeDeclaration import ModeDeclarationGroupPrototype
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import IoHwAbstractionServerAnnotation
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import DataPrototype
 from armodel.writer.legacy.base_arxml_writer_legacy import BaseARXMLWriterLegacy
@@ -25,6 +26,15 @@ class ARXMLWriterR2_0(BaseARXMLWriterLegacy):
           - R2.0
         """
         self.writeIdentifiable(element, prototype)
+
+    def writeModeDeclarationGroupPrototype(self, element: ET.Element, prototype: ModeDeclarationGroupPrototype):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+        """
+        child_element = ET.SubElement(element, "MODE-DECLARATION-GROUP-PROTOTYPE")
+        self.writeIdentifiable(child_element, prototype)
+        self.setChildElementOptionalRefType(child_element, "TYPE-TREF", prototype.getTypeTRef())
 
     def writeIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         """

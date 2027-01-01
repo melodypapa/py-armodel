@@ -833,3 +833,14 @@ class TestWriteModeDeclarationGroupPrototype:
         assert mode_tag.tag == "MODE-DECLARATION-GROUP-PROTOTYPE"
         assert mode_tag.find("SHORT-NAME").text == "Mode"
         assert mode_tag.find("TYPE-TREF").text == "/Mode"
+
+    def test_write_mode_declaration_group_prototype_emits_sw_calibration_access(self, writer):
+        from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum
+
+        autosar = AUTOSAR.getInstance()
+        pkg = autosar.createARPackage("Pkg")
+        proto = ModeDeclarationGroupPrototype(pkg, "Mode")
+        proto.setSwCalibrationAccess(SwCalibrationAccessEnum().setValue(SwCalibrationAccessEnum.READ_ONLY))
+        parent = _parent()
+        writer.writeModeDeclarationGroupPrototype(parent, proto)
+        assert parent[0].find("SW-CALIBRATION-ACCESS").text == "READ-ONLY"
