@@ -746,7 +746,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, 0 WARNs recorded; model test + parser/writer tests + integration 55 passed (8 unit + 125 parser/writer); npm run lint incl. ty clean; black clean — no Python files touched); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `2849ecb9c`; 9b deferred to batch confirmation
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — reader-extraction fix 2027-01-01 (one-by-one queue: readModePortAnnotation(element, obj) extracted from readPortPrototype inline block and dispatch wired, symmetric with writeModePortAnnotation in base_arxml_writer_r4x; audit now traces MODE-GROUP-REF on both sides, PAIRING read↔write, 0 WARNs); 9a passed (audit PASS; model 8 + parser/writer 145 + integration 55; npm run lint incl. ty clean; black clean); #1197 resync; sync commit `fe20eaecb`; 9b deferred to individual confirmation
   - note (Step 1): p.159 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `TriggerPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.52, p.160 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.55, p.164)
