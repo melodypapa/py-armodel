@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 910 | 46.0% |
-| [x] Deferred | 65 | 3.3% |
+| [x] Done | 915 | 46.3% |
+| [x] Deferred | 60 | 3.0% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 913 | 46.2% |
 | [ ] Implemented | 70 | 3.5% |
@@ -113,12 +113,12 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AsynchronousServerCallResultPoint`                     | R23-11               | [x] Done    | 724f490c7a                               | Group2           |
 | `AsynchronousServerCallReturnsEvent`                    | R23-11               | [x] Done    | a706fd368b                               | Group12          |
 | `AtomicSwComponentType`                                 | R23-11               | [ ] Deferred| 184f2d7e82                               | Group27          |
-| `AtpBlueprint`                                          | R23-11               | [x] Deferred| 043de7436d                               | Group1           |
+| `AtpBlueprint`                                          | R26-11               | [x] Done    | 043de7436d                               | Group1           |
 | `AtpBlueprintMapping`                                   | R26-11               | [x] Deferred| 493e272da6                               | Group1           |
-| `AtpBlueprintable`                                      | R23-11               | [x] Deferred| 5be8a3312c                               | Group1           |
-| `AtpDefinition`                                         | R23-11               | [x] Deferred| 37ff06a0d5                               | Group1           |
+| `AtpBlueprintable`                                      | R23-11               | [x] Done    | 3e1f21da8c                               | Group1           |
+| `AtpDefinition`                                         | R26-11               | [x] Done    | 3e1f21da8c                               | Group1           |
 | `AtpPrototype`                                          | R26-11               | [x] Done    | eb4c4bf308                               | Group1           |
-| `AtpStructureElement`                                   | R23-11               | [x] Deferred| 35c7fe15e5                               | Group1           |
+| `AtpStructureElement`                                   | R26-11               | [x] Done    | 3e1f21da8c                               | Group1           |
 | `AtpType`                                               | R26-11               | [x] Done    | 451ad38330                               | Group1           |
 | `AttributeCondition`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AttributeTailoring`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
@@ -153,7 +153,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `BlueprintGenerator`                                    | R23-11               | [x] Done    | 246fc98452                               | Group8           |
 | `BlueprintMapping`                                      | R23-11               | [x] Done    | a6fa7b8c18                               | Group8           |
 | `BlueprintMappingSet`                                   | R26-11               | [x] Done    | aec046b9cc                               | Group1           |
-| `BlueprintPolicy`                                       | R23-11               | [x] Deferred| 6c900debf1                               | Group1           |
+| `BlueprintPolicy`                                       | R26-11               | [x] Done    | 3e1f21da8c                               | Group1           |
 | `BooleanValueVariationPoint`                            | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `Br`                                                    | R23-11               | [x] Done    | c2a85e6f8f                               | Group3           |
 | `BswApiOptions`                                         | AUTOSAR_00052.xsd    | [ ] Implemented| 816c64f3d0                               | Group13          |

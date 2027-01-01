@@ -44,11 +44,11 @@ Status: **90/90** completed
 | `ModeDeclarationGroupPrototype`         | R26-11         | [x] Done  | ab70b21ad4 |
 | `RootSwCompositionPrototype`            | R26-11         | [x] Done  | ab70b21ad4 |
 | `SwComponentPrototype`                  | R26-11         | [x] Done  | ab70b21ad4 |
-| `AtpStructureElement`                   | R23-11         | [x] Done* | 35c7fe15e5 |
-| `AtpDefinition`                         | R23-11         | [x] Done* | 37ff06a0d5 |
-| `BlueprintPolicy`                       | R23-11         | [x] Done* | 6c900debf1 |
-| `AtpBlueprint`                          | R23-11         | [x] Done* | 043de7436d |
-| `AtpBlueprintable`                      | R23-11         | [x] Done* | 5be8a3312c |
+| `AtpStructureElement`                   | R26-11         | [x] Done  | 3e1f21da8c |
+| `AtpDefinition`                         | R26-11         | [x] Done  | 3e1f21da8c |
+| `BlueprintPolicy`                       | R26-11         | [x] Done  | 3e1f21da8c |
+| `AtpBlueprint`                          | R26-11         | [x] Done  | 043de7436d |
+| `AtpBlueprintable`                      | R23-11         | [x] Done  | 3e1f21da8c |
 | `AtpBlueprintMapping`                   | R26-11         | [x] Done* | 493e272da6 |
 | `ApplicationDeferredDataType`           | R23-11         | [x] Done* | abdfbf1d96 |
 | `PortInterfaceMapping`                  | R23-11         | [x] Done* | ca6a372382 |
