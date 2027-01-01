@@ -16,7 +16,6 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     ClientServerOperationMapping,
     DataPrototypeMapping,
     ModeInterfaceMapping,
-    PortInterfaceMapping,
     PortInterfaceMappingSet,
     VariableAndParameterInterfaceMapping,
 )
