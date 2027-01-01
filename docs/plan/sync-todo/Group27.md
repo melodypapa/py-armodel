@@ -604,7 +604,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-05 (whole unit tree 17,879/0; integration 11; ruff/black/mypy clean); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `21808a1f7`
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, DEP-STAMP WARN recorded (deps in-batch); model test 12 passed; parser/writer tests 157 passed; integration 55 passed; npm run lint incl. ty clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `21808a1f7`; 9b deferred to batch confirmation
   - note (Step 1): abstract Class, Base GeneralAnnotation; attrs computed (0..1 attr), dataElement (0..1 ref), limitKind/processingKind (0..1 attr enums); abstract base owns reusable read/write helpers (Rule 0001.7); KEY FIX: writer emitted XSD-nonexistent <SENDER-RECEIVER-ANNOTATION> child — now isinstance-dispatches RECEIVER-ANNOTATION/SENDER-ANNOTATION inside the wrapper, parser dispatches on XSD tags; legacy direct-constructor tests re-pinned; no deviations; no stamp; tracked in #1197
 
 - [ ] `SenderAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.42, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.45, p.157)
