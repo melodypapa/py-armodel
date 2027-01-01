@@ -78,7 +78,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ApplicationCompositeElementInPortInterfaceInstanceRef` | R23-11               | [x] Done    | 399b647757                               | Group2           |
 | `ApplicationDataPrototypeInSystemInstanceRef`           | R4.3.1               | [x] Done    | 9743bd6287                               | Group37          |
 | `ApplicationDataType`                                   | R23-11               | [x] Done    | b8d0878d98                               | Group2           |
-| `ApplicationDeferredDataType`                           | R23-11               | [x] Deferred| abdfbf1d96                               | Group1           |
+| `ApplicationDeferredDataType`                           | R23-11               | [x] Deferred| db784f6719                               | Group1           |
 | `ApplicationEndpoint`                                   | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `ApplicationEntry`                                      | R23-11               | [x] Done    | 8a6c27cb1c                               | Group17          |
 | `ApplicationError`                                      | R23-11               | [x] Done    | 10a69b5248                               | Group27          |
