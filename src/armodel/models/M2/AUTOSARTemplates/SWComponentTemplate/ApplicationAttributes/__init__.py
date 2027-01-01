@@ -464,27 +464,29 @@ class ModePortAnnotation(GeneralAnnotation):
     """
 
     # ModePortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.51, p.159 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.54, p.164
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getModeGroupRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setModeGroupRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getModeGroupRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setModeGroupRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The instance of annotated ModeDeclarationGroup Prototype.
+        # The instance of annotated ModeDeclarationGroup Prototype. Tags: atp.Splitkey=modeGroup
         self.modeGroupRef: Optional[RefType] = None
 
     def getModeGroupRef(self) -> Optional[RefType]:
         """
-        The instance of annotated ModeDeclarationGroup Prototype.
+        The instance of annotated ModeDeclarationGroup Prototype. Tags: atp.Splitkey=modeGroup
         """
         return self.modeGroupRef
 
     def setModeGroupRef(self, value: Optional[RefType]) -> "ModePortAnnotation":
         """
-        The instance of annotated ModeDeclarationGroup Prototype.
+        The instance of annotated ModeDeclarationGroup Prototype. Tags: atp.Splitkey=modeGroup
         A None value is a no-op and does not overwrite an existing modeGroupRef.
         """
         if value is not None:
