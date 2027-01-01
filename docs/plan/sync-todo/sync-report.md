@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 890 | 45.0% |
+| [x] Done | 891 | 45.0% |
 | [x] Deferred | 70 | 3.5% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 928 | 46.9% |
+| [ ] Deferred | 927 | 46.9% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -286,7 +286,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientIdDefinitionSet`                                 | R23-11               | [x] Done    | 01759771dd                               | Group5           |
 | `ClientIdMapping`                                       | R4.1.3               | [x] Done    | d26d125221                               | Group37          |
 | `ClientIdRange`                                         | R23-11               | [x] Done    | fce66955f5                               | Group5           |
-| `ClientServerAnnotation`                                | R23-11               | [ ] Deferred| a5e2f7c628                               | Group27          |
+| `ClientServerAnnotation`                                | R23-11               | [ ] Deferred| 2ffb682d4a                               | Group27          |
 | `ClientServerApplicationErrorMapping`                   | R23-11               | [x] Done    | bc933575fd                               | Group11          |
 | `ClientServerArrayElementMapping`                       | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerArrayTypeMapping`                          | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
@@ -1176,7 +1176,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `IntervalTypeEnum`                                      | R23-11               | [ ] Deferred| 016c698ca5                               | Group28          |
 | `InvalidationPolicy`                                    | R23-11               | [x] Deferred| 1000053d88                               | Group1           |
 | `InvertCondition`                                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
-| `IoHwAbstractionServerAnnotation`                       | R23-11               | [ ] Deferred| cddcf3cab7                               | Group27          |
+| `IoHwAbstractionServerAnnotation`                       | R26-11               | [x] Done    | a6cf07e4fc                               | Group27          |
 | `Ip4AddressString`                                      | R23-11               | [x] Done    | 6262697a38                               | Group21          |
 | `Ip6AddressString`                                      | R23-11               | [x] Done    | 9abf35e87e                               | Group21          |
 | `IpAddressKeepEnum`                                     | R23-11               | [x] Done    | 161a1b8215                               | Group16          |

@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **6/75** completed
+Status: **7/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1406,8 +1406,8 @@ Status: **6/75** completed
 | `ReceiverAnnotation`                        | R23-11         | [ ] Pending*    | f2020f54b4 |
 | `ProcessingKindEnum`                        | R23-11         | [ ] Pending*    | 97030aba64 |
 | `DataLimitKindEnum`                         | R23-11         | [ ] Pending*    | 87507e7bed |
-| `ClientServerAnnotation`                    | R23-11         | [ ] Pending*    | a5e2f7c628 |
-| `IoHwAbstractionServerAnnotation`           | R23-11         | [ ] Pending*    | cddcf3cab7 |
+| `ClientServerAnnotation`                    | R23-11         | [ ] Pending*    | 2ffb682d4a |
+| `IoHwAbstractionServerAnnotation`           | R26-11         | [x] Done        | a6cf07e4fc |
 | `FilterDebouncingEnum`                      | R23-11         | [ ] Pending*    | c23b544607 |
 | `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b74624dd56 |
 | `ParameterPortAnnotation`                   | R23-11         | [ ] Pending*    | 9d56752e39 |
