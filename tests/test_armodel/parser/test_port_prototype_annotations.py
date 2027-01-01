@@ -295,3 +295,23 @@ class TestReadTriggerPortAnnotation:
         ARXMLParser().readTriggerPortAnnotation(element, annotation)
 
         assert annotation.getTriggerRef() is None
+
+
+class TestReadDelegatedPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<DELEGATED-PORT-ANNOTATION xmlns='%s'>" "<SIGNAL-FAN>%s</SIGNAL-FAN>" "</DELEGATED-PORT-ANNOTATION>" % (self.NS, SignalFanEnum.NFOLD))
+        annotation = DelegatedPortAnnotation()
+        ARXMLParser().readDelegatedPortAnnotation(element, annotation)
+
+        assert annotation.getSignalFan().getValue() == SignalFanEnum.NFOLD
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<DELEGATED-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = DelegatedPortAnnotation()
+        ARXMLParser().readDelegatedPortAnnotation(element, annotation)
+
+        assert annotation.getSignalFan() is None

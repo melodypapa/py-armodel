@@ -8846,11 +8846,7 @@ class ARXMLParser(AbstractARXMLParser):
         delegated_element = self.find(element, "DELEGATED-PORT-ANNOTATION")
         if delegated_element is not None:
             dp_annotation = DelegatedPortAnnotation()
-            self.readARObject(delegated_element, dp_annotation)
-            self.readGeneralAnnotation(delegated_element, dp_annotation)
-            signal_fan = self.getChildElementOptionalLiteral(delegated_element, "SIGNAL-FAN")
-            if signal_fan is not None:
-                dp_annotation.setSignalFan(SignalFanEnum().setValue(signal_fan.getValue()))
+            self.readDelegatedPortAnnotation(delegated_element, dp_annotation)
             prototype.setDelegatedPortAnnotation(dp_annotation)
         for child in self.findall(element, "IO-HW-ABSTRACTION-SERVER-ANNOTATIONS/IO-HW-ABSTRACTION-SERVER-ANNOTATION"):
             io_annotation = IoHwAbstractionServerAnnotation()
@@ -8929,6 +8925,13 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, annotation)
         self.readGeneralAnnotation(element, annotation)
         annotation.setTriggerRef(self.getChildElementOptionalRefType(element, "TRIGGER-REF"))
+
+    def readDelegatedPortAnnotation(self, element: ET.Element, annotation: DelegatedPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        signal_fan = self.getChildElementOptionalLiteral(element, "SIGNAL-FAN")
+        if signal_fan is not None:
+            annotation.setSignalFan(SignalFanEnum().setValue(signal_fan.getValue()))
 
     def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         self.readARObject(element, annotation)
