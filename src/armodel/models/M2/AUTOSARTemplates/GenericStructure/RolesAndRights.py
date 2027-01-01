@@ -30,6 +30,7 @@ class AtpDefinition(Referrable, ABC):
 
     # AtpDefinition method parity checklist:
     # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.3, p.403
+    # Spec verified: R26-11
     # Releases: R4.1.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11

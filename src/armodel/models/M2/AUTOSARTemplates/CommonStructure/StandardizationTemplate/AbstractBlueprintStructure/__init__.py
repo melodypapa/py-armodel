@@ -22,6 +22,7 @@ class AtpBlueprintable(Identifiable, ABC):
 
     # AtpBlueprintable method parity checklist:
     # Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.14, p.162
+    # Spec verified: R23-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -46,6 +47,7 @@ class BlueprintPolicy(ARObject, ABC):
 
     # BlueprintPolicy method parity checklist:
     # Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table 5.1, p.46
+    # Spec verified: R26-11
     # Releases: R4.2.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
@@ -82,6 +84,7 @@ class AtpBlueprint(Identifiable, ABC):
     # AtpBlueprint method parity checklist:
     # Spec: R26-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table B.13, p.101 (R26-11)
     # Spec: R4.1.3/AUTOSAR_TPS_StandardizationTemplate.pdf, Table 4.1, p.32 (R4.1.3)
+    # Spec verified: R26-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
