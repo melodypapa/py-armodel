@@ -36,7 +36,7 @@ Status: **90/90** completed
 | `AUTOSAR`                               | R26-11         | [x] Done  | 62fce7ea07 |
 | `FileInfoComment`                       | R26-11         | [x] Done  | 6ce667fc08 |
 | `AutoCollectEnum`                       | R26-11         | [x] Done  | af32e1b2a6 |
-| `Collection`                            | R23-11         | [x] Done* | 75f4005552 |
+| `Collection`                            | R26-11         | [x] Done  | 75f4005552 |
 | `AtpType`                               | R23-11         | [x] Done* | 451ad38330 |
 | `AtpPrototype`                          | R23-11         | [x] Done* | eb4c4bf308 |
 | `PortPrototype`                         | R23-11         | [x] Done* | 74e4c8242f |

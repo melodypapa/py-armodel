@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 885 | 44.7% |
-| [x] Deferred | 73 | 3.7% |
+| [x] Done | 886 | 44.8% |
+| [x] Deferred | 72 | 3.6% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 930 | 47.0% |
 | [ ] Implemented | 70 | 3.5% |
@@ -304,7 +304,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientServerToSignalMapping`                           | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `Code`                                                  | R23-11               | [x] Deferred| 9f470606b5                               | Group1           |
 | `CollectableElement`                                    | R26-11               | [x] Done    | d98c7b982c                               | Group1           |
-| `Collection`                                            | R23-11               | [x] Deferred| 75f4005552                               | Group1           |
+| `Collection`                                            | R26-11               | [x] Done    | 75f4005552                               | Group1           |
 | `Colspec`                                               | R23-11               | [x] Done    | 2bd0d07503                               | Group3           |
 | `ComFindServiceGrant`                                   | R22-11               | [x] Done    | f14c29b68f                               | Group37          |
 | `ComFindServiceGrantDesign`                             | R22-11               | [x] Done    | 8465fbebdb                               | Group37          |
