@@ -703,9 +703,11 @@ class SenderAnnotation(SenderReceiverAnnotation):
     """
 
     # SenderAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.42, p.153 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.45, p.157
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [ ] __init__  [ ] impl  [ ] docstring  [ ] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
