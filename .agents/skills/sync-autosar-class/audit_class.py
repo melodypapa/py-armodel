@@ -4104,9 +4104,18 @@ def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str
         return
     w_entries = [name for name in ("write" + cls, "set" + cls) if _writer_method_body(name)]
     r_entries = [name for name in ("read" + cls, "get" + cls) if _parser_method_body(name)]
+    if not w_entries and not r_entries:
+        rep.info("XSD-MEMBERS", "no reader/writer entry point for %s — member coverage verified by 9b eye check" % cls)
+        return
     if not w_entries or not r_entries:
-        side = "writer" if not w_entries else "reader"
-        rep.info("XSD-MEMBERS", "no %s entry point for %s — member coverage verified by 9b eye check" % (side, cls))
+        missing_side = "writer" if not w_entries else "reader"
+        present_side = "reader" if not w_entries else "writer"
+        missing_prefix = {"writer": "write", "reader": "read"}[missing_side]
+        rep.warn(
+            "XSD-MEMBERS",
+            "no %s entry point for %s while a named %s entry point exists — the inline %s coverage cannot be statically traced (asymmetric naming, Rule 0013.2); extract a named %s%s(element, obj) or verify the inline coverage by hand at 9b (Rule 0032)"
+            % (missing_side, cls, present_side, missing_side, missing_prefix, cls),
+        )
         return
     emitted: Set[str] = set()
     dynamic_w = False

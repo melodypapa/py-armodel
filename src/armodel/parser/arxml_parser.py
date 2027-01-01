@@ -4989,11 +4989,7 @@ class ARXMLParser(AbstractARXMLParser):
         literal = self.getChildElementOptionalLiteral(element, "SYNCHRONIZATION-CONSTRAINT-TYPE")
         if literal is not None:
             constraint.setSynchronizationConstraintType(SynchronizationTypeEnum().setValue(literal.getText()))
-        tolerance_element = self.find(element, "TOLERANCE")
-        if tolerance_element is not None:
-            tolerance = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(tolerance_element, tolerance)
-            constraint.setTolerance(tolerance)
+        constraint.setTolerance(self.getMultidimensionalTime(element, "TOLERANCE"))
 
     def readLatencyTimingConstraint(self, element: ET.Element, constraint: LatencyTimingConstraint):
         self.logger.debug("readLatencyTimingConstraint %s" % self.getShortName(element))
@@ -5002,21 +4998,9 @@ class ARXMLParser(AbstractARXMLParser):
         if literal is not None:
             constraint.setLatencyConstraintType(LatencyConstraintTypeEnum().setValue(literal.getText()))
         constraint.setScopeRef(self.getChildElementOptionalRefType(element, "SCOPE-REF"))
-        minimum_element = self.find(element, "MINIMUM")
-        if minimum_element is not None:
-            minimum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(minimum_element, minimum)
-            constraint.setMinimum(minimum)
-        maximum_element = self.find(element, "MAXIMUM")
-        if maximum_element is not None:
-            maximum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(maximum_element, maximum)
-            constraint.setMaximum(maximum)
-        nominal_element = self.find(element, "NOMINAL")
-        if nominal_element is not None:
-            nominal = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(nominal_element, nominal)
-            constraint.setNominal(nominal)
+        constraint.setMinimum(self.getMultidimensionalTime(element, "MINIMUM"))
+        constraint.setMaximum(self.getMultidimensionalTime(element, "MAXIMUM"))
+        constraint.setNominal(self.getMultidimensionalTime(element, "NOMINAL"))
 
     def readExecutionTimeConstraint(self, element: ET.Element, constraint: ExecutionTimeConstraint):
         self.logger.debug("readExecutionTimeConstraint %s" % self.getShortName(element))
@@ -5026,16 +5010,8 @@ class ARXMLParser(AbstractARXMLParser):
         literal = self.getChildElementOptionalLiteral(element, "EXECUTION-TIME-TYPE")
         if literal is not None:
             constraint.setExecutionTimeType(ExecutionTimeTypeEnum().setValue(literal.getText()))
-        maximum_element = self.find(element, "MAXIMUM")
-        if maximum_element is not None:
-            maximum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(maximum_element, maximum)
-            constraint.setMaximum(maximum)
-        minimum_element = self.find(element, "MINIMUM")
-        if minimum_element is not None:
-            minimum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(minimum_element, minimum)
-            constraint.setMinimum(minimum)
+        constraint.setMaximum(self.getMultidimensionalTime(element, "MAXIMUM"))
+        constraint.setMinimum(self.getMultidimensionalTime(element, "MINIMUM"))
 
     def readSynchronizationPointConstraint(self, element: ET.Element, constraint: SynchronizationPointConstraint):
         self.logger.debug("readSynchronizationPointConstraint %s" % self.getShortName(element))
@@ -5054,30 +5030,14 @@ class ARXMLParser(AbstractARXMLParser):
         self.readTimingConstraint(element, constraint)
         constraint.setSourceRef(self.getChildElementOptionalRefType(element, "SOURCE-REF"))
         constraint.setTargetRef(self.getChildElementOptionalRefType(element, "TARGET-REF"))
-        minimum_element = self.find(element, "MINIMUM")
-        if minimum_element is not None:
-            minimum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(minimum_element, minimum)
-            constraint.setMinimum(minimum)
-        maximum_element = self.find(element, "MAXIMUM")
-        if maximum_element is not None:
-            maximum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(maximum_element, maximum)
-            constraint.setMaximum(maximum)
+        constraint.setMinimum(self.getMultidimensionalTime(element, "MINIMUM"))
+        constraint.setMaximum(self.getMultidimensionalTime(element, "MAXIMUM"))
 
     def readAgeConstraint(self, element: ET.Element, constraint: AgeConstraint):
         self.logger.debug("readAgeConstraint %s" % self.getShortName(element))
         self.readTimingConstraint(element, constraint)
-        maximum_element = self.find(element, "MAXIMUM")
-        if maximum_element is not None:
-            maximum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(maximum_element, maximum)
-            constraint.setMaximum(maximum)
-        minimum_element = self.find(element, "MINIMUM")
-        if minimum_element is not None:
-            minimum = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(minimum_element, minimum)
-            constraint.setMinimum(minimum)
+        constraint.setMaximum(self.getMultidimensionalTime(element, "MAXIMUM"))
+        constraint.setMinimum(self.getMultidimensionalTime(element, "MINIMUM"))
         constraint.setScopeRef(self.getChildElementOptionalRefType(element, "SCOPE-REF"))
 
     def readEventTriggeringConstraint(self, element: ET.Element, constraint: EventTriggeringConstraint):
@@ -5087,111 +5047,49 @@ class ARXMLParser(AbstractARXMLParser):
     def readPeriodicEventTriggering(self, element: ET.Element, constraint: PeriodicEventTriggering):
         self.logger.debug("readPeriodicEventTriggering %s" % self.getShortName(element))
         self.readEventTriggeringConstraint(element, constraint)
-        jitter_element = self.find(element, "JITTER")
-        if jitter_element is not None:
-            jitter = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(jitter_element, jitter)
-            constraint.setJitter(jitter)
-        minimum_inter_arrival_time_element = self.find(element, "MINIMUM-INTER-ARRIVAL-TIME")
-        if minimum_inter_arrival_time_element is not None:
-            minimum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
-            constraint.setMinimumInterArrivalTime(minimum_inter_arrival_time)
-        period_element = self.find(element, "PERIOD")
-        if period_element is not None:
-            period = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(period_element, period)
-            constraint.setPeriod(period)
+        constraint.setJitter(self.getMultidimensionalTime(element, "JITTER"))
+        constraint.setMinimumInterArrivalTime(self.getMultidimensionalTime(element, "MINIMUM-INTER-ARRIVAL-TIME"))
+        constraint.setPeriod(self.getMultidimensionalTime(element, "PERIOD"))
 
     def readSporadicEventTriggering(self, element: ET.Element, constraint: SporadicEventTriggering):
         self.logger.debug("readSporadicEventTriggering %s" % self.getShortName(element))
         self.readEventTriggeringConstraint(element, constraint)
-        jitter_element = self.find(element, "JITTER")
-        if jitter_element is not None:
-            jitter = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(jitter_element, jitter)
-            constraint.setJitter(jitter)
-        maximum_inter_arrival_time_element = self.find(element, "MAXIMUM-INTER-ARRIVAL-TIME")
-        if maximum_inter_arrival_time_element is not None:
-            maximum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(maximum_inter_arrival_time_element, maximum_inter_arrival_time)
-            constraint.setMaximumInterArrivalTime(maximum_inter_arrival_time)
-        minimum_inter_arrival_time_element = self.find(element, "MINIMUM-INTER-ARRIVAL-TIME")
-        if minimum_inter_arrival_time_element is not None:
-            minimum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
-            constraint.setMinimumInterArrivalTime(minimum_inter_arrival_time)
-        period_element = self.find(element, "PERIOD")
-        if period_element is not None:
-            period = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(period_element, period)
-            constraint.setPeriod(period)
+        constraint.setJitter(self.getMultidimensionalTime(element, "JITTER"))
+        constraint.setMaximumInterArrivalTime(self.getMultidimensionalTime(element, "MAXIMUM-INTER-ARRIVAL-TIME"))
+        constraint.setMinimumInterArrivalTime(self.getMultidimensionalTime(element, "MINIMUM-INTER-ARRIVAL-TIME"))
+        constraint.setPeriod(self.getMultidimensionalTime(element, "PERIOD"))
 
     def readConcretePatternEventTriggering(self, element: ET.Element, constraint: ConcretePatternEventTriggering):
         self.logger.debug("readConcretePatternEventTriggering %s" % self.getShortName(element))
         self.readEventTriggeringConstraint(element, constraint)
         offsets_element = self.find(element, "OFFSETS")
         if offsets_element is not None:
-            for time_value_element in self.findall(offsets_element, "TIME-VALUE"):
-                offset = MultidimensionalTime()
-                self.readMultidimensionalTimeContent(time_value_element, offset)
+            for offset in self.getMultidimensionalTimeList(offsets_element, "TIME-VALUE"):
                 constraint.addOffset(offset)
-        pattern_jitter_element = self.find(element, "PATTERN-JITTER")
-        if pattern_jitter_element is not None:
-            pattern_jitter = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(pattern_jitter_element, pattern_jitter)
-            constraint.setPatternJitter(pattern_jitter)
-        pattern_length_element = self.find(element, "PATTERN-LENGTH")
-        if pattern_length_element is not None:
-            pattern_length = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(pattern_length_element, pattern_length)
-            constraint.setPatternLength(pattern_length)
-        pattern_period_element = self.find(element, "PATTERN-PERIOD")
-        if pattern_period_element is not None:
-            pattern_period = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(pattern_period_element, pattern_period)
-            constraint.setPatternPeriod(pattern_period)
+        constraint.setPatternJitter(self.getMultidimensionalTime(element, "PATTERN-JITTER"))
+        constraint.setPatternLength(self.getMultidimensionalTime(element, "PATTERN-LENGTH"))
+        constraint.setPatternPeriod(self.getMultidimensionalTime(element, "PATTERN-PERIOD"))
 
     def readBurstPatternEventTriggering(self, element: ET.Element, constraint: BurstPatternEventTriggering):
         self.logger.debug("readBurstPatternEventTriggering %s" % self.getShortName(element))
         self.readEventTriggeringConstraint(element, constraint)
         constraint.setMaxNumberOfOccurrences(self.getChildElementOptionalPositiveInteger(element, "MAX-NUMBER-OF-OCCURRENCES"))
-        minimum_inter_arrival_time_element = self.find(element, "MINIMUM-INTER-ARRIVAL-TIME")
-        if minimum_inter_arrival_time_element is not None:
-            minimum_inter_arrival_time = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(minimum_inter_arrival_time_element, minimum_inter_arrival_time)
-            constraint.setMinimumInterArrivalTime(minimum_inter_arrival_time)
+        constraint.setMinimumInterArrivalTime(self.getMultidimensionalTime(element, "MINIMUM-INTER-ARRIVAL-TIME"))
         constraint.setMinNumberOfOccurrences(self.getChildElementOptionalPositiveInteger(element, "MIN-NUMBER-OF-OCCURRENCES"))
-        pattern_jitter_element = self.find(element, "PATTERN-JITTER")
-        if pattern_jitter_element is not None:
-            pattern_jitter = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(pattern_jitter_element, pattern_jitter)
-            constraint.setPatternJitter(pattern_jitter)
-        pattern_length_element = self.find(element, "PATTERN-LENGTH")
-        if pattern_length_element is not None:
-            pattern_length = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(pattern_length_element, pattern_length)
-            constraint.setPatternLength(pattern_length)
-        pattern_period_element = self.find(element, "PATTERN-PERIOD")
-        if pattern_period_element is not None:
-            pattern_period = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(pattern_period_element, pattern_period)
-            constraint.setPatternPeriod(pattern_period)
+        constraint.setPatternJitter(self.getMultidimensionalTime(element, "PATTERN-JITTER"))
+        constraint.setPatternLength(self.getMultidimensionalTime(element, "PATTERN-LENGTH"))
+        constraint.setPatternPeriod(self.getMultidimensionalTime(element, "PATTERN-PERIOD"))
 
     def readArbitraryEventTriggering(self, element: ET.Element, constraint: ArbitraryEventTriggering):
         self.logger.debug("readArbitraryEventTriggering %s" % self.getShortName(element))
         self.readEventTriggeringConstraint(element, constraint)
         minimum_distances_element = self.find(element, "MINIMUM-DISTANCES")
         if minimum_distances_element is not None:
-            for time_value_element in self.findall(minimum_distances_element, "TIME-VALUE"):
-                distance = MultidimensionalTime()
-                self.readMultidimensionalTimeContent(time_value_element, distance)
+            for distance in self.getMultidimensionalTimeList(minimum_distances_element, "TIME-VALUE"):
                 constraint.addMinimumDistance(distance)
         maximum_distances_element = self.find(element, "MAXIMUM-DISTANCES")
         if maximum_distances_element is not None:
-            for time_value_element in self.findall(maximum_distances_element, "TIME-VALUE"):
-                distance = MultidimensionalTime()
-                self.readMultidimensionalTimeContent(time_value_element, distance)
+            for distance in self.getMultidimensionalTimeList(maximum_distances_element, "TIME-VALUE"):
                 constraint.addMaximumDistance(distance)
         confidence_intervals_element = self.find(element, "CONFIDENCE-INTERVALS")
         if confidence_intervals_element is not None:
@@ -5210,24 +5108,12 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readTDLETZoneClock(self, element: ET.Element, clock: TDLETZoneClock):
         self.readTimingClock(element, clock)
-        accuracy_ext_element = self.find(element, "ACCURACY-EXT")
-        if accuracy_ext_element is not None:
-            accuracy_ext = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(accuracy_ext_element, accuracy_ext)
-            clock.setAccuracyExt(accuracy_ext)
-        accuracy_int_element = self.find(element, "ACCURACY-INT")
-        if accuracy_int_element is not None:
-            accuracy_int = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(accuracy_int_element, accuracy_int)
-            clock.setAccuracyInt(accuracy_int)
+        clock.setAccuracyExt(self.getMultidimensionalTime(element, "ACCURACY-EXT"))
+        clock.setAccuracyInt(self.getMultidimensionalTime(element, "ACCURACY-INT"))
 
     def readTimingClockSyncAccuracy(self, element: ET.Element, sync_accuracy: TimingClockSyncAccuracy):
         self.readIdentifiable(element, sync_accuracy)
-        accuracy_element = self.find(element, "ACCURACY")
-        if accuracy_element is not None:
-            accuracy = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(accuracy_element, accuracy)
-            sync_accuracy.setAccuracy(accuracy)
+        sync_accuracy.setAccuracy(self.getMultidimensionalTime(element, "ACCURACY"))
         sync_accuracy.setLowerRef(self.getChildElementOptionalRefType(element, "LOWER-REF"))
         sync_accuracy.setUpperRef(self.getChildElementOptionalRefType(element, "UPPER-REF"))
 
@@ -5860,11 +5746,7 @@ class ARXMLParser(AbstractARXMLParser):
                 self.notImplemented("Unsupported SW-IMPL-POLICY <%s>" % literal.getText())
             else:
                 trigger.setSwImplPolicy(camel_enum)
-        period_element = self.find(element, "TRIGGER-PERIOD")
-        if period_element is not None:
-            period = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(period_element, period)
-            trigger.setTriggerPeriod(period)
+        trigger.setTriggerPeriod(self.getMultidimensionalTime(element, "TRIGGER-PERIOD"))
 
     def readBswModuleDescriptionReleasedTriggers(self, element: ET.Element, desc: BswModuleDescription):
         for child_element in self.findall(element, "RELEASED-TRIGGERS/*"):
@@ -6133,23 +6015,29 @@ class ARXMLParser(AbstractARXMLParser):
             memory_section.setSymbol(self.getChildElementOptionalIdentifier(child_element, "SYMBOL"))
             # self.logger.debug("read MemorySections %s" % memory_section.getShortName())
 
-    def readMultidimensionalTimeContent(self, element: ET.Element, time: MultidimensionalTime):
-        time.setCseCode(self.getChildElementOptionalCseCodeType(element, "CSE-CODE"))
-        time.setCseCodeFactor(self.getChildElementOptionalIntegerValue(element, "CSE-CODE-FACTOR"))
+    def getMultidimensionalTime(self, element: ET.Element, key: str) -> Optional[MultidimensionalTime]:
+        child_element = self.find(element, key)
+        if child_element is None:
+            return None
+        time = MultidimensionalTime()
+        time.setCseCode(self.getChildElementOptionalCseCodeType(child_element, "CSE-CODE"))
+        time.setCseCodeFactor(self.getChildElementOptionalIntegerValue(child_element, "CSE-CODE-FACTOR"))
+        return time
+
+    def getMultidimensionalTimeList(self, element: ET.Element, key: str) -> List[MultidimensionalTime]:
+        result = []
+        for child_element in self.findall(element, key):
+            time = MultidimensionalTime()
+            time.setCseCode(self.getChildElementOptionalCseCodeType(child_element, "CSE-CODE"))
+            time.setCseCodeFactor(self.getChildElementOptionalIntegerValue(child_element, "CSE-CODE-FACTOR"))
+            result.append(time)
+        return result
 
     def readConfidenceInterval(self, element: ET.Element, interval: ConfidenceInterval):
         self.readARObject(element, interval)
-        lower_bound_element = self.find(element, "LOWER-BOUND")
-        if lower_bound_element is not None:
-            lower_bound = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(lower_bound_element, lower_bound)
-            interval.setLowerBound(lower_bound)
+        interval.setLowerBound(self.getMultidimensionalTime(element, "LOWER-BOUND"))
         interval.setPropability(self.getChildElementOptionalFloatValue(element, "PROPABILITY"))
-        upper_bound_element = self.find(element, "UPPER-BOUND")
-        if upper_bound_element is not None:
-            upper_bound = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(upper_bound_element, upper_bound)
-            interval.setUpperBound(upper_bound)
+        interval.setUpperBound(self.getMultidimensionalTime(element, "UPPER-BOUND"))
 
     def readHardwareConfiguration(self, element: ET.Element, config: HardwareConfiguration):
         self.readARObject(element, config)
@@ -6190,16 +6078,8 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readAnalyzedExecutionTime(self, element: ET.Element, execution_time: AnalyzedExecutionTime):
         self.readExecutionTime(element, execution_time)
-        best_element = self.find(element, "BEST-CASE-EXECUTION-TIME")
-        if best_element is not None:
-            best = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(best_element, best)
-            execution_time.setBestCaseExecutionTime(best)
-        worst_element = self.find(element, "WORST-CASE-EXECUTION-TIME")
-        if worst_element is not None:
-            worst = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(worst_element, worst)
-            execution_time.setWorstCaseExecutionTime(worst)
+        execution_time.setBestCaseExecutionTime(self.getMultidimensionalTime(element, "BEST-CASE-EXECUTION-TIME"))
+        execution_time.setWorstCaseExecutionTime(self.getMultidimensionalTime(element, "WORST-CASE-EXECUTION-TIME"))
 
     def readMeasuredExecutionTime(self, element: ET.Element, execution_time: MeasuredExecutionTime):
         self.readExecutionTime(element, execution_time)
@@ -6208,11 +6088,7 @@ class ARXMLParser(AbstractARXMLParser):
             ("MINIMUM-EXECUTION-TIME", execution_time.setMinimumExecutionTime),
             ("NOMINAL-EXECUTION-TIME", execution_time.setNominalExecutionTime),
         ):
-            child_element = self.find(element, key)
-            if child_element is not None:
-                value = MultidimensionalTime()
-                self.readMultidimensionalTimeContent(child_element, value)
-                setter(value)
+            setter(self.getMultidimensionalTime(element, key))
 
     def readSimulatedExecutionTime(self, element: ET.Element, execution_time: SimulatedExecutionTime):
         self.readExecutionTime(element, execution_time)
@@ -6221,20 +6097,12 @@ class ARXMLParser(AbstractARXMLParser):
             ("MINIMUM-EXECUTION-TIME", execution_time.setMinimumExecutionTime),
             ("NOMINAL-EXECUTION-TIME", execution_time.setNominalExecutionTime),
         ):
-            child_element = self.find(element, key)
-            if child_element is not None:
-                value = MultidimensionalTime()
-                self.readMultidimensionalTimeContent(child_element, value)
-                setter(value)
+            setter(self.getMultidimensionalTime(element, key))
 
     def readRoughEstimateOfExecutionTime(self, element: ET.Element, execution_time: RoughEstimateOfExecutionTime):
         self.readExecutionTime(element, execution_time)
         execution_time.setAdditionalInformation(cast(Optional[String], self.getChildElementOptionalLiteral(element, "ADDITIONAL-INFORMATION")))
-        estimated_element = self.find(element, "ESTIMATED-EXECUTION-TIME")
-        if estimated_element is not None:
-            estimated = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(estimated_element, estimated)
-            execution_time.setEstimatedExecutionTime(estimated)
+        execution_time.setEstimatedExecutionTime(self.getMultidimensionalTime(element, "ESTIMATED-EXECUTION-TIME"))
 
     def readExecutionTimes(self, element: ET.Element, consumption: ResourceConsumption):
         for child_element in self.findall(element, "EXECUTION-TIMES/*"):
@@ -8525,11 +8393,7 @@ class ARXMLParser(AbstractARXMLParser):
         proxy.setMcDataInstanceRef(self.getChildElementOptionalRefType(element, "MC-DATA-INSTANCE-REF"))
 
     def readSwRefTiming(self, element: ET.Element, props: SwDataDefProps):
-        refresh_timing_element = self.find(element, "SW-REFRESH-TIMING")
-        if refresh_timing_element is not None:
-            refresh_timing = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(refresh_timing_element, refresh_timing)
-            props.setSwRefreshTiming(refresh_timing)
+        props.setSwRefreshTiming(self.getMultidimensionalTime(element, "SW-REFRESH-TIMING"))
 
     def readAutosarDataType(self, element: ET.Element, data_type: AutosarDataType):
         self.readIdentifiable(element, data_type)
@@ -8841,57 +8705,28 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, prototype)
         for child in self.findall(element, "CLIENT-SERVER-ANNOTATIONS/CLIENT-SERVER-ANNOTATION"):
             cs_annotation = ClientServerAnnotation()
-            self.readARObject(child, cs_annotation)
-            self.readGeneralAnnotation(child, cs_annotation)
-            cs_annotation.setOperationRef(self.getChildElementOptionalRefType(child, "OPERATION-REF"))
+            self.readClientServerAnnotation(child, cs_annotation)
             prototype.addClientServerAnnotation(cs_annotation)
         delegated_element = self.find(element, "DELEGATED-PORT-ANNOTATION")
         if delegated_element is not None:
             dp_annotation = DelegatedPortAnnotation()
-            self.readARObject(delegated_element, dp_annotation)
-            self.readGeneralAnnotation(delegated_element, dp_annotation)
-            signal_fan = self.getChildElementOptionalLiteral(delegated_element, "SIGNAL-FAN")
-            if signal_fan is not None:
-                dp_annotation.setSignalFan(SignalFanEnum().setValue(signal_fan.getValue()))
+            self.readDelegatedPortAnnotation(delegated_element, dp_annotation)
             prototype.setDelegatedPortAnnotation(dp_annotation)
         for child in self.findall(element, "IO-HW-ABSTRACTION-SERVER-ANNOTATIONS/IO-HW-ABSTRACTION-SERVER-ANNOTATION"):
             io_annotation = IoHwAbstractionServerAnnotation()
-            self.readARObject(child, io_annotation)
-            self.readGeneralAnnotation(child, io_annotation)
-            filtering_debouncing = self.getChildElementOptionalLiteral(child, "FILTERING-DEBOUNCING")
-            if filtering_debouncing is not None:
-                io_annotation.setFilteringDebouncing(FilterDebouncingEnum().setValue(filtering_debouncing.getValue()))
-            pulse_test = self.getChildElementOptionalLiteral(child, "PULSE-TEST")
-            if pulse_test is not None:
-                io_annotation.setPulseTest(PulseTestEnum().setValue(pulse_test.getValue()))
-            io_annotation.setTriggerRef(self.getChildElementOptionalRefType(child, "TRIGGER-REF"))
-            age_element = self.find(child, "AGE")
-            if age_element is not None:
-                age = MultidimensionalTime()
-                self.readMultidimensionalTimeContent(age_element, age)
-                io_annotation.setAge(age)
-            io_annotation.setArgumentRef(self.getChildElementOptionalRefType(child, "ARGUMENT-REF"))
-            io_annotation.setBswResolution(self.getChildElementOptionalFloatValue(child, "BSW-RESOLUTION"))
-            io_annotation.setDataElementRef(self.getChildElementOptionalRefType(child, "DATA-ELEMENT-REF"))
-            io_annotation.setFailureMonitoringRef(self.getChildElementOptionalRefType(child, "FAILURE-MONITORING-REF"))
+            self.readIoHwAbstractionServerAnnotation(child, io_annotation)
             prototype.addIoHwAbstractionServerAnnotation(io_annotation)
         for child in self.findall(element, "MODE-PORT-ANNOTATIONS/MODE-PORT-ANNOTATION"):
             mode_annotation = ModePortAnnotation()
-            self.readARObject(child, mode_annotation)
-            self.readGeneralAnnotation(child, mode_annotation)
-            mode_annotation.setModeGroupRef(self.getChildElementOptionalRefType(child, "MODE-GROUP-REF"))
+            self.readModePortAnnotation(child, mode_annotation)
             prototype.addModePortAnnotation(mode_annotation)
         for child in self.findall(element, "NV-DATA-PORT-ANNOTATIONS/NV-DATA-PORT-ANNOTATION"):
             nv_annotation = NvDataPortAnnotation()
-            self.readARObject(child, nv_annotation)
-            self.readGeneralAnnotation(child, nv_annotation)
-            nv_annotation.setVariableRef(self.getChildElementOptionalRefType(child, "VARIABLE-REF"))
+            self.readNvDataPortAnnotation(child, nv_annotation)
             prototype.addNvDataPortAnnotation(nv_annotation)
         for child in self.findall(element, "PARAMETER-PORT-ANNOTATIONS/PARAMETER-PORT-ANNOTATION"):
             prm_annotation = ParameterPortAnnotation()
-            self.readARObject(child, prm_annotation)
-            self.readGeneralAnnotation(child, prm_annotation)
-            prm_annotation.setParameterRef(self.getChildElementOptionalRefType(child, "PARAMETER-REF"))
+            self.readParameterPortAnnotation(child, prm_annotation)
             prototype.addParameterPortAnnotation(prm_annotation)
         for child in self.findall(element, "SENDER-RECEIVER-ANNOTATIONS/SENDER-ANNOTATION"):
             sender_annotation = SenderAnnotation()
@@ -8903,9 +8738,7 @@ class ARXMLParser(AbstractARXMLParser):
             prototype.addSenderReceiverAnnotation(receiver_annotation)
         for child in self.findall(element, "TRIGGER-PORT-ANNOTATIONS/TRIGGER-PORT-ANNOTATION"):
             trigger_annotation = TriggerPortAnnotation()
-            self.readARObject(child, trigger_annotation)
-            self.readGeneralAnnotation(child, trigger_annotation)
-            trigger_annotation.setTriggerRef(self.getChildElementOptionalRefType(child, "TRIGGER-REF"))
+            self.readTriggerPortAnnotation(child, trigger_annotation)
             prototype.addTriggerPortAnnotation(trigger_annotation)
         self.readVariationPointCapable(element, prototype)
 
@@ -8923,14 +8756,58 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readReceiverAnnotation(self, element: ET.Element, annotation: ReceiverAnnotation):
         self.readSenderReceiverAnnotation(element, annotation)
-        signal_age_element = self.find(element, "SIGNAL-AGE")
-        if signal_age_element is not None:
-            signal_age = MultidimensionalTime()
-            self.readMultidimensionalTimeContent(signal_age_element, signal_age)
-            annotation.setSignalAge(signal_age)
+        annotation.setSignalAge(self.getMultidimensionalTime(element, "SIGNAL-AGE"))
 
     def readSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
         self.readSenderReceiverAnnotation(element, annotation)
+
+    def readClientServerAnnotation(self, element: ET.Element, annotation: ClientServerAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setOperationRef(self.getChildElementOptionalRefType(element, "OPERATION-REF"))
+
+    def readModePortAnnotation(self, element: ET.Element, annotation: ModePortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setModeGroupRef(self.getChildElementOptionalRefType(element, "MODE-GROUP-REF"))
+
+    def readNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setVariableRef(self.getChildElementOptionalRefType(element, "VARIABLE-REF"))
+
+    def readParameterPortAnnotation(self, element: ET.Element, annotation: ParameterPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setParameterRef(self.getChildElementOptionalRefType(element, "PARAMETER-REF"))
+
+    def readTriggerPortAnnotation(self, element: ET.Element, annotation: TriggerPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setTriggerRef(self.getChildElementOptionalRefType(element, "TRIGGER-REF"))
+
+    def readDelegatedPortAnnotation(self, element: ET.Element, annotation: DelegatedPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        signal_fan = self.getChildElementOptionalLiteral(element, "SIGNAL-FAN")
+        if signal_fan is not None:
+            annotation.setSignalFan(SignalFanEnum().setValue(signal_fan.getValue()))
+
+    def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        filtering_debouncing = self.getChildElementOptionalLiteral(element, "FILTERING-DEBOUNCING")
+        if filtering_debouncing is not None:
+            annotation.setFilteringDebouncing(FilterDebouncingEnum().setValue(filtering_debouncing.getValue()))
+        pulse_test = self.getChildElementOptionalLiteral(element, "PULSE-TEST")
+        if pulse_test is not None:
+            annotation.setPulseTest(PulseTestEnum().setValue(pulse_test.getValue()))
+        annotation.setTriggerRef(self.getChildElementOptionalRefType(element, "TRIGGER-REF"))
+        annotation.setAge(self.getMultidimensionalTime(element, "AGE"))
+        annotation.setArgumentRef(self.getChildElementOptionalRefType(element, "ARGUMENT-REF"))
+        annotation.setBswResolution(self.getChildElementOptionalFloatValue(element, "BSW-RESOLUTION"))
+        annotation.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
+        annotation.setFailureMonitoringRef(self.getChildElementOptionalRefType(element, "FAILURE-MONITORING-REF"))
 
     def readParameterSwComponentTypeConstantMappingRefs(self, element: ET.Element, parent: ParameterSwComponentType):
         for ref in self.getChildElementOptionalRefTypeList(element, "CONSTANT-MAPPING-REF"):

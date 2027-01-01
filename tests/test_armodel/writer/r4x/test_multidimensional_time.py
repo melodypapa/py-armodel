@@ -69,9 +69,8 @@ class TestWriteMultidimensionalTime:
 
     def test_round_trip_values_preserved(self, writer, parser):
         """Test parse -> write -> re-parse preserves field values."""
-        element = ET.fromstring(f"<MAXIMUM xmlns='{NS}'>" "<CSE-CODE>100</CSE-CODE>" "<CSE-CODE-FACTOR>360</CSE-CODE-FACTOR>" "</MAXIMUM>")
-        parsed = MultidimensionalTime()
-        parser.readMultidimensionalTimeContent(element, parsed)
+        parent_xml = f"<ROOT xmlns='{NS}'><MAXIMUM><CSE-CODE>100</CSE-CODE><CSE-CODE-FACTOR>360</CSE-CODE-FACTOR></MAXIMUM></ROOT>"
+        parsed = parser.getMultidimensionalTime(ET.fromstring(parent_xml), "MAXIMUM")
 
         parent = ET.Element("PARENT")
         writer.setMultidimensionalTime(parent, "MAXIMUM", parsed)
@@ -79,8 +78,10 @@ class TestWriteMultidimensionalTime:
         assert wrapper.find("CSE-CODE").text == "100"
         assert wrapper.find("CSE-CODE-FACTOR").text == "360"
 
-        reparsed = MultidimensionalTime()
-        parser.readMultidimensionalTimeContent(_round_trip(wrapper), reparsed)
+        xml_str = ET.tostring(parent).decode()
+        idx = xml_str.find(">")
+        xml_str = xml_str[:idx] + f' xmlns="{NS}"' + xml_str[idx:]
+        reparsed = parser.getMultidimensionalTime(ET.fromstring(xml_str), "MAXIMUM")
         assert reparsed.getCseCode().getValue() == "100"
         assert reparsed.getCseCodeFactor().getValue() == 360
         assert isinstance(reparsed.getCseCode(), CseCodeType)

@@ -374,9 +374,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.DocumentationOnM1 impor
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import CalibrationParameterValue
 
 
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.MultidimensionalTime import MultidimensionalTime
-
-
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import (
     PostBuildVariantCriterionValue,
     SwSystemconstValue,
@@ -2117,11 +2114,6 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeAtomicSwComponentType(child_element, sw_component)
         self.writeHardwareElementRefs(child_element, sw_component.getHardwareElementRefs())
         self.writeVariationPointCapable(child_element, sw_component)
-
-    def setMultidimensionalTime(self, element: ET.Element, key: str, value: Optional[MultidimensionalTime]):
-        if value is not None:
-            child_element = ET.SubElement(element, key)
-            self.writeMultidimensionalTimeContent(child_element, value)
 
     def writeAnalyzedExecutionTime(self, element: ET.Element, execution_time: AnalyzedExecutionTime):
         child_element = ET.SubElement(element, "ANALYZED-EXECUTION-TIME")

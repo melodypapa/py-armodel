@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **6/75** completed
+Status: **21/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1401,21 +1401,21 @@ Status: **6/75** completed
 | `TextTableValuePair`                        | R23-11         | [ ] Pending*    | ee2a8edc68 |
 | `DataTransformation`                        | R23-11         | [ ] Pending*    | e34755cfd8 |
 | `DataTransformationKindEnum`                | R23-11         | [ ] Pending*    | 19d7d01e4d |
-| `SenderReceiverAnnotation`                  | R23-11         | [ ] Pending*    | 21808a1f74 |
-| `SenderAnnotation`                          | R23-11         | [ ] Pending*    | f0a69daa65 |
-| `ReceiverAnnotation`                        | R23-11         | [ ] Pending*    | f2020f54b4 |
-| `ProcessingKindEnum`                        | R23-11         | [ ] Pending*    | 97030aba64 |
-| `DataLimitKindEnum`                         | R23-11         | [ ] Pending*    | 87507e7bed |
-| `ClientServerAnnotation`                    | R23-11         | [ ] Pending*    | a5e2f7c628 |
-| `IoHwAbstractionServerAnnotation`           | R23-11         | [ ] Pending*    | 315b01de98 |
-| `FilterDebouncingEnum`                      | R23-11         | [ ] Pending*    | c23b544607 |
-| `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b532d9a217 |
-| `ParameterPortAnnotation`                   | R23-11         | [ ] Pending*    | 9d56752e39 |
-| `ModePortAnnotation`                        | R23-11         | [ ] Pending*    | 2849ecb9cd |
-| `TriggerPortAnnotation`                     | R23-11         | [ ] Pending*    | f2d78fca39 |
-| `NvDataPortAnnotation`                      | R23-11         | [ ] Pending*    | b0ec28fdd3 |
-| `DelegatedPortAnnotation`                   | R23-11         | [ ] Pending*    | 1461e45c24 |
-| `SignalFanEnum`                             | R23-11         | [ ] Pending*    | 332ce34385 |
+| `SenderReceiverAnnotation`                  | R26-11         | [x] Done        | 21808a1f74 |
+| `SenderAnnotation`                          | R26-11         | [x] Done        | eaabf44edb |
+| `ReceiverAnnotation`                        | R26-11         | [x] Done        | f2020f54b4 |
+| `ProcessingKindEnum`                        | R26-11         | [x] Done        | 97030aba64 |
+| `DataLimitKindEnum`                         | R26-11         | [x] Done        | 87507e7bed |
+| `ClientServerAnnotation`                    | R26-11         | [x] Done        | 2ffb682d4a |
+| `IoHwAbstractionServerAnnotation`           | R26-11         | [x] Done        | a6cf07e4fc |
+| `FilterDebouncingEnum`                      | R26-11         | [x] Done        | c23b544607 |
+| `PulseTestEnum`                             | R26-11         | [x] Done        | b74624dd56 |
+| `ParameterPortAnnotation`                   | R26-11         | [x] Done        | aa5c796a78 |
+| `ModePortAnnotation`                        | R26-11         | [x] Done        | fe20eaecb0 |
+| `TriggerPortAnnotation`                     | R26-11         | [x] Done        | 9f4edba2c6 |
+| `NvDataPortAnnotation`                      | R26-11         | [x] Done        | 52d105b870 |
+| `DelegatedPortAnnotation`                   | R26-11         | [x] Done        | 20e4b49498 |
+| `SignalFanEnum`                             | R26-11         | [x] Done        | 332ce34385 |
 | `PPortComSpec`                              | R23-11         | [ ] Pending*    | N/A        |
 | `RPortComSpec`                              | R23-11         | [ ] Pending*    | N/A        |
 | `ReceiverComSpec`                           | R23-11         | [ ] Pending*    | N/A        |

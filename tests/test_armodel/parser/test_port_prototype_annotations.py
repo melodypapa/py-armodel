@@ -1,6 +1,7 @@
 """Reader/writer round-trip tests for PortPrototype annotation classes."""
 
 import tempfile
+import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, RefType
@@ -144,3 +145,173 @@ class TestPortPrototypeAnnotationsRoundTrip:
 
             if os.path.exists(file_path):
                 os.remove(file_path)
+
+
+class TestReadIoHwAbstractionServerAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def _element(self):
+        return ET.fromstring(
+            "<IO-HW-ABSTRACTION-SERVER-ANNOTATION xmlns='%s'>"
+            "<FILTERING-DEBOUNCING>%s</FILTERING-DEBOUNCING>"
+            "<PULSE-TEST>%s</PULSE-TEST>"
+            "<TRIGGER-REF DEST='TRIGGER'>/Trig</TRIGGER-REF>"
+            "<ARGUMENT-REF DEST='ARGUMENT-DATA-PROTOTYPE'>/Arg</ARGUMENT-REF>"
+            "<BSW-RESOLUTION>1.5</BSW-RESOLUTION>"
+            "<DATA-ELEMENT-REF DEST='VARIABLE-DATA-PROTOTYPE'>/Data</DATA-ELEMENT-REF>"
+            "<FAILURE-MONITORING-REF DEST='IDENTIFIABLE'>/Fm</FAILURE-MONITORING-REF>"
+            "</IO-HW-ABSTRACTION-SERVER-ANNOTATION>" % (self.NS, FilterDebouncingEnum.DEBOUNCE_DATA, PulseTestEnum.ENABLE)
+        )
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        annotation = IoHwAbstractionServerAnnotation()
+        ARXMLParser().readIoHwAbstractionServerAnnotation(self._element(), annotation)
+
+        assert annotation.getFilteringDebouncing().getValue() == FilterDebouncingEnum.DEBOUNCE_DATA
+        assert annotation.getPulseTest().getValue() == PulseTestEnum.ENABLE
+        assert annotation.getTriggerRef().getValue() == "/Trig"
+        assert annotation.getTriggerRef().getDest() == "TRIGGER"
+        assert annotation.getArgumentRef().getValue() == "/Arg"
+        assert float(annotation.getBswResolution().getValue()) == 1.5
+        assert annotation.getDataElementRef().getValue() == "/Data"
+        assert annotation.getFailureMonitoringRef().getValue() == "/Fm"
+
+    def test_named_reader_absent_members_stay_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<IO-HW-ABSTRACTION-SERVER-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = IoHwAbstractionServerAnnotation()
+        ARXMLParser().readIoHwAbstractionServerAnnotation(element, annotation)
+
+        assert annotation.getFilteringDebouncing() is None
+        assert annotation.getPulseTest() is None
+        assert annotation.getTriggerRef() is None
+        assert annotation.getArgumentRef() is None
+        assert annotation.getBswResolution() is None
+        assert annotation.getDataElementRef() is None
+        assert annotation.getFailureMonitoringRef() is None
+
+
+class TestReadClientServerAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<CLIENT-SERVER-ANNOTATION xmlns='%s'>" "<OPERATION-REF DEST='CLIENT-SERVER-OPERATION'>/Swc/Op</OPERATION-REF>" "</CLIENT-SERVER-ANNOTATION>" % self.NS)
+        annotation = ClientServerAnnotation()
+        ARXMLParser().readClientServerAnnotation(element, annotation)
+
+        assert annotation.getOperationRef().getValue() == "/Swc/Op"
+        assert annotation.getOperationRef().getDest() == "CLIENT-SERVER-OPERATION"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<CLIENT-SERVER-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = ClientServerAnnotation()
+        ARXMLParser().readClientServerAnnotation(element, annotation)
+
+        assert annotation.getOperationRef() is None
+
+
+class TestReadModePortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<MODE-PORT-ANNOTATION xmlns='%s'>" "<MODE-GROUP-REF DEST='MODE-GROUP'>/Swc/Mg</MODE-GROUP-REF>" "</MODE-PORT-ANNOTATION>" % self.NS)
+        annotation = ModePortAnnotation()
+        ARXMLParser().readModePortAnnotation(element, annotation)
+
+        assert annotation.getModeGroupRef().getValue() == "/Swc/Mg"
+        assert annotation.getModeGroupRef().getDest() == "MODE-GROUP"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<MODE-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = ModePortAnnotation()
+        ARXMLParser().readModePortAnnotation(element, annotation)
+
+        assert annotation.getModeGroupRef() is None
+
+
+class TestReadNvDataPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<NV-DATA-PORT-ANNOTATION xmlns='%s'>" "<VARIABLE-REF DEST='VARIABLE-DATA-PROTOTYPE'>/Swc/Var</VARIABLE-REF>" "</NV-DATA-PORT-ANNOTATION>" % self.NS)
+        annotation = NvDataPortAnnotation()
+        ARXMLParser().readNvDataPortAnnotation(element, annotation)
+
+        assert annotation.getVariableRef().getValue() == "/Swc/Var"
+        assert annotation.getVariableRef().getDest() == "VARIABLE-DATA-PROTOTYPE"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<NV-DATA-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = NvDataPortAnnotation()
+        ARXMLParser().readNvDataPortAnnotation(element, annotation)
+
+        assert annotation.getVariableRef() is None
+
+
+class TestReadParameterPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<PARAMETER-PORT-ANNOTATION xmlns='%s'>" "<PARAMETER-REF DEST='PARAMETER-DATA-PROTOTYPE'>/Swc/Param</PARAMETER-REF>" "</PARAMETER-PORT-ANNOTATION>" % self.NS)
+        annotation = ParameterPortAnnotation()
+        ARXMLParser().readParameterPortAnnotation(element, annotation)
+
+        assert annotation.getParameterRef().getValue() == "/Swc/Param"
+        assert annotation.getParameterRef().getDest() == "PARAMETER-DATA-PROTOTYPE"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<PARAMETER-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = ParameterPortAnnotation()
+        ARXMLParser().readParameterPortAnnotation(element, annotation)
+
+        assert annotation.getParameterRef() is None
+
+
+class TestReadTriggerPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<TRIGGER-PORT-ANNOTATION xmlns='%s'>" "<TRIGGER-REF DEST='IDENTIFIABLE'>/Swc/Trig</TRIGGER-REF>" "</TRIGGER-PORT-ANNOTATION>" % self.NS)
+        annotation = TriggerPortAnnotation()
+        ARXMLParser().readTriggerPortAnnotation(element, annotation)
+
+        assert annotation.getTriggerRef().getValue() == "/Swc/Trig"
+        assert annotation.getTriggerRef().getDest() == "IDENTIFIABLE"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<TRIGGER-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = TriggerPortAnnotation()
+        ARXMLParser().readTriggerPortAnnotation(element, annotation)
+
+        assert annotation.getTriggerRef() is None
+
+
+class TestReadDelegatedPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<DELEGATED-PORT-ANNOTATION xmlns='%s'>" "<SIGNAL-FAN>%s</SIGNAL-FAN>" "</DELEGATED-PORT-ANNOTATION>" % (self.NS, SignalFanEnum.NFOLD))
+        annotation = DelegatedPortAnnotation()
+        ARXMLParser().readDelegatedPortAnnotation(element, annotation)
+
+        assert annotation.getSignalFan().getValue() == SignalFanEnum.NFOLD
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<DELEGATED-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = DelegatedPortAnnotation()
+        ARXMLParser().readDelegatedPortAnnotation(element, annotation)
+
+        assert annotation.getSignalFan() is None

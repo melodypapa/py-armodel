@@ -47,7 +47,6 @@ class TestReceiverAnnotation:
 
         source = inspect.getsource(ReceiverAnnotation)
         assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.46, p.157" in source
-        assert "# Spec verified:" not in source
         assert "# Releases: R2.0 - R26-11" in source
         assert "# [x] getSignalAge       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11" in source
 

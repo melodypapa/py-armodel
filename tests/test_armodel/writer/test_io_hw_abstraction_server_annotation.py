@@ -187,6 +187,31 @@ def test_io_hw_abstraction_server_annotation_round_trip(release):
             os.remove(file_path)
 
 
+@pytest.mark.parametrize("release", R4_1_1_PLUS[:1])
+def test_io_hw_abstraction_server_annotation_empty_wrapper_absent(release):
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease(release)
+    document.createARPackage("AUTOSAR").createApplicationSwComponentType("App").createPPortPrototype("Provided")
+
+    file_path = tempfile.mktemp(suffix=".arxml")
+    try:
+        ARXMLWriterFactory.save(file_path, document)
+        with open(file_path, "r", encoding="utf-8") as f:
+            xml = f.read()
+        assert "IO-HW-ABSTRACTION-SERVER-ANNOTATIONS" not in xml
+
+        document_2 = AUTOSAR.getInstance()
+        document_2.clear()
+        document_2.setARRelease(release)
+        ARXMLParser().load(file_path, document_2)
+        port_2 = document_2.getARPackages()[0].getAtomicSwComponentTypes()[0].getPPortPrototypes()[0]
+        assert port_2.getIoHwAbstractionServerAnnotations() == []
+    finally:
+        if os.path.exists(file_path):
+            os.remove(file_path)
+
+
 def _expected_release_doc(releases):
     return "\nWriter for AUTOSAR versions:\n  - " + ", ".join(releases) + "\n"
 
