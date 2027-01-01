@@ -52,7 +52,7 @@ Status: **90/90** completed
 | `AtpBlueprintMapping`                   | R26-11         | [x] Done* | 47d9e596a4 |
 | `ApplicationDeferredDataType`           | R23-11         | [x] Done* | db784f6719 |
 | `PortInterfaceMapping`                  | R23-11         | [x] Done* | cef0e26a76 |
-| `AutosarDataType`                       | R23-11         | [x] Done* | a5f99df464 |
+| `AutosarDataType`                       | R23-11         | [x] Done* | d7c74af77f |
 | `AbstractImplementationDataType`        | R23-11         | [x] Done* | 9b5379d3e3 |
 | `AbstractImplementationDataTypeElement` | R23-11         | [x] Done* | cabd5469e9 |
 | `DataInterface`                         | R23-11         | [x] Done* | d838fd43f4 |

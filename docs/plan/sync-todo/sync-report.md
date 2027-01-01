@@ -125,7 +125,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AttributeValueVariationPoint`                          | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `AutoCollectEnum`                                       | R26-11               | [x] Done    | af32e1b2a6                               | Group1           |
 | `AutosarDataPrototype`                                  | R23-11               | [ ] Deferred| N/A                                      | Group28          |
-| `AutosarDataType`                                       | R23-11               | [x] Deferred| a5f99df464                               | Group1           |
+| `AutosarDataType`                                       | R23-11               | [x] Deferred| d7c74af77f                               | Group1           |
 | `AutosarEngineeringObject`                              | R23-11               | [x] Done    | e485a5bcb2                               | Group22          |
 | `AutosarOperationArgumentInstance`                      | R23-11               | [x] Done    | b8cce0057f                               | Group8           |
 | `AutosarParameterRef`                                   | R23-11               | [x] Done    | b530f7e446                               | Group10          |
