@@ -3249,8 +3249,13 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    neither side is a `WARN`: the class models none of it, which the PDF table decides — an
    XSD-only element stays unmodeled (Rule 0015) and the WARN is answered in 9b. A tag built from a
    variable (`for tag, getter in (…)`) cannot be traced statically and warns instead of failing.
-   No matching group, no entry point, or an enum (serialized as an attribute value) is `INFO`/`ok`
-   and stays a 9b eye item.
+   No matching group, no entry point on **either** side (both serialized inline by the
+   aggregator), or an enum (serialized as an attribute value) is `INFO`/`ok` and stays a 9b eye
+   item — but an entry point missing on exactly **one** side while the other side has a named
+   entry point is a `WARN` (asymmetric naming — the inline side is invisible to static tracing,
+   Rule 0013.2): extract the missing named entry point (`read<Cls>`/`write<Cls>`, filling a
+   passed instance) or verify the inline coverage by hand at 9b. *(The one-sided branch upgraded
+   from silent `INFO` after the `readIoHwAbstractionServerAnnotation` gap, 2027-01-01.)*
 5. Run it whenever the class gains or changes a reader/writer element, and always in the 9a
    battery (Rule 0006). Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_xsd_members.py`.
 6. **`XSD-REMOVED` — list `atp.Status="obsolete"`/`"removed"` members for 9b review

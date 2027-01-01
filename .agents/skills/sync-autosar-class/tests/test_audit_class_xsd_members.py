@@ -136,11 +136,24 @@ class TestCheckXsdMembers:
         assert not report.failed
         assert any(lvl == "INFO" and "no XSD group sequence" in msg for lvl, msg in _rows(report))
 
-    def test_info_when_no_reader_entry_point_exists(self, monkeypatch):
+    def test_info_when_no_entry_point_on_either_side(self, monkeypatch):
+        report = _run(monkeypatch, ["ALPHA"], {}, {})
+        assert not report.failed
+        assert any(lvl == "INFO" and "no reader/writer entry point" in msg for lvl, msg in _rows(report))
+
+    def test_warns_when_reader_entry_point_missing_while_writer_exists(self, monkeypatch):
         writer = {"writeFoo": ['        ET.SubElement(child_element, "ALPHA")']}
         report = _run(monkeypatch, ["ALPHA"], writer, {})
         assert not report.failed
-        assert any(lvl == "INFO" and "no reader entry point" in msg for lvl, msg in _rows(report))
+        rows = _rows(report)
+        assert any(lvl == "WARN" and "no reader entry point" in msg and "extract a named readFoo" in msg for lvl, msg in rows)
+
+    def test_warns_when_writer_entry_point_missing_while_reader_exists(self, monkeypatch):
+        parser = {"readFoo": ['        self.getChildElementOptionalRefType(element, "ALPHA")']}
+        report = _run(monkeypatch, ["ALPHA"], {}, parser)
+        assert not report.failed
+        rows = _rows(report)
+        assert any(lvl == "WARN" and "no writer entry point" in msg and "extract a named writeFoo" in msg for lvl, msg in rows)
 
     def test_enum_is_serialized_as_attribute_so_no_group_members(self, monkeypatch):
         report = _run(monkeypatch, ["ALPHA"], {}, {}, enum=True)
