@@ -28,8 +28,7 @@ class ARXMLWriterR2_0(BaseARXMLWriterLegacy):
         self.writeGeneralAnnotation(child_element, annotation)
         age = annotation.getAge()
         if age is not None:
-            age_element = ET.SubElement(child_element, "AGE")
-            self.writeMultidimensionalTimeContent(age_element, age)
+            self.setMultidimensionalTime(child_element, "AGE", age)
         self.setChildElementOptionalFloatValue(child_element, "BSW-RESOLUTION", annotation.getBswResolution())
         self.setChildElementOptionalLiteral(child_element, "FILTERING-DEBOUNCING", annotation.getFilteringDebouncing())
         self.setChildElementOptionalLiteral(child_element, "PULSE-TEST", annotation.getPulseTest())

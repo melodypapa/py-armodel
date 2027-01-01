@@ -17042,8 +17042,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeSenderReceiverAnnotation(child_element, annotation)
         signal_age = annotation.getSignalAge()
         if signal_age is not None:
-            signal_age_element = ET.SubElement(child_element, "SIGNAL-AGE")
-            self.writeMultidimensionalTimeContent(signal_age_element, signal_age)
+            self.setMultidimensionalTime(child_element, "SIGNAL-AGE", signal_age)
 
     def writeSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
         """
@@ -18133,9 +18132,11 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeTraceableLevel(element, constraint)
         self.setChildElementOptionalRefType(element, "TIMING-CONDITION-REF", constraint.getTimingConditionRef())
 
-    def writeMultidimensionalTimeContent(self, element: ET.Element, value: MultidimensionalTime):
-        self.setChildElementOptionalCseCodeType(element, "CSE-CODE", value.getCseCode())
-        self.setChildElementOptionalIntegerValue(element, "CSE-CODE-FACTOR", value.getCseCodeFactor())
+    def setMultidimensionalTime(self, element: ET.Element, key: str, value: Optional[MultidimensionalTime]):
+        if value is not None:
+            child_element = ET.SubElement(element, key)
+            self.setChildElementOptionalCseCodeType(child_element, "CSE-CODE", value.getCseCode())
+            self.setChildElementOptionalIntegerValue(child_element, "CSE-CODE-FACTOR", value.getCseCodeFactor())
 
     def writeVariableDataPrototypeInSystemInstanceRefContent(self, element: ET.Element, instance_ref: VariableDataPrototypeInSystemInstanceRef):
         self.writeARObject(element, instance_ref)
