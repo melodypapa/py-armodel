@@ -43,7 +43,7 @@ Status: **90/90** completed
 | `DataPrototype`                         | R23-11         | [x] Done* | d74b0f9e33 |
 | `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done* | da40b4e852 |
 | `RootSwCompositionPrototype`            | R23-11         | [x] Done* | 14b29a621c |
-| `SwComponentPrototype`                  | R23-11         | [x] Done* | ff993a74c8 |
+| `SwComponentPrototype`                  | R23-11         | [x] Done* | bb828e7835 |
 | `AtpStructureElement`                   | R23-11         | [x] Done* | 5eff088fa5 |
 | `AtpDefinition`                         | R23-11         | [x] Done* | 38eb1e817c |
 | `BlueprintPolicy`                       | R23-11         | [x] Done* | f5f5084e36 |

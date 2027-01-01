@@ -1741,7 +1741,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwCalprmAxisTypeProps`                                 | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `SwCalprmRefProxy`                                      | R23-11               | [ ] Deferred| 3e551e7678                               | Group28          |
 | `SwComponentDocumentation`                              | R23-11               | [ ] Deferred| 35074e8030                               | Group29          |
-| `SwComponentPrototype`                                  | R23-11               | [x] Deferred| ff993a74c8                               | Group1           |
+| `SwComponentPrototype`                                  | R23-11               | [x] Deferred| bb828e7835                               | Group1           |
 | `SwComponentPrototypeAssignment`                        | R23-11               | [x] Done    | 88070878ea                               | Group5           |
 | `SwComponentType`                                       | R23-11               | [ ] Deferred| 9e3500a78f                               | Group27          |
 | `SwConnector`                                           | R23-11               | [ ] Deferred| 9c9cfd33ef                               | Group27          |
