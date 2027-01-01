@@ -1,6 +1,7 @@
 """AUTOSAR R3.0.1 writer."""
 
 import xml.etree.ElementTree as ET
+from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import (
     DelegatedPortAnnotation,
@@ -9,11 +10,37 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     SenderAnnotation,
     SenderReceiverAnnotation,
 )
+from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.writer.legacy.arxml_writer_r2_1_20 import ARXMLWriterR2_1_20
 
 
 class ARXMLWriterR3_0_1(ARXMLWriterR2_1_20):
     """Writer for AUTOSAR R3.0.1."""
+
+    def setSwDataDefProps(self, element: ET.Element, key: str, props: Optional[SwDataDefProps]):
+        """
+        Writer for AUTOSAR versions:
+          - R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3
+        """
+        if props is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, props)
+            self.setAnnotations(child_element, "ANNOTATIONS", props.getAnnotations())
+            self.setChildElementOptionalRefType(child_element, "SW-ADDR-METHOD-REF", props.getSwAddrMethodRef())
+            self.setChildElementOptionalRefType(child_element, "BASE-TYPE-REF", props.getBaseTypeRef())
+            self.writeSwBitRepresentation(child_element, props.getSwBitRepresentation())
+            self.setChildElementOptionalEnumValue(child_element, "SW-CALIBRATION-ACCESS", props.getSwCalibrationAccess())
+            self.setChildElementOptionalNumericalValue(child_element, "SW-VALUE-BLOCK-SIZE", props.getSwValueBlockSize())
+            self.writeSwCalprmAxisSet(child_element, props.getSwCalprmAxisSet())
+            self.writeSwTextProps(child_element, props.getSwTextProps())
+            self.setChildElementOptionalRefType(child_element, "COMPU-METHOD-REF", props.getCompuMethodRef())
+            self.setChildElementOptionalRefType(child_element, "DATA-CONSTR-REF", props.getDataConstrRef())
+            self.writeSwDataDependency(child_element, props.getSwDataDependency())
+            self.setChildElementOptionalLiteral(child_element, "DISPLAY-FORMAT", props.getDisplayFormat())
+            self.writeSwHostVariable(child_element, props.getSwHostVariable())
+            self.setChildElementOptionalEnumValue(child_element, "SW-IMPL-POLICY", props.getSwImplPolicy())
+            self.setChildElementOptionalRefType(child_element, "SW-RECORD-LAYOUT-REF", props.getSwRecordLayoutRef())
+            self.setChildElementOptionalRefType(child_element, "UNIT-REF", props.getUnitRef())
 
     def writeDelegatedPortAnnotation(self, element: ET.Element, annotation: DelegatedPortAnnotation):
         """

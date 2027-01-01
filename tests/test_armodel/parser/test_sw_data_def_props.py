@@ -97,8 +97,7 @@ CONDITIONAL_XML = """
     </SW-DATA-DEF-PROPS-CONDITIONAL>
 """
 
-DOCUMENT_XML = (
-    """
+DOCUMENT_XML = """
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-3-0.xsd">
     <AR-PACKAGES>
         <AR-PACKAGE>
@@ -117,9 +116,7 @@ DOCUMENT_XML = (
         </AR-PACKAGE>
     </AR-PACKAGES>
 </AUTOSAR>
-"""
-    % CONDITIONAL_XML
-)  # noqa E501
+""" % CONDITIONAL_XML  # noqa E501
 
 PARTIAL_BIT_REPRESENTATION_XML = """
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-3-0.xsd">
@@ -378,6 +375,33 @@ class TestSwDataDefPropsParser:
         refresh_timing = props.getSwRefreshTiming()
         assert refresh_timing is not None
         assert refresh_timing.getCseCodeFactor().getValue() == 2
+
+    def test_read_legacy_flat_sw_data_def_props(self):
+        """R2.1.18-R3.2.3 XSD group SW-DATA-DEF-PROPS is flat (no VARIANTS wrapper)."""
+        flat_xml = """
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_4-3-0.xsd">
+    <AR-PACKAGES>
+        <AR-PACKAGE>
+            <SHORT-NAME>DataDefProps</SHORT-NAME>
+            <ELEMENTS>
+                <IMPLEMENTATION-DATA-TYPE>
+                    <SHORT-NAME>LegacyType</SHORT-NAME>
+                    <SW-DATA-DEF-PROPS>
+                        <SW-VALUE-BLOCK-SIZE>16</SW-VALUE-BLOCK-SIZE>
+                        <BASE-TYPE-REF DEST="SW-BASE-TYPE">/BaseTypes/uint8</BASE-TYPE-REF>
+                        <DISPLAY-FORMAT>%5.2f</DISPLAY-FORMAT>
+                    </SW-DATA-DEF-PROPS>
+                </IMPLEMENTATION-DATA-TYPE>
+            </ELEMENTS>
+        </AR-PACKAGE>
+    </AR-PACKAGES>
+</AUTOSAR>
+"""  # xsd-skip: legacy R2.1.18-R3.2.3 flat SW-DATA-DEF-PROPS layout (VARIANTS wrapper introduced in R4.0.3)
+        props = _load_props_xml(flat_xml)
+        assert props is not None
+        assert props.getSwValueBlockSize().getValue() == 16
+        assert props.getBaseTypeRef().getValue() == "/BaseTypes/uint8"
+        assert props.getDisplayFormat().getValue() == "%5.2f"
 
 
 class TestSwDataDependencyArgsParser:

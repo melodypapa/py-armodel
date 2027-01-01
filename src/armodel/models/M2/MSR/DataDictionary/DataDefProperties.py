@@ -260,578 +260,459 @@ class SwDataDefProps(ARObject):
     """
 
     # SwDataDefProps method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.39, p.332
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.39, p.341
+    # Releases: R2.1.18 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAdditionalNativeTypeQualifier    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setAdditionalNativeTypeQualifier    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addAnnotation                       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getAnnotations                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getBaseTypeRef                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setBaseTypeRef                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getCompuMethodRef                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setCompuMethodRef                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataConstrRef                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDataConstrRef                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDisplayFormat                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDisplayFormat                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDisplayPresentation              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDisplayPresentation              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getImplementationDataTypeRef        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setImplementationDataTypeRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInvalidValue                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setInvalidValue                     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getStepSize                         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setStepSize                         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwAddrMethodRef                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwAddrMethodRef                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwAlignment                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwAlignment                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwBitRepresentation              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwBitRepresentation              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwCalibrationAccess              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwCalibrationAccess              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwCalprmAxisSet                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwCalprmAxisSet                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addSwComparisonVariable             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwComparisonVariables            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getSwDataDependency                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwDataDependency                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwHostVariable                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwHostVariable                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwImplPolicy                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwImplPolicy                     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwIntendedResolution             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwIntendedResolution             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwInterpolationMethod            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwInterpolationMethod            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwIsVirtual                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwIsVirtual                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwPointerTargetProps             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwPointerTargetProps             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwRecordLayoutRef                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwRecordLayoutRef                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwRefreshTiming                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwRefreshTiming                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwTextProps                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwTextProps                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwValueBlockSize                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwValueBlockSize                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] addSwValueBlockSizeMult             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSwValueBlockSizeMults            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getUnitRef                          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setUnitRef                          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getValueAxisDataTypeRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setValueAxisDataTypeRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAdditionalNativeTypeQualifier    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setAdditionalNativeTypeQualifier    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] addAnnotation                       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getAnnotations                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getBaseTypeRef                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setBaseTypeRef                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getCompuMethodRef                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setCompuMethodRef                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDataConstrRef                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDataConstrRef                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDisplayFormat                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDisplayFormat                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDisplayPresentation              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDisplayPresentation              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getImplementationDataTypeRef        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setImplementationDataTypeRef        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getInvalidValue                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setInvalidValue                     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getStepSize                         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setStepSize                         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwAddrMethodRef                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwAddrMethodRef                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwAlignment                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwAlignment                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwBitRepresentation              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwBitRepresentation              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwCalibrationAccess              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwCalibrationAccess              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwCalprmAxisSet                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwCalprmAxisSet                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] addSwComparisonVariable             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwComparisonVariables            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getSwDataDependency                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwDataDependency                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwHostVariable                   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwHostVariable                   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwImplPolicy                     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwImplPolicy                     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwIntendedResolution             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwIntendedResolution             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwInterpolationMethod            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwInterpolationMethod            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwIsVirtual                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwIsVirtual                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwPointerTargetProps             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwPointerTargetProps             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwRecordLayoutRef                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwRecordLayoutRef                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwRefreshTiming                  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwRefreshTiming                  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwTextProps                      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwTextProps                      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwValueBlockSize                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwValueBlockSize                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] addSwValueBlockSizeMult             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSwValueBlockSizeMults            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getUnitRef                          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setUnitRef                          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getValueAxisDataTypeRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setValueAxisDataTypeRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     def __init__(self):
         super().__init__()
 
         # This attribute is used to declare native qualifiers of the programming language which can neither be deduced from the baseType (e.g. because the data object describes a pointer) nor from other more abstract attributes. Examples are qualifiers like "volatile", "strict" or "enum" of the C-language. All such declarations have to be put into one string.
         self.additionalNativeTypeQualifier: Optional[NativeDeclarationString] = None
 
-        # This aggregation allows to add annotations (yellow pads ...) related to the current data object.
+        # This aggregation allows to add annotations (yellow pads ...) related to the current data object. Tags: atp.Splitkey=annotation xml.roleElement=true xml.roleWrapperElement=true xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false
         self.annotations: List[Annotation] = []
 
-        # Base type associated with the containing data object.
+        # Base type associated with the containing data object. Tags: atp.Splitkey=baseType xml.sequenceOffset=50
         self.baseTypeRef: Optional[RefType] = None
 
-        # Computation method associated with the semantics of this data object.
+        # Computation method associated with the semantics of this data object. Tags: atp.Splitkey=compuMethod xml.sequenceOffset=180
         self.compuMethodRef: Optional[RefType] = None
 
-        # Data constraint for this data object.
+        # Data constraint for this data object. Tags: atp.Splitkey=dataConstr xml.sequenceOffset=190
         self.dataConstrRef: Optional[RefType] = None
 
-        # This property describes how a number is to be rendered e.g. in documents or in a measurement and calibration system.
+        # This property describes how a number is to be rendered e.g. in documents or in a measurement and calibration system. Tags: xml.sequenceOffset=210
         self.displayFormat: Optional[DisplayFormatString] = None
 
         # This attribute controls the presentation of the related data for measurement and calibration tools.
         self.displayPresentation: Optional[DisplayPresentationEnum] = None
 
-        # This association denotes the ImplementationDataType of a data declaration via its aggregated SwDataDefProps. It is used whenever a data declaration is not directly referring to a base type. Especially • redefinition of an ImplementationDataType via a "typedef" to another ImplementationDatatype • the target type of a pointer (see SwPointerTarget Props), if it does not refer to a base type directly • the data type of an array or record element within an ImplementationDataType, if it does not refer to a base type directly • the data type of an SwServiceArg, if it does not refer to a base type directly
+        # This association denotes the ImplementationDataType of a data declaration via its aggregated SwDataDefProps. It is used whenever a data declaration is not directly referring to a base type. Especially • redefinition of an ImplementationDataType via a "typedef" to another ImplementationDatatype • the target type of a pointer (see SwPointerTarget Props), if it does not refer to a base type directly • the data type of an array or record element within an ImplementationDataType, if it does not refer to a base type directly • the data type of an SwServiceArg, if it does not refer to a base type directly Tags:
         self.implementationDataTypeRef: Optional[RefType] = None
 
-        # Optional value to express invalidity of the actual data element.
+        # Optional value to express invalidity of the actual data element. Tags: atp.Splitkey=invalidValue xml.sequenceOffset=255
         self.invalidValue: Optional[ValueSpecification] = None
 
         # This attribute can be used to define a value which is added to or subtracted from the value of a DataPrototype when using up/down keys while calibrating.
         self.stepSize: Optional[Float] = None
 
-        # Addressing method related to this data object. Via an association to the same SwAddrMethod it can be specified that several DataPrototypes shall be located in the same memory without already specifying the memory section itself.
+        # Addressing method related to this data object. Via an association to the same SwAddrMethod it can be specified that several DataPrototypes shall be located in the same memory without already specifying the memory section itself. Tags: atp.Splitkey=swAddrMethod xml.sequenceOffset=30
         self.swAddrMethodRef: Optional[RefType] = None
 
-        # The attribute describes the intended typical alignment of the DataPrototype. If the attribute is not defined the alignment is determined by the swBaseType size and the memoryAllocationKeywordPolicy of the referenced Sw AddrMethod.
+        # The attribute describes the intended typical alignment of the DataPrototype. If the attribute is not defined the alignment is determined by the swBaseType size and the memoryAllocationKeywordPolicy of the referenced Sw AddrMethod. Tags: xml.sequenceOffset=33
         self.swAlignment: Optional[AlignmentType] = None
 
-        # Description of the binary representation in case of a bit variable.
+        # Description of the binary representation in case of a bit variable. Tags: atp.Splitkey=swBitRepresentation xml.sequenceOffset=60
         self.swBitRepresentation: Optional[SwBitRepresentation] = None
 
         # Specifies the read or write access by MCD tools for this data object.
         self.swCalibrationAccess: Optional[SwCalibrationAccessEnum] = None
 
-        # This specifies the properties of the axes in case of a curve or map etc. This is mainly applicable to calibration parameters.
+        # This specifies the properties of the axes in case of a curve or map etc. This is mainly applicable to calibration parameters. Tags: atp.Splitkey=swCalprmAxisSet xml.sequenceOffset=90
         self.swCalprmAxisSet: Optional[SwCalprmAxisSet] = None
 
-        # Variables used for comparison in an MCD process.
+        # Variables used for comparison in an MCD process. Tags: atp.Splitkey=swComparisonVariable xml.sequenceOffset=170 xml.typeElement=false
         self.swComparisonVariables: List[SwVariableRefProxy] = []
 
-        # Describes how the value of the data object has to be calculated from the value of another data object (by the MCD system).
+        # Describes how the value of the data object has to be calculated from the value of another data object (by the MCD system). Tags: atp.Splitkey=swDataDependency xml.sequenceOffset=200
         self.swDataDependency: Optional[SwDataDependency] = None
 
-        # Contains a reference to a variable which serves as a host-variable for a bit variable. Only applicable to bit objects.
+        # Contains a reference to a variable which serves as a host-variable for a bit variable. Only applicable to bit objects. Tags: atp.Splitkey=swHostVariable xml.sequenceOffset=220 xml.typeElement=false
         self.swHostVariable: Optional[SwVariableRefProxy] = None
 
-        # Implementation policy for this data object.
+        # Implementation policy for this data object. Tags: xml.sequenceOffset=230
         self.swImplPolicy: Optional[SwImplPolicyEnum] = None
 
-        # The purpose of this element is to describe the requested quantization of data objects early on in the design process. The resolution ultimately occurs via the conversion formula present (compuMethod), which specifies the transition from the physical world to the standardized world (and vice-versa) (here, "the slope per bit" is present implicitly in the conversion formula). In the case of a development phase without a fixed conversion formula, a pre-specification can occur through swIntendedResolution. The resolution is specified in the physical domain according to the property "unit".
+        # The purpose of this element is to describe the requested quantization of data objects early on in the design process. The resolution ultimately occurs via the conversion formula present (compuMethod), which specifies the transition from the physical world to the standardized world (and vice-versa) (here, "the slope per bit" is present implicitly in the conversion formula). In the case of a development phase without a fixed conversion formula, a pre-specification can occur through swIntendedResolution. The resolution is specified in the physical domain according to the property "unit". Tags: xml.sequenceOffset=240
         self.swIntendedResolution: Optional[Numerical] = None
 
         # This is a keyword identifying the mathematical method to be applied for interpolation. The keyword needs to be related to the interpolation routine which needs to be invoked.
         self.swInterpolationMethod: Optional[Identifier] = None
 
-        # This element distinguishes virtual objects. Virtual objects do not appear in the memory, their derivation is much more dependent on other objects and hence they shall have a swDataDependency .
+        # This element distinguishes virtual objects. Virtual objects do not appear in the memory, their derivation is much more dependent on other objects and hence they shall have a swDataDependency . Tags: xml.sequenceOffset=260
         self.swIsVirtual: Optional[Boolean] = None
 
-        # Specifies that the containing data object is a pointer to another data object. Note: This atpSplitable property has no atp.Splitkey due to atpVariation (PropertySetPattern).
+        # Specifies that the containing data object is a pointer to another data object. Tags: atp.Splitkey=swPointerTargetProps xml.sequenceOffset=280
         self.swPointerTargetProps: Optional[SwPointerTargetProps] = None
 
-        # Record layout for this data object.
+        # Record layout for this data object. Tags: atp.Splitkey=swRecordLayout xml.sequenceOffset=290
         self.swRecordLayoutRef: Optional[RefType] = None
 
-        # This element specifies the frequency in which the object involved shall be or is called or calculated. This timing can be collected from the task in which write access processes to the variable run. But this cannot be done by the MCD system. So this attribute can be used in an early phase to express the desired refresh timing and later on to specify the real refresh timing.
+        # This element specifies the frequency in which the object involved shall be or is called or calculated. This timing can be collected from the task in which write access processes to the variable run. But this cannot be done by the MCD system. So this attribute can be used in an early phase to express the desired refresh timing and later on to specify the real refresh timing. Tags: atp.Splitkey=swRefreshTiming xml.sequenceOffset=300
         self.swRefreshTiming: Optional[MultidimensionalTime] = None
 
-        # the specific properties if the data object is a text object.
+        # the specific properties if the data object is a text object. Tags: atp.Splitkey=swTextProps xml.sequenceOffset=120
         self.swTextProps: Optional[SwTextProps] = None
 
-        # This represents the size of a Value Block
+        # This represents the size of a Value Block Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=80
         self.swValueBlockSize: Optional[Numerical] = None
 
-        # This attribute is used to specify the dimensions of a value block (VAL_BLK) for the case that that value block has more than one dimension. The dimensions given in this attribute are ordered such that the first entry represents the first dimension, the second entry represents the second dimension, and so on. For one-dimensional value blocks the attribute swValue BlockSize shall be used and this attribute shall not exist.
+        # This attribute is used to specify the dimensions of a value block (VAL_BLK) for the case that that value block has more than one dimension. The dimensions given in this attribute are ordered such that the first entry represents the first dimension, the second entry represents the second dimension, and so on. For one-dimensional value blocks the attribute swValue BlockSize shall be used and this attribute shall not exist. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime
         self.swValueBlockSizeMults: List[Numerical] = []
 
-        # Physical unit associated with the semantics of this data object. This attribute applies if no compuMethod is specified. If both units (this as well as via compuMethod) are specified the units shall be compatible.
+        # Physical unit associated with the semantics of this data object. This attribute applies if no compuMethod is specified. If both units (this as well as via compuMethod) are specified the units shall be compatible. Tags: atp.Splitkey=unit xml.sequenceOffset=350
         self.unitRef: Optional[RefType] = None
 
-        # The referenced ApplicationPrimitiveDataType represents the primitive data type of the value axis within a compound primitive (e.g. curve, map). It supersedes CompuMethod, Unit, and BaseType.
+        # The referenced ApplicationPrimitiveDataType represents the primitive data type of the value axis within a compound primitive (e.g. curve, map). It supersedes CompuMethod, Unit, and BaseType. Tags: atp.Splitkey=valueAxisDataType xml.sequenceOffset=355
         self.valueAxisDataTypeRef: Optional[RefType] = None
 
     def getAdditionalNativeTypeQualifier(self) -> Optional[NativeDeclarationString]:
-        """
-        This attribute is used to declare native qualifiers of the programming language which can neither be deduced from the baseType (e.g. because the data object describes a pointer) nor from other more abstract attributes. Examples are qualifiers like "volatile", "strict" or "enum" of the C-language. All such declarations have to be put into one string.
-        """
+        """This attribute is used to declare native qualifiers of the programming language which can neither be deduced from the baseType (e.g. because the data object describes a pointer) nor from other more abstract attributes. Examples are qualifiers like "volatile", "strict" or "enum" of the C-language. All such declarations have to be put into one string."""
         return self.additionalNativeTypeQualifier
 
     def setAdditionalNativeTypeQualifier(self, value: Optional[NativeDeclarationString]) -> SwDataDefProps:
-        """
-        This attribute is used to declare native qualifiers of the programming language which can neither be deduced from the baseType (e.g. because the data object describes a pointer) nor from other more abstract attributes. Examples are qualifiers like "volatile", "strict" or "enum" of the C-language. All such declarations have to be put into one string. A None value is a no-op and does not overwrite an existing additionalNativeTypeQualifier.
-        """
+        """This attribute is used to declare native qualifiers of the programming language which can neither be deduced from the baseType (e.g. because the data object describes a pointer) nor from other more abstract attributes. Examples are qualifiers like "volatile", "strict" or "enum" of the C-language. All such declarations have to be put into one string. A None value is a no-op and is not set."""
         if value is not None:
             self.additionalNativeTypeQualifier = value
         return self
 
     def addAnnotation(self, annotation: Annotation) -> SwDataDefProps:
-        """
-        This aggregation allows to add annotations (yellow pads ...) related to the current data object. A None value is a no-op and does not append to the list.
-        """
+        """This aggregation allows to add annotations (yellow pads ...) related to the current data object. Tags: atp.Splitkey=annotation xml.roleElement=true xml.roleWrapperElement=true xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false A None value is a no-op and does not append to the list."""
         if annotation is not None:
             self.annotations.append(annotation)
         return self
 
     def getAnnotations(self) -> List[Annotation]:
-        """
-        This aggregation allows to add annotations (yellow pads ...) related to the current data object.
-        """
+        """This aggregation allows to add annotations (yellow pads ...) related to the current data object. Tags: atp.Splitkey=annotation xml.roleElement=true xml.roleWrapperElement=true xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false"""
         return self.annotations
 
     def getBaseTypeRef(self) -> Optional[RefType]:
-        """
-        Base type associated with the containing data object.
-        """
+        """Base type associated with the containing data object. Tags: atp.Splitkey=baseType xml.sequenceOffset=50"""
         return self.baseTypeRef
 
     def setBaseTypeRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        Base type associated with the containing data object. A None value is a no-op and does not overwrite an existing baseTypeRef.
-        """
+        """Base type associated with the containing data object. Tags: atp.Splitkey=baseType xml.sequenceOffset=50 A None value is a no-op and is not set."""
         if value is not None:
             self.baseTypeRef = value
         return self
 
     def getCompuMethodRef(self) -> Optional[RefType]:
-        """
-        Computation method associated with the semantics of this data object.
-        """
+        """Computation method associated with the semantics of this data object. Tags: atp.Splitkey=compuMethod xml.sequenceOffset=180"""
         return self.compuMethodRef
 
     def setCompuMethodRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        Computation method associated with the semantics of this data object. A None value is a no-op and does not overwrite an existing compuMethodRef.
-        """
+        """Computation method associated with the semantics of this data object. Tags: atp.Splitkey=compuMethod xml.sequenceOffset=180 A None value is a no-op and is not set."""
         if value is not None:
             self.compuMethodRef = value
         return self
 
     def getDataConstrRef(self) -> Optional[RefType]:
-        """
-        Data constraint for this data object.
-        """
+        """Data constraint for this data object. Tags: atp.Splitkey=dataConstr xml.sequenceOffset=190"""
         return self.dataConstrRef
 
     def setDataConstrRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        Data constraint for this data object. A None value is a no-op and does not overwrite an existing dataConstrRef.
-        """
+        """Data constraint for this data object. Tags: atp.Splitkey=dataConstr xml.sequenceOffset=190 A None value is a no-op and is not set."""
         if value is not None:
             self.dataConstrRef = value
         return self
 
     def getDisplayFormat(self) -> Optional[DisplayFormatString]:
-        """
-        This property describes how a number is to be rendered e.g. in documents or in a measurement and calibration system.
-        """
+        """This property describes how a number is to be rendered e.g. in documents or in a measurement and calibration system. Tags: xml.sequenceOffset=210"""
         return self.displayFormat
 
     def setDisplayFormat(self, value: Optional[DisplayFormatString]) -> SwDataDefProps:
-        """
-        This property describes how a number is to be rendered e.g. in documents or in a measurement and calibration system. A None value is a no-op and does not overwrite an existing displayFormat.
-        """
+        """This property describes how a number is to be rendered e.g. in documents or in a measurement and calibration system. Tags: xml.sequenceOffset=210 A None value is a no-op and is not set."""
         if value is not None:
             self.displayFormat = value
         return self
 
     def getDisplayPresentation(self) -> Optional[DisplayPresentationEnum]:
-        """
-        This attribute controls the presentation of the related data for measurement and calibration tools.
-        """
+        """This attribute controls the presentation of the related data for measurement and calibration tools."""
         return self.displayPresentation
 
     def setDisplayPresentation(self, value: Optional[DisplayPresentationEnum]) -> SwDataDefProps:
-        """
-        This attribute controls the presentation of the related data for measurement and calibration tools. A None value is a no-op and does not overwrite an existing displayPresentation.
-        """
+        """This attribute controls the presentation of the related data for measurement and calibration tools. A None value is a no-op and is not set."""
         if value is not None:
             self.displayPresentation = value
         return self
 
     def getImplementationDataTypeRef(self) -> Optional[RefType]:
-        """
-        This association denotes the ImplementationDataType of a data declaration via its aggregated SwDataDefProps. It is used whenever a data declaration is not directly referring to a base type. Especially • redefinition of an ImplementationDataType via a "typedef" to another ImplementationDatatype • the target type of a pointer (see SwPointerTarget Props), if it does not refer to a base type directly • the data type of an array or record element within an ImplementationDataType, if it does not refer to a base type directly • the data type of an SwServiceArg, if it does not refer to a base type directly
-        """
+        """This association denotes the ImplementationDataType of a data declaration via its aggregated SwDataDefProps. It is used whenever a data declaration is not directly referring to a base type. Especially • redefinition of an ImplementationDataType via a "typedef" to another ImplementationDatatype • the target type of a pointer (see SwPointerTarget Props), if it does not refer to a base type directly • the data type of an array or record element within an ImplementationDataType, if it does not refer to a base type directly • the data type of an SwServiceArg, if it does not refer to a base type directly Tags:"""
         return self.implementationDataTypeRef
 
     def setImplementationDataTypeRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        This association denotes the ImplementationDataType of a data declaration via its aggregated SwDataDefProps. It is used whenever a data declaration is not directly referring to a base type. Especially • redefinition of an ImplementationDataType via a "typedef" to another ImplementationDatatype • the target type of a pointer (see SwPointerTarget Props), if it does not refer to a base type directly • the data type of an array or record element within an ImplementationDataType, if it does not refer to a base type directly • the data type of an SwServiceArg, if it does not refer to a base type directly A None value is a no-op and does not overwrite an existing implementationDataTypeRef.
-        """
+        """This association denotes the ImplementationDataType of a data declaration via its aggregated SwDataDefProps. It is used whenever a data declaration is not directly referring to a base type. Especially • redefinition of an ImplementationDataType via a "typedef" to another ImplementationDatatype • the target type of a pointer (see SwPointerTarget Props), if it does not refer to a base type directly • the data type of an array or record element within an ImplementationDataType, if it does not refer to a base type directly • the data type of an SwServiceArg, if it does not refer to a base type directly Tags: A None value is a no-op and is not set."""
         if value is not None:
             self.implementationDataTypeRef = value
         return self
 
     def getInvalidValue(self) -> Optional[ValueSpecification]:
-        """
-        Optional value to express invalidity of the actual data element.
-        """
+        """Optional value to express invalidity of the actual data element. Tags: atp.Splitkey=invalidValue xml.sequenceOffset=255"""
         return self.invalidValue
 
     def setInvalidValue(self, value: Optional[ValueSpecification]) -> SwDataDefProps:
-        """
-        Optional value to express invalidity of the actual data element. A None value is a no-op and does not overwrite an existing invalidValue.
-        """
+        """Optional value to express invalidity of the actual data element. Tags: atp.Splitkey=invalidValue xml.sequenceOffset=255 A None value is a no-op and is not set."""
         if value is not None:
             self.invalidValue = value
         return self
 
     def getStepSize(self) -> Optional[Float]:
-        """
-        This attribute can be used to define a value which is added to or subtracted from the value of a DataPrototype when using up/down keys while calibrating.
-        """
+        """This attribute can be used to define a value which is added to or subtracted from the value of a DataPrototype when using up/down keys while calibrating."""
         return self.stepSize
 
     def setStepSize(self, value: Optional[Float]) -> SwDataDefProps:
-        """
-        This attribute can be used to define a value which is added to or subtracted from the value of a DataPrototype when using up/down keys while calibrating. A None value is a no-op and does not overwrite an existing stepSize.
-        """
+        """This attribute can be used to define a value which is added to or subtracted from the value of a DataPrototype when using up/down keys while calibrating. A None value is a no-op and is not set."""
         if value is not None:
             self.stepSize = value
         return self
 
     def getSwAddrMethodRef(self) -> Optional[RefType]:
-        """
-        Addressing method related to this data object. Via an association to the same SwAddrMethod it can be specified that several DataPrototypes shall be located in the same memory without already specifying the memory section itself.
-        """
+        """Addressing method related to this data object. Via an association to the same SwAddrMethod it can be specified that several DataPrototypes shall be located in the same memory without already specifying the memory section itself. Tags: atp.Splitkey=swAddrMethod xml.sequenceOffset=30"""
         return self.swAddrMethodRef
 
     def setSwAddrMethodRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        Addressing method related to this data object. Via an association to the same SwAddrMethod it can be specified that several DataPrototypes shall be located in the same memory without already specifying the memory section itself. A None value is a no-op and does not overwrite an existing swAddrMethodRef.
-        """
+        """Addressing method related to this data object. Via an association to the same SwAddrMethod it can be specified that several DataPrototypes shall be located in the same memory without already specifying the memory section itself. Tags: atp.Splitkey=swAddrMethod xml.sequenceOffset=30 A None value is a no-op and is not set."""
         if value is not None:
             self.swAddrMethodRef = value
         return self
 
     def getSwAlignment(self) -> Optional[AlignmentType]:
-        """
-        The attribute describes the intended typical alignment of the DataPrototype. If the attribute is not defined the alignment is determined by the swBaseType size and the memoryAllocationKeywordPolicy of the referenced Sw AddrMethod.
-        """
+        """The attribute describes the intended typical alignment of the DataPrototype. If the attribute is not defined the alignment is determined by the swBaseType size and the memoryAllocationKeywordPolicy of the referenced Sw AddrMethod. Tags: xml.sequenceOffset=33"""
         return self.swAlignment
 
     def setSwAlignment(self, value: Optional[AlignmentType]) -> SwDataDefProps:
-        """
-        The attribute describes the intended typical alignment of the DataPrototype. If the attribute is not defined the alignment is determined by the swBaseType size and the memoryAllocationKeywordPolicy of the referenced Sw AddrMethod. A None value is a no-op and does not overwrite an existing swAlignment.
-        """
+        """The attribute describes the intended typical alignment of the DataPrototype. If the attribute is not defined the alignment is determined by the swBaseType size and the memoryAllocationKeywordPolicy of the referenced Sw AddrMethod. Tags: xml.sequenceOffset=33 A None value is a no-op and is not set."""
         if value is not None:
             self.swAlignment = value
         return self
 
     def getSwBitRepresentation(self) -> Optional[SwBitRepresentation]:
-        """
-        Description of the binary representation in case of a bit variable.
-        """
+        """Description of the binary representation in case of a bit variable. Tags: atp.Splitkey=swBitRepresentation xml.sequenceOffset=60"""
         return self.swBitRepresentation
 
     def setSwBitRepresentation(self, value: Optional[SwBitRepresentation]) -> SwDataDefProps:
-        """
-        Description of the binary representation in case of a bit variable. A None value is a no-op and does not overwrite an existing swBitRepresentation.
-        """
+        """Description of the binary representation in case of a bit variable. Tags: atp.Splitkey=swBitRepresentation xml.sequenceOffset=60 A None value is a no-op and is not set."""
         if value is not None:
             self.swBitRepresentation = value
         return self
 
     def getSwCalibrationAccess(self) -> Optional[SwCalibrationAccessEnum]:
-        """
-        Specifies the read or write access by MCD tools for this data object.
-        """
+        """Specifies the read or write access by MCD tools for this data object."""
         return self.swCalibrationAccess
 
     def setSwCalibrationAccess(self, value: Optional[SwCalibrationAccessEnum]) -> SwDataDefProps:
-        """
-        Specifies the read or write access by MCD tools for this data object. A None value is a no-op and does not overwrite an existing swCalibrationAccess.
-        """
+        """Specifies the read or write access by MCD tools for this data object. A None value is a no-op and is not set."""
         if value is not None:
             self.swCalibrationAccess = value
         return self
 
     def getSwCalprmAxisSet(self) -> Optional[SwCalprmAxisSet]:
-        """
-        This specifies the properties of the axes in case of a curve or map etc. This is mainly applicable to calibration parameters.
-        """
+        """This specifies the properties of the axes in case of a curve or map etc. This is mainly applicable to calibration parameters. Tags: atp.Splitkey=swCalprmAxisSet xml.sequenceOffset=90"""
         return self.swCalprmAxisSet
 
     def setSwCalprmAxisSet(self, value: Optional[SwCalprmAxisSet]) -> SwDataDefProps:
-        """
-        This specifies the properties of the axes in case of a curve or map etc. This is mainly applicable to calibration parameters. A None value is a no-op and does not overwrite an existing swCalprmAxisSet.
-        """
+        """This specifies the properties of the axes in case of a curve or map etc. This is mainly applicable to calibration parameters. Tags: atp.Splitkey=swCalprmAxisSet xml.sequenceOffset=90 A None value is a no-op and is not set."""
         if value is not None:
             self.swCalprmAxisSet = value
         return self
 
     def addSwComparisonVariable(self, value: Optional[SwVariableRefProxy]) -> SwDataDefProps:
-        """
-        Variables used for comparison in an MCD process. A None value is a no-op and does not append to the list.
-        """
+        """Variables used for comparison in an MCD process. Tags: atp.Splitkey=swComparisonVariable xml.sequenceOffset=170 xml.typeElement=false A None value is a no-op and does not append to the list."""
         if value is not None:
             self.swComparisonVariables.append(value)
         return self
 
     def getSwComparisonVariables(self) -> List[SwVariableRefProxy]:
-        """
-        Variables used for comparison in an MCD process.
-        """
+        """Variables used for comparison in an MCD process. Tags: atp.Splitkey=swComparisonVariable xml.sequenceOffset=170 xml.typeElement=false"""
         return self.swComparisonVariables
 
     def getSwDataDependency(self) -> Optional[SwDataDependency]:
-        """
-        Describes how the value of the data object has to be calculated from the value of another data object (by the MCD system).
-        """
+        """Describes how the value of the data object has to be calculated from the value of another data object (by the MCD system). Tags: atp.Splitkey=swDataDependency xml.sequenceOffset=200"""
         return self.swDataDependency
 
     def setSwDataDependency(self, value: Optional[SwDataDependency]) -> SwDataDefProps:
-        """
-        Describes how the value of the data object has to be calculated from the value of another data object (by the MCD system). A None value is a no-op and does not overwrite an existing swDataDependency.
-        """
+        """Describes how the value of the data object has to be calculated from the value of another data object (by the MCD system). Tags: atp.Splitkey=swDataDependency xml.sequenceOffset=200 A None value is a no-op and is not set."""
         if value is not None:
             self.swDataDependency = value
         return self
 
     def getSwHostVariable(self) -> Optional[SwVariableRefProxy]:
-        """
-        Contains a reference to a variable which serves as a host-variable for a bit variable. Only applicable to bit objects.
-        """
+        """Contains a reference to a variable which serves as a host-variable for a bit variable. Only applicable to bit objects. Tags: atp.Splitkey=swHostVariable xml.sequenceOffset=220 xml.typeElement=false"""
         return self.swHostVariable
 
     def setSwHostVariable(self, value: Optional[SwVariableRefProxy]) -> SwDataDefProps:
-        """
-        Contains a reference to a variable which serves as a host-variable for a bit variable. Only applicable to bit objects. A None value is a no-op and does not overwrite an existing swHostVariable.
-        """
+        """Contains a reference to a variable which serves as a host-variable for a bit variable. Only applicable to bit objects. Tags: atp.Splitkey=swHostVariable xml.sequenceOffset=220 xml.typeElement=false A None value is a no-op and is not set."""
         if value is not None:
             self.swHostVariable = value
         return self
 
     def getSwImplPolicy(self) -> Optional[SwImplPolicyEnum]:
-        """
-        Implementation policy for this data object.
-        """
+        """Implementation policy for this data object. Tags: xml.sequenceOffset=230"""
         return self.swImplPolicy
 
     def setSwImplPolicy(self, value: Optional[SwImplPolicyEnum]) -> SwDataDefProps:
-        """
-        Implementation policy for this data object. A None value is a no-op and does not overwrite an existing swImplPolicy.
-        """
+        """Implementation policy for this data object. Tags: xml.sequenceOffset=230 A None value is a no-op and is not set."""
         if value is not None:
             self.swImplPolicy = value
         return self
 
     def getSwIntendedResolution(self) -> Optional[Numerical]:
-        """
-        The purpose of this element is to describe the requested quantization of data objects early on in the design process. The resolution ultimately occurs via the conversion formula present (compuMethod), which specifies the transition from the physical world to the standardized world (and vice-versa) (here, "the slope per bit" is present implicitly in the conversion formula). In the case of a development phase without a fixed conversion formula, a pre-specification can occur through swIntendedResolution. The resolution is specified in the physical domain according to the property "unit".
-        """
+        """The purpose of this element is to describe the requested quantization of data objects early on in the design process. The resolution ultimately occurs via the conversion formula present (compuMethod), which specifies the transition from the physical world to the standardized world (and vice-versa) (here, "the slope per bit" is present implicitly in the conversion formula). In the case of a development phase without a fixed conversion formula, a pre-specification can occur through swIntendedResolution. The resolution is specified in the physical domain according to the property "unit". Tags: xml.sequenceOffset=240"""
         return self.swIntendedResolution
 
     def setSwIntendedResolution(self, value: Optional[Numerical]) -> SwDataDefProps:
-        """
-        The purpose of this element is to describe the requested quantization of data objects early on in the design process. The resolution ultimately occurs via the conversion formula present (compuMethod), which specifies the transition from the physical world to the standardized world (and vice-versa) (here, "the slope per bit" is present implicitly in the conversion formula). In the case of a development phase without a fixed conversion formula, a pre-specification can occur through swIntendedResolution. The resolution is specified in the physical domain according to the property "unit". A None value is a no-op and does not overwrite an existing swIntendedResolution.
-        """
+        """The purpose of this element is to describe the requested quantization of data objects early on in the design process. The resolution ultimately occurs via the conversion formula present (compuMethod), which specifies the transition from the physical world to the standardized world (and vice-versa) (here, "the slope per bit" is present implicitly in the conversion formula). In the case of a development phase without a fixed conversion formula, a pre-specification can occur through swIntendedResolution. The resolution is specified in the physical domain according to the property "unit". Tags: xml.sequenceOffset=240 A None value is a no-op and is not set."""
         if value is not None:
             self.swIntendedResolution = value
         return self
 
     def getSwInterpolationMethod(self) -> Optional[Identifier]:
-        """
-        This is a keyword identifying the mathematical method to be applied for interpolation. The keyword needs to be related to the interpolation routine which needs to be invoked.
-        """
+        """This is a keyword identifying the mathematical method to be applied for interpolation. The keyword needs to be related to the interpolation routine which needs to be invoked."""
         return self.swInterpolationMethod
 
     def setSwInterpolationMethod(self, value: Optional[Identifier]) -> SwDataDefProps:
-        """
-        This is a keyword identifying the mathematical method to be applied for interpolation. The keyword needs to be related to the interpolation routine which needs to be invoked. A None value is a no-op and does not overwrite an existing swInterpolationMethod.
-        """
+        """This is a keyword identifying the mathematical method to be applied for interpolation. The keyword needs to be related to the interpolation routine which needs to be invoked. A None value is a no-op and is not set."""
         if value is not None:
             self.swInterpolationMethod = value
         return self
 
     def getSwIsVirtual(self) -> Optional[Boolean]:
-        """
-        This element distinguishes virtual objects. Virtual objects do not appear in the memory, their derivation is much more dependent on other objects and hence they shall have a swDataDependency .
-        """
+        """This element distinguishes virtual objects. Virtual objects do not appear in the memory, their derivation is much more dependent on other objects and hence they shall have a swDataDependency . Tags: xml.sequenceOffset=260"""
         return self.swIsVirtual
 
     def setSwIsVirtual(self, value: Optional[Boolean]) -> SwDataDefProps:
-        """
-        This element distinguishes virtual objects. Virtual objects do not appear in the memory, their derivation is much more dependent on other objects and hence they shall have a swDataDependency . A None value is a no-op and does not overwrite an existing swIsVirtual.
-        """
+        """This element distinguishes virtual objects. Virtual objects do not appear in the memory, their derivation is much more dependent on other objects and hence they shall have a swDataDependency . Tags: xml.sequenceOffset=260 A None value is a no-op and is not set."""
         if value is not None:
             self.swIsVirtual = value
         return self
 
     def getSwPointerTargetProps(self) -> Optional[SwPointerTargetProps]:
-        """
-        Specifies that the containing data object is a pointer to another data object. Note: This atpSplitable property has no atp.Splitkey due to atpVariation (PropertySetPattern).
-        """
+        """Specifies that the containing data object is a pointer to another data object. Tags: atp.Splitkey=swPointerTargetProps xml.sequenceOffset=280"""
         return self.swPointerTargetProps
 
     def setSwPointerTargetProps(self, value: Optional[SwPointerTargetProps]) -> SwDataDefProps:
-        """
-        Specifies that the containing data object is a pointer to another data object. Note: This atpSplitable property has no atp.Splitkey due to atpVariation (PropertySetPattern). A None value is a no-op and does not overwrite an existing swPointerTargetProps.
-        """
+        """Specifies that the containing data object is a pointer to another data object. Tags: atp.Splitkey=swPointerTargetProps xml.sequenceOffset=280 A None value is a no-op and is not set."""
         if value is not None:
             self.swPointerTargetProps = value
         return self
 
     def getSwRecordLayoutRef(self) -> Optional[RefType]:
-        """
-        Record layout for this data object.
-        """
+        """Record layout for this data object. Tags: atp.Splitkey=swRecordLayout xml.sequenceOffset=290"""
         return self.swRecordLayoutRef
 
     def setSwRecordLayoutRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        Record layout for this data object. A None value is a no-op and does not overwrite an existing swRecordLayoutRef.
-        """
+        """Record layout for this data object. Tags: atp.Splitkey=swRecordLayout xml.sequenceOffset=290 A None value is a no-op and is not set."""
         if value is not None:
             self.swRecordLayoutRef = value
         return self
 
     def getSwRefreshTiming(self) -> Optional[MultidimensionalTime]:
-        """
-        This element specifies the frequency in which the object involved shall be or is called or calculated. This timing can be collected from the task in which write access processes to the variable run. But this cannot be done by the MCD system. So this attribute can be used in an early phase to express the desired refresh timing and later on to specify the real refresh timing.
-        """
+        """This element specifies the frequency in which the object involved shall be or is called or calculated. This timing can be collected from the task in which write access processes to the variable run. But this cannot be done by the MCD system. So this attribute can be used in an early phase to express the desired refresh timing and later on to specify the real refresh timing. Tags: atp.Splitkey=swRefreshTiming xml.sequenceOffset=300"""
         return self.swRefreshTiming
 
     def setSwRefreshTiming(self, value: Optional[MultidimensionalTime]) -> SwDataDefProps:
-        """
-        This element specifies the frequency in which the object involved shall be or is called or calculated. This timing can be collected from the task in which write access processes to the variable run. But this cannot be done by the MCD system. So this attribute can be used in an early phase to express the desired refresh timing and later on to specify the real refresh timing. A None value is a no-op and does not overwrite an existing swRefreshTiming.
-        """
+        """This element specifies the frequency in which the object involved shall be or is called or calculated. This timing can be collected from the task in which write access processes to the variable run. But this cannot be done by the MCD system. So this attribute can be used in an early phase to express the desired refresh timing and later on to specify the real refresh timing. Tags: atp.Splitkey=swRefreshTiming xml.sequenceOffset=300 A None value is a no-op and is not set."""
         if value is not None:
             self.swRefreshTiming = value
         return self
 
     def getSwTextProps(self) -> Optional[SwTextProps]:
-        """
-        the specific properties if the data object is a text object.
-        """
+        """the specific properties if the data object is a text object. Tags: atp.Splitkey=swTextProps xml.sequenceOffset=120"""
         return self.swTextProps
 
     def setSwTextProps(self, value: Optional[SwTextProps]) -> SwDataDefProps:
-        """
-        the specific properties if the data object is a text object. A None value is a no-op and does not overwrite an existing swTextProps.
-        """
+        """the specific properties if the data object is a text object. Tags: atp.Splitkey=swTextProps xml.sequenceOffset=120 A None value is a no-op and is not set."""
         if value is not None:
             self.swTextProps = value
         return self
 
     def getSwValueBlockSize(self) -> Optional[Numerical]:
-        """
-        This represents the size of a Value Block
-        """
+        """This represents the size of a Value Block Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=80"""
         return self.swValueBlockSize
 
     def setSwValueBlockSize(self, value: Optional[Numerical]) -> SwDataDefProps:
-        """
-        This represents the size of a Value Block A None value is a no-op and does not overwrite an existing swValueBlockSize.
-        """
+        """This represents the size of a Value Block Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime xml.sequenceOffset=80 A None value is a no-op and is not set."""
         if value is not None:
             self.swValueBlockSize = value
         return self
 
     def addSwValueBlockSizeMult(self, value: Optional[Numerical]) -> SwDataDefProps:
-        """
-        This attribute is used to specify the dimensions of a value block (VAL_BLK) for the case that that value block has more than one dimension. The dimensions given in this attribute are ordered such that the first entry represents the first dimension, the second entry represents the second dimension, and so on. For one-dimensional value blocks the attribute swValue BlockSize shall be used and this attribute shall not exist. A None value is a no-op and does not append to the list.
-        """
+        """This attribute is used to specify the dimensions of a value block (VAL_BLK) for the case that that value block has more than one dimension. The dimensions given in this attribute are ordered such that the first entry represents the first dimension, the second entry represents the second dimension, and so on. For one-dimensional value blocks the attribute swValue BlockSize shall be used and this attribute shall not exist. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime A None value is a no-op and does not append to the list."""
         if value is not None:
             self.swValueBlockSizeMults.append(value)
         return self
 
     def getSwValueBlockSizeMults(self) -> List[Numerical]:
-        """
-        This attribute is used to specify the dimensions of a value block (VAL_BLK) for the case that that value block has more than one dimension. The dimensions given in this attribute are ordered such that the first entry represents the first dimension, the second entry represents the second dimension, and so on. For one-dimensional value blocks the attribute swValue BlockSize shall be used and this attribute shall not exist.
-        """
+        """This attribute is used to specify the dimensions of a value block (VAL_BLK) for the case that that value block has more than one dimension. The dimensions given in this attribute are ordered such that the first entry represents the first dimension, the second entry represents the second dimension, and so on. For one-dimensional value blocks the attribute swValue BlockSize shall be used and this attribute shall not exist. Stereotypes: atpVariation Tags: vh.latestBindingTime=preCompileTime"""
         return self.swValueBlockSizeMults
 
     def getUnitRef(self) -> Optional[RefType]:
-        """
-        Physical unit associated with the semantics of this data object. This attribute applies if no compuMethod is specified. If both units (this as well as via compuMethod) are specified the units shall be compatible.
-        """
+        """Physical unit associated with the semantics of this data object. This attribute applies if no compuMethod is specified. If both units (this as well as via compuMethod) are specified the units shall be compatible. Tags: atp.Splitkey=unit xml.sequenceOffset=350"""
         return self.unitRef
 
     def setUnitRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        Physical unit associated with the semantics of this data object. This attribute applies if no compuMethod is specified. If both units (this as well as via compuMethod) are specified the units shall be compatible. A None value is a no-op and does not overwrite an existing unitRef.
-        """
+        """Physical unit associated with the semantics of this data object. This attribute applies if no compuMethod is specified. If both units (this as well as via compuMethod) are specified the units shall be compatible. Tags: atp.Splitkey=unit xml.sequenceOffset=350 A None value is a no-op and is not set."""
         if value is not None:
             self.unitRef = value
         return self
 
     def getValueAxisDataTypeRef(self) -> Optional[RefType]:
-        """
-        The referenced ApplicationPrimitiveDataType represents the primitive data type of the value axis within a compound primitive (e.g. curve, map). It supersedes CompuMethod, Unit, and BaseType.
-        """
+        """The referenced ApplicationPrimitiveDataType represents the primitive data type of the value axis within a compound primitive (e.g. curve, map). It supersedes CompuMethod, Unit, and BaseType. Tags: atp.Splitkey=valueAxisDataType xml.sequenceOffset=355"""
         return self.valueAxisDataTypeRef
 
     def setValueAxisDataTypeRef(self, value: Optional[RefType]) -> SwDataDefProps:
-        """
-        The referenced ApplicationPrimitiveDataType represents the primitive data type of the value axis within a compound primitive (e.g. curve, map). It supersedes CompuMethod, Unit, and BaseType. A None value is a no-op and does not overwrite an existing valueAxisDataTypeRef.
-        """
+        """The referenced ApplicationPrimitiveDataType represents the primitive data type of the value axis within a compound primitive (e.g. curve, map). It supersedes CompuMethod, Unit, and BaseType. Tags: atp.Splitkey=valueAxisDataType xml.sequenceOffset=355 A None value is a no-op and is not set."""
         if value is not None:
             self.valueAxisDataTypeRef = value
         return self
