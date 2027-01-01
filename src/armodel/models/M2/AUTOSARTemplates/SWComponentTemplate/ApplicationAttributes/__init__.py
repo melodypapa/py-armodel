@@ -45,9 +45,10 @@ class FilterDebouncingEnum(AREnum):
     """
 
     # FilterDebouncingEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.48, p.157 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.51, p.162
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     # The signal is a mean value Tags: atp.EnumerationLiteralIndex=0
     DEBOUNCE_DATA = "DEBOUNCE-DATA"
