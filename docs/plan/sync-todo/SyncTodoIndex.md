@@ -1402,7 +1402,7 @@ Status: **6/75** completed
 | `DataTransformation`                        | R23-11         | [ ] Pending*    | e34755cfd8 |
 | `DataTransformationKindEnum`                | R23-11         | [ ] Pending*    | 19d7d01e4d |
 | `SenderReceiverAnnotation`                  | R23-11         | [ ] Pending*    | 21808a1f74 |
-| `SenderAnnotation`                          | R23-11         | [ ] Pending*    | f0a69daa65 |
+| `SenderAnnotation`                          | R23-11         | [ ] Pending*    | eaabf44edb |
 | `ReceiverAnnotation`                        | R23-11         | [ ] Pending*    | f2020f54b4 |
 | `ProcessingKindEnum`                        | R23-11         | [ ] Pending*    | 97030aba64 |
 | `DataLimitKindEnum`                         | R23-11         | [ ] Pending*    | 87507e7bed |

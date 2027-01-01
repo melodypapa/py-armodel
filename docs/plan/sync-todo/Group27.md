@@ -618,7 +618,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `f0a69daa6`
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, DEP-STAMP WARNs recorded (deps in-batch); model test + parser/writer tests (157) + integration 55 passed; npm run lint incl. ty clean; black clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `eaabf44ed`; 9b deferred to batch confirmation
   - note (Step 1): concrete Class, Base SenderReceiverAnnotation; zero own attributes (XSD group empty, l.104235); round-trips via base dispatch; no deviations; no stamp; tracked in #1197
 
 - [ ] `ReceiverAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.43, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.157)

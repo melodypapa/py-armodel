@@ -1629,7 +1629,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SecurityEventThresholdFilter`                          | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `SegmentPosition`                                       | R23-11               | [x] Done    | 6c2d8befb2                               | Group15          |
 | `SendIndicationEnum`                                    | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `SenderAnnotation`                                      | R23-11               | [ ] Deferred| f0a69daa65                               | Group27          |
+| `SenderAnnotation`                                      | R23-11               | [ ] Deferred| eaabf44edb                               | Group27          |
 | `SenderComSpec`                                         | R23-11               | [ ] Deferred| a598c3519b                               | Group27          |
 | `SenderRecArrayElementMapping`                          | R23-11               | [ ] Deferred| N/A                                      | Group31          |
 | `SenderRecArrayTypeMapping`                             | R23-11               | [x] Done    | 757aea1d17                               | Group6           |
