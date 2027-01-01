@@ -1537,7 +1537,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `RoleBasedDataTypeAssignment`                           | R23-11               | [x] Done    | 98ada7cb9e                               | Group23          |
 | `RoleBasedPortAssignment`                               | R23-11               | [x] Done    | f94da3dd92                               | Group10          |
 | `RoleBasedResourceDependency`                           | R23-11               | [ ] Deferred| 9c0046237b                               | Group26          |
-| `RootSwCompositionPrototype`                            | R23-11               | [x] Deferred| 671dfc3835                               | Group1           |
+| `RootSwCompositionPrototype`                            | R23-11               | [x] Deferred| 14b29a621c                               | Group1           |
 | `RoughEstimateHeapUsage`                                | R23-11               | [x] Done    | dc01a58a50                               | Group23          |
 | `RoughEstimateOfExecutionTime`                          | R23-11               | [x] Done    | dc01a58a50                               | Group23          |
 | `RoughEstimateStackUsage`                               | R23-11               | [x] Done    | 575bb536fe                               | Group20          |
