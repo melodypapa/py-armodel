@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 892 | 45.1% |
+| [x] Done | 893 | 45.1% |
 | [x] Deferred | 70 | 3.5% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 926 | 46.8% |
+| [ ] Deferred | 925 | 46.8% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -1335,7 +1335,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ModeInSwcBswInstanceRef`                               | AUTOSAR_00052.xsd    | [ ] Implemented| 71ca6a5415                               | Group8           |
 | `ModeInSwcInstanceRef`                                  | R23-11               | [ ] Deferred| 70dcc26975                               | Group8           |
 | `ModeInterfaceMapping`                                  | R23-11               | [x] Done    | a598489544                               | Group11          |
-| `ModePortAnnotation`                                    | R23-11               | [ ] Deferred| fe20eaecb0                               | Group27          |
+| `ModePortAnnotation`                                    | R26-11               | [x] Done    | fe20eaecb0                               | Group27          |
 | `ModeRequestTypeMap`                                    | R23-11               | [x] Done    | 2b824ca5f8                               | Group11          |
 | `ModeSwitchEventTriggeredActivity`                      | R23-11               | [x] Done    | 8fa7710539                               | Group10          |
 | `ModeSwitchInterface`                                   | R23-11               | [ ] Deferred| a16d0c351f                               | Group27          |

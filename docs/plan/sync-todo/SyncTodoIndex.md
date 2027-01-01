@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **8/75** completed
+Status: **9/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1411,7 +1411,7 @@ Status: **8/75** completed
 | `FilterDebouncingEnum`                      | R23-11         | [ ] Pending*    | c23b544607 |
 | `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b74624dd56 |
 | `ParameterPortAnnotation`                   | R23-11         | [ ] Pending*    | 9d56752e39 |
-| `ModePortAnnotation`                        | R23-11         | [ ] Pending*    | fe20eaecb0 |
+| `ModePortAnnotation`                        | R26-11         | [x] Done        | fe20eaecb0 |
 | `TriggerPortAnnotation`                     | R23-11         | [ ] Pending*    | f2d78fca39 |
 | `NvDataPortAnnotation`                      | R23-11         | [ ] Pending*    | b0ec28fdd3 |
 | `DelegatedPortAnnotation`                   | R23-11         | [ ] Pending*    | 1461e45c24 |

@@ -735,7 +735,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, no WARNs; model test 8 passed + parser/writer tests 125 passed + integration 55 passed; npm run lint incl. ty clean; black clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `9d56752e3`; 9b deferred to batch confirmation
   - note (Step 1): split table pp.158-159; PDF p.158 Base row = ARObject, GeneralAnnotation (markdown render drops the header block) — GeneralAnnotation base kept; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
-- [ ] `ModePortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.159 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.54, p.164)
+- [x] `ModePortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.159 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.54, p.164)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -747,6 +747,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — reader-extraction fix 2027-01-01 (one-by-one queue: readModePortAnnotation(element, obj) extracted from readPortPrototype inline block and dispatch wired, symmetric with writeModePortAnnotation in base_arxml_writer_r4x; audit now traces MODE-GROUP-REF on both sides, PAIRING read↔write, 0 WARNs); 9a passed (audit PASS; model 8 + parser/writer 145 + integration 55; npm run lint incl. ty clean; black clean); #1197 resync; sync commit `fe20eaecb`; 9b deferred to individual confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (individual ask) — `# Spec verified: R26-11` written (STAMP 3 rows all [x]); commit `6b57e4cb2`
   - note (Step 1): p.159 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `TriggerPortAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.52, p.160 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.55, p.164)
