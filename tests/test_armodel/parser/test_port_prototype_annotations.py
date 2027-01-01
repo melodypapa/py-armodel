@@ -190,3 +190,24 @@ class TestReadIoHwAbstractionServerAnnotation:
         assert annotation.getBswResolution() is None
         assert annotation.getDataElementRef() is None
         assert annotation.getFailureMonitoringRef() is None
+
+
+class TestReadClientServerAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<CLIENT-SERVER-ANNOTATION xmlns='%s'>" "<OPERATION-REF DEST='CLIENT-SERVER-OPERATION'>/Swc/Op</OPERATION-REF>" "</CLIENT-SERVER-ANNOTATION>" % self.NS)
+        annotation = ClientServerAnnotation()
+        ARXMLParser().readClientServerAnnotation(element, annotation)
+
+        assert annotation.getOperationRef().getValue() == "/Swc/Op"
+        assert annotation.getOperationRef().getDest() == "CLIENT-SERVER-OPERATION"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<CLIENT-SERVER-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = ClientServerAnnotation()
+        ARXMLParser().readClientServerAnnotation(element, annotation)
+
+        assert annotation.getOperationRef() is None

@@ -8841,9 +8841,7 @@ class ARXMLParser(AbstractARXMLParser):
         self.readIdentifiable(element, prototype)
         for child in self.findall(element, "CLIENT-SERVER-ANNOTATIONS/CLIENT-SERVER-ANNOTATION"):
             cs_annotation = ClientServerAnnotation()
-            self.readARObject(child, cs_annotation)
-            self.readGeneralAnnotation(child, cs_annotation)
-            cs_annotation.setOperationRef(self.getChildElementOptionalRefType(child, "OPERATION-REF"))
+            self.readClientServerAnnotation(child, cs_annotation)
             prototype.addClientServerAnnotation(cs_annotation)
         delegated_element = self.find(element, "DELEGATED-PORT-ANNOTATION")
         if delegated_element is not None:
@@ -8914,6 +8912,11 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
         self.readSenderReceiverAnnotation(element, annotation)
+
+    def readClientServerAnnotation(self, element: ET.Element, annotation: ClientServerAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setOperationRef(self.getChildElementOptionalRefType(element, "OPERATION-REF"))
 
     def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         self.readARObject(element, annotation)
