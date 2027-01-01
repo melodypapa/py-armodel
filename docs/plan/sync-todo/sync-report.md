@@ -118,7 +118,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AtpBlueprintable`                                      | R23-11               | [x] Deferred| b7cf03094f                               | Group1           |
 | `AtpDefinition`                                         | R23-11               | [x] Deferred| 38eb1e817c                               | Group1           |
 | `AtpPrototype`                                          | R26-11               | [x] Done    | eb4c4bf308                               | Group1           |
-| `AtpStructureElement`                                   | R23-11               | [x] Deferred| 5eff088fa5                               | Group1           |
+| `AtpStructureElement`                                   | R23-11               | [x] Deferred| 35c7fe15e5                               | Group1           |
 | `AtpType`                                               | R26-11               | [x] Done    | 451ad38330                               | Group1           |
 | `AttributeCondition`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AttributeTailoring`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
