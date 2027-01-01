@@ -79,42 +79,35 @@ class AtpBlueprint(Identifiable, ABC):
     """This meta-class represents the ability to act as a Blueprint. As this class is an abstract one, particular blueprint meta-classes inherit from this one."""
 
     # AtpBlueprint method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table D.11, p.305 (R23-11)
+    # Spec: R26-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table B.13, p.101 (R26-11)
     # Spec: R4.1.3/AUTOSAR_TPS_StandardizationTemplate.pdf, Table 4.1, p.32 (R4.1.3)
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addBlueprintPolicy   [x] impl  [x] docstring  [x] test  [ ] reader  [—] writer  R23-11
-    # [x] getBlueprintPolicys  [x] impl  [x] docstring  [x] test  [—] reader  [ ] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addBlueprintPolicy   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getBlueprintPolicys  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
     # [x] getShortNamePattern  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.1.3
     # [x] setShortNamePattern  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.1.3
-    # Table D.11 is the aligned AtpBlueprint table (caption+body); the row-identical
-    # bodies also render under the extraction-shifted captions C.12 (FO_TPS_
-    # StandardizationTemplate, caption p.161) and E.10 (FO_TPS_GenericStructureTemplate,
-    # caption p.424) one caption early. XSD 00052: AtpBlueprint is group-only
-    # (ATP-BLUEPRINT, L6652) = abstract verified; that group's SHORT-NAME-PATTERN
-    # (L6672, atp.Status="removed") is the R4.1.3-sourced legacy member modeled above.
+    # R26-11 ST Table B.13, p.101 (row-identical bodies also render under BSWMD D.8 and
+    # GST E.9); R4.1.3 ST Table 4.1, p.32 supplies the Rule 0019 legacy member.
+    # XSD 00055: AtpBlueprint is group-only (ATP-BLUEPRINT) = abstract verified.
     # AtpBlueprint owns no XML element, so the XSD inlines the group into every concrete
-    # complexType: SHORT-NAME-PATTERN is read/written by the concrete in-model subclass
-    # readers/writers (LifeCycleState.read/writeLifeCycleState and
-    # ConsistencyNeeds.read/writeConsistencyNeeds), keeping the IDENTIFIABLE-then-
-    # ATP-BLUEPRINT sequence. ARPackage derives AtpBlueprint directly per the
-    # R26-11 AR-PACKAGE complexType parent group (AUTOSAR_00055.xsd L8281).
-    # Accepted Rule 0001.10 deviation carried from the 2026-09-26 9b: the
-    # blueprintPolicy aggregation's reader/writer rows stay [ ] because the concrete
-    # XML-bearing BlueprintPolicy subclasses (BlueprintPolicyList,
-    # BlueprintPolicyNotModifiable, BlueprintPolicySingle) are still not synced AND not
-    # queued — they own the BLUEPRINT-POLICYS/-LIST/-NOT-MODIFIABLE/-SINGLE elements
-    # (and thus the attributeName coverage); those rows unblock with the subtypes' sync.
-    # BlueprintPolicy itself is implemented (R23-11 Table C.18); only the subtypes'
-    # sync unblocks those rows.
+    # complexType; content helpers readAtpBlueprint/writeAtpBlueprint cover IDENTIFIABLE
+    # followed by the ATP-BLUEPRINT group. SHORT-NAME-PATTERN is atp.Status="obsolete" in
+    # R4.0.3-R4.1.3 (written with the deduped obsolete warning) and atp.Status="removed"
+    # from R4.2.1 onward (silently skipped, Rule 0044). BLUEPRINT-POLICYS is emitted from
+    # R4.2.1 onward. Accepted deviation: the concrete BlueprintPolicy subclasses
+    # (BlueprintPolicyList/-NotModifiable/-Single) are still not synced AND not queued, so
+    # readAtpBlueprint cannot instantiate BLUEPRINT-POLICY-* children; the wrapper lookup is
+    # in place and subtype parsing unblocks with those classes' sync.
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is AtpBlueprint:
             raise TypeError("AtpBlueprint is an abstract class.")
         super().__init__(parent, short_name)
 
-        # This role indicates whether the blueprintable element will be modifiable or not modifiable.
-        # Spec type: BlueprintPolicy (abstract, R23-11 Table C.18); the concrete XML-bearing
+        # This role indicates whether the blueprintable element will be modifiable or not modifiable. Tags: atp.Splitkey=blueprintPolicy, blueprint Policy.attributeName
+        # Spec type: BlueprintPolicy (abstract, R26-11 Table 5.1); the concrete XML-bearing
         # subtypes (BlueprintPolicyList/-NotModifiable/-Single) own the BLUEPRINT-POLICY-* elements.
         self.blueprintPolicys: List[BlueprintPolicy] = []
 
@@ -125,13 +118,13 @@ class AtpBlueprint(Identifiable, ABC):
         self.shortNamePattern: Optional[String] = None
 
     def addBlueprintPolicy(self, value: Optional[BlueprintPolicy]) -> "AtpBlueprint":
-        """This role indicates whether the blueprintable element will be modifiable or not modifiable. A None value is a no-op and does not append to blueprintPolicys."""
+        """This role indicates whether the blueprintable element will be modifiable or not modifiable. Tags: atp.Splitkey=blueprintPolicy, blueprint Policy.attributeName A None value is a no-op and does not append to blueprintPolicys."""
         if value is not None:
             self.blueprintPolicys.append(value)
         return self
 
     def getBlueprintPolicys(self) -> List[BlueprintPolicy]:
-        """This role indicates whether the blueprintable element will be modifiable or not modifiable."""
+        """This role indicates whether the blueprintable element will be modifiable or not modifiable. Tags: atp.Splitkey=blueprintPolicy, blueprint Policy.attributeName"""
         return self.blueprintPolicys
 
     def getShortNamePattern(self) -> Optional[String]:

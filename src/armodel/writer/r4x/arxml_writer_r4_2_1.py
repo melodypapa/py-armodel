@@ -3,7 +3,7 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import BlueprintPolicy
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, BlueprintPolicy
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import DiagnosticDataChangeTrigger, DiagnosticResponseOnEventTrigger
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq
 from armodel.writer.r4x.arxml_writer_r4_1_3 import ARXMLWriterR4_1_3
@@ -19,6 +19,18 @@ class ARXMLWriterR4_2_1(ARXMLWriterR4_1_3):
         """
         self.writeARObject(element, policy)
         self.setChildElementOptionalString(element, "ATTRIBUTE-NAME", policy.getAttributeName())
+
+    def writeAtpBlueprint(self, element: ET.Element, blueprint: AtpBlueprint):
+        """
+        Writer for AUTOSAR versions:
+          - R4.2.1 - R26-11
+        """
+        self.writeIdentifiable(element, blueprint)
+        policies = blueprint.getBlueprintPolicys()
+        if len(policies) > 0:
+            wrapper = ET.SubElement(element, "BLUEPRINT-POLICYS")
+            for policy in policies:
+                self.writeBlueprintPolicy(wrapper, policy)
 
     def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
         """

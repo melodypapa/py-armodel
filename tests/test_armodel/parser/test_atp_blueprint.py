@@ -26,6 +26,7 @@ import xml.etree.ElementTree as ET
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import (
     AtpBlueprint,
+    BlueprintPolicy,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     Identifiable,
@@ -40,7 +41,9 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ImplicitCommunicatio
 from armodel.models.M2.MSR.AsamHdo.AdminData import AdminData
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.legacy.arxml_writer_r2_0 import ARXMLWriterR2_0
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_2_1 import ARXMLWriterR4_2_1
 
 
 class ConcreteAtpBlueprint(AtpBlueprint):
@@ -62,15 +65,20 @@ def _make_parser() -> ARXMLParser:
 class TestAtpBlueprintReaderWriter:
     """AtpBlueprint base-member serialization (Rule 0019 legacy shortNamePattern)."""
 
-    def test_no_dedicated_dispatch_on_the_abstract_class(self):
+    def test_dedicated_reader_writer_methods(self):
         """
-        AtpBlueprint is abstract and owns no XML element: SHORT-NAME-PATTERN is serialized
-        by the concrete subclass readers/writers (the XSD inlines the ATP-BLUEPRINT group
-        into every concrete complexType), and BLUEPRINT-POLICYS stays deferred because the
-        concrete BlueprintPolicy subtypes are unsynced.
+        R26-11 ST Table B.13, p.101: AtpBlueprint is an abstract group-only class whose
+        XSD group ATP-BLUEPRINT is inlined into concrete complexTypes. writeAtpBlueprint
+        covers IDENTIFIABLE followed by the ATP-BLUEPRINT group (R4.0.3 leaf for
+        R4.0.3-R4.1.3, R4.2.1 leaf for R4.2.1-R26-11, raising stub in ARXMLWriter for
+        legacy releases). readAtpBlueprint stays deferred because the concrete
+        BlueprintPolicy subtypes (BlueprintPolicyList/-NotModifiable/-Single) are not
+        modeled (Rule 0016.4 deviation reported at 9b).
         """
         assert not hasattr(ARXMLParser, "readAtpBlueprint")
-        assert not hasattr(ARXMLWriterR4_0_3, "writeAtpBlueprint")
+        assert hasattr(ARXMLWriterR4_0_3, "writeAtpBlueprint")
+        assert hasattr(ARXMLWriterR4_2_1, "writeAtpBlueprint")
+        assert hasattr(ARXMLWriterR2_0, "writeAtpBlueprint")
 
     def test_identifiable_in_heritage(self):
         """Table C.12 Base closure includes Identifiable (most-derived base)."""
@@ -172,16 +180,73 @@ class TestAtpBlueprintReaderWriter:
         assert dst.getAdminData() is not None
         assert dst.getAdminData() is not admin_data
 
-    def test_blueprint_policy_aggregation_deferred(self):
+    def test_blueprint_policy_aggregation_serialization(self):
         """
-        Rule 0001.10 deferral: the blueprintPolicy aggregation is typed with the
-        implemented abstract BlueprintPolicy (List[BlueprintPolicy], R23-11 Table C.18)
-        but the BLUEPRINT-POLICYS element is not serialized yet -- the concrete
-        XML-bearing subclasses (BlueprintPolicyList/-NotModifiable/-Single) are still
-        unsynced and own those elements.
+        R26-11 Table B.13: blueprintPolicy is typed BlueprintPolicy (*, aggr) and
+        serialized through the BLUEPRINT-POLICYS wrapper from R4.2.1 onward. The
+        concrete BlueprintPolicy subtypes (BlueprintPolicyList/-NotModifiable/-Single)
+        are still unmodeled, so readAtpBlueprint looks up the wrapper without
+        instantiating subtype objects.
         """
         AUTOSAR.getInstance().new()
         parent = AUTOSAR.getInstance().createARPackage("AUTOSAR")
         src = ConcreteAtpBlueprint(parent, "MyBlueprint")
         assert src.blueprintPolicys == []
         assert src.getBlueprintPolicys() == []
+
+        class LocalBlueprintPolicy(BlueprintPolicy):
+            def __init__(self, attribute_name):
+                super().__init__()
+                self.setAttributeName(attribute_name)
+
+        policy = LocalBlueprintPolicy(String().setValue("LOWER-LIMIT"))
+        assert src.addBlueprintPolicy(policy) is src
+
+        root = ET.Element("AR-PACKAGES")
+        root.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
+        ARXMLWriterR4_2_1().writeAtpBlueprint(root, src)
+        payload = ET.fromstring(ET.tostring(root))
+        wrapper = payload.find("{http://autosar.org/schema/r4.0}BLUEPRINT-POLICYS")
+        assert wrapper is not None
+        assert wrapper.find("{http://autosar.org/schema/r4.0}ATTRIBUTE-NAME").text == "LOWER-LIMIT"
+        assert payload.find("{http://autosar.org/schema/r4.0}SHORT-NAME-PATTERN") is None
+
+    def test_short_name_pattern_written_with_obsolete_warning_until_r4_1_3(self, caplog):
+        """
+        Rule 0044: SHORT-NAME-PATTERN is atp.Status="obsolete" in R4.0.3-R4.1.3, so
+        writeAtpBlueprint writes it with one deduped release-bearing warning; from
+        R4.2.1 onward it is atp.Status="removed" and must not be emitted.
+        """
+        AUTOSAR.getInstance().new()
+        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR")
+        src = ConcreteAtpBlueprint(parent, "MyBlueprint")
+        src.setShortNamePattern(String().setValue("{shortName}_v1"))
+
+        root = ET.Element("AR-PACKAGES")
+        root.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
+        writer_r4_0_3 = _make_writer()
+        with caplog.at_level(logging.WARNING):
+            writer_r4_0_3.writeAtpBlueprint(root, src)
+            writer_r4_0_3.writeAtpBlueprint(root, src)
+        assert root.find("SHORT-NAME").text == "MyBlueprint"
+        assert root.find("SHORT-NAME-PATTERN").text == "{shortName}_v1"
+        warnings = [record.message for record in caplog.records if "SHORT-NAME-PATTERN" in record.message]
+        assert len(warnings) == 1
+        assert 'atp.Status="obsolete"' in warnings[0]
+        assert "4.0.3" in warnings[0]
+
+        root_r4_2_1 = ET.Element("AR-PACKAGES")
+        root_r4_2_1.attrib["xmlns"] = "http://autosar.org/schema/r4.0"
+        ARXMLWriterR4_2_1().writeAtpBlueprint(root_r4_2_1, src)
+        assert root_r4_2_1.find("{http://autosar.org/schema/r4.0}SHORT-NAME-PATTERN") is None
+        assert root_r4_2_1.find("{http://autosar.org/schema/r4.0}BLUEPRINT-POLICYS") is None
+
+    def test_legacy_release_writer_is_contract_stub(self):
+        AUTOSAR.getInstance().new()
+        parent = AUTOSAR.getInstance().createARPackage("AUTOSAR")
+        src = ConcreteAtpBlueprint(parent, "MyBlueprint")
+        try:
+            ARXMLWriterR2_0().writeAtpBlueprint(ET.Element("AR-PACKAGES"), src)
+            assert False, "legacy releases must resolve to the raising stub"
+        except NotImplementedError:
+            pass

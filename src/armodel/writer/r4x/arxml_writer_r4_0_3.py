@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortPrototypeBlueprint import (
     PortPrototypeBlueprintMapping,
 )
@@ -29,6 +30,16 @@ from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R4.0.3."""
+
+    def writeAtpBlueprint(self, element: ET.Element, blueprint: AtpBlueprint):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.1.3
+        """
+        self.writeIdentifiable(element, blueprint)
+        if blueprint.getShortNamePattern() is not None:
+            self._warn_obsolete_member("AtpBlueprint", "SHORT-NAME-PATTERN")
+            self.setChildElementOptionalString(element, "SHORT-NAME-PATTERN", blueprint.getShortNamePattern())
 
     def writeDelegatedPortAnnotation(self, element: ET.Element, annotation: DelegatedPortAnnotation):
         """

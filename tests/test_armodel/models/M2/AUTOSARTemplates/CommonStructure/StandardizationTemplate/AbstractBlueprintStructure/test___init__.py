@@ -227,12 +227,14 @@ class TestAtpBlueprintSpecContract:
 
     def test_member_docstrings_exact(self):
         """
-        Rule 0001.4 / 0012.2.5: add/get docstrings are the spec attribute Note verbatim
-        (the setter appends the None-no-op sentence; the getter is the bare Note).
+        Rule 0001.4 / 0012.2.5: add/get docstrings are the R26-11 Table B.13 attribute Note
+        verbatim including the Tags tail (the setter appends the None-no-op sentence; the
+        getter is the bare Note).
         """
-        note = "This role indicates whether the blueprintable element will be modifiable or not modifiable."
+        note = "This role indicates whether the blueprintable element will be modifiable or not modifiable. Tags: atp.Splitkey=blueprintPolicy, blueprint Policy.attributeName"
         assert AtpBlueprint.addBlueprintPolicy.__doc__ == note + " A None value is a no-op and does not append to blueprintPolicys."
         assert AtpBlueprint.getBlueprintPolicys.__doc__ == note
+        assert "# " + note in inspect.getsource(AtpBlueprint.__init__)
 
 
 class TestAtpBlueprintLegacyShortNamePattern:

@@ -144,7 +144,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation
     SignalServiceTranslationProps,
     SignalServiceTranslationPropsSet,
 )
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import BlueprintPolicy
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, BlueprintPolicy
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintFormula import BlueprintFormula
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import (
     FMConditionByFeaturesAndAttributes,
@@ -1540,6 +1540,9 @@ class ARXMLWriter(AbstractARXMLWriter):
 
     def writeBlueprintPolicy(self, element: ET.Element, policy: BlueprintPolicy):
         self.notImplemented("Unsupported BlueprintPolicy in release <%s>" % self._release_label())
+
+    def writeAtpBlueprint(self, element: ET.Element, blueprint: AtpBlueprint):
+        self.notImplemented("Unsupported AtpBlueprint in release <%s>" % self._release_label())
 
     def writeFMFormulaByFeaturesAndAttributes(self, element: ET.Element, formula: FMFormulaByFeaturesAndAttributes):
         self.setChildElementOptionalRefType(element, "ATTRIBUTE-REF", formula.getAttributeRef())
