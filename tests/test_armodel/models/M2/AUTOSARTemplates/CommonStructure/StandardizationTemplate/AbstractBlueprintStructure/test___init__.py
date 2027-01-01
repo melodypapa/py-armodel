@@ -445,10 +445,10 @@ class ConcreteAtpBlueprintMapping(AtpBlueprintMapping):
 
 class TestAtpBlueprintMapping:
     """
-    Test class for AtpBlueprintMapping (R23-11 AUTOSAR_FO_TPS_StandardizationTemplate
-    Table C.13, p.162). Abstract; Base = ARObject (XSD AR-OBJECT group chain). Declares
+    Test class for AtpBlueprintMapping (R26-11 AUTOSAR_FO_TPS_StandardizationTemplate
+    Table B.14, p.101). Abstract; Base = ARObject (XSD AR-OBJECT group chain). Declares
     two abstract derived association ends (Stereotypes: atpAbstract) -- atpBlueprint
-    (AtpBlueprint, 1, ref) and atpBlueprintedElement (AtpBlueprintable, 1, ref) -- which
+    (AtpBlueprint, 0..1, ref) and atpBlueprintedElement (Identifiable, 0..1, ref) -- which
     the XSD serializes only on the concrete BlueprintMapping subclass as BLUEPRINT-REF /
     DERIVED-OBJECT-REF, so the abstract class carries no own XML element.
     """
@@ -503,8 +503,8 @@ class TestAtpBlueprintMapping:
 
     def test_atp_blueprint_ref_default_none(self):
         """
-        Rule 0001.1 / 0001.5: atpBlueprint (AtpBlueprint, 1, ref) -> atpBlueprintRef,
-        default None (Kind ref -> Ref suffix, mult 1 -> Optional).
+        Rule 0001.1 / 0001.5: atpBlueprint (AtpBlueprint, 0..1, ref) -> atpBlueprintRef,
+        default None (Kind ref -> Ref suffix, mult 0..1 -> Optional).
         """
         obj = ConcreteAtpBlueprintMapping()
         assert obj.getAtpBlueprintRef() is None
@@ -523,7 +523,7 @@ class TestAtpBlueprintMapping:
 
     def test_atp_blueprinted_element_ref_default_none(self):
         """
-        Rule 0001.1 / 0001.5: atpBlueprintedElement (AtpBlueprintable, 1, ref) ->
+        Rule 0001.1 / 0001.5: atpBlueprintedElement (Identifiable, 0..1, ref) ->
         atpBlueprintedElementRef, default None.
         """
         obj = ConcreteAtpBlueprintMapping()
@@ -543,16 +543,17 @@ class TestAtpBlueprintMapping:
 
     def test_member_docstrings_verbatim(self):
         """
-        Rule 0001.4 / 0012.2.5: get/set docstrings start with the spec attribute Note
-        verbatim (Tags: / Stereotypes: tails dropped), not a "Gets/Sets the X" paraphrase.
+        Rule 0001.4 / 0012.2.5: get/set docstrings equal the R26-11 Table B.14 Note
+        verbatim including Stereotypes/Tags tails; setters append the None no-op sentence.
         """
-        n1 = "This represents the blueprint."
-        n2 = "This represents the bluprinted elements which shall be mapped to the blueprint."
-        assert AtpBlueprintMapping.setAtpBlueprintRef.__doc__ is not None
-        assert AtpBlueprintMapping.setAtpBlueprintRef.__doc__.startswith(n1)
-        assert AtpBlueprintMapping.getAtpBlueprintRef.__doc__ is not None
-        assert AtpBlueprintMapping.getAtpBlueprintRef.__doc__.startswith(n1)
-        assert AtpBlueprintMapping.setAtpBlueprintedElementRef.__doc__ is not None
-        assert AtpBlueprintMapping.setAtpBlueprintedElementRef.__doc__.startswith(n2)
-        assert AtpBlueprintMapping.getAtpBlueprintedElementRef.__doc__ is not None
-        assert AtpBlueprintMapping.getAtpBlueprintedElementRef.__doc__.startswith(n2)
+        n1 = "This represents the blueprint. Stereotypes: atpAbstract; atpUriDef Tags: xml.sequenceOffset=50"
+        n2 = "This represents the bluprinted elements which shall be mapped to the blueprint. Stereotypes: atpAbstract Tags: xml.sequenceOffset=60"
+        assert AtpBlueprintMapping.getAtpBlueprintRef.__doc__ == n1
+        assert AtpBlueprintMapping.setAtpBlueprintRef.__doc__ == n1 + " A None value is a no-op and is not set."
+        assert AtpBlueprintMapping.getAtpBlueprintedElementRef.__doc__ == n2
+        assert AtpBlueprintMapping.setAtpBlueprintedElementRef.__doc__ == n2 + " A None value is a no-op and is not set."
+        import inspect
+
+        init_src = inspect.getsource(AtpBlueprintMapping.__init__)
+        assert f"# {n1}" in init_src
+        assert f"# {n2}" in init_src

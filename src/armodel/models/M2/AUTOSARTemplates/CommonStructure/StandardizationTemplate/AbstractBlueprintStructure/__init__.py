@@ -146,16 +146,17 @@ class AtpBlueprintMapping(ARObject, ABC):
     """This meta-class represents the ability to express a particular mapping between a blueprint and an element derived from this blueprint. Particular mappings are defined by specializations of this meta-class."""
 
     # AtpBlueprintMapping method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.13, p.162 (R23-11)
+    # Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table B.14, p.101
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAtpBlueprintRef        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setAtpBlueprintRef        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAtpBlueprintedElementRef [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] setAtpBlueprintedElementRef [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAtpBlueprintRef        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] setAtpBlueprintRef        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAtpBlueprintedElementRef [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] setAtpBlueprintedElementRef [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
     #
     # atpBlueprint / atpBlueprintedElement are abstract derived association ends (Stereotypes: atpAbstract,
-    # Table C.13); the XSD serializes them only on the concrete BlueprintMapping subclass as BLUEPRINT-REF /
+    # Table B.14); the XSD serializes them only on the concrete BlueprintMapping subclass as BLUEPRINT-REF /
     # DERIVED-OBJECT-REF, so the abstract class carries no own XML element (reader/writer [—] here; the
     # coverage belongs to the BlueprintMapping sync).
 
@@ -163,30 +164,28 @@ class AtpBlueprintMapping(ARObject, ABC):
         if type(self) is AtpBlueprintMapping:
             raise TypeError("AtpBlueprintMapping is an abstract class.")
         super().__init__()
-        # atpBlueprint: AtpBlueprint, 1, ref
-        # This represents the blueprint.
+        # This represents the blueprint. Stereotypes: atpAbstract; atpUriDef Tags: xml.sequenceOffset=50
         self.atpBlueprintRef: Optional[RefType] = None
 
-        # atpBlueprintedElement: AtpBlueprintable, 1, ref
-        # This represents the bluprinted elements which shall be mapped to the blueprint.
+        # This represents the bluprinted elements which shall be mapped to the blueprint. Stereotypes: atpAbstract Tags: xml.sequenceOffset=60
         self.atpBlueprintedElementRef: Optional[RefType] = None
 
     def getAtpBlueprintRef(self) -> Optional[RefType]:
-        """This represents the blueprint."""
+        """This represents the blueprint. Stereotypes: atpAbstract; atpUriDef Tags: xml.sequenceOffset=50"""
         return self.atpBlueprintRef
 
     def setAtpBlueprintRef(self, value: Optional[RefType]) -> "AtpBlueprintMapping":
-        """This represents the blueprint. A None value is a no-op and is not set."""
+        """This represents the blueprint. Stereotypes: atpAbstract; atpUriDef Tags: xml.sequenceOffset=50 A None value is a no-op and is not set."""
         if value is not None:
             self.atpBlueprintRef = value
         return self
 
     def getAtpBlueprintedElementRef(self) -> Optional[RefType]:
-        """This represents the bluprinted elements which shall be mapped to the blueprint."""
+        """This represents the bluprinted elements which shall be mapped to the blueprint. Stereotypes: atpAbstract Tags: xml.sequenceOffset=60"""
         return self.atpBlueprintedElementRef
 
     def setAtpBlueprintedElementRef(self, value: Optional[RefType]) -> "AtpBlueprintMapping":
-        """This represents the bluprinted elements which shall be mapped to the blueprint. A None value is a no-op and is not set."""
+        """This represents the bluprinted elements which shall be mapped to the blueprint. Stereotypes: atpAbstract Tags: xml.sequenceOffset=60 A None value is a no-op and is not set."""
         if value is not None:
             self.atpBlueprintedElementRef = value
         return self

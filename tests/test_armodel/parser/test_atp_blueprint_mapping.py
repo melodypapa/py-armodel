@@ -1,10 +1,11 @@
 """
-N/A-confirmation tests for AtpBlueprintMapping (R23-11 Table C.13, p.162).
+N/A-confirmation tests for AtpBlueprintMapping (R26-11 Table B.14, p.101).
 
-AtpBlueprintMapping is an abstract shell: Base = ARObject, no own attributes
-(PDF C.13 atpBlueprint/atpBlueprintedElement refs are atpDerived/skipped in XSD
-ATP-BLUEPRINT-MAPPING). The only handlers are read/writeAtpBlueprintMapping, which
-delegate to the ARObject base chain; the concrete BlueprintMapping is round-tripped
+AtpBlueprintMapping is an abstract shell: Base = ARObject, no own XML element
+(the R26-11 atpBlueprint / atpBlueprintedElement refs are atpAbstract derived
+association ends serialized only on the concrete BlueprintMapping subclass as
+BLUEPRINT-REF / DERIVED-OBJECT-REF). The only handlers are read/writeAtpBlueprintMapping,
+which delegate to the ARObject base chain; the concrete BlueprintMapping is round-tripped
 through BlueprintMappingSet (see tests/test_armodel/parser/test_blueprint_mapping_set.py).
 """
 
@@ -33,3 +34,10 @@ class TestAtpBlueprintMappingReaderWriter:
         """read/writeAtpBlueprintMapping exist and delegate to the ARObject base chain."""
         assert hasattr(ARXMLParser, "readAtpBlueprintMapping")
         assert hasattr(ARXMLWriterR4_0_3, "writeAtpBlueprintMapping")
+
+    def test_write_atp_blueprint_mapping_release_docstring(self):
+        """Rule 0030.2: the shared R4x writer carries the full R4.0.3 - R26-11 release list."""
+        import inspect
+
+        expected = "Writer for AUTOSAR versions:\n  - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11"
+        assert inspect.cleandoc(ARXMLWriterR4_0_3.writeAtpBlueprintMapping.__doc__ or "") == expected
