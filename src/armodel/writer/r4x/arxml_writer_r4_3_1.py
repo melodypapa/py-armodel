@@ -99,7 +99,6 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     DiagnosticTestResult,
     GlobalTimeDomain,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import (
     DiagnosticConnectedIndicator,
     DiagnosticRequestRoutineResults,
@@ -530,34 +529,6 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.setOperationInSystemInstanceRef(child_element, "MAPPED-OPERATION-IREF", mapping.getMappedOperationIRef())
             self.setChildElementOptionalRefType(child_element, "REQUEST-GROUP-REF", mapping.getRequestGroupRef())
             self.setChildElementOptionalRefType(child_element, "RESPONSE-GROUP-REF", mapping.getResponseGroupRef())
-
-    def writeCollection(self, element: ET.Element, collection: Collection):
-        """
-        Writer for AUTOSAR versions:
-          - R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
-        """
-        if collection is not None:
-            child_element = ET.SubElement(element, "COLLECTION")
-            self.writeIdentifiable(child_element, collection)
-            auto_collect = collection.getAutoCollect()
-            if auto_collect is not None:
-                auto_collect_element = ET.SubElement(child_element, "AUTO-COLLECT")
-                auto_collect_element.text = auto_collect.getValue()
-            self.setChildElementOptionalIdentifier(child_element, "ELEMENT-ROLE", collection.getElementRole())
-            self.writeCollectionElementRefs(child_element, collection)
-            self.writeCollectionSourceElementRefs(child_element, collection)
-            collected_instance_irefs = collection.getCollectedInstanceIRefs()
-            if len(collected_instance_irefs) > 0:
-                irefs_tag = ET.SubElement(child_element, "COLLECTED-INSTANCE-IREFS")
-                for instance_ref in collected_instance_irefs:
-                    self.setAnyInstanceRef(irefs_tag, "COLLECTED-INSTANCE-IREF", instance_ref)
-            source_instance_irefs = collection.getSourceInstanceIRefs()
-            if len(source_instance_irefs) > 0:
-                irefs_tag = ET.SubElement(child_element, "SOURCE-INSTANCE-IREFS")
-                for instance_ref in source_instance_irefs:
-                    self.setAnyInstanceRef(irefs_tag, "SOURCE-INSTANCE-IREF", instance_ref)
-            self.writeVariationPointCapable(child_element, collection)
-            return child_element
 
     def writeCommunicationConnector(self, element: ET.Element, connector: CommunicationConnector):
         self.writeIdentifiable(element, connector)

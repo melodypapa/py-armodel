@@ -35,7 +35,6 @@ from armodel.models.M2.AUTOSARTemplates.ECUCParameterDefTemplate import (
     EcucReferenceDef,
     EcucStringParamDef,
 )
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.EngineeringObject import AutosarEngineeringObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.StereotypeMixins import VariationPointCapable
@@ -3795,35 +3794,6 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeAtpBlueprintMapping(child_element, blueprint_map)
         self.setChildElementOptionalRefType(child_element, "BLUEPRINT-REF", blueprint_map.getBlueprintRef())
         self.setChildElementOptionalRefType(child_element, "DERIVED-OBJECT-REF", blueprint_map.getDerivedObjectRef())
-
-    def writeCollection(self, element: ET.Element, collection: Collection):
-        """
-        Writer for AUTOSAR versions:
-          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2
-        """
-        if collection is not None:
-            child_element = ET.SubElement(element, "COLLECTION")
-            self.writeIdentifiable(child_element, collection)
-            auto_collect = collection.getAutoCollect()
-            if auto_collect is not None:
-                auto_collect_element = ET.SubElement(child_element, "AUTO-COLLECT")
-                auto_collect_element.text = auto_collect.getValue()
-            self.setChildElementOptionalLiteral(child_element, "COLLECTION-SEMANTICS", collection.getCollectionSemantics())
-            self.setChildElementOptionalIdentifier(child_element, "ELEMENT-ROLE", collection.getElementRole())
-            self.writeCollectionElementRefs(child_element, collection)
-            self.writeCollectionSourceElementRefs(child_element, collection)
-            collected_instance_irefs = collection.getCollectedInstanceIRefs()
-            if len(collected_instance_irefs) > 0:
-                irefs_tag = ET.SubElement(child_element, "COLLECTED-INSTANCE-IREFS")
-                for instance_ref in collected_instance_irefs:
-                    self.setAnyInstanceRef(irefs_tag, "COLLECTED-INSTANCE-IREF", instance_ref)
-            source_instance_irefs = collection.getSourceInstanceIRefs()
-            if len(source_instance_irefs) > 0:
-                irefs_tag = ET.SubElement(child_element, "SOURCE-INSTANCE-IREFS")
-                for instance_ref in source_instance_irefs:
-                    self.setAnyInstanceRef(irefs_tag, "SOURCE-INSTANCE-IREF", instance_ref)
-            self.writeVariationPointCapable(child_element, collection)
-            return child_element
 
     def writeCanNmEcu(self, element: ET.Element, ecu: CanNmEcu):
         if ecu is not None:

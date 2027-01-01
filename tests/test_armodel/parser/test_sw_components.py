@@ -10,6 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcImplementation im
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior import SwcInternalBehavior
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
 
 
 def get_test_file_path(filename: str) -> str:
@@ -168,7 +169,7 @@ class TestSWComponents:
         parser = ARXMLParser()
         parser.load(get_test_file_path("AUTOSAR_MOD_AISpecification_Collection_Body_Blueprint.arxml"), document)
 
-        writer = ARXMLWriterR4_0_3()
+        writer = ARXMLWriterR21_11()
         writer.save("data/generated_AUTOSAR_MOD_AISpecification_Collection_Body_Blueprint.arxml", document)
 
         assert (
@@ -182,7 +183,7 @@ class TestSWComponents:
         parser = ARXMLParser()
         parser.load(get_test_file_path("AUTOSAR_MOD_AISpecification_Collection_Chassis_Blueprint.arxml"), document)
 
-        writer = ARXMLWriterR4_0_3()
+        writer = ARXMLWriterR21_11()
         writer.save("data/generated_AUTOSAR_MOD_AISpecification_Collection_Chassis_Blueprint.arxml", document)
 
         assert (
@@ -198,7 +199,7 @@ class TestSWComponents:
         parser = ARXMLParser()
         parser.load(get_test_file_path("AUTOSAR_MOD_AISpecification_Collection_MmedTelmHmi_Blueprint.arxml"), document)
 
-        writer = ARXMLWriterR4_0_3()
+        writer = ARXMLWriterR21_11()
         writer.save("data/generated_AUTOSAR_MOD_AISpecification_Collection_MmedTelmHmi_Blueprint.arxml", document)
 
         assert (
@@ -216,7 +217,7 @@ class TestSWComponents:
         parser = ARXMLParser()
         parser.load(get_test_file_path("AUTOSAR_MOD_AISpecification_Collection_OccptPedSfty_Blueprint.arxml"), document)
 
-        writer = ARXMLWriterR4_0_3()
+        writer = ARXMLWriterR21_11()
         writer.save("data/generated_AUTOSAR_MOD_AISpecification_Collection_OccptPedSfty_Blueprint.arxml", document)
 
         assert (
@@ -234,7 +235,7 @@ class TestSWComponents:
         parser = ARXMLParser()
         parser.load(get_test_file_path("AUTOSAR_MOD_AISpecification_Collection_Pt_Blueprint.arxml"), document)
 
-        writer = ARXMLWriterR4_0_3()
+        writer = ARXMLWriterR21_11()
         writer.save("data/generated_AUTOSAR_MOD_AISpecification_Collection_Pt_Blueprint.arxml", document)
 
         assert (

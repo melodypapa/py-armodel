@@ -77,7 +77,17 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # R4.3.1-only members that the base writer does not emit, so the generator must not
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
-    "R4.3.1": {"DataPrototypeWithApplicationDataTypeInSystemRef", "ImplementationDataTypeElementInSystemRef", "DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent", "CouplingPort", "GlobalTimeGateway", "UserDefinedCommunicationController"},
+    "R4.3.1": {
+        "DataPrototypeWithApplicationDataTypeInSystemRef",
+        "ImplementationDataTypeElementInSystemRef",
+        "DiagnosticEventNeeds",
+        "SignalServiceTranslationPropsSet",
+        "TopicContent",
+        "CouplingPort",
+        "GlobalTimeGateway",
+        "UserDefinedCommunicationController",
+        "Collection",
+    },
     "R23-11": {
         "DataPrototypeTransformationProps",
         "DataPrototypeWithApplicationDataTypeInSystemRef",
@@ -484,7 +494,7 @@ def _subelement_target(call: ast.AST) -> Optional[Tuple[str, str]]:
             return None
         if len(call.args) >= 2 and isinstance(call.args[0], ast.Name) and isinstance(call.args[1], ast.Constant) and isinstance(call.args[1].value, str):
             tag = call.args[1].value
-            if func.attr == "setChildElementOptionalRefTypeList" and tag.endswith("-REF"):
+            if func.attr in ("setChildElementOptionalRefTypeList", "setAnyInstanceRefList"):
                 tag += "S"
             return call.args[0].id, tag
     return None

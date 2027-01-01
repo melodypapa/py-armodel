@@ -964,6 +964,9 @@ class TestWriteCollectionSourceElementRefs:
 
 class TestWriteCollection:
     def test_full_collection(self, writer):
+        from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
+
+        writer = ARXMLWriterR21_11()
         parent = _parent()
         coll = Collection(_autosar(), "Coll")
         ac = AutoCollectEnum()

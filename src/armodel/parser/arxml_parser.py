@@ -6520,10 +6520,8 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readRptContainer(self, element: ET.Element, container: RptContainer):
         self.readIdentifiable(element, container)
-        bypass_irefs_element = self.find(element, "BY-PASS-POINT-IREFS")
-        if bypass_irefs_element is not None:
-            for child_element in self.findall(bypass_irefs_element, "BY-PASS-POINT-IREF"):
-                container.addByPassPointIRef(self.getAnyInstanceRefFromElement(child_element))
+        for instance_ref in self.getAnyInstanceRefList(element, "BY-PASS-POINT-IREF"):
+            container.addByPassPointIRef(instance_ref)
         for ref in self.getChildElementOptionalRefTypeList(element, "EXPLICIT-RPT-PROFILE-SELECTION-REF"):
             container.addExplicitRptProfileSelectionRef(ref)
         containers_element = self.find(element, "RPT-CONTAINERS")
@@ -18697,6 +18695,9 @@ class ARXMLParser(AbstractARXMLParser):
             instance_ref = self.getAnyInstanceRefFromElement(child_element)
         return instance_ref
 
+    def getAnyInstanceRefList(self, element: ET.Element, key: str) -> List[AnyInstanceRef]:
+        return [self.getAnyInstanceRefFromElement(child_element) for child_element in self.findall(element, key + "S/" + key)]
+
     def getAnyInstanceRefFromElement(self, child_element: ET.Element) -> AnyInstanceRef:
         instance_ref = AnyInstanceRef()
         self.readARObject(child_element, instance_ref)
@@ -22555,10 +22556,10 @@ class ARXMLParser(AbstractARXMLParser):
             view_map.addFirstElementRef(first_element_ref)
         for second_element_ref in self.getChildElementOptionalRefTypeList(element, "SECOND-ELEMENT-REF"):
             view_map.addSecondElementRef(second_element_ref)
-        for child_element in self.findall(element, "FIRST-ELEMENT-INSTANCE-IREFS/FIRST-ELEMENT-INSTANCE-IREF"):
-            view_map.addFirstElementInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
-        for child_element in self.findall(element, "SECOND-ELEMENT-INSTANCE-IREFS/SECOND-ELEMENT-INSTANCE-IREF"):
-            view_map.addSecondElementInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
+        for instance_ref in self.getAnyInstanceRefList(element, "FIRST-ELEMENT-INSTANCE-IREF"):
+            view_map.addFirstElementInstanceIRef(instance_ref)
+        for instance_ref in self.getAnyInstanceRefList(element, "SECOND-ELEMENT-INSTANCE-IREF"):
+            view_map.addSecondElementInstanceIRef(instance_ref)
         return view_map
 
     def readViewMapSetViewMaps(self, element: ET.Element, view_map_set: ViewMapSet):
@@ -22596,10 +22597,10 @@ class ARXMLParser(AbstractARXMLParser):
             collection.addElementRef(element_ref)
         for source_element_ref in self.getChildElementOptionalRefTypeList(element, "SOURCE-ELEMENT-REF"):
             collection.addSourceElementRef(source_element_ref)
-        for child_element in self.findall(element, "COLLECTED-INSTANCE-IREFS/COLLECTED-INSTANCE-IREF"):
-            collection.addCollectedInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
-        for child_element in self.findall(element, "SOURCE-INSTANCE-IREFS/SOURCE-INSTANCE-IREF"):
-            collection.addSourceInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
+        for instance_ref in self.getAnyInstanceRefList(element, "COLLECTED-INSTANCE-IREF"):
+            collection.addCollectedInstanceIRef(instance_ref)
+        for instance_ref in self.getAnyInstanceRefList(element, "SOURCE-INSTANCE-IREF"):
+            collection.addSourceInstanceIRef(instance_ref)
         return collection
 
     def readARPackage(self, element: ET.Element, ar_package: ARPackage):

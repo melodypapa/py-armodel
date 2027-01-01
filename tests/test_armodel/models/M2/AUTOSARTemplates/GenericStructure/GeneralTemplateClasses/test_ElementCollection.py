@@ -656,17 +656,84 @@ class TestCollection:
         obj.addSourceInstanceIRef(None)
         assert obj.getSourceInstanceIRefs() == [iref]
 
+    R26_11_CLASS_NOTE = (
+        "This meta-class specifies a collection of elements. "
+        "A collection can be utilized to express additional aspects for a set of elements. "
+        "Note that Collection is an ARElement. Therefore it is applicable e.g. for EvaluatedVariant, "
+        'even if this is not obvious. Usually the category of a Collection is "SET". '
+        "On the other hand, a Collection can also express an arbitrary relationship between elements. "
+        'This is denoted by the category "RELATION" (see also [TPS_GST_00347]). '
+        'In this case the collection represents an association from "sourceElement" to "targetElement" '
+        'in the role "role". Tags: atp.recommendedPackage=Collections'
+    )
+
+    R26_11_ATTRIBUTE_NOTES = {
+        "autoCollect": "This attribute reflects how far the referenced objects are part of the collection. Tags: xml.sequenceOffset=20",
+        "collectedInstanceIRefs": (
+            "This instance ref supports the use case that a particular instance is part of the collection. "
+            "Tags: atp.Splitkey=collectedInstance, collectedInstance.context Element, collectedInstance.target "
+            "xml.sequenceOffset=60 InstanceRef implemented by: AnyInstanceRef"
+        ),
+        "collectionSemantics": (
+            "Provides the ability to express the semantics of a Collection depending on the intended use case. "
+            "The collectionSemantics is specified as a NameToken which must be agreed by all stakeholders. "
+            "Tags: xml.sequenceOffset=25"
+        ),
+        "elementRefs": (
+            "This is an element in the collection. Note that Collection itself is collectable. Therefore collections "
+            'can be nested. In case of category="RELATION" this represents the target end of the relation. '
+            "Tags: atp.Splitkey=element xml.sequenceOffset=40"
+        ),
+        "elementRole": (
+            "This attribute allows to denote a particular role of the collection. Note that the applicable semantics "
+            "shall be mutually agreed between the two parties. In particular it denotes the role of element in the "
+            "context of sourceElement. Tags: xml.sequenceOffset=30"
+        ),
+        "sourceElementRefs": "Only if Category = 'RELATION'. This represents the source of a relation. Tags: atp.Splitkey=sourceElement xml.sequenceOffset=50",
+        "sourceInstanceIRefs": (
+            "Only if Category = 'RELATION'. This represents the source instance of a relation. "
+            "Tags: atp.Splitkey=sourceInstance, sourceInstance.context Element, sourceInstance.target "
+            "xml.sequenceOffset=70 InstanceRef implemented by: AnyInstanceRef"
+        ),
+    }
+
     def test_class_docstring_matches_spec_note(self):
         """
-        The class docstring is the Table 13.1 Note, verbatim (Tags tail dropped).
+        The class docstring is the R26-11 Table 13.1 Note, verbatim with its Tags tail.
         """
-        assert Collection.__doc__.strip() == (
-            "This meta-class specifies a collection of elements. "
-            "A collection can be utilized to express additional aspects for a set of elements. "
-            "Note that Collection is an ARElement. Therefore it is applicable e.g. for EvaluatedVariant, "
-            'even if this is not obvious. Usually the category of a Collection is "SET". '
-            "On the other hand, a Collection can also express an arbitrary relationship between elements. "
-            'This is denoted by the category "RELATION" (see also [TPS_GST_00347]). '
-            'In this case the collection represents an association from "sourceElement" to "targetElement" '
-            'in the role "role".'
-        )
+        assert Collection.__doc__.strip() == self.R26_11_CLASS_NOTE
+
+    def test_r26_11_provenance(self):
+        """
+        R26-11 Table 13.1 (p.418) is the newest carrying corpus; the XSD span
+        of COLLECTION is R4.0.3 - R26-11.
+        """
+        import inspect
+
+        source = inspect.getsource(Collection)
+        assert "# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 13.1, p.418" in source
+        assert "# Releases: R4.0.3 - R26-11" in source
+        assert "R26-11" in source.split("# Columns:")[1]
+
+    def test_r26_11_attribute_notes_verbatim(self):
+        """
+        R26-11 Table 13.1 attribute Notes (including atp.Splitkey tails) reach the
+        __init__ member comments and every accessor docstring.
+        """
+        import inspect
+
+        source = inspect.getsource(Collection)
+        pairs = [
+            ("autoCollect", "getAutoCollect", "setAutoCollect"),
+            ("collectedInstanceIRefs", "getCollectedInstanceIRefs", "addCollectedInstanceIRef"),
+            ("collectionSemantics", "getCollectionSemantics", "setCollectionSemantics"),
+            ("elementRefs", "getElementRefs", "addElementRef"),
+            ("elementRole", "getElementRole", "setElementRole"),
+            ("sourceElementRefs", "getSourceElementRefs", "addSourceElementRef"),
+            ("sourceInstanceIRefs", "getSourceInstanceIRefs", "addSourceInstanceIRef"),
+        ]
+        for attr, getter_name, setter_name in pairs:
+            note = self.R26_11_ATTRIBUTE_NOTES[attr]
+            assert note in source, "%s Note missing or not verbatim" % attr
+            assert note in (getattr(Collection, getter_name).__doc__ or ""), "%s getter docstring not verbatim" % attr
+            assert note in (getattr(Collection, setter_name).__doc__ or ""), "%s setter docstring not verbatim" % attr

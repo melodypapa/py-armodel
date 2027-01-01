@@ -56,7 +56,7 @@ Rule 0016 use).
 - Rule 0010 — Enums Inherit `AREnum`
 - Rule 0011 — Enum Specification Sync
 - Rule 0012 — Docstring & Comment Sync: 0012.1, 0012.2, 0012.2.5.3, 0012.3
-- Rule 0013 — Reader / Writer Source Style: 0013.1, 0013.2
+- Rule 0013 — Reader / Writer Source Style: 0013.1, 0013.2, 0013.3
 - Rule 0014 — Deviation Tracking
 - Rule 0015 — XSD vs PDF/markdown attribute authority
 - Rule 0016 — Class Closure & Spec Availability Discovery: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8
@@ -1030,6 +1030,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 46 | XSD member status (`atp.Status="obsolete"`/`"removed"`, read from the target release XSD, never hand-coded) follows Rule 0044: obsolete → write + one deduped warning per (class, tag) per save naming the AUTOSAR release; removed non-empty → skip silently (never emit, no raise, no warning); removed unset → write nothing. `XSD-REMOVED` lists both statuses for 9b review | 0044 | XSD-REMOVED, VERSION-ALL | 6 |
 | 47 | The target class's uncommitted model-source diff touches only the target class block — no unrelated class's checklist, citation or body line is rewritten in the same pass; a file-wide mechanical fix is reverted and redone per class | 0045 | SCOPE | 7 |
 | 48 | Every concrete `write<Cls>` whose callers create its canonical class-named `ET.SubElement(parent, "<TAG>")` owns that creation itself (callers pass the parent): no hoisted tag, no double creation | 0046 | ELEMENT-OWNER | 6 |
+| 49 | A `write<Cls>` emitting a `<KEY>S` wrapper whose only content is `<KEY>` ref or `AnyInstanceRef` children calls `self.setChildElementOptionalRefTypeList(parent, "<KEY>", getter())` or `self.setAnyInstanceRefList(parent, "<KEY>", getter())` directly, and the matching `read<Cls>` calls `self.getChildElementOptionalRefTypeList(element, "<KEY>")` or `self.getAnyInstanceRefList(element, "<KEY>")` — no hand-rolled `ET.SubElement(parent, "<KEY>S")` + `for` loop or `self.findall(element, "<KEY>S/<KEY>")` + `for` loop (Rule 0013.3) | 0013.3 | SET-LIST | 6 |
 
 **Reading the table:**
 
@@ -1552,6 +1553,52 @@ fixed by renaming to the common name, never by documenting the mismatch:
   `get/setDefinitionRef` aliases renamed to spec-named `get/setDefinition`
   (EcucParameterValue, EcucModuleConfigurationValues); `setValueIRef`/`getValueIRef`
   backed by the wrong field `valueRef` (EcucInstanceReferenceValue — queued fix).
+
+### 0013.3 Reuse `setChildElementOptionalRefTypeList` / `setAnyInstanceRefList` for plain ref-list wrappers
+
+When a `write<Cls>` emits a `<KEY>S` wrapper whose sole content is `<KEY>` ref children
+drawn from a `get<...>Refs()` list, call the shared helper directly —
+`setChildElementOptionalRefTypeList` for `RefType` lists
+(`src/armodel/writer/base/abstract_arxml_writer.py`) or `setAnyInstanceRefList` for
+`AnyInstanceRef` lists (`src/armodel/writer/base/arxml_writer.py`):
+
+```python
+self.setChildElementOptionalRefTypeList(child_element, "ELEMENT-REF", collection.getElementRefs())
+self.setAnyInstanceRefList(child_element, "COLLECTED-INSTANCE-IREF", collection.getCollectedInstanceIRefs())
+```
+
+The matching `read<Cls>` uses the paired plural getter — `getChildElementOptionalRefTypeList`
+(`src/armodel/parser/abstract_arxml_parser.py`) or `getAnyInstanceRefList`
+(`src/armodel/parser/arxml_parser.py`):
+
+```python
+for element_ref in self.getChildElementOptionalRefTypeList(element, "ELEMENT-REF"):
+    collection.addElementRef(element_ref)
+for instance_ref in self.getAnyInstanceRefList(element, "COLLECTED-INSTANCE-IREF"):
+    collection.addCollectedInstanceIRef(instance_ref)
+```
+
+Do **not** hand-roll the wrapper and loop on either side:
+
+```python
+refs_tag = ET.SubElement(child_element, "ELEMENT-REFS")   # wrong: re-implements the helper
+for element_ref in collection.getElementRefs():
+    self.setChildElementOptionalRefType(refs_tag, "ELEMENT-REF", element_ref)
+
+irefs_tag = ET.SubElement(child_element, "COLLECTED-INSTANCE-IREFS")   # wrong: same duplication
+for instance_ref in collection.getCollectedInstanceIRefs():
+    self.setAnyInstanceRef(irefs_tag, "COLLECTED-INSTANCE-IREF", instance_ref)
+
+for child_element in self.findall(element, "COLLECTED-INSTANCE-IREFS/COLLECTED-INSTANCE-IREF"):   # wrong: re-implements the getter
+    collection.addCollectedInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
+```
+
+Nor add a thin per-class `write<Cls>Refs` / `read<Cls>Refs` wrapper whose body is a single
+delegation to these helpers — call the shared helper from `write<Cls>` / `read<Cls>` itself.
+The origin helpers already create the plural wrapper only when the list is non-empty and
+emit each `<KEY>` child in XSD order (`key + "S"`), and `audit_class.py` traces that plural
+wrapper through the literal `key` on both sides (`SET-LIST`, `XSD-MEMBERS`). Hand-rolled loops
+duplicate the helper's logic across every release override.
 
 ---
 

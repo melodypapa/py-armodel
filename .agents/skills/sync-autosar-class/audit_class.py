@@ -298,6 +298,16 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            allowed. Helpers used with multiple tags or on already-created
            elements are content-level helpers (Rule 0038) and stay silent.
 
+  SET-LIST
+           Rule 0013.3: a `write<Cls>` emitting a `<KEY>S` wrapper of plain
+           `<KEY>` ref or `AnyInstanceRef` children calls
+           `setChildElementOptionalRefTypeList` / `setAnyInstanceRefList`
+           directly instead of hand-rolling `ET.SubElement(parent, "<KEY>S")`
+           plus a `for ...: setChildElementOptionalRefType(...)` /
+           `setAnyInstanceRef(...)` loop, and the matching `read<Cls>` calls
+           `getChildElementOptionalRefTypeList` / `getAnyInstanceRefList`
+           instead of a hand-rolled `findall` + `for` loop.
+
 Status codes (the audit could not run — not checks):
 
   PARSE    the source file does not parse.
@@ -2936,6 +2946,8 @@ _SIDE_PREFIXES = {"parser": ("read", "get"), "writer": ("write", "set")}
 _WRITER_TAG_RE = re.compile(r'(?:ET\.SubElement\(\s*\w+\s*,\s*|self\.\w+\(\s*\w+\s*,\s*)"([A-Z][A-Z0-9-]*)"')
 _DYNAMIC_WRITE_TAG_RE = re.compile(r"ET\.SubElement\(\s*\w+\s*,\s*[a-z_]\w*\s*[,)]|self\.\w+\(\s*\w+\s*,\s*[a-z_]\w*\s*,")
 _DYNAMIC_READ_TAG_RE = re.compile(r"self\.(?:getChild\w*|find\w*)\(\s*[^,()]+,\s*[a-z_]\w*\s*\)")
+_PLURAL_WRITER_CALL_RE = re.compile(r'self\.(?:setChildElementOptionalRefTypeList|setAnyInstanceRefList)\([^,]+,\s*"([A-Z][A-Z0-9-]*)"')
+_PLURAL_READER_CALL_RE = re.compile(r'self\.(?:getChildElementOptionalRefTypeList|getAnyInstanceRefList)\([^,]+,\s*"([A-Z][A-Z0-9-]*)"')
 
 
 def _first_tag_segment(literal: str) -> Optional[str]:
@@ -3002,8 +3014,10 @@ def _xsd_member_trace(side: str, entry: str) -> Tuple[Set[str], bool]:
         text = "\n".join(line for line in body if not line.lstrip().startswith("#"))
         if side == "writer":
             tags.update(_WRITER_TAG_RE.findall(text))
+            tags.update(key + "S" for key in _PLURAL_WRITER_CALL_RE.findall(text))
             dynamic = dynamic or bool(_DYNAMIC_WRITE_TAG_RE.search(text))
             continue
+        tags.update(key + "S" for key in _PLURAL_READER_CALL_RE.findall(text))
         for call in _READ_CALL_RE.finditer(text):
             for literal in re.findall(r'"([^"]*)"', call.group(2)):
                 segment = _first_tag_segment(literal)
@@ -4004,6 +4018,50 @@ def check_element_owner(rep: Report, cls: str, enum: bool, index: Optional[Dict[
             rep.fail("ELEMENT-OWNER", hint)
     else:
         rep.ok("ELEMENT-OWNER", "no hoisted or double-created <%s> in writer call sites" % _camel_to_xml_tag(cls))
+
+
+_SET_LIST_WRAPPER_RE = re.compile(r'(?:(\w+)\s*=\s*)?ET\.SubElement\(\s*\w+\s*,\s*"([A-Z][A-Z0-9-]*S)"\s*\)')
+_SET_LIST_LOOP_RE = re.compile(r"for\s+(\w+)\s+in\s+\w+(?:\.\w+\(\))?\s*:")
+_SET_LIST_REF_RE = re.compile(r'self\.(?:setChildElementOptionalRefType|setAnyInstanceRef)\(\s*(\w+)\s*,\s*"([A-Z][A-Z0-9-]*)"\s*,\s*(\w+)\s*\)')
+_SET_LIST_READER_LOOP_RE = re.compile(r'for\s+(\w+)\s+in\s+self\.findall\(\s*\w+\s*,\s*"(?:[A-Z][A-Z0-9-]*S/)?([A-Z][A-Z0-9-]*)"\s*\)\s*:')
+_SET_LIST_READER_ITEM_RE = re.compile(r"self\.(?:getAnyInstanceRefFromElement|getChildElementRefTypeList)\(\s*(\w+)\s*\)")
+
+
+def check_ref_list_helper(rep: Report, cls: str, enum: bool) -> None:
+    """Rule 0013.3 / SET-LIST: emit and read plain ref-list wrappers via the shared *List helpers."""
+    if enum:
+        rep.ok("SET-LIST", "enum — no ref-list wrapper")
+        return
+    hits: Set[str] = set()
+    for body in _writer_method_bodies("write" + cls):
+        for i, line in enumerate(body):
+            m = _SET_LIST_WRAPPER_RE.search(line)
+            if not m:
+                continue
+            wrapper, plural = m.group(1), m.group(2)
+            window = "\n".join(body[i + 1 : i + 7])
+            loop = _SET_LIST_LOOP_RE.search(window)
+            ref = _SET_LIST_REF_RE.search(window)
+            if loop and ref and ref.group(2) == plural[:-1] and ref.group(3) == loop.group(1) and (wrapper is None or ref.group(1) == wrapper):
+                hits.add(plural)
+    reader_body = _parser_method_body("read" + cls)
+    for i, line in enumerate(reader_body):
+        loop = _SET_LIST_READER_LOOP_RE.search(line)
+        if not loop:
+            continue
+        var, singular = loop.group(1), loop.group(2)
+        window = "\n".join(reader_body[i + 1 : i + 4])
+        item = _SET_LIST_READER_ITEM_RE.search(window)
+        if item and item.group(1) == var:
+            hits.add(singular + "S")
+    if hits:
+        rep.fail(
+            "SET-LIST",
+            "Rule 0013.3: %s hand-rolls ref-list wrapper(s) %s; call self.setChildElementOptionalRefTypeList / self.setAnyInstanceRefList and self.getChildElementOptionalRefTypeList / self.getAnyInstanceRefList directly instead of ET.SubElement/findall + loop"
+            % (cls, ", ".join(sorted(hits))),
+        )
+    else:
+        rep.ok("SET-LIST", "%s emits and reads ref-list wrappers via the shared *List helpers" % cls)
 
 
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
@@ -5631,6 +5689,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_keyed(rep, cls, enum)
     check_keycount(rep, cls, enum)
     check_element_owner(rep, cls, enum)
+    check_ref_list_helper(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)

@@ -3268,11 +3268,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         if container is not None:
             child_element = ET.SubElement(element, "RPT-CONTAINER")
             self.writeIdentifiable(child_element, container)
-            irefs = container.getByPassPointIRefs()
-            if len(irefs) > 0:
-                irefs_element = ET.SubElement(child_element, "BY-PASS-POINT-IREFS")
-                for iref in irefs:
-                    self.setAnyInstanceRef(irefs_element, "BY-PASS-POINT-IREF", iref)
+            self.setAnyInstanceRefList(child_element, "BY-PASS-POINT-IREF", container.getByPassPointIRefs())
             self.setChildElementOptionalRefTypeList(child_element, "EXPLICIT-RPT-PROFILE-SELECTION-REF", container.getExplicitRptProfileSelectionRefs())
             sub_containers = container.getRptContainers()
             if len(sub_containers) > 0:
@@ -10390,16 +10386,8 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.setChildElementOptionalIdentifier(child_element, "ROLE", view_map.getRole())
             self.setChildElementOptionalRefTypeList(child_element, "FIRST-ELEMENT-REF", view_map.getFirstElementRefs())
             self.setChildElementOptionalRefTypeList(child_element, "SECOND-ELEMENT-REF", view_map.getSecondElementRefs())
-            first_element_instance_irefs = view_map.getFirstElementInstanceIRefs()
-            if len(first_element_instance_irefs) > 0:
-                irefs_tag = ET.SubElement(child_element, "FIRST-ELEMENT-INSTANCE-IREFS")
-                for instance_ref in first_element_instance_irefs:
-                    self.setAnyInstanceRef(irefs_tag, "FIRST-ELEMENT-INSTANCE-IREF", instance_ref)
-            second_element_instance_irefs = view_map.getSecondElementInstanceIRefs()
-            if len(second_element_instance_irefs) > 0:
-                irefs_tag = ET.SubElement(child_element, "SECOND-ELEMENT-INSTANCE-IREFS")
-                for instance_ref in second_element_instance_irefs:
-                    self.setAnyInstanceRef(irefs_tag, "SECOND-ELEMENT-INSTANCE-IREF", instance_ref)
+            self.setAnyInstanceRefList(child_element, "FIRST-ELEMENT-INSTANCE-IREF", view_map.getFirstElementInstanceIRefs())
+            self.setAnyInstanceRefList(child_element, "SECOND-ELEMENT-INSTANCE-IREF", view_map.getSecondElementInstanceIRefs())
 
     def writeViewMapSetViewMaps(self, element: ET.Element, view_map_set: ViewMapSet):
         view_maps = view_map_set.getViewMaps()
@@ -10418,6 +10406,15 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeIdentifiable(child_element, view_map_set)
             self.writeViewMapSetViewMaps(child_element, view_map_set)
             self.writeVariationPointCapable(child_element, view_map_set)
+
+    def writeCollection(self, element: ET.Element, collection: Collection):
+        self.notImplemented("Unsupported Collection in release <%s>" % self._release_label())
+
+    def setAnyInstanceRefList(self, element: ET.Element, key: str, value: Optional[List]):
+        if value:
+            wrapper_tag_element = ET.SubElement(element, key + "S")
+            for instance_ref in value:
+                self.setAnyInstanceRef(wrapper_tag_element, key, instance_ref)
 
     def writeCollectionSourceElementRefs(self, element: ET.Element, collection: Collection):
         self.setChildElementOptionalRefTypeList(element, "SOURCE-ELEMENT-REF", collection.getSourceElementRefs())

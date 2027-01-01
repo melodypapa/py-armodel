@@ -9,6 +9,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.
 )
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PackageableElement, ReferenceBase
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import MultilanguageReferrable
 from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
     PortInterfaceBlueprintMapping,
@@ -38,6 +39,17 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
         """
         self.writeIdentifiable(parent, packageable_element)
         self.writeVariationPointCapable(parent, packageable_element)
+
+    def writeCollection(self, element: ET.Element, collection: Collection):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3
+        """
+        if collection is not None:
+            child_element = ET.SubElement(element, "COLLECTION")
+            self.writeIdentifiable(child_element, collection)
+            self.setChildElementOptionalRefTypeList(child_element, "ELEMENT-REF", collection.getElementRefs())
+            self.writeVariationPointCapable(child_element, collection)
 
     def writeFMFeatureModel(self, element, feature_model):
         self.notImplemented("Unsupported FMFeatureModel in release <4.0.3>")

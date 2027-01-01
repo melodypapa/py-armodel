@@ -9,6 +9,8 @@ import os
 import tempfile
 import xml.etree.ElementTree as ET
 
+import pytest
+
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import (
     AutoCollectEnum,
@@ -20,11 +22,15 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.writer.base.arxml_writer import ARXMLWriter
+from armodel.writer.legacy.arxml_writer_r3_2_3 import ARXMLWriterR3_2_3
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
+from armodel.writer.r4x.arxml_writer_r21_11 import ARXMLWriterR21_11
+from armodel.writer.r4x.arxml_writer_r23_11 import ARXMLWriterR23_11
 
 
 def _make_writer() -> ARXMLWriter:
-    writer = ARXMLWriterR4_0_3.__new__(ARXMLWriterR4_0_3)
+    writer = ARXMLWriterR21_11.__new__(ARXMLWriterR21_11)
     writer.logger = logging.getLogger("test.writer")
     return writer
 
@@ -153,7 +159,7 @@ class TestWriteCollection:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriterR4_0_3().save(file_path, document)
+            ARXMLWriterR23_11().save(file_path, document)
 
             from armodel.parser.arxml_parser import ARXMLParser
 
@@ -167,3 +173,60 @@ class TestWriteCollection:
             assert collection_2.getElementRole().getValue() == "PART_OF_SUBSET"
         finally:
             os.remove(file_path)
+
+
+def _make_full_collection() -> Collection:
+    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.AnyInstanceRef import AnyInstanceRef
+
+    AUTOSAR.getInstance().new()
+    collection = Collection(AUTOSAR.getInstance(), "MyCollection")
+    collection.setAutoCollect(AutoCollectEnum().setValue(AutoCollectEnum.REF_ALL))
+    collection.setCollectionSemantics(NameToken().setValue("DECLINATION_OF"))
+    collection.setElementRole(Identifier().setValue("PART_OF_SUBSET"))
+    ref = RefType().setDest("COLLECTION")
+    ref.setValue("/AUTOSAR/Target")
+    collection.addElementRef(ref)
+    collection.addSourceElementRef(ref)
+    collection.addCollectedInstanceIRef(AnyInstanceRef().setTargetRef(ref))
+    collection.addSourceInstanceIRef(AnyInstanceRef().setTargetRef(ref))
+    return collection
+
+
+def _own_tags(writer_cls) -> list:
+    writer = writer_cls.__new__(writer_cls)
+    writer.logger = logging.getLogger("test.writer")
+    element = ET.Element("AR-PACKAGE")
+    writer.writeCollection(element, _make_full_collection())
+    collection_tag = element.find("COLLECTION")
+    assert collection_tag is not None
+    own = ("AUTO-COLLECT", "COLLECTION-SEMANTICS", "ELEMENT-ROLE", "ELEMENT-REFS", "SOURCE-ELEMENT-REFS", "COLLECTED-INSTANCE-IREFS", "SOURCE-INSTANCE-IREFS")
+    return [tag for tag in own if collection_tag.find(tag) is not None]
+
+
+class TestCollectionWriterReleaseGroups:
+    """
+    Version-static writeCollection bodies follow the COLLECTION XSD group spans:
+      - R4.0.3: ELEMENT-REFS only
+      - R4.1.1 - R20-11: six elements (no COLLECTION-SEMANTICS)
+      - R21-11 - R26-11: seven elements (with COLLECTION-SEMANTICS)
+    """
+
+    def test_legacy_release_refuses_collection(self):
+        with pytest.raises(NotImplementedError, match="Unsupported Collection"):
+            _make_writer_for(ARXMLWriterR3_2_3).writeCollection(ET.Element("AR-PACKAGE"), _make_full_collection())
+
+    def test_r4_0_3_emits_only_element_refs(self):
+        assert _own_tags(ARXMLWriterR4_0_3) == ["ELEMENT-REFS"]
+
+    def test_r4_1_1_emits_six_tag_group(self):
+        assert _own_tags(ARXMLWriterR4_1_1) == ["AUTO-COLLECT", "ELEMENT-ROLE", "ELEMENT-REFS", "SOURCE-ELEMENT-REFS", "COLLECTED-INSTANCE-IREFS", "SOURCE-INSTANCE-IREFS"]
+
+    def test_r21_11_emits_seven_tag_group(self):
+        assert _own_tags(ARXMLWriterR21_11) == ["AUTO-COLLECT", "COLLECTION-SEMANTICS", "ELEMENT-ROLE", "ELEMENT-REFS", "SOURCE-ELEMENT-REFS", "COLLECTED-INSTANCE-IREFS", "SOURCE-INSTANCE-IREFS"]
+
+
+def _make_writer_for(writer_cls):
+    writer = writer_cls.__new__(writer_cls)
+    writer.logger = logging.getLogger("test.writer")
+    writer.options = {"warning": False}
+    return writer

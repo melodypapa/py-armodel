@@ -102,4 +102,8 @@ def test_release_writer_drops_only_inactive_elements(release, writer_class, xsd_
         extra += dict(output_tags - reference_tags)
     illegal = {tag: lost[tag] for tag in sorted(lost) if tag in active}
     assert not illegal, (release, illegal)
-    assert not extra, (release, extra)
+    # Under additive opt-in, the R4.0.3 reference writer emits only R4.0.3-legal
+    # members, so a later release writer may legitimately add members its own XSD
+    # declares active. Flag only emissions absent from that release's XSD.
+    illegal_extra = {tag: extra[tag] for tag in sorted(extra) if tag not in active}
+    assert not illegal_extra, (release, illegal_extra)
