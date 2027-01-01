@@ -19,7 +19,10 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            `[x]`-everything checklist renders indistinguishable from correct.
 
   ROWS     the block's rows equal the class's methods, in source order (AST, not
-           text). Catches missing and extra rows.
+           text), and each row's release column is a real AUTOSAR release token
+           or `framework` (only on a framework helper class's internal-member
+           rows, where reader and writer are both `[—]`). Catches missing,
+           extra and mis-tagged rows.
 
   BASE     the reader/writer pair for the class calls the reader/writer helper of
            one of its model bases, so inherited `AR:AR-OBJECT` / `AR:REFERRABLE` /
@@ -125,13 +128,18 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            adjudicate at 9b. No indexed Package row or a non-PDF citation
            stays INFO.
 
-  STAMP    `# Spec verified:` / `# XSD verified:` is present iff every row is
-           `[x]`. A marker over unfinished rows certifies work that was never
-           done (Rule 0012.1); a finished checklist without a marker is the
-           normal state of a class awaiting its 9b gate. The marker must also
-           sit immediately after the (last) `# Spec:` citation line — a
-           displaced marker (after `# Columns:`, after the rows, or above the
-           citation) is how independent stamping passes drift apart.
+  STAMP    `# Spec verified:` / `# XSD verified:` / `# Framework verified:` is
+           present iff every row is `[x]`. A marker over unfinished rows
+           certifies work that was never done (Rule 0012.1); a finished
+           checklist without a marker is the normal state of a class awaiting
+           its 9b gate. The marker must also sit immediately after the (last)
+           `# Spec:` (or `# Framework:`) provenance line — a displaced marker
+           (after `# Columns:`, after the rows, or above the citation) is how
+           independent stamping passes drift apart.
+           `# Framework:` / `# Framework verified: no own spec table` plus
+           `framework` in every row's release column is valid **only** for a
+           pure framework helper class with no own spec table and no XSD group
+           (Rule 0002); `# Spec:` may not borrow another class's table.
 
   VERSION  a class whose XSD group sequence differs between the release it was
            synced from (its marker) and the base release must have the matching
@@ -831,6 +839,9 @@ ANY_ROW_RE = re.compile(r"^#\s*\[[ x—]\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([
 HEADER_RE_TMPL = r"^\s*#\s+{}\s+method parity checklist:\s*$"
 
 RELEASE_TOKEN = r"\((?:R\d{2}-\d{2}|\d+\.\d+\.\d+)\)"
+FRAMEWORK_LINE = "# Framework:"
+FRAMEWORK_MARKER = "# Framework verified:"
+_RELEASE_COLUMN_RE = re.compile(r"^(?:R\d{2}-\d{2}|\d+\.\d+\.\d+)$")
 
 
 class Report:
@@ -1054,6 +1065,8 @@ def check_rows(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
     methods = [n.name for n in node.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
     rows: List[str] = []
     unparsed: List[str] = []
+    bad_tokens: List[str] = []
+    framework_block = _framework_only_block(blk_lines)
     for line in blk_lines:
         m = ANY_ROW_RE.match(line)
         if not m:
@@ -1061,10 +1074,18 @@ def check_rows(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
         rm = ROW_RE.match(line)
         if rm:
             rows.append(rm.group(2))
+            name, reader, writer, release = rm.group(2), rm.group(6), rm.group(7), rm.group(8)
+            if release == "framework":
+                if not framework_block or reader != "—" or writer != "—":
+                    bad_tokens.append("%s (`framework` is only valid on internal-member rows of a framework helper class: `[—] reader [—] writer`)" % name)
+            elif not _RELEASE_COLUMN_RE.match(release):
+                bad_tokens.append("%s (`%s` is not a valid AUTOSAR release token)" % (name, release))
         else:
             unparsed.append(m.group(1))
     if unparsed:
         rep.fail("ROWS", "row(s) not in the 6-column format (impl/docstring/test/reader/writer/release): %s" % ", ".join(unparsed))
+    if bad_tokens:
+        rep.fail("ROWS", "invalid release column token(s): %s" % "; ".join(bad_tokens))
     if rows != methods:
         missing = [m for m in methods if m not in rows]
         extra = [r for r in rows if r not in methods]
@@ -1604,6 +1625,26 @@ def _class_table_corpora(cls: str) -> List[Tuple[str, str, str]]:
     return list(_caption_index().get(_norm_caption(cls), ()))
 
 
+def _has_any_xsd_group_or_type(cls: str) -> bool:
+    """True when any bundled release schema declares an UPPER-SNAKE group or complexType for `cls`."""
+    upper = _upper_group_name(cls)
+    for release in _release_order():
+        schema = _xsd_schema(release)
+        if upper in schema["groups"] or upper in schema["types"]:
+            return True
+    return False
+
+
+def _framework_only_block(blk_lines: Sequence[str]) -> bool:
+    """True when the checklist declares framework-only provenance (Rule 0002)."""
+    return any(x.startswith((FRAMEWORK_LINE, FRAMEWORK_MARKER)) for x in blk_lines)
+
+
+def _framework_only_eligible(cls: str) -> bool:
+    """A pure code-side framework helper: no own spec table in any corpus and no XSD group/type."""
+    return not _class_table_corpora(cls) and not _has_any_xsd_group_or_type(cls)
+
+
 def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     """Rule 0002: the `# Spec:` citation must name a table that really defines this class.
 
@@ -1612,6 +1653,15 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     as warnings rather than failures — they are legitimate, just not the defining table.
     """
     specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if _framework_only_block(blk_lines):
+        if specs:
+            rep.fail(
+                "CITATION",
+                "framework-only helper class must not cite `# Spec:` (borrowing another class's table is a false citation; Rule 0002)",
+            )
+            return
+        rep.ok("CITATION", "framework-only helper — no own spec table or XSD group; provenance is the internal framework API")
+        return
     if not specs:
         return
     line = specs[0]
@@ -1683,8 +1733,11 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         return
     captions = docs[doc][table_id]
     # A src name that is the spec caption plus a disambiguating prefix is a recorded
-    # rename (ARList for `List`), not a mis-citation.
-    if any(cls.lower() in c.lower() or cls.lower().endswith(c.lower()) for c in captions):
+    # rename (ARList for `List`), not a mis-citation — but only when the caption is
+    # NOT itself a distinct modeled spec class's own table. Otherwise a prefix like
+    # `Abstract` in `AbstractAUTOSAR` would falsely claim `AUTOSAR`'s Table E.1.
+    modeled_captions = {_norm_caption(n) for n in _model_base_map()}
+    if any(cls.lower() in c.lower() or (cls.lower().endswith(c.lower()) and _norm_caption(c) not in modeled_captions) for c in captions):
         rep.ok("CITATION", "Table %s of %s defines %s" % (table_id, doc, cls))
         return
     # The caption is a different class. Either this class is documented elsewhere (a
@@ -1698,6 +1751,13 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                     % (table_id, doc, "/".join(captions), cls, cls, other, tid),
                 )
                 return
+    if not discovered and any(_norm_caption(c) in modeled_captions for c in captions):
+        rep.fail(
+            "CITATION",
+            "`# Spec:` cites %s, Table %s, captioned %s — that is %s's own defining table, not %s's; a framework helper with no own spec table must use `# Framework:` (Rule 0002)"
+            % (doc, table_id, "/".join(captions), "/".join(captions), cls),
+        )
+        return
     rep.fail("CITATION", "`# Spec:` cites %s, Table %s, captioned %s — that table does not define %s and no other table in the corpus does either" % (doc, table_id, "/".join(captions), cls))
 
 
@@ -2207,29 +2267,38 @@ def check_xsd_base(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
 def check_stamp(rep: Report, blk_lines: Sequence[str]) -> None:
     spec_ver = [x for x in blk_lines if x.startswith("# Spec verified:")]
     xsd_ver = [x for x in blk_lines if x.startswith("# XSD verified:")]
-    markers = spec_ver + xsd_ver
+    fw_ver = [x for x in blk_lines if x.startswith(FRAMEWORK_MARKER)]
+    markers = spec_ver + xsd_ver + fw_ver
     if len(markers) > 1:
         rep.fail("STAMP", "%d provenance markers in one block (%s) — exactly one is allowed" % (len(markers), "; ".join(markers)))
         # Stop here: with two markers the block's provenance is ambiguous, so it is
         # meaningless to go on and report the first one as a clean certification.
         return
+    if fw_ver and not _framework_only_block(blk_lines):
+        rep.fail("STAMP", "`%s` requires a `# Framework:` provenance line (Rule 0002)" % FRAMEWORK_MARKER)
+        return
+    if fw_ver:
+        value = fw_ver[0][len(FRAMEWORK_MARKER) :].strip()
+        if _RELEASE_COLUMN_RE.match(value):
+            rep.fail("STAMP", "`%s` must not carry a release token (`%s`) — it certifies framework completeness, not spec provenance" % (FRAMEWORK_MARKER, value))
+            return
     # Rule 0012.1 adjacency: the marker sits immediately after the (last) `# Spec:`
-    # citation line, before `# Columns:` and the rows. A wrapped citation (`# Spec:`
-    # followed by a non-`key:` comment line) counts as part of the citation, so the
-    # scan skips continuation lines — a continuation is anything that is neither a
-    # `# Something:` key line nor a checklist row. Dual-corpus classes (Rule 0019)
-    # list all their `# Spec:` lines first, so keying on the LAST one is correct.
-    spec_idx = [i for i, x in enumerate(blk_lines) if x.startswith("# Spec:")]
-    if markers and spec_idx:
+    # (or `# Framework:`) provenance line, before `# Columns:` and the rows. A wrapped
+    # citation (`# Spec:` followed by a non-`key:` comment line) counts as part of the
+    # citation, so the scan skips continuation lines — a continuation is anything that
+    # is neither a `# Something:` key line nor a checklist row. Dual-corpus classes
+    # (Rule 0019) list all their `# Spec:` lines first, so keying on the LAST one is correct.
+    prov_idx = [i for i, x in enumerate(blk_lines) if x.startswith("# Spec:") or x.startswith(FRAMEWORK_LINE)]
+    if markers and prov_idx:
         key_like = re.compile(r"^#\s*[A-Za-z][A-Za-z0-9 .\-]*:\s")  # `# Columns:`, the marker itself, ...
         row_like = re.compile(r"^#\s*\[[ x—]\]")
-        j = spec_idx[-1] + 1
+        j = prov_idx[-1] + 1
         while j < len(blk_lines) and not key_like.match(blk_lines[j]) and not row_like.match(blk_lines[j]):
             j += 1  # wrapped continuation of the citation itself
-        if j >= len(blk_lines) or not (blk_lines[j].startswith("# Spec verified:") or blk_lines[j].startswith("# XSD verified:")):
+        if j >= len(blk_lines) or not (blk_lines[j].startswith("# Spec verified:") or blk_lines[j].startswith("# XSD verified:") or blk_lines[j].startswith(FRAMEWORK_MARKER)):
             rep.fail(
                 "STAMP",
-                "Rule 0012.1: the marker must sit immediately after the (last) `# Spec:` line — this marker is displaced (expected at block line %d, found at %d); move it up so the citation reads Spec → marker → Columns → rows"
+                "Rule 0012.1: the marker must sit immediately after the (last) `# Spec:`/`# Framework:` line — this marker is displaced (expected at block line %d, found at %d); move it up so the provenance reads Provenance → marker → Columns → rows"
                 % (j + 1 if j < len(blk_lines) else len(blk_lines) + 1, blk_lines.index(markers[0]) + 1),
             )
             return
@@ -2250,6 +2319,21 @@ def check_stamp(rep: Report, blk_lines: Sequence[str]) -> None:
 
 def check_specline(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if _framework_only_block(blk_lines):
+        fw_lines = [x for x in blk_lines if x.startswith(FRAMEWORK_LINE)]
+        if specs:
+            rep.fail("SPECLINE", "framework helper class must have no `# Spec:` citation line (Rule 0002)")
+        if len(fw_lines) != 1:
+            rep.fail("SPECLINE", "framework helper class needs exactly one `# Framework:` provenance line (found %d)" % len(fw_lines))
+            return
+        if not _framework_only_eligible(cls):
+            rep.fail("SPECLINE", "`%s` has its own spec table or XSD group — use `# Spec:` + `# Spec verified:` / `# XSD verified:`, not `# Framework:` (Rule 0002)" % cls)
+            return
+        rep.ok("SPECLINE", "framework helper — `# Framework:` provenance line with no own spec table or XSD group")
+        return
+    if any(x.startswith(FRAMEWORK_LINE) for x in blk_lines):
+        rep.fail("SPECLINE", "`# Framework:` is only valid on a framework helper class with no own spec table or XSD group (Rule 0002)")
+        return
     if not specs:
         rep.fail("SPECLINE", "no `# Spec:` citation line in the block")
         return

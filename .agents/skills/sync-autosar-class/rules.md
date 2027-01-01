@@ -486,8 +486,12 @@ spec table supplied that row's text — the newest corpus carrying the table (to
 `R23-11`, or a newer release such as `R26-11` once its markdown/PDF corpus is in
 `autosar/`), an older fallback release for a Rule 0016.3 class (e.g. `R4.3.1`), and
 per-row `<OLDER>` for attributes merged from an older corpus under
-Rule 0019 (a class may then carry mixed per-row releases; see Rule 0019). The `# Spec:` line
-and the method rows are written in **Step 7**; the `# Spec verified: <RELEASE>` marker is
+Rule 0019 (a class may then carry mixed per-row releases; see Rule 0019). A
+**framework helper class** (no own spec table and no XSD group) may carry the
+non-release token `framework`, but **only** on internal-member rows with no spec
+counterpart; accessors implementing an associated spec class's attributes keep that
+spec table's real release token — see the category below. The `# Spec:`
+line and the method rows are written in **Step 7**; the `# Spec verified: <RELEASE>` marker is
 added in **Step 9b** (after the user confirms every rule-compliance item) — never in
 Step 7. The block's final form (marker present only once 9b has passed;
 `<RELEASE>` = the release of the corpus the table came from):
@@ -572,6 +576,53 @@ next sync/drift pass (Rule 0012.3), which adds it.
   with no open deviation certifies the class is synced to the XSD to the same effect as
   `Spec verified` certifies a PDF-synced class.
 
+- **Framework helper class — `# Framework:` + `# Framework verified:` variant.**
+  A class with **no own `Class`/`Enumeration` table in any corpus on disk** and **no XSD
+  group or complexType in any bundled schema** is a code-side framework helper (e.g.
+  `AbstractAUTOSAR`, `AUTOSARDoc`). Such a class has **no own spec table to cite** — do
+  **not** write a `# Spec:` line borrowed from an associated class's table (a suffix match
+  like `AbstractAUTOSAR` → `AUTOSAR` is a false citation), do **not** stamp
+  `# Spec verified:`, and do **not** claim a `# Releases:` span from a table that does
+  not define it. Instead:
+  - `# Framework:` states that the class has no own spec table or XSD group, names the
+    associated spec class's table as the source of any spec-backed rows it implements
+    (`cf. AUTOSAR, R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443`),
+    explicitly **not** as this class's defining citation, and states that internal-member
+    rows carry the `framework` token.
+  - `# Framework verified: no own spec table` sits immediately after the `# Framework:`
+    line (Rule 0012.1 placement) and is added in **Step 9b** after explicit user
+    confirmation, in place of `# Spec verified:` / `# XSD verified:`. The value is never
+    an AUTOSAR release token — it certifies framework completeness, not spec provenance.
+  - **Two sections, in source order (Rule 0024):**
+    1. **Spec-backed accessor rows** — accessors whose docstrings are verbatim `Note`s
+       from the associated spec class's table (e.g. `getAdminData`/`setAdminData` for
+       `adminData` in `AUTOSAR` Table E.1) keep that table's **real release token**
+       (`R26-11`), verbatim Notes, and `reader [x]` on the mutator / `writer [x]` on the
+       getter as called by the associated class's `read<Spec>`/`write<Spec>`. These are
+       spec members; **never** tag them `framework`.
+    2. **Internal-member rows** — members with no spec counterpart (constructor,
+       `removeAdminData`, `reload`/`fullName`/`clear`, registry/lookup/UUID helpers,
+       release/schema management) carry the literal `framework` (the non-release token
+       reserved for this category) and `reader [—]` / `writer [—]`.
+  - `framework` is **valid only** on internal-member rows of a framework helper class
+    (and only when both `reader` and `writer` are `[—]`); every other row — and every
+    row of a spec-table or XSD-only class — carries a real AUTOSAR release token
+    (`audit_class.py ROWS` enforces both directions).
+
+  ```
+  # AbstractAUTOSAR method parity checklist:
+  # Framework: no own spec table in any corpus and no XSD group; holds the four
+  # attributes of AUTOSAR (cf. R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443
+  # — not a defining table for this class). Accessors with verbatim Table E.1 Notes carry R26-11;
+  # internal framework members carry `framework`.
+  # Framework verified: no own spec table
+  # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+  # [x] getAdminData    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+  # [x] setAdminData    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+  # [x] __init__        [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+  # [x] removeAdminData [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+  ```
+
 - **`reader [x]` on the mutator row** (`setXxx`/`addXxx`/`createXxx`) — the reader's
   `readXxx` populates the model via that method. **`writer [x]` on the getter row**
   (`getXxx`/`getXxxs`) — the writer's `writeXxx` reads via that method. **`[—]`** (N/A)
@@ -629,6 +680,14 @@ next sync/drift pass (Rule 0012.3), which adds it.
   <RELEASE>` (PDF is authoritative, Rule 0015). An empty-attribute-rendering class
   (own table, all attrs inherited) is **not** this exception — it has the line, the
   `Spec verified` marker, and `[x]` rows for the methods it defines.
+- **Exception — no own spec table and no XSD group (framework helper class):** a
+  code-side framework helper with neither a PDF/markdown table nor an XSD group carries
+  **`# Framework:` + `# Framework verified: no own spec table`**; spec-backed accessors
+  implementing an associated spec class's attributes keep that table's real release token,
+  and only internal-member rows carry `framework` — see the `# Framework:` variant above.
+  It must **not** borrow a `# Spec:` citation from a related spec class's table (e.g.
+  `AbstractAUTOSAR` cannot cite `AUTOSAR`'s Table E.1 as its own defining table), even
+  when a suffix match passes `audit_class.py CITATION`.
 - **Field-to-spec cross-check (both directions):** walk each model field → spec (catches
   fabricated fields) **and** each spec attr → code (catches missing). A tracker built
   only spec→code is not evidence of completeness. Strip suffixes, search the `Attribute`
@@ -890,17 +949,17 @@ exactly these rows, and the ask reports each one with what was compared.
 | 16 | Member quota shape matches the table's multiplicity column (`0..1`/`1` → `Optional[T]`, `0..*` → `List[T]`) and the annotation equals the getter return type — the gate test verifies form only | 0022 | — | 3 |
 | 17 | The defining module matches the cited table's `Package` row; that row outranks XSD `mmt.packagePath` (Rule 0007) | 0007 | LOCATION | 1 |
 | 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
-| 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
-| 20 | The cited table id exists in the cited document and is captioned for this class; XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table | 0002, 0016.3 | CITATION | 1, 7 |
+| 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine), or a framework-only helper class carries `# Framework:` with no `# Spec:` line | 0002, 0019 | SPECLINE | 7 |
+| 20 | The cited table id exists in the cited document and is captioned for this class (a suffix-match caption that is itself a distinct modeled class's own table is a false citation); XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table; a framework-only helper class carries no `# Spec:` citation | 0002, 0016.3 | CITATION | 1, 7 |
 | 21 | The checklist is one contiguous block above `__init__` | 0024 | BLOCK | 7 |
-| 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023) | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
-| 23 | Exactly one marker, present iff every row is `[x]`, immediately after the last `# Spec:` line | 0012.1 | STAMP | 8 |
+| 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023); every row's `release` token is a real AUTOSAR release, or `framework` iff the class is a framework helper **and** the row is an internal member (`[—] reader [—] writer`) — spec-backed accessor rows keep their real release | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
+| 23 | Exactly one marker (`# Spec verified:` / `# XSD verified:` / `# Framework verified:`), present iff every row is `[x]`, immediately after the last `# Spec:` (or `# Framework:`) line | 0012.1 | STAMP | 8 |
 | 24 | Reader and writer entry points call a base helper (`readARObject`/`writeARObject`, `readReferrable`/`writeReferrable`, `readIdentifiable`/`writeIdentifiable`) — once, never zero times | 0025, 0013.1 | BASE | 5, 6 |
 | 25 | The writer emits schema elements in the XSD group's `xsd:sequence` order | 0029 | WRITE-ORDER | 6 |
 | 26 | A class whose XSD group differs between its synced release and the base release has the matching release parser/writer override | 0030 | VERSION | 6 |
 | 27 | A constrained literal class declares `PATTERN` from the XSD facet (numerical subclasses exempt) | 0028 | PATTERN | 3 |
 | 28 | Every `naming`/`type`/`missing` deviation row is fixed and **removed**; only accepted deviations remain (`atpDerived`, `added convenience property`, a Rule 0015 fixture carve-out, a user-confirmed Rule 0019 `legacy (…)` row, an `atp.Status` review row under Rule 0044) | 0014 | — | 8 |
-| 29 | `# Spec verified: <RELEASE>` is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
+| 29 | `# Spec verified: <RELEASE>` (or `# XSD verified:` / `# Framework verified: no own spec table` for the Rule 0002 exceptions) is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
 | 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (the newest corpus carrying the table, or the older fallback release) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
 | 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"`/`"obsolete"` group elements are **listed for 9b status review** by `XSD-REMOVED` with the AUTOSAR release version (Rule 0044), not required to be modeled as legacy members | 0032, 0044 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
@@ -1218,15 +1277,26 @@ is one ordered procedure per class (Rule 0006's mechanical check only confirms t
   table exists, use `# Spec verified: <RELEASE>` (PDF is authoritative, Rule 0015).
   An empty-attribute-rendering class (own table, attrs inherited) is **not** this
   exception — it gets the `Spec verified` marker and `[x]` rows.
+- **Exception — no own spec table and no XSD group (framework helper class):** a
+  code-side framework helper (e.g. `AbstractAUTOSAR`, `AUTOSARDoc`) carries no
+  `# Spec verified:` marker; when complete, record `# Framework:` +
+  `# Framework verified: no own spec table`, with that table's real release token on
+  spec-backed accessor rows and `framework` on internal-member rows (Rule 0002). It is a
+  completed class, not an unreviewed one — verify both the no-table and no-XSD-group
+  conditions before treating it as this exception.
 
 ### 0012.2 Per-class sync procedure (run in order)
 
-0. **Exception gate:** XSD-only class (no own PDF/markdown table in the repo corpus)?
+0. **Exception gate:** XSD-only class (no own PDF/markdown table in the repo corpus) or
+   framework helper class (no own table **and** no XSD group)?
    If it has **not** been synced, stop — no `# Spec:`, no marker, `[ ]` rows; record in
    the tracker. If it **has** been fully synced from the XSD with no deviation, it
    carries `# Spec: … <xsd-file> line <NNNN> (XSD-only; …)` and
    `# XSD verified: <xsd-file>` (Rule 0002) and the workflow is done — treat it like a
-   `Spec verified` class. Otherwise continue.
+   `Spec verified` class. If it is a completed framework helper, it carries
+   `# Framework:` + `# Framework verified: no own spec table`, with real release tokens
+   on spec-backed rows and `framework` on internal-member rows — workflow done.
+   Otherwise continue.
 1. Locate the spec table in the **markdown of the class's corpus** (`grep "Table N.M: <ClassName>" autosar/<release>/markdown/*.md`, searching corpora newest-first; see Rule 0016.3) — its `Note`/`Attribute`/`Base` text and the `Table N.M` id are
    the extraction source; then read **only the page number** for the `p.NN` citation with the
    page-number script: `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>`

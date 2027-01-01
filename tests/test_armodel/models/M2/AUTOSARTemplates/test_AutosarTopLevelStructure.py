@@ -94,13 +94,15 @@ class TestAbstractAUTOSAR:
     }
 
     def test_r26_11_attribute_notes_verbatim(self):
-        """R26-11 Table E.1 (p.443) attribute Notes/tails verbatim on accessors and checklist."""
+        """R26-11 Table E.1 (p.443) attribute Notes/tails verbatim; framework helper provenance."""
         for method_name, note in self.R26_11_ATTRIBUTE_NOTES.items():
             assert getattr(AbstractAUTOSAR, method_name).__doc__ == note
         source = inspect.getsource(AbstractAUTOSAR)
-        assert "# Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443" in source
-        assert "# Spec verified: R26-11" in source
-        assert "# Releases: R2.0 - R26-11" in source
+        assert "# Framework:" in source
+        assert "# Framework verified: no own spec table" in source
+        assert "cf. R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443" in source
+        assert "# Spec:" not in source
+        assert "# Spec verified: R26-11" not in source
 
     def test_abstract_autosar_initialization(self):
         """Test that AbstractAUTOSAR initializes with all required attributes."""

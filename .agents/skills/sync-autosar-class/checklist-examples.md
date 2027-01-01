@@ -85,6 +85,24 @@ the XSD first, and withhold the marker if any deviation remains (Rule 0001.9):
 The `release` column carries the release of the XSD used (`AUTOSAR_00052.xsd` →
 `R23-11`, `AUTOSAR_00044.xsd` → `R4.3.1`).
 
+**Framework helper class (no own spec table and no XSD group) — `# Framework verified:` variant.** Use `# Framework:` + `# Framework verified: no own spec table` **instead of** `# Spec:` / `# Spec verified:`. This applies to code-side framework helpers such as `AbstractAUTOSAR` and `AUTOSARDoc`, which hold the attributes of an associated spec class (e.g. `AUTOSAR` Table E.1). Never borrow that class's `# Spec:` citation via a suffix match (`AbstractAUTOSAR` → `AUTOSAR` Table E.1 is a false citation) and never add a `# Releases:` span from a table that does not define this class. Two sections in source order: accessors with verbatim `Note`s from the associated spec table carry that table's **real release token** and `reader [x]`/`writer [x]` coverage; internal members with no spec counterpart carry `framework` and `[—] reader [—] writer`:
+
+```
+# AbstractAUTOSAR method parity checklist:
+# Framework: no own spec table in any corpus and no XSD group; holds the four
+# attributes of AUTOSAR (cf. R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443
+# — not a defining table for this class). Accessors with verbatim Table E.1 Notes carry R26-11;
+# internal framework members carry `framework`.
+# Framework verified: no own spec table
+# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+# Spec-backed accessors (from AUTOSAR, Table E.1, R26-11):
+# [x] getAdminData    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+# [x] setAdminData    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+# Internal members (no spec counterpart):
+# [x] __init__        [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+# [x] removeAdminData [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+```
+
 **External PDF-only corpus table (no repo markdown corpus carries it) — `# Spec verified:` variant.** After the repo corpora fail, search external PDF-only roots (`pdf_page.py --root`, or a direct pypdf caption scan) before declaring a class XSD-only (Rule 0016.3 step 6). A table there is authoritative: its `Note`, `Package`, `Base` and `Attribute`/`Literal` rows are read from the **PDF**, and the module follows that table's `Package` row — never an XSD `mmt.packagePath` tag (Rule 0007):
 
 ```

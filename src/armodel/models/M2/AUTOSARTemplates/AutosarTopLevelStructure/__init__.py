@@ -77,26 +77,28 @@ class AbstractAUTOSAR(ARObject):
     """
 
     # AbstractAUTOSAR method parity checklist:
-    # Framework layer; no spec table of its own. Holds the four Table E.1
-    # attributes of AUTOSAR; all methods below are internal framework members.
-    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443
-    # Spec verified: R26-11
-    # Releases: R2.0 - R26-11
+    # Framework: no own spec table in any corpus and no XSD group; holds the four
+    # attributes of AUTOSAR (cf. R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443
+    # — not a defining table for this class). Accessors with verbatim Table E.1 Notes carry R26-11;
+    # internal framework members carry `framework`.
+    # Framework verified: no own spec table
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    #
-    # Internal members (no spec counterpart — root framework API: package/attribute
-    # accessors, removeAdminData, reload/fullName/clear, element-collection registry,
-    # schema/release management, model lookup and UUID helpers; cf. the ARObject and
-    # Identifiable internal-member sections; release column = `framework`):
     # [x] __init__     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] getAdminData                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] setAdminData                 [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] getARPackages                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] createARPackage              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] getFileInfoComment           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] setFileInfoComment           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] getIntroduction              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
-    # [x] setIntroduction              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+    #
+    # Spec-backed accessors (from AUTOSAR, R26-11 Table E.1, p.443; readAUTOSAR/writeAUTOSAR):
+    # [x] getAdminData                 [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setAdminData                 [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getARPackages                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createARPackage              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getFileInfoComment           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setFileInfoComment           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getIntroduction              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setIntroduction              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    #
+    # Internal members (no spec counterpart — root framework API: removeAdminData,
+    # reload/fullName/clear, element-collection registry, schema/release management,
+    # model lookup and UUID helpers; cf. the ARObject and Identifiable internal-member
+    # sections):
     # [x] removeAdminData              [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
     # [x] reload                       [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
     # [x] fullName                     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
@@ -530,11 +532,13 @@ class AUTOSARDoc(AbstractAUTOSAR):
     AUTOSAR documentation-specific top-level model.
     """
 
-    # AUTOSARDoc method parity checklist (framework layer; extends AbstractAUTOSAR):
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.421 (R23-11)
-    # Spec verified: R23-11
+    # AUTOSARDoc method parity checklist:
+    # Framework: no own spec table in any corpus and no XSD group; extends
+    # AbstractAUTOSAR (cf. AUTOSAR, R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf,
+    # Table E.1, p.443 — not a defining table for this class).
+    # Framework verified: no own spec table
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
 
     def __init__(self):
         super().__init__()
