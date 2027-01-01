@@ -17040,9 +17040,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         """
         child_element = ET.SubElement(element, "RECEIVER-ANNOTATION")
         self.writeSenderReceiverAnnotation(child_element, annotation)
-        signal_age = annotation.getSignalAge()
-        if signal_age is not None:
-            self.setMultidimensionalTime(child_element, "SIGNAL-AGE", signal_age)
+        self.setMultidimensionalTime(child_element, "SIGNAL-AGE", annotation.getSignalAge())
 
     def writeSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
         """

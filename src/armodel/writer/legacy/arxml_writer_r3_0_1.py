@@ -32,9 +32,7 @@ class ARXMLWriterR3_0_1(ARXMLWriterR2_1_20):
         """
         child_element = ET.SubElement(element, "RECEIVER-ANNOTATION")
         self.writeSenderReceiverAnnotation(child_element, annotation)
-        signal_age = annotation.getSignalAge()
-        if signal_age is not None:
-            self.setMultidimensionalTime(child_element, "SIGNAL-AGE", signal_age)
+        self.setMultidimensionalTime(child_element, "SIGNAL-AGE", annotation.getSignalAge())
 
     def writeSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
         """
@@ -64,9 +62,7 @@ class ARXMLWriterR3_0_1(ARXMLWriterR2_1_20):
         child_element = ET.SubElement(element, "IO-HW-ABSTRACTION-SERVER-ANNOTATION")
         self.writeARObject(child_element, annotation)
         self.writeGeneralAnnotation(child_element, annotation)
-        age = annotation.getAge()
-        if age is not None:
-            self.setMultidimensionalTime(child_element, "AGE", age)
+        self.setMultidimensionalTime(child_element, "AGE", annotation.getAge())
         self.setChildElementOptionalFloatValue(child_element, "BSW-RESOLUTION", annotation.getBswResolution())
         self.setChildElementOptionalRefType(child_element, "FAILURE-MONITORING-REF", annotation.getFailureMonitoringRef())
         self.setChildElementOptionalLiteral(child_element, "FILTERING-DEBOUNCING", annotation.getFilteringDebouncing())
