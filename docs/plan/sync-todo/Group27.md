@@ -674,7 +674,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 7 — Update checklist comment
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,879/0); stamps cleared 2027-01-01 (user instruction); moved to #1197 for full 9-step + 9b resync; prior R23-11 sync commit `a5e2f7c62`
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, 0 WARNs recorded; model test 8 passed + parser/writer tests 126 passed + integration 55 passed; npm run lint incl. ty clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `a5e2f7c62`; 9b deferred to batch confirmation
   - note (Step 1): concrete Class, Base GeneralAnnotation; attr operation (0..1 ref → operationRef); OPERATION-REF verified in XSD order; checklist reader/writer columns re-split (both were [x] on both rows); no deviations; no stamp; tracked in #1197
 
 - [ ] `IoHwAbstractionServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.50, p.161)
