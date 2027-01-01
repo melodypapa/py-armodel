@@ -663,7 +663,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS; model test 6 passed; parser/writer tests 154 passed; npm run lint incl. ty clean; black clean; integration 55 passed); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed (literal values "MAX"/"MIN"/"NONE" match XSD DATA-LIMIT-KIND-ENUM--SIMPLE enumeration values; TPS table lowercase names are mmt.qualifiedName only); sync commit `87507e7be`; 9b deferred to batch confirmation
   - note (Step 1): Enumeration: MAX="max", MIN="min", NONE="none" (idx 0-2); stale checklist page citation corrected p.153→p.154 via pdf_page.py; Steps 5/6 N/A (LIMIT-KIND value); no deviations; no stamp; tracked in #1197
 
-- [ ] `ClientServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.155 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.160)
+- [x] `ClientServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.155 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.160)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -675,6 +675,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — reader-extraction fix 2027-01-01 (one-by-one queue: readClientServerAnnotation(element, obj) extracted from readPortPrototype inline block and dispatch wired, symmetric with writeClientServerAnnotation in base_arxml_writer_r4x; audit now traces OPERATION-REF on both sides, PAIRING read↔write, 0 WARNs); 9a passed (audit PASS; model 8 + parser/writer 138 + integration 55; npm run lint incl. ty clean; black clean); #1197 resync; sync commit `2ffb682d4`; 9b deferred to individual confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (individual ask) — `# Spec verified: R26-11` written (STAMP 3 rows all [x]); commit `f4973ac14`
   - note (Step 1): concrete Class, Base GeneralAnnotation; attr operation (0..1 ref → operationRef); OPERATION-REF verified in XSD order; checklist reader/writer columns re-split (both were [x] on both rows); no deviations; no stamp; tracked in #1197
 
 - [x] `IoHwAbstractionServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.50, p.161)

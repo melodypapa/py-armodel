@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 891 | 45.0% |
+| [x] Done | 892 | 45.1% |
 | [x] Deferred | 70 | 3.5% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 927 | 46.9% |
+| [ ] Deferred | 926 | 46.8% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -286,7 +286,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ClientIdDefinitionSet`                                 | R23-11               | [x] Done    | 01759771dd                               | Group5           |
 | `ClientIdMapping`                                       | R4.1.3               | [x] Done    | d26d125221                               | Group37          |
 | `ClientIdRange`                                         | R23-11               | [x] Done    | fce66955f5                               | Group5           |
-| `ClientServerAnnotation`                                | R23-11               | [ ] Deferred| 2ffb682d4a                               | Group27          |
+| `ClientServerAnnotation`                                | R26-11               | [x] Done    | 2ffb682d4a                               | Group27          |
 | `ClientServerApplicationErrorMapping`                   | R23-11               | [x] Done    | bc933575fd                               | Group11          |
 | `ClientServerArrayElementMapping`                       | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
 | `ClientServerArrayTypeMapping`                          | R4.1.3               | [x] Done    | 68ae87bd2c                               | Group37          |
