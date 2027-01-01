@@ -21,7 +21,8 @@ class AtpBlueprintable(Identifiable, ABC):
     """This meta-class represents the ability to be derived from a Blueprint. As this class is an abstract one, particular blueprintable meta-classes inherit from this one."""
 
     # AtpBlueprintable method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.14, p.162 (R23-11)
+    # Spec: AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.14, p.162
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     #
