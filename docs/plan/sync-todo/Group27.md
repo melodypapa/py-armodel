@@ -593,7 +593,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-05 (enum test 4 passed; transformer suite 119; ruff/black/mypy clean); 9b deferred to batch confirmation (user instruction); sync commit `19d7d01e4`
   - note (Step 1): already at the current bar — 3 literals verified 1:1 in displayed order (asymmetricFromByteArray/asymmetricToByteArray/symmetric, indices 0/1/2), registration tuple and Note verbatim; stale `# Spec verified:` removed for batch 9b; checklist normalized to the 6-col `__init__`-row variant; Steps 5/6 N/A (serialized as DATA-TRANSFORMATION-KIND on DataTransformation); no deviations; no stamp (batch 9b)
 
-- [ ] `SenderReceiverAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.41, p.152 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.44, p.157)
+- [x] `SenderReceiverAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.41, p.152 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.44, p.157)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -605,9 +605,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, DEP-STAMP WARN recorded (deps in-batch); model test 12 passed; parser/writer tests 157 passed; integration 55 passed; npm run lint incl. ty clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `21808a1f7`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; commit `6802cb9a4`
   - note (Step 1): abstract Class, Base GeneralAnnotation; attrs computed (0..1 attr), dataElement (0..1 ref), limitKind/processingKind (0..1 attr enums); abstract base owns reusable read/write helpers (Rule 0001.7); KEY FIX: writer emitted XSD-nonexistent <SENDER-RECEIVER-ANNOTATION> child — now isinstance-dispatches RECEIVER-ANNOTATION/SENDER-ANNOTATION inside the wrapper, parser dispatches on XSD tags; legacy direct-constructor tests re-pinned; no deviations; no stamp; tracked in #1197
 
-- [ ] `SenderAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.42, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.45, p.157)
+- [x] `SenderAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.42, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.45, p.157)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -619,9 +620,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, DEP-STAMP WARNs recorded (deps in-batch); model test + parser/writer tests (157) + integration 55 passed; npm run lint incl. ty clean; black clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `eaabf44ed`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; commit `6802cb9a4`
   - note (Step 1): concrete Class, Base SenderReceiverAnnotation; zero own attributes (XSD group empty, l.104235); round-trips via base dispatch; no deviations; no stamp; tracked in #1197
 
-- [ ] `ReceiverAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.43, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.157)
+- [x] `ReceiverAnnotation` — SenderReceiverAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.43, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.157)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -633,9 +635,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, no WARNs recorded; model test 7 passed; parser/writer tests 156 passed; npm run lint incl. ty clean; black clean — no files touched; integration 55 passed); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `f2020f54b`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; commit `6802cb9a4`
   - note (Step 1): concrete Class, Base SenderReceiverAnnotation; attr signalAge (MultidimensionalTime 0..1 aggr) — was entirely missing (bare pass subclass); SIGNAL-AGE read/written after base group per XSD l.95956; no deviations; no stamp; tracked in #1197
 
-- [ ] `ProcessingKindEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.44, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.158)
+- [x] `ProcessingKindEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.44, p.153 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.158)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -647,9 +650,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS; model test 6 passed; parser/writer tests 154 passed; npm run lint incl. ty clean; black clean; integration 55 passed); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `97030aba6`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; commit `6802cb9a4`
   - note (Step 1): Enumeration: FILTERED="filtered", NONE="none", RAW="raw" (idx 0-2); Steps 5/6 N/A (PROCESSING-KIND value on consuming class); no deviations; no stamp; tracked in #1197
 
-- [ ] `DataLimitKindEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.45, p.154 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.158)
+- [x] `DataLimitKindEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.45, p.154 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.158)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -661,6 +665,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS; model test 6 passed; parser/writer tests 154 passed; npm run lint incl. ty clean; black clean; integration 55 passed); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed (literal values "MAX"/"MIN"/"NONE" match XSD DATA-LIMIT-KIND-ENUM--SIMPLE enumeration values; TPS table lowercase names are mmt.qualifiedName only); sync commit `87507e7be`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; commit `6802cb9a4`
   - note (Step 1): Enumeration: MAX="max", MIN="min", NONE="none" (idx 0-2); stale checklist page citation corrected p.153→p.154 via pdf_page.py; Steps 5/6 N/A (LIMIT-KIND value); no deviations; no stamp; tracked in #1197
 
 - [x] `ClientServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.46, p.155 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.160)
@@ -693,7 +698,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (individual ask) — `# Spec verified: R26-11` written; DEP-STAMP deferral recorded (FilterDebouncingEnum, PulseTestEnum — same-batch, stamped at batch closeout); commit `bfd49c55f`
   - note (Step 1): concrete Class, Base GeneralAnnotation; 8 attrs in display order (age aggr, argument/bswResolution/dataElement/failureMonitoring/filteringDebouncing/pulseTest/trigger); XSD order AGE→ARGUMENT-REF→BSW-RESOLUTION→DATA-ELEMENT-REF→FAILURE-MONITORING-REF→FILTERING-DEBOUNCING→PULSE-TEST→TRIGGER-REF verified; sequenceOffset Tags tails dropped per Rule 0012.2.5.2; no deviations; no stamp; tracked in #1197
 
-- [ ] `FilterDebouncingEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.162)
+- [x] `FilterDebouncingEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.162)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -705,9 +710,10 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS; model test 6 passed + parser/writer tests 60 passed + integration 55 passed; npm run lint incl. ty clean; black clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `c23b54460`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; IoHwAbstractionServerAnnotation's DEP-STAMP deferral (this class + PulseTestEnum) resolved at batch closeout; commit `6802cb9a4`
   - note (Step 1): p.157 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
-- [ ] `PulseTestEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.52, p.162)
+- [x] `PulseTestEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.49, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.52, p.162)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -719,6 +725,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS; model test 6 passed + parser/writer tests 55 passed + integration 55 passed; npm run lint incl. ty clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `b74624dd5`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; IoHwAbstractionServerAnnotation's DEP-STAMP deferral (this class + FilterDebouncingEnum) resolved at batch closeout; commit `6802cb9a4`
   - note (Step 1): p.157 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [x] `ParameterPortAnnotation` — ARObject — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.50, p.159 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.53, p.163)
@@ -796,7 +803,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (individual ask) — `# Spec verified: R26-11` written (STAMP 3 rows all [x]); DEP-STAMP deferral recorded (SignalFanEnum — same-batch, stamped at batch closeout); commit `1e5e7485d`
   - note (Step 1): p.162 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
-- [ ] `SignalFanEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.55, p.162 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.57, p.166)
+- [x] `SignalFanEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.55, p.162 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.57, p.166)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -808,6 +815,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS; model test + parser/writer tests 29 passed; npm run lint incl. ty clean; black clean; integration 55 passed); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `332ce3438`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (Rule 0026 batch ask, 8 classes: audit PASS ×8, LOCATION hand-off answered) — `# Spec verified: R26-11` written; commit `6802cb9a4`
   - note (Step 1): p.162 confirmed via pdf_page.py; Steps 5/6 N/A for the three enums (attribute-value on the consuming class); stale legacy `# Spec verified: R23-11` marker removed per Rule 0023/batch convention; no stamp; tracked in #1197
 
 - [ ] `PPortComSpec` — ARObject — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.58, p.166 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.61, p.171)
