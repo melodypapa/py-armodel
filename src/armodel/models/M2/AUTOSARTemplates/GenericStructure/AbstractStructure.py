@@ -145,9 +145,11 @@ class AtpType(AtpClassifier, ABC):
     """A type is a classifier that may serve to type prototypes. It is a reusable classifier."""
 
     # AtpType method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 5.6, p.175
+    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 5.6, p.194
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is AtpType:
