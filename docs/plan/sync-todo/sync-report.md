@@ -1397,7 +1397,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `NvBlockNeedsWritingPriorityEnum`                       | R23-11               | [x] Done    | 5a36c87687                               | Group10          |
 | `NvBlockSwComponentType`                                | R23-11               | [ ] Deferred| d70be3bb2d                               | Group29          |
 | `NvDataInterface`                                       | R23-11               | [x] Deferred| 1d666bc11b                               | Group1           |
-| `NvDataPortAnnotation`                                  | R23-11               | [ ] Deferred| b0ec28fdd3                               | Group27          |
+| `NvDataPortAnnotation`                                  | R23-11               | [ ] Deferred| 52d105b870                               | Group27          |
 | `NvProvideComSpec`                                      | R23-11               | [x] Done    | a5c437cc82                               | Group10          |
 | `NvRequireComSpec`                                      | R23-11               | [x] Done    | cbdf05b372                               | Group10          |
 | `ObdControlServiceNeeds`                                | R23-11               | [ ] Implemented| 7df83dbc96                               | Group29          |

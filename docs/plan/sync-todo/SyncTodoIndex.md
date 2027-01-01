@@ -1413,7 +1413,7 @@ Status: **9/75** completed
 | `ParameterPortAnnotation`                   | R23-11         | [ ] Pending*    | 9d56752e39 |
 | `ModePortAnnotation`                        | R26-11         | [x] Done        | fe20eaecb0 |
 | `TriggerPortAnnotation`                     | R23-11         | [ ] Pending*    | f2d78fca39 |
-| `NvDataPortAnnotation`                      | R23-11         | [ ] Pending*    | b0ec28fdd3 |
+| `NvDataPortAnnotation`                      | R23-11         | [ ] Pending*    | 52d105b870 |
 | `DelegatedPortAnnotation`                   | R23-11         | [ ] Pending*    | 1461e45c24 |
 | `SignalFanEnum`                             | R23-11         | [ ] Pending*    | 332ce34385 |
 | `PPortComSpec`                              | R23-11         | [ ] Pending*    | N/A        |
