@@ -39,11 +39,11 @@ Status: **90/90** completed
 | `Collection`                            | R26-11         | [x] Done  | 75f4005552 |
 | `AtpType`                               | R26-11         | [x] Done  | 451ad38330 |
 | `AtpPrototype`                          | R26-11         | [x] Done  | eb4c4bf308 |
-| `PortPrototype`                         | R23-11         | [x] Done* | 98935f089c |
-| `DataPrototype`                         | R23-11         | [x] Done* | d74b0f9e33 |
-| `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done* | da40b4e852 |
-| `RootSwCompositionPrototype`            | R23-11         | [x] Done* | 14b29a621c |
-| `SwComponentPrototype`                  | R23-11         | [x] Done* | bb828e7835 |
+| `PortPrototype`                         | R26-11         | [x] Done  | ab70b21ad4 |
+| `DataPrototype`                         | R26-11         | [x] Done  | ab70b21ad4 |
+| `ModeDeclarationGroupPrototype`         | R26-11         | [x] Done  | ab70b21ad4 |
+| `RootSwCompositionPrototype`            | R26-11         | [x] Done  | ab70b21ad4 |
+| `SwComponentPrototype`                  | R26-11         | [x] Done  | ab70b21ad4 |
 | `AtpStructureElement`                   | R23-11         | [x] Done* | 5eff088fa5 |
 | `AtpDefinition`                         | R23-11         | [x] Done* | 38eb1e817c |
 | `BlueprintPolicy`                       | R23-11         | [x] Done* | f5f5084e36 |

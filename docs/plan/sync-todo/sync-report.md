@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 905 | 45.8% |
-| [x] Deferred | 70 | 3.5% |
+| [x] Done | 910 | 46.0% |
+| [x] Deferred | 65 | 3.3% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 913 | 46.2% |
 | [ ] Implemented | 70 | 3.5% |
@@ -440,7 +440,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataLimitKindEnum`                                     | R26-11               | [x] Done    | 87507e7bed                               | Group27          |
 | `DataLinkLayerRule`                                     | R26-11               | [x] Done    | e65b8c621c                               | Group1           |
 | `DataMapping`                                           | R23-11               | [x] Done    | dc0553786f                               | Group17          |
-| `DataPrototype`                                         | R23-11               | [x] Deferred| d74b0f9e33                               | Group1           |
+| `DataPrototype`                                         | R26-11               | [x] Done    | ab70b21ad4                               | Group1           |
 | `DataPrototypeGroup`                                    | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `DataPrototypeInClientServerInterfaceInstanceRef`       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `DataPrototypeInPortInterfaceRef`                       | R23-11               | [ ] Deferred| N/A                                      | Group34          |
@@ -1322,7 +1322,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ModeActivationKind`                                    | R23-11               | [x] Done    | 1625966930                               | Group11          |
 | `ModeDeclaration`                                       | R23-11               | [x] Done    | e3d79f89ca                               | Group22          |
 | `ModeDeclarationGroup`                                  | R23-11               | [x] Done    | e3d79f89ca                               | Group22          |
-| `ModeDeclarationGroupPrototype`                         | R23-11               | [x] Deferred| da40b4e852                               | Group1           |
+| `ModeDeclarationGroupPrototype`                         | R26-11               | [x] Done    | ab70b21ad4                               | Group1           |
 | `ModeDeclarationGroupPrototypeInExecutableInstanceRef`  | R22-11               | [ ] Pending | N/A                                      | Group37          |
 | `ModeDeclarationGroupPrototypeMapping`                  | R23-11               | [x] Done    | 96e9f073a2                               | Group11          |
 | `ModeDeclarationMapping`                                | R23-11               | [ ] Deferred| 9df12a627d                               | Group27          |
@@ -1469,7 +1469,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortInterfaceBlueprintMapping`                         | R4.1.3               | [x] Done    | aec046b9cc                               | Group1           |
 | `PortInterfaceMapping`                                  | R23-11               | [x] Deferred| ca6a372382                               | Group1           |
 | `PortInterfaceMappingSet`                               | R23-11               | [x] Done    | 5aa1b7460c                               | Group2           |
-| `PortPrototype`                                         | R23-11               | [x] Deferred| 98935f089c                               | Group1           |
+| `PortPrototype`                                         | R26-11               | [x] Done    | ab70b21ad4                               | Group1           |
 | `PortPrototypeBlueprint`                                | R23-11               | [x] Done    | 8782a8ffe8                               | Group7           |
 | `PortPrototypeBlueprintInitValue`                       | R23-11               | [x] Done    | 57509a2e7d                               | Group7           |
 | `PortPrototypeBlueprintMapping`                         | R4.1.3               | [x] Done    | f87babf31b                               | Group1           |
@@ -1537,7 +1537,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `RoleBasedDataTypeAssignment`                           | R23-11               | [x] Done    | 98ada7cb9e                               | Group23          |
 | `RoleBasedPortAssignment`                               | R23-11               | [x] Done    | f94da3dd92                               | Group10          |
 | `RoleBasedResourceDependency`                           | R23-11               | [ ] Deferred| 9c0046237b                               | Group26          |
-| `RootSwCompositionPrototype`                            | R23-11               | [x] Deferred| 14b29a621c                               | Group1           |
+| `RootSwCompositionPrototype`                            | R26-11               | [x] Done    | ab70b21ad4                               | Group1           |
 | `RoughEstimateHeapUsage`                                | R23-11               | [x] Done    | dc01a58a50                               | Group23          |
 | `RoughEstimateOfExecutionTime`                          | R23-11               | [x] Done    | dc01a58a50                               | Group23          |
 | `RoughEstimateStackUsage`                               | R23-11               | [x] Done    | 575bb536fe                               | Group20          |
@@ -1741,7 +1741,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwCalprmAxisTypeProps`                                 | R23-11               | [ ] Deferred| N/A                                      | Group28          |
 | `SwCalprmRefProxy`                                      | R23-11               | [ ] Deferred| 3e551e7678                               | Group28          |
 | `SwComponentDocumentation`                              | R23-11               | [ ] Deferred| 35074e8030                               | Group29          |
-| `SwComponentPrototype`                                  | R23-11               | [x] Deferred| bb828e7835                               | Group1           |
+| `SwComponentPrototype`                                  | R26-11               | [x] Done    | ab70b21ad4                               | Group1           |
 | `SwComponentPrototypeAssignment`                        | R23-11               | [x] Done    | 88070878ea                               | Group5           |
 | `SwComponentType`                                       | R23-11               | [ ] Deferred| 9e3500a78f                               | Group27          |
 | `SwConnector`                                           | R23-11               | [ ] Deferred| 9c9cfd33ef                               | Group27          |
