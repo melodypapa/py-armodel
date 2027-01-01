@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 896 | 45.3% |
+| [x] Done | 897 | 45.3% |
 | [x] Deferred | 70 | 3.5% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 922 | 46.6% |
+| [ ] Deferred | 921 | 46.6% |
 | [ ] Implemented | 70 | 3.5% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -500,7 +500,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DefList`                                               | R23-11               | [x] Done    | 2e0c250abe                               | Group21          |
 | `DefaultValueApplicationStrategyEnum`                   | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `DefaultValueElement`                                   | R23-11               | [x] Done    | 721cca6400                               | Group17          |
-| `DelegatedPortAnnotation`                               | R23-11               | [ ] Deferred| 20e4b49498                               | Group27          |
+| `DelegatedPortAnnotation`                               | R26-11               | [x] Done    | 20e4b49498                               | Group27          |
 | `DelegationSwConnector`                                 | R23-11               | [x] Done    | 503344170e                               | Group2           |
 | `DependencyOnArtifact`                                  | R23-11               | [x] Deferred| 25211e56ca                               | Group1           |
 | `DependencyUsageEnum`                                   | R23-11               | [x] Done    | 9a8c86ae9a                               | Group10          |

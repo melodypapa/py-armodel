@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **12/75** completed
+Status: **13/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1414,7 +1414,7 @@ Status: **12/75** completed
 | `ModePortAnnotation`                        | R26-11         | [x] Done        | fe20eaecb0 |
 | `TriggerPortAnnotation`                     | R26-11         | [x] Done        | 9f4edba2c6 |
 | `NvDataPortAnnotation`                      | R26-11         | [x] Done        | 52d105b870 |
-| `DelegatedPortAnnotation`                   | R23-11         | [ ] Pending*    | 20e4b49498 |
+| `DelegatedPortAnnotation`                   | R26-11         | [x] Done        | 20e4b49498 |
 | `SignalFanEnum`                             | R23-11         | [ ] Pending*    | 332ce34385 |
 | `PPortComSpec`                              | R23-11         | [ ] Pending*    | N/A        |
 | `RPortComSpec`                              | R23-11         | [ ] Pending*    | N/A        |
