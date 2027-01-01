@@ -54,6 +54,36 @@ outcome:
 # ...all other rows carry release R23-11...
 ```
 
+**Multi-release checklist (per-member provenance).** The `release` column is
+member-scoped: every row records the corpus whose spec table supplied that row's
+verbatim `Note`, so a single checklist may mix any number of AUTOSAR releases
+(e.g. `R26-11`, `R4.0.3`, `R2.0.3`) while the marker stays on the newest corpus
+carrying the class's own table (Rule 0016.3). Write **one `# Spec:` line per
+distinct row release, newest first**, in unified format
+`# Spec: <RELEASE>/<pdf name>, Table N.M, p.NN (RELEASE)`, and one
+`# Spec verified: <PRIMARY>` after the last `# Spec:` line. `# Releases:` (Rule
+0042) is the separate XSD activation span, not the list of cited corpora. Rule
+0019 is the specific legacy-merge case (removed attribute kept for a fixture,
+with a confirmed deviation); general per-member release provenance needs no
+deviation when every member's `Note` is verbatim from its cited corpus:
+
+```
+# ClassName method parity checklist:
+# Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.14, p.72 (R26-11)
+# Spec: R4.0.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5, p.54 (R4.0.3)
+# Spec: R2.0.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.2, p.41 (R2.0.3 legacy combine member)
+# Spec verified: R26-11
+# Releases: R2.0 - R26-11
+# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+# [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+# [x] getNewMember   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+# [x] setNewMember   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+# [x] getMiddle      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.0.3
+# [x] setMiddle      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.0.3
+# [x] getLegacy      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R2.0.3
+# [x] setLegacy      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R2.0.3
+```
+
 **XSD-only class (no PDF/markdown table) — `# XSD verified:` variant.** Use
 `# XSD verified: <xsd-file>` (e.g. `# XSD verified: AUTOSAR_00052.xsd`) **instead of**
 `# Spec verified: <RELEASE>`. "No PDF/markdown table" means no `Class`/`Enumeration`
@@ -128,7 +158,10 @@ markdown carries no page numbers. In the `# Spec:` line,
 `<Platform>` is `CP` (Classic) or `FO` (Foundation), taken from the spec markdown filename
 (R4.3.1 filenames carry no platform segment — `AUTOSAR_TPS_<Template>.pdf`). The
 `<RELEASE>` in the marker and every row's `release` column record the corpus the text
-was actually read from — `R23-11` or `R4.3.1`, never mixed up.
+was actually read from per row — normally the newest corpus (`R23-11` or
+`R26-11`), or an older corpus such as `R4.3.1` on the rows whose text came from
+it; the marker records the newest corpus carrying the class's table, never
+swapped with a row's release.
 
 `reader [x]` on the **mutator** row (reader's `readXxx` calls `setXxx`/`createXxx`/
 `addXxx`); `writer [x]` on the **getter** row (writer's `writeXxx` calls `getXxx`);

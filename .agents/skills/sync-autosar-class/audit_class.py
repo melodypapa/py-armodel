@@ -98,14 +98,16 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            because the assignment is annotated. `# type: ignore` is not
            reported.
 
-  SPECLINE the `# Spec:` line is in canonical Rule 0002 form for a single-corpus
-           class, or the older-corpus fallback form (Rule 0016.3), or an explicit
-           dual-line combine case (Rule 0019).
+  SPECLINE every `# Spec:` line is in canonical Rule 0002 form for a single-corpus
+           class, the older-corpus fallback form (Rule 0016.3), or one of several
+           unified corpus lines backing a multi-release checklist (Rule 0002 /
+           0019); a framework helper uses `# Framework:` instead.
 
-  CITATION the `# Spec:` table id exists in the cited document and that table
-           is captioned for this class (Rule 0002) — table ids are unique only
-           per document. A citation outside the `<pdf>, Table N.M` form, a
-           document outside the corpus, or an XSD-only class stays INFO.
+  CITATION each `# Spec:` table id exists in its cited document and is captioned
+           for this class (Rule 0002); a multi-release checklist backs every
+           distinct row release with a `# Spec:` line (or marker release).
+           A citation outside the `<pdf>, Table N.M` form, a document outside
+           the corpus, or an XSD-only class stays INFO.
 
   SPEC-BASE the model class derives the most-derived base named by the spec
            table's Base row. An under-derived class (DefItem on ARObject where
@@ -315,6 +317,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Callable, Dict, FrozenSet, Iterator, List, NamedTuple, Optional, Sequence, Set, Tuple
 
@@ -841,7 +844,7 @@ HEADER_RE_TMPL = r"^\s*#\s+{}\s+method parity checklist:\s*$"
 RELEASE_TOKEN = r"\((?:R\d{2}-\d{2}|\d+\.\d+\.\d+)\)"
 FRAMEWORK_LINE = "# Framework:"
 FRAMEWORK_MARKER = "# Framework verified:"
-_RELEASE_COLUMN_RE = re.compile(r"^(?:R\d{2}-\d{2}|\d+\.\d+\.\d+)$")
+_RELEASE_COLUMN_RE = re.compile(r"^(?:R\d{2}-\d{2}|R?\d+\.\d+(?:\.\d+)?)$")
 
 
 class Report:
@@ -1689,6 +1692,14 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                 % (cls, stamped_release, newest[0], newest[1], newest[2], cls),
             )
             return
+    modeled_captions = {_norm_caption(n) for n in _model_base_map()}
+    for line in specs:
+        _check_citation_line(rep, cls, line, blk_lines, discovered, modeled_captions)
+    _check_row_release_backing(rep, blk_lines)
+
+
+def _check_citation_line(rep: Report, cls: str, line: str, blk_lines: Sequence[str], discovered: List[Tuple[str, str, str]], modeled_captions: Set[str]) -> None:
+    """Verify one `# Spec:` citation line (Rule 0002). Multiple lines back a multi-release checklist."""
     m = _CITATION_RE.search(line)
     if not m:
         rep.info("CITATION", "`# Spec:` line not in the `<pdf>, Table N.M` form — confirm the citation by hand")
@@ -1759,6 +1770,44 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         )
         return
     rep.fail("CITATION", "`# Spec:` cites %s, Table %s, captioned %s — that table does not define %s and no other table in the corpus does either" % (doc, table_id, "/".join(captions), cls))
+
+
+def _check_row_release_backing(rep: Report, blk_lines: Sequence[str]) -> None:
+    """Rule 0002: a multi-release checklist must cite a corpus for every distinct row release."""
+    row_releases = {ROW_RE.match(x).group(8) for x in blk_lines if ROW_RE.match(x)}
+    real = {r for r in row_releases if r != "framework"}
+    if len(real) < 2:
+        return  # single-release blocks may omit the explicit corpus prefix on `# Spec:`
+    cited: Set[str] = set()
+    for line in blk_lines:
+        if not line.startswith("# Spec:"):
+            continue
+        m = re.match(r"^# Spec:\s*(R?\d[\d.\-]*)/", line)
+        if m:
+            prefix = m.group(1)
+            cited.add(prefix if prefix.startswith("R") else "R" + prefix)
+        cited.update(re.findall(r"\((R\d{2}-\d{2}|\d+\.\d+\.\d+)\)", line))
+    marker = _marker_release(blk_lines)
+    if marker:
+        cited.add(marker)
+    # A canonical first `# Spec:` line without an explicit release prefix names the
+    # class's primary corpus implicitly (older combine blocks written before the
+    # unified format); its dominant row release is that line's backing release.
+    specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if specs and not (re.match(r"^# Spec:\s*(R?\d[\d.\-]*)/", specs[0]) or re.search(r"\((R\d{2}-\d{2}|\d+\.\d+\.\d+)\)", specs[0])):
+        counts = Counter(ROW_RE.match(x).group(8) for x in blk_lines if ROW_RE.match(x))
+        dominant = max((r for r in real), key=lambda r: counts[r], default=None)
+        if dominant:
+            cited.add(dominant)
+    missing = sorted(real - cited)
+    if missing:
+        rep.fail(
+            "CITATION",
+            "multi-release checklist row(s) carry release(s) %s with no matching `# Spec:` line (or marker release) — add one `# Spec:` line per distinct row release, newest first (Rule 0002)"
+            % ", ".join(missing),
+        )
+    else:
+        rep.ok("CITATION", "every per-row release is backed by a `# Spec:` citation or marker release (%s)" % ", ".join(sorted(real)))
 
 
 def check_location(rep: Report, cls: str, blk_lines: Sequence[str], path: Path) -> None:
@@ -2338,7 +2387,7 @@ def check_specline(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         rep.fail("SPECLINE", "no `# Spec:` citation line in the block")
         return
     if len(specs) > 1:
-        rep.ok("SPECLINE", "dual `# Spec:` line (%d citations) — combine case per Rule 0019" % len(specs))
+        rep.ok("SPECLINE", "multi-corpus `# Spec:` lines (%d citations) — one per distinct per-row release, newest first (Rule 0002 / 0019)" % len(specs))
         return
     line = specs[0]
     if re.search(r"^(R\d{2}-\d{2}|\d+\.\d+\.\d+)/", line):

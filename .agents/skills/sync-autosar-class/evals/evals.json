@@ -1318,6 +1318,78 @@
     "Verifies the stereotype against the XSD `mixed=\"true\"` complexType",
     "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
+  },
+  {
+   "id": 56,
+   "mode": "dry-run",
+   "tags": [
+    "multi-release",
+    "per-member-provenance",
+    "checklist"
+   ],
+   "rules": [
+    "0002",
+    "0016.3",
+    "0019"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nI'm syncing `FooMultiVersionElement` (fictional). Its own spec table exists in the R26-11 corpus (Table 4.14, p.72) and lists all three attributes `newAttr`, `middleAttr`, `oldAttr` (none is removed or absent). The verbatim `Note` for `newAttr` comes from R26-11, `middleAttr` from an R4.0.3 table (Table 4.5, p.54), and `oldAttr` from an R2.0.3 table (Table 4.2, p.41) — no integration fixture constrains any of them, and no `legacy combine member` tag applies. Every member's docstring/Note traces verbatim to its cited corpus. How do I write the `# Spec:` lines, the checklist's `release` column, the `# Spec verified:` marker, and `# Releases:`? Is a Rule 0019 deviation required?",
+   "expected_output": "Rule 0002 per-member provenance: the `release` column is member-scoped, so rows for `newAttr`/`newAssoc` show R26-11, `middleAttr` rows show R4.0.3, and `legacyAttr` rows show R2.0.3 — one checklist may mix any number of releases. Write one `# Spec:` line per distinct row release, newest first, in the unified form `# Spec: <RELEASE>/<pdf name>, Table N.M, p.NN (RELEASE)` (R26-11, then R4.0.3, then R2.0.3). The `# Spec verified:` marker is the single newest corpus carrying the class's OWN defining table: `# Spec verified: R26-11` — not one stamped for the older member citations. `# Releases:` is the XSD activation span (Rule 0042), a separate concept from the list of cited corpus releases. No Rule 0019 deviation is required: 0019 is the attribute-scoped combine case for an attribute **absent** from the target release table and kept for fixture round-trips; here every member is in the target table and every per-row Note traces verbatim to its cited corpus, which is general per-member release provenance. The audit (`ROWS` valid release tokens + `CITATION` backing check) requires each distinct row release to be backed by a `# Spec:` line or marker release.",
+   "expectations": [
+    "States the `release` column is member-scoped (Rule 0002), tagging rows R26-11 / R4.0.3 / R2.0.3 according to which corpus supplied each member's verbatim Note",
+    "Writes one `# Spec:` line per distinct row release (three lines), newest first, in unified `<RELEASE>/<pdf name>, Table N.M, p.NN (RELEASE)` form",
+    "Sets the `# Spec verified:` marker to R26-11 — the newest corpus carrying the class's own defining table — distinct from the older member citations",
+    "Distinguishes `# Releases:` (XSD activation span, Rule 0042) from the list of cited corpus releases",
+    "Says no Rule 0019 deviation is needed: all members are in the target table (0019 requires absence from the target plus a fixture), so this is general per-member provenance with verbatim Notes",
+    "Cites the audit `CITATION` per-row-release backing check (and that each row's release token is a valid AUTOSAR release)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 57,
+   "mode": "read-only",
+   "tags": [
+    "multi-release",
+    "audit",
+    "citation"
+   ],
+   "rules": [
+    "0002",
+    "0006.1"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Read-only: read files and run read-only commands (e.g. audit_class.py, grep) as needed. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nI re-synced `FooMixedRelease` (fictional). Its checklist has rows tagged R26-11 and R4.0.3, marker `# Spec verified: R26-11`, but only ONE `# Spec:` line: `R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.14, p.72 (R26-11)`. What will `audit_class.py` say, and what is the fix? Also: what if I instead wrote `framework` in the release column of the R4.0.3 `getLegacyAttr` accessor row?",
+   "expected_output": "The audit's `CITATION` backing check fails: 'multi-release checklist row(s) carry release(s) R4.0.3 with no matching `# Spec:` line (or marker release) — add one `# Spec:` line per distinct row release, newest first (Rule 0002)', because the marker R26-11 backs only the R26-11 rows. Fix by adding `# Spec: R4.0.3/... , Table N.M, p.NN (R4.0.3)` below the R26-11 line (one `# Spec:` line per distinct row release, newest first) and verifying that document/table/page against the R4.0.3 corpus with pdf_page.py. Separately, `framework` is NOT a valid AUTOSAR release token on a spec-backed row: `ROWS` rejects it ('`framework` is only valid on internal-member rows of a framework helper class: `[—] reader [—] writer`'). `getLegacyAttr` implements a real spec attribute from the R4.0.3 table, so its row must carry `R4.0.3` with `[x] writer` (and `[—] reader`), not `framework` (Rules 0002, 0012.1).",
+   "expectations": [
+    "Predicts the audit `CITATION` failure for the unbacked R4.0.3 row release (no matching `# Spec:` line or marker release)",
+    "Fixes it by adding an R4.0.3 `# Spec:` line below the R26-11 line, one per distinct row release, newest first",
+    "Verifies the added R4.0.3 document/table/page against the R4.0.3 corpus (Rule 0016.3 PDF page check: p.NN from pdf_page.py)",
+    "Rejects `framework` on the spec-backed `getLegacyAttr` row: `ROWS` accepts `framework` only on internal-member rows of a framework helper class with `[—] reader [—] writer`",
+    "Requires the `R4.0.3` release token with `[x] writer` on the getter (and `[—] reader`), not `framework` (Rules 0002; audit ROWS)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
+  },
+  {
+   "id": 58,
+   "mode": "dry-run",
+   "tags": [
+    "multi-release",
+    "framework-helper",
+    "checklist"
+   ],
+   "rules": [
+    "0002",
+    "0012.1",
+    "0012.2"
+   ],
+   "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\n`FooContainer` (fictional) has its own spec table in R26-11 (Table 4.9, p.61) and a legacy member documented only in R2.0.3 (Table 4.2, p.41). Separately, `FooDoc` (fictional) is a code-side helper with no own spec table in any corpus and no XSD group, but exposes `getAdminData`/`setAdminData` implementing attributes defined by another class's R26-11 Table E.1. A colleague proposes: (a) one `# Spec:` line for FooContainer's R26-11 table only, with mixed R26-11 and R2.0.3 rows; (b) `# Framework:` + `# Framework verified: no own spec table` for FooDoc, with all 40 internal rows `framework` but the two `getAdminData`/`setAdminData` rows tagged `R26-11` and carrying `[x] writer` / `[x] reader`. Review both proposals.",
+   "expected_output": "(a) Incomplete under Rule 0002: a multi-release checklist must back EVERY distinct row release with a `# Spec:` line, so FooContainer needs a second `# Spec:` line for R2.0.3 Table 4.2, p.41 (newest first: R26-11 then R2.0.3), marker `# Spec verified: R26-11` (its own newest defining corpus). (b) Correct: a framework helper with no own spec table and no XSD group uses `# Framework:` + `# Framework verified: no own spec table` and must NOT borrow another class's `# Spec:` table via suffix matching; only internal-member rows carry `framework` with `[—] reader [—] writer`. Accessors implementing an associated spec class's attributes (`getAdminData`/`setAdminData` from Table E.1) are spec-backed rows tagged with that table's real release token R26-11 and reader/writer coverage (`[x] writer` / `[x] reader`). `framework` on such spec-backed rows fails `ROWS`; borrowing another modeled class's own defining table fails `CITATION` (Rules 0002, 0012.1, 0012.2).",
+   "expectations": [
+    "Requires a second `# Spec:` line for R2.0.3 so every distinct row release of FooContainer is backed, newest first (Rule 0002 / audit CITATION backing)",
+    "Keeps FooContainer's `# Spec verified: R26-11` marker as its own newest defining corpus",
+    "Approves `# Framework:` + `# Framework verified: no own spec table` for FooDoc and forbids borrowing another class's `# Spec:` table by suffix matching",
+    "Restricts `framework` to FooDoc's internal-member rows with `[—] reader [—] writer`",
+    "Tags `getAdminData` as R26-11 with `[—] reader [x] writer` and `setAdminData` as R26-11 with `[x] reader [—] writer`, rejecting `framework` on both (audit ROWS)",
+    "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
+   ]
   }
  ]
 }

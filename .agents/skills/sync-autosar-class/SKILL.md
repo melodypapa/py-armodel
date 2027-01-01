@@ -147,7 +147,7 @@ Never write an implementation before its failing test.
   - deviations resolved and removed (*0014*)
   - multi-tag SHORT-NAME classes keep keyed `setXxx` and use `read<Cls>Content` (*0038*)
   - stamp decision (*0012.1*)
-  - per-row `release` column + marker release = the corpus actually read — the newest corpus carrying the table, or the older fallback (*0002*, *0016.3*)
+  - each row's `release` column = the corpus that supplied **that member's** verbatim `Note` (a checklist may mix any number of releases, e.g. `R26-11` + `R4.0.3` + `R2.0.3`, with one `# Spec:` line per distinct row release, newest first); the marker release = the newest corpus carrying the class's table — never one stamped for the other (*0002*, *0016.3*)
   - a Rule 0019 legacy merge is confirmed explicitly by the user — combine case only (*0019*)
   All pass ⇒ write the marker now, then finish per Rule 0017. Any failure ⇒ route it to the step the Rule 0006.1 table names, fix, re-run 9a, re-present.
   **Batch or deferred 9b (Rule 0026):** before sending the ask, re-run the class-scoped battery over **every** row in this session and quote the output. A row's "9a passed" prose is a claim, not evidence. Run the full suite only if this session edited `src/` or `tests/`.

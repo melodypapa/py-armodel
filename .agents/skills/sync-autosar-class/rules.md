@@ -508,6 +508,54 @@ Step 7. The block's final form (marker present only once 9b has passed;
 # [x] getBar       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
 ```
 
+**Multi-release checklist (per-member provenance).** The `release` column is
+**member-scoped, not class-scoped**: each row records the corpus release whose spec
+table supplied **that row's** verbatim `Note`/docstring text, so one checklist can
+carry any number of distinct AUTOSAR releases across its rows (e.g. `R26-11`,
+`R4.0.3`, `R2.0.3`, `R4.3.1` together — no limit to two, and no requirement that
+all rows share the marker release). The rules that make a mixed checklist verifiable:
+
+- **One `# Spec:` line per distinct release appearing in the rows**, newest first,
+  in the unified form `# Spec: <RELEASE>/<pdf name>, Table N.M, p.NN (RELEASE)`
+  (the older-corpus line may add a `legacy combine member` note). The first
+  `# Spec:` line is the class's defining/newest carrying table — the line
+  `CITATION`, `LOCATION` and `SPEC-BASE` verify against `cls`; every additional
+  line is checked by `CITATION` too. `SPECLINE` accepts any count ≥ 1.
+- **A single `# Spec verified: <PRIMARY>` marker**, where `<PRIMARY>` is the
+  newest corpus carrying the class's own table (Rule 0016.3), placed immediately
+  after the last `# Spec:` line (Rule 0012.1). The marker certifies the class's
+  table; the per-row tokens certify each member's source corpus. Never stamp a
+  release for a row whose text came from a different corpus, and never put
+  `framework` on a spec-backed row.
+- **Every member's docstring/inline comment must be verbatim from the corpus named
+  on its row** (Rule 0012.2 applies per corpus, including `Tags:`/`Stereotypes:`
+  tails). `# Releases:` (Rule 0042) is a separate concept: it states the XSD
+  activation span of the class, not the set of corpus releases cited in the rows.
+- **Rule 0019 is a specific multi-release case** (a legacy attribute **absent** from
+  the target table but documented in an older corpus and kept for fixture round-trips,
+  with a confirmed deviation); general per-member release provenance — where the
+  member **is** in the target table and its verbatim `Note` is sourced from an older
+  corpus — needs no Rule 0014 deviation because each member's `Note` traces verbatim
+  to its cited corpus. Never mix releases to paper over a word-for-word `Note`
+  mismatch — sync that member properly instead.
+
+```
+# ClassName method parity checklist:
+# Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.14, p.72 (R26-11)
+# Spec: R4.0.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5, p.54 (R4.0.3)
+# Spec: R2.0.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.2, p.41 (R2.0.3 legacy combine member)
+# Spec verified: R26-11
+# Releases: R2.0 - R26-11
+# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+# [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+# [x] getNewMember   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+# [x] setNewMember   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+# [x] getMiddle      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.0.3
+# [x] setMiddle      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.0.3
+# [x] getLegacy      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R2.0.3
+# [x] setLegacy      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R2.0.3
+```
+
 **Older-corpus fallback class (no table in the newest corpus) — `# Spec verified: <OLDER>`.**
 When the class has no `Class`/`Enumeration` table anywhere in the newest corpus but one
 exists in an older corpus under `autosar/<OLDER>/markdown/` (Rule 0016.3 fallback — the
@@ -650,10 +698,13 @@ next sync/drift pass (Rule 0012.3), which adds it.
   (where `Class <Name>` first appears), in format `Table X.Y, p.NN`. A class rendered in >1 PDF
   cites the PDF its sibling family uses. For the enum attribute type, cite the PDF that
   renders the enum's own `Enumeration` table (independent of the class's PDF). A class
-  with attributes merged from an older corpus (Rule 0019) carries **one `# Spec:` line
-  per corpus** in the unified format `# Spec: <RELEASE>/<pdf name>, Table N.M, pages
-  (RELEASE)` — e.g. `# Spec: R4.3.1/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5,
-  pp.54-55 (R4.3.1)` — in addition to the target-release line.
+  with members sourced from more than one corpus (Rule 0019 legacy merge, or the
+  general multi-release per-member provenance above) carries **one `# Spec:` line
+  per distinct release, newest first**, in the unified format `# Spec:
+  <RELEASE>/<pdf name>, Table N.M, pages (RELEASE)` — e.g. `# Spec:
+  R4.3.1/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5, pp.54-55 (R4.3.1)`
+  — in addition to the newest/target-release line; a checklist may cite three or
+  more releases (e.g. `R26-11`, `R4.0.3`, `R2.0.3`).
 - **PDF page check (mandatory before Step 7):** the `# Spec:` line carries `p.NN`
   whenever the class's caption exists in a bundled PDF — a markdown-line citation is
   valid **only** when the caption is genuinely absent. Run
@@ -949,8 +1000,8 @@ exactly these rows, and the ask reports each one with what was compared.
 | 16 | Member quota shape matches the table's multiplicity column (`0..1`/`1` → `Optional[T]`, `0..*` → `List[T]`) and the annotation equals the getter return type — the gate test verifies form only | 0022 | — | 3 |
 | 17 | The defining module matches the cited table's `Package` row; that row outranks XSD `mmt.packagePath` (Rule 0007) | 0007 | LOCATION | 1 |
 | 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
-| 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine), or a framework-only helper class carries `# Framework:` with no `# Spec:` line | 0002, 0019 | SPECLINE | 7 |
-| 20 | The cited table id exists in the cited document and is captioned for this class (a suffix-match caption that is itself a distinct modeled class's own table is a false citation); XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table; a framework-only helper class carries no `# Spec:` citation | 0002, 0016.3 | CITATION | 1, 7 |
+| 19 | Every `# Spec:` line is in Rule 0002 form (one per distinct per-row release, newest first; single corpus, older-corpus fallback, or multi-corpus Rule 0019 combine), or a framework-only helper class carries `# Framework:` with no `# Spec:` line | 0002, 0019 | SPECLINE | 7 |
+| 20 | Every cited `# Spec:` table id exists in its cited document and is captioned for this class (a suffix-match caption that is itself a distinct modeled class's own table is a false citation); every distinct per-row release is backed by a `# Spec:` line (or the marker release); XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table; a framework-only helper class carries no `# Spec:` citation | 0002, 0016.3 | CITATION | 1, 7 |
 | 21 | The checklist is one contiguous block above `__init__` | 0024 | BLOCK | 7 |
 | 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023); every row's `release` token is a real AUTOSAR release, or `framework` iff the class is a framework helper **and** the row is an internal member (`[—] reader [—] writer`) — spec-backed accessor rows keep their real release | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
 | 23 | Exactly one marker (`# Spec verified:` / `# XSD verified:` / `# Framework verified:`), present iff every row is `[x]`, immediately after the last `# Spec:` (or `# Framework:`) line | 0012.1 | STAMP | 8 |
@@ -960,7 +1011,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 27 | A constrained literal class declares `PATTERN` from the XSD facet (numerical subclasses exempt) | 0028 | PATTERN | 3 |
 | 28 | Every `naming`/`type`/`missing` deviation row is fixed and **removed**; only accepted deviations remain (`atpDerived`, `added convenience property`, a Rule 0015 fixture carve-out, a user-confirmed Rule 0019 `legacy (…)` row, an `atp.Status` review row under Rule 0044) | 0014 | — | 8 |
 | 29 | `# Spec verified: <RELEASE>` (or `# XSD verified:` / `# Framework verified: no own spec table` for the Rule 0002 exceptions) is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
-| 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (the newest corpus carrying the table, or the older fallback release) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
+| 30 | Each row's `release` records the corpus that supplied **that member's** verbatim `Note` (a checklist may mix any number of AUTOSAR releases; `framework` only for internal members of a framework helper), while the marker's `<RELEASE>` records the newest corpus carrying the class's table — never one stamped for the other; `# Releases:` is the separate XSD activation span (Rule 0042) | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
 | 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"`/`"obsolete"` group elements are **listed for 9b status review** by `XSD-REMOVED` with the AUTOSAR release version (Rule 0044), not required to be modeled as legacy members | 0032, 0044 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
 | 33 | The direct Python base is the class the release schema's complexType sequences as the parent group (`AR:AR-OBJECT` when the type lists no modeled parent) — the schema-side cross-check of row 2, independent of whether the citation resolved | 0001.2 | XSD-BASE | 3 |
