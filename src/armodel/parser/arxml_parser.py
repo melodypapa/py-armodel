@@ -8856,24 +8856,7 @@ class ARXMLParser(AbstractARXMLParser):
             prototype.setDelegatedPortAnnotation(dp_annotation)
         for child in self.findall(element, "IO-HW-ABSTRACTION-SERVER-ANNOTATIONS/IO-HW-ABSTRACTION-SERVER-ANNOTATION"):
             io_annotation = IoHwAbstractionServerAnnotation()
-            self.readARObject(child, io_annotation)
-            self.readGeneralAnnotation(child, io_annotation)
-            filtering_debouncing = self.getChildElementOptionalLiteral(child, "FILTERING-DEBOUNCING")
-            if filtering_debouncing is not None:
-                io_annotation.setFilteringDebouncing(FilterDebouncingEnum().setValue(filtering_debouncing.getValue()))
-            pulse_test = self.getChildElementOptionalLiteral(child, "PULSE-TEST")
-            if pulse_test is not None:
-                io_annotation.setPulseTest(PulseTestEnum().setValue(pulse_test.getValue()))
-            io_annotation.setTriggerRef(self.getChildElementOptionalRefType(child, "TRIGGER-REF"))
-            age_element = self.find(child, "AGE")
-            if age_element is not None:
-                age = MultidimensionalTime()
-                self.readMultidimensionalTimeContent(age_element, age)
-                io_annotation.setAge(age)
-            io_annotation.setArgumentRef(self.getChildElementOptionalRefType(child, "ARGUMENT-REF"))
-            io_annotation.setBswResolution(self.getChildElementOptionalFloatValue(child, "BSW-RESOLUTION"))
-            io_annotation.setDataElementRef(self.getChildElementOptionalRefType(child, "DATA-ELEMENT-REF"))
-            io_annotation.setFailureMonitoringRef(self.getChildElementOptionalRefType(child, "FAILURE-MONITORING-REF"))
+            self.readIoHwAbstractionServerAnnotation(child, io_annotation)
             prototype.addIoHwAbstractionServerAnnotation(io_annotation)
         for child in self.findall(element, "MODE-PORT-ANNOTATIONS/MODE-PORT-ANNOTATION"):
             mode_annotation = ModePortAnnotation()
@@ -8931,6 +8914,26 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
         self.readSenderReceiverAnnotation(element, annotation)
+
+    def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        filtering_debouncing = self.getChildElementOptionalLiteral(element, "FILTERING-DEBOUNCING")
+        if filtering_debouncing is not None:
+            annotation.setFilteringDebouncing(FilterDebouncingEnum().setValue(filtering_debouncing.getValue()))
+        pulse_test = self.getChildElementOptionalLiteral(element, "PULSE-TEST")
+        if pulse_test is not None:
+            annotation.setPulseTest(PulseTestEnum().setValue(pulse_test.getValue()))
+        annotation.setTriggerRef(self.getChildElementOptionalRefType(element, "TRIGGER-REF"))
+        age_element = self.find(element, "AGE")
+        if age_element is not None:
+            age = MultidimensionalTime()
+            self.readMultidimensionalTimeContent(age_element, age)
+            annotation.setAge(age)
+        annotation.setArgumentRef(self.getChildElementOptionalRefType(element, "ARGUMENT-REF"))
+        annotation.setBswResolution(self.getChildElementOptionalFloatValue(element, "BSW-RESOLUTION"))
+        annotation.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
+        annotation.setFailureMonitoringRef(self.getChildElementOptionalRefType(element, "FAILURE-MONITORING-REF"))
 
     def readParameterSwComponentTypeConstantMappingRefs(self, element: ET.Element, parent: ParameterSwComponentType):
         for ref in self.getChildElementOptionalRefTypeList(element, "CONSTANT-MAPPING-REF"):

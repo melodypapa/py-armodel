@@ -1,6 +1,7 @@
 """Reader/writer round-trip tests for PortPrototype annotation classes."""
 
 import tempfile
+import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Boolean, RefType
@@ -144,3 +145,48 @@ class TestPortPrototypeAnnotationsRoundTrip:
 
             if os.path.exists(file_path):
                 os.remove(file_path)
+
+
+class TestReadIoHwAbstractionServerAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def _element(self):
+        return ET.fromstring(
+            "<IO-HW-ABSTRACTION-SERVER-ANNOTATION xmlns='%s'>"
+            "<FILTERING-DEBOUNCING>%s</FILTERING-DEBOUNCING>"
+            "<PULSE-TEST>%s</PULSE-TEST>"
+            "<TRIGGER-REF DEST='TRIGGER'>/Trig</TRIGGER-REF>"
+            "<ARGUMENT-REF DEST='ARGUMENT-DATA-PROTOTYPE'>/Arg</ARGUMENT-REF>"
+            "<BSW-RESOLUTION>1.5</BSW-RESOLUTION>"
+            "<DATA-ELEMENT-REF DEST='VARIABLE-DATA-PROTOTYPE'>/Data</DATA-ELEMENT-REF>"
+            "<FAILURE-MONITORING-REF DEST='IDENTIFIABLE'>/Fm</FAILURE-MONITORING-REF>"
+            "</IO-HW-ABSTRACTION-SERVER-ANNOTATION>" % (self.NS, FilterDebouncingEnum.DEBOUNCE_DATA, PulseTestEnum.ENABLE)
+        )
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        annotation = IoHwAbstractionServerAnnotation()
+        ARXMLParser().readIoHwAbstractionServerAnnotation(self._element(), annotation)
+
+        assert annotation.getFilteringDebouncing().getValue() == FilterDebouncingEnum.DEBOUNCE_DATA
+        assert annotation.getPulseTest().getValue() == PulseTestEnum.ENABLE
+        assert annotation.getTriggerRef().getValue() == "/Trig"
+        assert annotation.getTriggerRef().getDest() == "TRIGGER"
+        assert annotation.getArgumentRef().getValue() == "/Arg"
+        assert float(annotation.getBswResolution().getValue()) == 1.5
+        assert annotation.getDataElementRef().getValue() == "/Data"
+        assert annotation.getFailureMonitoringRef().getValue() == "/Fm"
+
+    def test_named_reader_absent_members_stay_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<IO-HW-ABSTRACTION-SERVER-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = IoHwAbstractionServerAnnotation()
+        ARXMLParser().readIoHwAbstractionServerAnnotation(element, annotation)
+
+        assert annotation.getFilteringDebouncing() is None
+        assert annotation.getPulseTest() is None
+        assert annotation.getTriggerRef() is None
+        assert annotation.getArgumentRef() is None
+        assert annotation.getBswResolution() is None
+        assert annotation.getDataElementRef() is None
+        assert annotation.getFailureMonitoringRef() is None
