@@ -380,34 +380,34 @@ class Identifiable(MultilanguageReferrable, ABC):
     """
 
     # Identifiable method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.4, p.61
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.4, p.64
+    # Spec verified: R26-11
     # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAdminData       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setAdminData       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] removeAdminData    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addAnnotation      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getAnnotations     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getCategory        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setCategory        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDesc            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDesc            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIntroduction    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIntroduction    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getUuid            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setUuid            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAdminData       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setAdminData       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] removeAdminData    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addAnnotation      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getAnnotations     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getCategory        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setCategory        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDesc            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDesc            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getIntroduction    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setIntroduction    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getUuid            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setUuid            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     #
     # Internal members (no spec counterpart — element-collection infra, cf. the CollectableElement
     # decision in docs/examples/method_deviation_by_class_v2.md). Owned here because some direct
     # subclasses, e.g. Fibex PhysicalChannel, are not CollectableElement:
-    # [x] getTotalReferrableElement    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] removeReferrableElement      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getReferrableElements        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addReferrableElement         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getReferrableElement         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] IsReferrableElementExists    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] getTotalReferrableElement    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] removeReferrableElement      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getReferrableElements        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] addReferrableElement         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getReferrableElement         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] IsReferrableElementExists    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
     #
     # Deviation RESOLVED: variationPoint was never a Table 4.4 attribute of
     # Identifiable (the IDENTIFIABLE group carries no VARIATION-POINT in the XSD).
@@ -421,22 +421,22 @@ class Identifiable(MultilanguageReferrable, ABC):
 
         super().__init__(parent, short_name)
 
-        # This represents the administrative data for the identifiable object.
+        # This represents the administrative data for the identifiable object. Tags: atp.Splitkey=adminData xml.sequenceOffset=-40
         self.adminData: Optional[AdminData] = None
 
-        # Possibility to provide additional notes while defining a model element (e.g. the ECU Configuration Parameter Values). These are not intended as documentation but are mere design notes.
+        # Possibility to provide additional notes while defining a model element (e.g. the ECU Configuration Parameter Values). These are not intended as documentation but are mere design notes. Tags: atp.Splitkey=annotation xml.sequenceOffset=-25
         self.annotations: List[Annotation] = []
 
-        # The category is a keyword that specializes the semantics of the Identifiable. It affects the expected existence of attributes and the applicability of constraints.
+        # The category is a keyword that specializes the semantics of the Identifiable. It affects the expected existence of attributes and the applicability of constraints. Tags: xml.sequenceOffset=-50
         self.category: Optional[CategoryString] = None
 
-        # This represents a general but brief (one paragraph) description what the object in question is about. It is only one paragraph! Desc is intended to be collected into overview tables. This property helps a human reader to identify the object in question. More elaborate documentation, (in particular how the object is built or used) should go to "introduction".
+        # This represents a general but brief (one paragraph) description what the object in question is about. It is only one paragraph! Desc is intended to be collected into overview tables. This property helps a human reader to identify the object in question. More elaborate documentation, (in particular how the object is built or used) should go to "introduction". Tags: atp.Splitkey=desc xml.sequenceOffset=-60
         self.desc: Optional[MultiLanguageOverviewParagraph] = None
 
-        # This represents more information about how the object in question is built or is used. Therefore it is a DocumentationBlock.
+        # This represents more information about how the object in question is built or is used. Therefore it is a DocumentationBlock. Tags: atp.Splitkey=introduction xml.sequenceOffset=-30
         self.introduction: Optional[DocumentationBlock] = None
 
-        # The purpose of this attribute is to provide a globally unique identifier for an instance of a meta-class. The values of this attribute should be globally unique strings prefixed by the type of identifier. For example, to include a DCE UUID as defined by The Open Group, the UUID would be preceded by "DCE:". The values of this attribute may be used to support merging of different AUTOSAR models. The form of the UUID (Universally Unique Identifier) is taken from a standard defined by the Open Group (was Open Software Foundation). This standard is widely used, including by Microsoft for COM (GUIDs) and by many companies for DCE, which is based on CORBA. The method for generating these 128-bit IDs is published in the standard and the effectiveness and uniqueness of the IDs is not in practice disputed. If the id namespace is omitted, DCE is assumed. An example is "DCE:2fac1234-31f8-11b4-a222-08002b34c003". The uuid attribute has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the timestamp.
+        # The purpose of this attribute is to provide a globally unique identifier for an instance of a meta-class. The values of this attribute should be globally unique strings prefixed by the type of identifier. For example, to include a DCE UUID as defined by The Open Group, the UUID would be preceded by "DCE:". The values of this attribute may be used to support merging of different AUTOSAR models. The form of the UUID (Universally Unique Identifier) is taken from a standard defined by the Open Group (was Open Software Foundation). This standard is widely used, including by Microsoft for COM (GUIDs) and by many companies for DCE, which is based on CORBA. The method for generating these 128-bit IDs is published in the standard and the effectiveness and uniqueness of the IDs is not in practice disputed. If the id namespace is omitted, DCE is assumed. An example is "DCE:2fac1234-31f8-11b4-a222-08002b34c003". The uuid attribute has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the timestamp. Tags: xml.attribute=true
         self.uuid: Optional[String] = None
 
         # Element collection registry (shared infra; kept on Identifiable because some direct subclasses, e.g. Fibex PhysicalChannel, are not CollectableElement).
@@ -446,13 +446,13 @@ class Identifiable(MultilanguageReferrable, ABC):
 
     def getAdminData(self) -> Optional[AdminData]:
         """
-        This represents the administrative data for the identifiable object.
+        This represents the administrative data for the identifiable object. Tags: atp.Splitkey=adminData xml.sequenceOffset=-40
         """
         return self.adminData
 
     def setAdminData(self, value: Optional[AdminData]) -> Identifiable:
         """
-        This represents the administrative data for the identifiable object. Only sets the value if it is not None.
+        This represents the administrative data for the identifiable object. Tags: atp.Splitkey=adminData xml.sequenceOffset=-40 A None value is a no-op and does not overwrite an existing adminData.
         """
         if value is not None:
             self.adminData = value
@@ -466,7 +466,7 @@ class Identifiable(MultilanguageReferrable, ABC):
 
     def addAnnotation(self, annotation: Optional[Annotation]) -> Identifiable:
         """
-        Possibility to provide additional notes while defining a model element (e.g. the ECU Configuration Parameter Values). These are not intended as documentation but are mere design notes. A None value is a no-op and does not append anything.
+        Possibility to provide additional notes while defining a model element (e.g. the ECU Configuration Parameter Values). These are not intended as documentation but are mere design notes. Tags: atp.Splitkey=annotation xml.sequenceOffset=-25 A None value is a no-op and is not appended.
         """
         if annotation is not None:
             self.annotations.append(annotation)
@@ -474,19 +474,19 @@ class Identifiable(MultilanguageReferrable, ABC):
 
     def getAnnotations(self) -> List[Annotation]:
         """
-        Possibility to provide additional notes while defining a model element (e.g. the ECU Configuration Parameter Values). These are not intended as documentation but are mere design notes.
+        Possibility to provide additional notes while defining a model element (e.g. the ECU Configuration Parameter Values). These are not intended as documentation but are mere design notes. Tags: atp.Splitkey=annotation xml.sequenceOffset=-25
         """
         return self.annotations
 
     def getCategory(self) -> Optional[CategoryString]:
         """
-        The category is a keyword that specializes the semantics of the Identifiable. It affects the expected existence of attributes and the applicability of constraints.
+        The category is a keyword that specializes the semantics of the Identifiable. It affects the expected existence of attributes and the applicability of constraints. Tags: xml.sequenceOffset=-50
         """
         return self.category
 
     def setCategory(self, value: Optional[Union[CategoryString, str]]) -> Identifiable:
         """
-        The category is a keyword that specializes the semantics of the Identifiable. It affects the expected existence of attributes and the applicability of constraints. Only sets the value if it is not None.
+        The category is a keyword that specializes the semantics of the Identifiable. It affects the expected existence of attributes and the applicability of constraints. Tags: xml.sequenceOffset=-50 A None value is a no-op and does not overwrite an existing category.
         """
         if value is not None:
             if isinstance(value, str):
@@ -497,13 +497,13 @@ class Identifiable(MultilanguageReferrable, ABC):
 
     def getDesc(self) -> Optional[MultiLanguageOverviewParagraph]:
         """
-        This represents a general but brief (one paragraph) description what the object in question is about. It is only one paragraph! Desc is intended to be collected into overview tables. This property helps a human reader to identify the object in question. More elaborate documentation, (in particular how the object is built or used) should go to "introduction".
+        This represents a general but brief (one paragraph) description what the object in question is about. It is only one paragraph! Desc is intended to be collected into overview tables. This property helps a human reader to identify the object in question. More elaborate documentation, (in particular how the object is built or used) should go to "introduction". Tags: atp.Splitkey=desc xml.sequenceOffset=-60
         """
         return self.desc
 
     def setDesc(self, value: Optional[MultiLanguageOverviewParagraph]) -> Identifiable:
         """
-        This represents a general but brief (one paragraph) description what the object in question is about. It is only one paragraph! Desc is intended to be collected into overview tables. This property helps a human reader to identify the object in question. More elaborate documentation, (in particular how the object is built or used) should go to "introduction". Only sets the value if it is not None.
+        This represents a general but brief (one paragraph) description what the object in question is about. It is only one paragraph! Desc is intended to be collected into overview tables. This property helps a human reader to identify the object in question. More elaborate documentation, (in particular how the object is built or used) should go to "introduction". Tags: atp.Splitkey=desc xml.sequenceOffset=-60 A None value is a no-op and does not overwrite an existing desc.
         """
         if value is not None:
             self.desc = value
@@ -511,13 +511,13 @@ class Identifiable(MultilanguageReferrable, ABC):
 
     def getIntroduction(self) -> Optional[DocumentationBlock]:
         """
-        This represents more information about how the object in question is built or is used. Therefore it is a DocumentationBlock.
+        This represents more information about how the object in question is built or is used. Therefore it is a DocumentationBlock. Tags: atp.Splitkey=introduction xml.sequenceOffset=-30
         """
         return self.introduction
 
     def setIntroduction(self, value: Optional[DocumentationBlock]) -> Identifiable:
         """
-        This represents more information about how the object in question is built or is used. Therefore it is a DocumentationBlock. Only sets the value if it is not None.
+        This represents more information about how the object in question is built or is used. Therefore it is a DocumentationBlock. Tags: atp.Splitkey=introduction xml.sequenceOffset=-30 A None value is a no-op and does not overwrite an existing introduction.
         """
         if value is not None:
             self.introduction = value
@@ -525,13 +525,13 @@ class Identifiable(MultilanguageReferrable, ABC):
 
     def getUuid(self) -> Optional[String]:
         """
-        The purpose of this attribute is to provide a globally unique identifier for an instance of a meta-class. The values of this attribute should be globally unique strings prefixed by the type of identifier. For example, to include a DCE UUID as defined by The Open Group, the UUID would be preceded by "DCE:". The values of this attribute may be used to support merging of different AUTOSAR models. The form of the UUID (Universally Unique Identifier) is taken from a standard defined by the Open Group (was Open Software Foundation). This standard is widely used, including by Microsoft for COM (GUIDs) and by many companies for DCE, which is based on CORBA. The method for generating these 128-bit IDs is published in the standard and the effectiveness and uniqueness of the IDs is not in practice disputed. If the id namespace is omitted, DCE is assumed. An example is "DCE:2fac1234-31f8-11b4-a222-08002b34c003". The uuid attribute has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the timestamp.
+        The purpose of this attribute is to provide a globally unique identifier for an instance of a meta-class. The values of this attribute should be globally unique strings prefixed by the type of identifier. For example, to include a DCE UUID as defined by The Open Group, the UUID would be preceded by "DCE:". The values of this attribute may be used to support merging of different AUTOSAR models. The form of the UUID (Universally Unique Identifier) is taken from a standard defined by the Open Group (was Open Software Foundation). This standard is widely used, including by Microsoft for COM (GUIDs) and by many companies for DCE, which is based on CORBA. The method for generating these 128-bit IDs is published in the standard and the effectiveness and uniqueness of the IDs is not in practice disputed. If the id namespace is omitted, DCE is assumed. An example is "DCE:2fac1234-31f8-11b4-a222-08002b34c003". The uuid attribute has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the timestamp. Tags: xml.attribute=true
         """
         return self.uuid
 
     def setUuid(self, value: Optional[String]) -> Identifiable:
         """
-        The purpose of this attribute is to provide a globally unique identifier for an instance of a meta-class. The values of this attribute should be globally unique strings prefixed by the type of identifier. For example, to include a DCE UUID as defined by The Open Group, the UUID would be preceded by "DCE:". The values of this attribute may be used to support merging of different AUTOSAR models. The form of the UUID (Universally Unique Identifier) is taken from a standard defined by the Open Group (was Open Software Foundation). This standard is widely used, including by Microsoft for COM (GUIDs) and by many companies for DCE, which is based on CORBA. The method for generating these 128-bit IDs is published in the standard and the effectiveness and uniqueness of the IDs is not in practice disputed. If the id namespace is omitted, DCE is assumed. An example is "DCE:2fac1234-31f8-11b4-a222-08002b34c003". The uuid attribute has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the timestamp. Only sets the value if it is not None.
+        The purpose of this attribute is to provide a globally unique identifier for an instance of a meta-class. The values of this attribute should be globally unique strings prefixed by the type of identifier. For example, to include a DCE UUID as defined by The Open Group, the UUID would be preceded by "DCE:". The values of this attribute may be used to support merging of different AUTOSAR models. The form of the UUID (Universally Unique Identifier) is taken from a standard defined by the Open Group (was Open Software Foundation). This standard is widely used, including by Microsoft for COM (GUIDs) and by many companies for DCE, which is based on CORBA. The method for generating these 128-bit IDs is published in the standard and the effectiveness and uniqueness of the IDs is not in practice disputed. If the id namespace is omitted, DCE is assumed. An example is "DCE:2fac1234-31f8-11b4-a222-08002b34c003". The uuid attribute has no semantic meaning for an AUTOSAR model and there is no requirement for AUTOSAR tools to manage the timestamp. Tags: xml.attribute=true A None value is a no-op and does not overwrite an existing uuid.
         """
         if value is not None:
             self.uuid = value

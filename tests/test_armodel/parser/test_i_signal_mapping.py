@@ -58,8 +58,7 @@ class TestReadISignalMapping:
         assert mapping.getTargetSignalRef().getValue() == "/Cluster/TargetTriggering"
 
     def test_get_i_signal_mappings_dispatch(self):
-        gateway_xml = (
-            """<GATEWAY xmlns='%s'>
+        gateway_xml = """<GATEWAY xmlns='%s'>
             <ECU-REF DEST="ECU-INSTANCE">/Ecu/Ecu_A</ECU-REF>
             <SIGNAL-MAPPINGS>
                 <I-SIGNAL-MAPPING>
@@ -71,20 +70,17 @@ class TestReadISignalMapping:
                     <TARGET-SIGNAL-REF DEST="I-SIGNAL-TRIGGERING">/C/T2</TARGET-SIGNAL-REF>
                 </I-SIGNAL-MAPPING>
             </SIGNAL-MAPPINGS>
-        </GATEWAY>"""
-            % NS
-        )
+        </GATEWAY>""" % NS
         element = ET.fromstring(gateway_xml)
 
-        mappings = ARXMLParser().getISignalMappings(element)
+        mappings = ARXMLParser().getISignalMappings(element, "SIGNAL-MAPPINGS")
 
         assert len(mappings) == 2
         assert mappings[0].getSourceSignalRef().getValue() == "/C/S"
         assert mappings[1].getTargetSignalRef().getValue() == "/C/T2"
 
     def test_gateway_dispatch_reads_signal_mappings_after_ipdu_mappings(self):
-        gateway_xml = (
-            """<GATEWAY xmlns='%s'>
+        gateway_xml = """<GATEWAY xmlns='%s'>
             <ECU-REF DEST="ECU-INSTANCE">/Ecu/Ecu_A</ECU-REF>
             <FRAME-MAPPINGS>
                 <FRAME-MAPPING>
@@ -103,14 +99,12 @@ class TestReadISignalMapping:
                     <TARGET-SIGNAL-REF DEST="I-SIGNAL-TRIGGERING">/C/TT</TARGET-SIGNAL-REF>
                 </I-SIGNAL-MAPPING>
             </SIGNAL-MAPPINGS>
-        </GATEWAY>"""
-            % NS
-        )
+        </GATEWAY>""" % NS
         element = ET.fromstring(gateway_xml)
 
         gateway_children = [child.tag.split("}")[-1] for child in element]
         assert gateway_children.index("ECU-REF") < gateway_children.index("FRAME-MAPPINGS") < gateway_children.index("I-PDU-MAPPINGS") < gateway_children.index("SIGNAL-MAPPINGS")
 
-        mappings = ARXMLParser().getISignalMappings(element)
+        mappings = ARXMLParser().getISignalMappings(element, "SIGNAL-MAPPINGS")
         assert len(mappings) == 1
         assert mappings[0].getSourceSignalRef().getValue() == "/C/ST"

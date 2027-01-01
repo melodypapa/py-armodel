@@ -1,5 +1,7 @@
 """This module contains tests for the RequirementsTracing module."""
 
+import re
+
 from armodel import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.DocumentationOnM1 import StandardNameEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
@@ -14,12 +16,38 @@ from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing impor
 class TestTraceableText:
     """Test class for TraceableText class."""
 
-    def test_traceable_text_matches_table_note(self):
+    def test_traceable_text_matches_r26_11_spec_note(self):
         assert TraceableText.__doc__.strip() == (
-            "This meta-class represents the ability to denote a traceable text item such as requirements etc. "
-            "The following approach applies: shortName represents the tag for tracing, longName represents the head line, "
-            "category represents the kind of the tagged text (see [constr_2540])"
+            "Represents a paragraph level text which can be referenced in order to establish tracing. "
+            "It supports specific tracing of document items as specified in [TPS_STDT_00098]. "
+            "The following approach applies: • shortName : represents the tag for tracing • longName : represents the headline "
+            "• category : represents the kind of the tagged text"
         )
+        assert TraceableText.__init__.__doc__ is None
+
+    def test_traceable_text_member_docstrings_verbatim_r26_11(self):
+        """R26-11 Table 9.30 text Note + Tags tail verbatim on inline comment and accessors (Rule 0012.2.5.3)."""
+        note = "This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false"
+        assert " ".join(TraceableText.getText.__doc__.split()).startswith(note)
+        assert " ".join(TraceableText.setText.__doc__.split()).startswith(note)
+        from pathlib import Path
+
+        source_path = Path(__import__("armodel").__file__).resolve().parent.joinpath("models/M2/MSR/Documentation/BlockElements/RequirementsTracing.py")
+        lines = source_path.read_text(encoding="utf-8").splitlines()
+        start = next(i for i, line in enumerate(lines) if line.startswith("class TraceableText("))
+        init_line = next(i for i in range(start, len(lines)) if lines[i].strip().startswith("def __init__"))
+        end = next(i for i in range(init_line + 1, len(lines)) if re.match(r"^\s{4}def\s", lines[i]))
+        found = None
+        for i in range(start, end):
+            m = re.match(r"^\s+self\.(\w+)\s*[:=]", lines[i])
+            if m and m.group(1) == "text":
+                comment = ""
+                j = i - 1
+                while j > start and lines[j].strip().startswith("#"):
+                    comment = lines[j].strip().lstrip("#").strip() + " " + comment
+                    j -= 1
+                found = comment.strip()
+        assert found == note
 
     def test_traceable_text_initialization(self):
         """Test that a TraceableText object can be initialized with default values."""
@@ -53,7 +81,75 @@ class TestTraceableText:
 
 
 class TestStructuredReq:
-    """Test class for StructuredReq class."""
+    """Test class for StructuredReq class (R26-11 CP DiagnosticExtractTemplate Table 4.156, p.172)."""
+
+    EXPECTED_NOTES = {
+        "appliesTos": ("getAppliesTos", "addAppliesTo", "This attribute represents the platform the requirement is assigned to. Tags: xml.namePlural=APPLIES-TO-DEPENDENCIES xml.sequenceOffset=25"),
+        "conflicts": ("getConflicts", "setConflicts", "This represents an informal specification of conflicts. Tags: atp.Splitkey=conflicts xml.sequenceOffset=40"),
+        "date": ("getDate", "setDate", "This represents the date when the requirement was initiated."),
+        "dependencies": (
+            "getDependencies",
+            "setDependencies",
+            "This represents an informal specification of dependencies. Note that upstream tracing should be formalized in the property trace provided by the superclass Traceable. Tags: atp.Splitkey=dependencies xml.sequenceOffset=30",
+        ),
+        "description": ("getDescription", "setDescription", "This represents the general description of the requirement. Tags: atp.Splitkey=description xml.sequenceOffset=10"),
+        "importance": ("getImportance", "setImportance", "This allows to represent the importance of the requirement. Tags: xml.sequenceOffset=8"),
+        "issuedBy": ("getIssuedBy", "setIssuedBy", "This represents the person, organization or authority which issued the requirement. Tags: xml.sequenceOffset=6"),
+        "rationale": ("getRationale", "setRationale", "This represents the rationale of the requirement. Tags: atp.Splitkey=rationale xml.sequenceOffset=20"),
+        "remark": (
+            "getRemark",
+            "setRemark",
+            "This represents an informal remark. Note that this is not modeled as annotation, since these remark is still essential part of the requirement. Tags: atp.Splitkey=remark xml.sequenceOffset=60",
+        ),
+        "supportingMaterial": (
+            "getSupportingMaterial",
+            "setSupportingMaterial",
+            "This represents an informal specification of the supporting material. Tags: atp.Splitkey=supportingMaterial xml.sequenceOffset=50",
+        ),
+        "testedItemRefs": (
+            "getTestedItemRefs",
+            "addTestedItemRef",
+            "This association represents the ability to trace on the same specification level. This supports for example the of acceptance tests. Tags: atp.Splitkey=testedItem xml.sequenceOffset=70",
+        ),
+        "type": ("getType", "setType", 'This attribute allows to denote the type of requirement to denote for example is it an "enhancement", "new feature" etc. Tags: xml.sequenceOffset=7'),
+        "useCase": (
+            "getUseCase",
+            "setUseCase",
+            "This describes the relevant use cases. Note that formal references to use cases should be done in the trace relation. Tags: atp.Splitkey=useCase xml.sequenceOffset=35",
+        ),
+    }
+
+    def test_structured_req_matches_r26_11_spec_note(self):
+        assert StructuredReq.__doc__.strip() == (
+            "This represents a structured requirement. This is intended for a case where specific requirements for features are collected. " "Note that this can be rendered as a labeled list."
+        )
+        assert StructuredReq.__init__.__doc__ is None
+
+    def test_structured_req_member_docstrings_verbatim_r26_11(self):
+        """Table 4.156 Notes + Tags tails verbatim on inline comments and every accessor (Rule 0012.2.5.3)."""
+        for field, (getter, mutator, note) in self.EXPECTED_NOTES.items():
+            assert " ".join(getattr(StructuredReq, getter).__doc__.split()).startswith(note), getter
+            assert " ".join(getattr(StructuredReq, mutator).__doc__.split()).startswith(note), mutator
+        from pathlib import Path
+
+        source_path = Path(__import__("armodel").__file__).resolve().parent.joinpath("models/M2/MSR/Documentation/BlockElements/RequirementsTracing.py")
+        lines = source_path.read_text(encoding="utf-8").splitlines()
+        start = next(i for i, line in enumerate(lines) if line.startswith("class StructuredReq("))
+        init_line = next(i for i in range(start, len(lines)) if lines[i].strip().startswith("def __init__"))
+        end = next(i for i in range(init_line + 1, len(lines)) if re.match(r"^\s{4}def\s", lines[i]))
+        found = {}
+        for i in range(start, end):
+            m = re.match(r"^\s+self\.(\w+)\s*[:=]", lines[i])
+            if m and m.group(1) in self.EXPECTED_NOTES:
+                comment = ""
+                j = i - 1
+                while j > start and lines[j].strip().startswith("#"):
+                    comment = lines[j].strip().lstrip("#").strip() + " " + comment
+                    j -= 1
+                found[m.group(1)] = comment.strip()
+        assert set(found) == set(self.EXPECTED_NOTES)
+        for field, (_, _, note) in self.EXPECTED_NOTES.items():
+            assert found[field] == note, field
 
     def test_structured_req_initialization(self):
         """Test that a StructuredReq object can be initialized with default values."""

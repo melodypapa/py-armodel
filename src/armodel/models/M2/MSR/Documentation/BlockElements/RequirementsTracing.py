@@ -61,40 +61,33 @@ class Traceable(MultilanguageReferrable, ABC):
 
 class TraceableText(Traceable, Identifiable, VariationPointCapable):
     """
-    This meta-class represents the ability to denote a traceable text item such as requirements etc. The following approach applies: shortName represents the tag for tracing, longName represents the head line, category represents the kind of the tagged text (see [constr_2540])
+    Represents a paragraph level text which can be referenced in order to establish tracing. It supports specific tracing of document items as specified in [TPS_STDT_00098]. The following approach applies: • shortName : represents the tag for tracing • longName : represents the headline • category : represents the kind of the tagged text
     """
 
     # TraceableText method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.30, p.313
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.30, p.334
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getText          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setText          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTraceRefs     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11  (inherited from Traceable, Table 9.29)
-    # [x] addTraceRef      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11  (inherited from Traceable, Table 9.29)
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getText   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setText   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
 
-        # This represents the text to which the tag applies.
+        # This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false
         self.text: Optional[DocumentationBlock] = None
 
     def getText(self) -> Optional[DocumentationBlock]:
         """
-        This represents the text to which the tag applies.
-
-        Returns:
-            The text to which the tag applies
+        This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false
         """
         return self.text
 
     def setText(self, value: Optional[DocumentationBlock]) -> TraceableText:
         """
-        This represents the text to which the tag applies. A None value is a no-op and is not set.
-
-        Returns:
-            self for method chaining
+        This represents the text to which the tag applies. Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false A None value is a no-op and does not overwrite an existing text.
         """
         if value is not None:
             self.text = value
@@ -107,94 +100,89 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
     """
 
     # StructuredReq method parity checklist:
-    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.31, p.314
-    # Spec verified: R23-11
+    # Spec: R26-11/AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf, Table 4.156, p.172
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAppliesTos          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addAppliesTo           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getConflicts           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setConflicts           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDate                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDate                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDependencies        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDependencies        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDescription         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDescription         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getImportance          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setImportance          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIssuedBy            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIssuedBy            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRationale           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRationale           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getRemark              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setRemark              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSupportingMaterial  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSupportingMaterial  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTestedItemRefs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addTestedItemRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getType                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setType                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getUseCase             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setUseCase             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__               [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAppliesTos          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addAppliesTo           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getConflicts           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setConflicts           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDate                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDate                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDependencies        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDependencies        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDescription         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDescription         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getImportance          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setImportance          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getIssuedBy            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setIssuedBy            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRationale           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRationale           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getRemark              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setRemark              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSupportingMaterial  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSupportingMaterial  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTestedItemRefs      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addTestedItemRef       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getType                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setType                [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getUseCase             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setUseCase             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         super().__init__(parent, short_name)
 
-        # This attribute represents the platform the requirement is assigned to.
+        # This attribute represents the platform the requirement is assigned to. Tags: xml.namePlural=APPLIES-TO-DEPENDENCIES xml.sequenceOffset=25
         self.appliesTos: List[StandardNameEnum] = []
 
-        # This represents an informal specification of conflicts.
+        # This represents an informal specification of conflicts. Tags: atp.Splitkey=conflicts xml.sequenceOffset=40
         self.conflicts: Optional[DocumentationBlock] = None
 
         # This represents the date when the requirement was initiated.
         self.date: Optional[DateTime] = None
 
-        # This represents an informal specification of dependencies. Note that upstream tracing should be formalized in the property trace provided by the superclass Traceable.
+        # This represents an informal specification of dependencies. Note that upstream tracing should be formalized in the property trace provided by the superclass Traceable. Tags: atp.Splitkey=dependencies xml.sequenceOffset=30
         self.dependencies: Optional[DocumentationBlock] = None
 
-        # This represents the general description of the requirement.
+        # This represents the general description of the requirement. Tags: atp.Splitkey=description xml.sequenceOffset=10
         self.description: Optional[DocumentationBlock] = None
 
-        # This allows to represent the importance of the requirement.
+        # This allows to represent the importance of the requirement. Tags: xml.sequenceOffset=8
         self.importance: Optional[String] = None
 
-        # This represents the person, organization or authority which issued the requirement.
+        # This represents the person, organization or authority which issued the requirement. Tags: xml.sequenceOffset=6
         self.issuedBy: Optional[String] = None
 
-        # This represents the rationale of the requirement.
+        # This represents the rationale of the requirement. Tags: atp.Splitkey=rationale xml.sequenceOffset=20
         self.rationale: Optional[DocumentationBlock] = None
 
-        # This represents an informal remark. Note that this is not modeled as annotation, since these remark is still essential part of the requirement.
+        # This represents an informal remark. Note that this is not modeled as annotation, since these remark is still essential part of the requirement. Tags: atp.Splitkey=remark xml.sequenceOffset=60
         self.remark: Optional[DocumentationBlock] = None
 
-        # This represents an informal specification of the supporting material.
+        # This represents an informal specification of the supporting material. Tags: atp.Splitkey=supportingMaterial xml.sequenceOffset=50
         self.supportingMaterial: Optional[DocumentationBlock] = None
 
-        # This association represents the ability to trace on the same specification level. This supports for example the of acceptance tests.
+        # This association represents the ability to trace on the same specification level. This supports for example the of acceptance tests. Tags: atp.Splitkey=testedItem xml.sequenceOffset=70
         self.testedItemRefs: List[RefType] = []
 
-        # This attribute allows to denote the type of requirement to denote for example is it an "enhancement", "new feature" etc.
+        # This attribute allows to denote the type of requirement to denote for example is it an "enhancement", "new feature" etc. Tags: xml.sequenceOffset=7
         self.type: Optional[String] = None
 
-        # This describes the relevant use cases. Note that formal references to use cases should be done in the trace relation.
+        # This describes the relevant use cases. Note that formal references to use cases should be done in the trace relation. Tags: atp.Splitkey=useCase xml.sequenceOffset=35
         self.useCase: Optional[DocumentationBlock] = None
 
     def getAppliesTos(self) -> List[StandardNameEnum]:
         """
-        This attribute represents the platform the requirement is assigned to.
-
-        Returns:
-            The platforms the requirement is assigned to
+        This attribute represents the platform the requirement is assigned to. Tags: xml.namePlural=APPLIES-TO-DEPENDENCIES xml.sequenceOffset=25
         """
         return self.appliesTos
 
     def addAppliesTo(self, value: Optional[StandardNameEnum]) -> StructuredReq:
         """
-        This attribute represents the platform the requirement is assigned to. A None value is a no-op and is not appended.
-
-        Returns:
-            self for method chaining
+        This attribute represents the platform the requirement is assigned to. Tags: xml.namePlural=APPLIES-TO-DEPENDENCIES xml.sequenceOffset=25 A None value is a no-op and is not appended.
         """
         if value is not None:
             self.appliesTos.append(value)
@@ -202,19 +190,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getConflicts(self) -> Optional[DocumentationBlock]:
         """
-        This represents an informal specification of conflicts.
-
-        Returns:
-            The informal specification of conflicts
+        This represents an informal specification of conflicts. Tags: atp.Splitkey=conflicts xml.sequenceOffset=40
         """
         return self.conflicts
 
     def setConflicts(self, value: Optional[DocumentationBlock]) -> StructuredReq:
         """
-        This represents an informal specification of conflicts. A None value is a no-op and does not overwrite an existing conflicts.
-
-        Returns:
-            self for method chaining
+        This represents an informal specification of conflicts. Tags: atp.Splitkey=conflicts xml.sequenceOffset=40 A None value is a no-op and does not overwrite an existing conflicts.
         """
         if value is not None:
             self.conflicts = value
@@ -223,18 +205,12 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
     def getDate(self) -> Optional[DateTime]:
         """
         This represents the date when the requirement was initiated.
-
-        Returns:
-            The date when the requirement was initiated
         """
         return self.date
 
     def setDate(self, value: Optional[DateTime]) -> StructuredReq:
         """
         This represents the date when the requirement was initiated. A None value is a no-op and does not overwrite an existing date.
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.date = value
@@ -242,19 +218,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getDependencies(self) -> Optional[DocumentationBlock]:
         """
-        This represents an informal specification of dependencies.
-
-        Returns:
-            The informal specification of dependencies
+        This represents an informal specification of dependencies. Note that upstream tracing should be formalized in the property trace provided by the superclass Traceable. Tags: atp.Splitkey=dependencies xml.sequenceOffset=30
         """
         return self.dependencies
 
     def setDependencies(self, value: Optional[DocumentationBlock]) -> StructuredReq:
         """
-        This represents an informal specification of dependencies. A None value is a no-op and does not overwrite an existing dependencies.
-
-        Returns:
-            self for method chaining
+        This represents an informal specification of dependencies. Note that upstream tracing should be formalized in the property trace provided by the superclass Traceable. Tags: atp.Splitkey=dependencies xml.sequenceOffset=30 A None value is a no-op and does not overwrite an existing dependencies.
         """
         if value is not None:
             self.dependencies = value
@@ -262,19 +232,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getDescription(self) -> Optional[DocumentationBlock]:
         """
-        This represents the general description of the requirement.
-
-        Returns:
-            The general description of the requirement
+        This represents the general description of the requirement. Tags: atp.Splitkey=description xml.sequenceOffset=10
         """
         return self.description
 
     def setDescription(self, value: Optional[DocumentationBlock]) -> StructuredReq:
         """
-        This represents the general description of the requirement. A None value is a no-op and does not overwrite an existing description.
-
-        Returns:
-            self for method chaining
+        This represents the general description of the requirement. Tags: atp.Splitkey=description xml.sequenceOffset=10 A None value is a no-op and does not overwrite an existing description.
         """
         if value is not None:
             self.description = value
@@ -282,19 +246,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getImportance(self) -> Optional[String]:
         """
-        This allows to represent the importance of the requirement.
-
-        Returns:
-            The importance of the requirement
+        This allows to represent the importance of the requirement. Tags: xml.sequenceOffset=8
         """
         return self.importance
 
     def setImportance(self, value: Optional[String]) -> StructuredReq:
         """
-        This allows to represent the importance of the requirement. A None value is a no-op and does not overwrite an existing importance.
-
-        Returns:
-            self for method chaining
+        This allows to represent the importance of the requirement. Tags: xml.sequenceOffset=8 A None value is a no-op and does not overwrite an existing importance.
         """
         if value is not None:
             self.importance = value
@@ -302,19 +260,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getIssuedBy(self) -> Optional[String]:
         """
-        This represents the person, organization or authority which issued the requirement.
-
-        Returns:
-            The person, organization or authority which issued the requirement
+        This represents the person, organization or authority which issued the requirement. Tags: xml.sequenceOffset=6
         """
         return self.issuedBy
 
     def setIssuedBy(self, value: Optional[String]) -> StructuredReq:
         """
-        This represents the person, organization or authority which issued the requirement. A None value is a no-op and does not overwrite an existing issuedBy.
-
-        Returns:
-            self for method chaining
+        This represents the person, organization or authority which issued the requirement. Tags: xml.sequenceOffset=6 A None value is a no-op and does not overwrite an existing issuedBy.
         """
         if value is not None:
             self.issuedBy = value
@@ -322,19 +274,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getRationale(self) -> Optional[DocumentationBlock]:
         """
-        This represents the rationale of the requirement.
-
-        Returns:
-            The rationale of the requirement
+        This represents the rationale of the requirement. Tags: atp.Splitkey=rationale xml.sequenceOffset=20
         """
         return self.rationale
 
     def setRationale(self, value: Optional[DocumentationBlock]) -> StructuredReq:
         """
-        This represents the rationale of the requirement. A None value is a no-op and does not overwrite an existing rationale.
-
-        Returns:
-            self for method chaining
+        This represents the rationale of the requirement. Tags: atp.Splitkey=rationale xml.sequenceOffset=20 A None value is a no-op and does not overwrite an existing rationale.
         """
         if value is not None:
             self.rationale = value
@@ -342,19 +288,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getRemark(self) -> Optional[DocumentationBlock]:
         """
-        This represents an informal remark. Note that this is not modeled as annotation, since these remark is still essential part of the requirement.
-
-        Returns:
-            The informal remark
+        This represents an informal remark. Note that this is not modeled as annotation, since these remark is still essential part of the requirement. Tags: atp.Splitkey=remark xml.sequenceOffset=60
         """
         return self.remark
 
     def setRemark(self, value: Optional[DocumentationBlock]) -> StructuredReq:
         """
-        This represents an informal remark. Note that this is not modeled as annotation, since these remark is still essential part of the requirement. A None value is a no-op and does not overwrite an existing remark.
-
-        Returns:
-            self for method chaining
+        This represents an informal remark. Note that this is not modeled as annotation, since these remark is still essential part of the requirement. Tags: atp.Splitkey=remark xml.sequenceOffset=60 A None value is a no-op and does not overwrite an existing remark.
         """
         if value is not None:
             self.remark = value
@@ -362,19 +302,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getSupportingMaterial(self) -> Optional[DocumentationBlock]:
         """
-        This represents an informal specification of the supporting material.
-
-        Returns:
-            The informal specification of the supporting material
+        This represents an informal specification of the supporting material. Tags: atp.Splitkey=supportingMaterial xml.sequenceOffset=50
         """
         return self.supportingMaterial
 
     def setSupportingMaterial(self, value: Optional[DocumentationBlock]) -> StructuredReq:
         """
-        This represents an informal specification of the supporting material. A None value is a no-op and does not overwrite an existing supportingMaterial.
-
-        Returns:
-            self for method chaining
+        This represents an informal specification of the supporting material. Tags: atp.Splitkey=supportingMaterial xml.sequenceOffset=50 A None value is a no-op and does not overwrite an existing supportingMaterial.
         """
         if value is not None:
             self.supportingMaterial = value
@@ -382,19 +316,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getTestedItemRefs(self) -> List[RefType]:
         """
-        This association represents the ability to trace on the same specification level. This supports for example the of acceptance tests.
-
-        Returns:
-            The references on the same specification level
+        This association represents the ability to trace on the same specification level. This supports for example the of acceptance tests. Tags: atp.Splitkey=testedItem xml.sequenceOffset=70
         """
         return self.testedItemRefs
 
     def addTestedItemRef(self, value: Optional[RefType]) -> StructuredReq:
         """
-        This association represents the ability to trace on the same specification level. This supports for example the of acceptance tests. A None value is a no-op and is not appended.
-
-        Returns:
-            self for method chaining
+        This association represents the ability to trace on the same specification level. This supports for example the of acceptance tests. Tags: atp.Splitkey=testedItem xml.sequenceOffset=70 A None value is a no-op and is not appended.
         """
         if value is not None:
             self.testedItemRefs.append(value)
@@ -402,19 +330,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getType(self) -> Optional[String]:
         """
-        This attribute allows to denote the type of requirement to denote for example is it an "enhancement", "new feature" etc.
-
-        Returns:
-            The type of requirement
+        This attribute allows to denote the type of requirement to denote for example is it an "enhancement", "new feature" etc. Tags: xml.sequenceOffset=7
         """
         return self.type
 
     def setType(self, value: Optional[String]) -> StructuredReq:
         """
-        This attribute allows to denote the type of requirement to denote for example is it an "enhancement", "new feature" etc. A None value is a no-op and does not overwrite an existing type.
-
-        Returns:
-            self for method chaining
+        This attribute allows to denote the type of requirement to denote for example is it an "enhancement", "new feature" etc. Tags: xml.sequenceOffset=7 A None value is a no-op and does not overwrite an existing type.
         """
         if value is not None:
             self.type = value
@@ -422,19 +344,13 @@ class StructuredReq(Traceable, Identifiable, VariationPointCapable):
 
     def getUseCase(self) -> Optional[DocumentationBlock]:
         """
-        This describes the relevant use cases. Note that formal references to use cases should be done in the trace relation.
-
-        Returns:
-            The relevant use cases
+        This describes the relevant use cases. Note that formal references to use cases should be done in the trace relation. Tags: atp.Splitkey=useCase xml.sequenceOffset=35
         """
         return self.useCase
 
     def setUseCase(self, value: Optional[DocumentationBlock]) -> StructuredReq:
         """
-        This describes the relevant use cases. Note that formal references to use cases should be done in the trace relation. A None value is a no-op and does not overwrite an existing useCase.
-
-        Returns:
-            self for method chaining
+        This describes the relevant use cases. Note that formal references to use cases should be done in the trace relation. Tags: atp.Splitkey=useCase xml.sequenceOffset=35 A None value is a no-op and does not overwrite an existing useCase.
         """
         if value is not None:
             self.useCase = value

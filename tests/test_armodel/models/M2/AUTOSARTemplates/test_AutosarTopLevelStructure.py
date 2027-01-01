@@ -8,6 +8,7 @@ This module tests the AUTOSAR-related classes including:
 - AUTOSARDoc
 """
 
+import inspect
 from unittest.mock import Mock, patch
 
 import pytest
@@ -36,6 +37,18 @@ class TestFileInfoComment:
         expected = "This class supports StructuredComment to provide auxiliary information with the goal to create a comment."
         assert FileInfoComment.__doc__ is not None
         assert FileInfoComment.__doc__.strip() == expected
+
+    def test_r26_11_sdg_note_tail_verbatim(self):
+        """R26-11 Table 2.1 sdg Note tail reaches the __init__ comment and every accessor."""
+        import inspect
+
+        tail = "Tags: atp.Splitkey=sdg, sdg.sdgCaption.shortName"
+        source = inspect.getsource(FileInfoComment)
+        assert source.count(tail) == 4
+        for fn in (FileInfoComment.getSdgs, FileInfoComment.setSdgs, FileInfoComment.addSdg):
+            assert tail in (fn.__doc__ or "")
+        assert "# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 2.1, p.32" in source
+        assert "# Releases: R4.3.1 - R26-11" in source
 
     def test_file_info_comment_initialization(self):
         """Test that FileInfoComment initializes with an empty sdgs list."""
@@ -84,6 +97,24 @@ class TestFileInfoComment:
 
 class TestAbstractAUTOSAR:
     """Test cases for the AbstractAUTOSAR class."""
+
+    R26_11_ATTRIBUTE_NOTES = {
+        "getAdminData": "This represents the administrative data of an Autosar file. Tags: atp.Splitkey=adminData xml.sequenceOffset=10",
+        "getARPackages": "This is the top level package in an AUTOSAR model. Stereotypes: atpVariation Tags: atp.Splitkey=arPackage, arPackage.shortName, ar Package.variationPoint.shortLabel vh.latestBindingTime=blueprintDerivationTime xml.sequenceOffset=30",
+        "getFileInfoComment": "This represents a possibility to provide a structured comment in an AUTOSAR file. Stereotypes: atpStructuredComment Tags: atp.Splitkey=fileInfoComment xml.roleElement=true xml.sequenceOffset=-10",
+        "getIntroduction": "This represents an introduction on the Autosar file. It is intended for example to represent disclaimers and legal notes. Tags: atp.Splitkey=introduction xml.sequenceOffset=20",
+    }
+
+    def test_r26_11_attribute_notes_verbatim(self):
+        """R26-11 Table E.1 (p.443) attribute Notes/tails verbatim; framework helper provenance."""
+        for method_name, note in self.R26_11_ATTRIBUTE_NOTES.items():
+            assert getattr(AbstractAUTOSAR, method_name).__doc__ == note
+        source = inspect.getsource(AbstractAUTOSAR)
+        assert "# Framework:" in source
+        assert "# Framework verified: no own spec table" in source
+        assert "cf. R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443" in source
+        assert "# Spec:" not in source
+        assert "# Spec verified: R26-11" not in source
 
     def test_abstract_autosar_initialization(self):
         """Test that AbstractAUTOSAR initializes with all required attributes."""
@@ -855,6 +886,15 @@ class TestAbstractAUTOSAR:
 
 class TestAUTOSAR:
     """Test cases for the AUTOSAR singleton class."""
+
+    R26_11_CLASS_NOTE = "Root element of an AUTOSAR description, also the root element in corresponding XML documents. Tags: xml.globalElement=true"
+
+    def test_r26_11_class_note_verbatim(self):
+        """R26-11 Table E.1 (p.443) class Note verbatim; framework methods carry no docstring."""
+        assert AUTOSAR.__doc__.strip() == self.R26_11_CLASS_NOTE
+        assert AUTOSAR.getInstance.__doc__ is None
+        assert AUTOSAR.new.__doc__ is None
+        assert AUTOSAR.__init__.__doc__ is None
 
     def test_autosar_get_instance(self):
         """Test that AUTOSAR.getInstance() returns the singleton instance."""

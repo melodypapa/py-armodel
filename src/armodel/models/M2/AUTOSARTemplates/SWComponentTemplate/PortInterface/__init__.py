@@ -97,7 +97,6 @@ class DataInterface(PortInterface, ABC):
 
     # DataInterface method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.19, p.87 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__ [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -112,7 +111,6 @@ class NvDataInterface(DataInterface):
 
     # NvDataInterface method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 11.5, p.664 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getNvDatas     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -147,7 +145,6 @@ class ParameterInterface(DataInterface):
 
     # ParameterInterface method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 2.2, p.41 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getParameters                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -178,7 +175,6 @@ class InvalidationPolicy(ARObject):
 
     # InvalidationPolicy method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.2, p.97 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -333,7 +329,6 @@ class SenderReceiverInterface(DataInterface):
 
     # SenderReceiverInterface method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.94 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createDataElement         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -667,7 +662,6 @@ class TriggerInterface(PortInterface):
 
     # TriggerInterface method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.12, p.109 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] createTrigger  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
@@ -729,7 +723,6 @@ class PortInterfaceMapping(AtpBlueprintable, VariationPointCapable, ABC):
 
     # PortInterfaceMapping method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.20, p.119 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -821,7 +814,6 @@ class SubElementRef(ARObject, ABC):
 
     # SubElementRef method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.33, p.138 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
 
@@ -950,7 +942,6 @@ class TextTableMapping(ARObject):
 
     # TextTableMapping method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.36, p.145 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getBitfieldTextTableMaskFirst  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1065,7 +1056,6 @@ class SubElementMapping(ARObject):
 
     # SubElementMapping method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.32, p.137 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (textTableMapping multiplicity 0..2 per Table 4.32 — modeled as a list; bound documented here)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -1505,7 +1495,6 @@ class TriggerInterfaceMapping(PortInterfaceMapping):
 
     # TriggerInterfaceMapping method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.30, p.134 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getTriggerMappings            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
@@ -1594,7 +1583,6 @@ class ModeDeclarationMappingSet(AtpType):
 
     # ModeDeclarationMappingSet method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.28, p.132 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
     # [x] getModeDeclarationMappings   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11

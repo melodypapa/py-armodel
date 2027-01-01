@@ -19,7 +19,10 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            `[x]`-everything checklist renders indistinguishable from correct.
 
   ROWS     the block's rows equal the class's methods, in source order (AST, not
-           text). Catches missing and extra rows.
+           text), and each row's release column is a real AUTOSAR release token
+           or `framework` (only on a framework helper class's internal-member
+           rows, where reader and writer are both `[—]`). Catches missing,
+           extra and mis-tagged rows.
 
   BASE     the reader/writer pair for the class calls the reader/writer helper of
            one of its model bases, so inherited `AR:AR-OBJECT` / `AR:REFERRABLE` /
@@ -95,14 +98,16 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            because the assignment is annotated. `# type: ignore` is not
            reported.
 
-  SPECLINE the `# Spec:` line is in canonical Rule 0002 form for a single-corpus
-           class, or the older-corpus fallback form (Rule 0016.3), or an explicit
-           dual-line combine case (Rule 0019).
+  SPECLINE every `# Spec:` line is in canonical Rule 0002 form for a single-corpus
+           class, the older-corpus fallback form (Rule 0016.3), or one of several
+           unified corpus lines backing a multi-release checklist (Rule 0002 /
+           0019); a framework helper uses `# Framework:` instead.
 
-  CITATION the `# Spec:` table id exists in the cited document and that table
-           is captioned for this class (Rule 0002) — table ids are unique only
-           per document. A citation outside the `<pdf>, Table N.M` form, a
-           document outside the corpus, or an XSD-only class stays INFO.
+  CITATION each `# Spec:` table id exists in its cited document and is captioned
+           for this class (Rule 0002); a multi-release checklist backs every
+           distinct row release with a `# Spec:` line (or marker release).
+           A citation outside the `<pdf>, Table N.M` form, a document outside
+           the corpus, or an XSD-only class stays INFO.
 
   SPEC-BASE the model class derives the most-derived base named by the spec
            table's Base row. An under-derived class (DefItem on ARObject where
@@ -125,13 +130,18 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            adjudicate at 9b. No indexed Package row or a non-PDF citation
            stays INFO.
 
-  STAMP    `# Spec verified:` / `# XSD verified:` is present iff every row is
-           `[x]`. A marker over unfinished rows certifies work that was never
-           done (Rule 0012.1); a finished checklist without a marker is the
-           normal state of a class awaiting its 9b gate. The marker must also
-           sit immediately after the (last) `# Spec:` citation line — a
-           displaced marker (after `# Columns:`, after the rows, or above the
-           citation) is how independent stamping passes drift apart.
+  STAMP    `# Spec verified:` / `# XSD verified:` / `# Framework verified:` is
+           present iff every row is `[x]`. A marker over unfinished rows
+           certifies work that was never done (Rule 0012.1); a finished
+           checklist without a marker is the normal state of a class awaiting
+           its 9b gate. The marker must also sit immediately after the (last)
+           `# Spec:` (or `# Framework:`) provenance line — a displaced marker
+           (after `# Columns:`, after the rows, or above the citation) is how
+           independent stamping passes drift apart.
+           `# Framework:` / `# Framework verified: no own spec table` plus
+           `framework` in every row's release column is valid **only** for a
+           pure framework helper class with no own spec table and no XSD group
+           (Rule 0002); `# Spec:` may not borrow another class's table.
 
   VERSION  a class whose XSD group sequence differs between the release it was
            synced from (its marker) and the base release must have the matching
@@ -288,6 +298,16 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            allowed. Helpers used with multiple tags or on already-created
            elements are content-level helpers (Rule 0038) and stay silent.
 
+  SET-LIST
+           Rule 0013.3: a `write<Cls>` emitting a `<KEY>S` wrapper of plain
+           `<KEY>` ref or `AnyInstanceRef` children calls
+           `setChildElementOptionalRefTypeList` / `setAnyInstanceRefList`
+           directly instead of hand-rolling `ET.SubElement(parent, "<KEY>S")`
+           plus a `for ...: setChildElementOptionalRefType(...)` /
+           `setAnyInstanceRef(...)` loop, and the matching `read<Cls>` calls
+           `getChildElementOptionalRefTypeList` / `getAnyInstanceRefList`
+           instead of a hand-rolled `findall` + `for` loop.
+
 Status codes (the audit could not run — not checks):
 
   PARSE    the source file does not parse.
@@ -301,13 +321,15 @@ from __future__ import annotations
 
 import argparse
 import ast
+import contextlib
 import json
 import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
-from typing import Callable, Dict, FrozenSet, List, NamedTuple, Optional, Sequence, Set, Tuple
+from typing import Callable, Dict, FrozenSet, Iterator, List, NamedTuple, Optional, Sequence, Set, Tuple
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 MODELS_DIR = Path("src/armodel/models")
@@ -360,6 +382,8 @@ _INDEXES: Dict[str, object] = {}
 _MEMOS: Dict[str, Dict[tuple, object]] = {}
 _CACHE_DOC: Optional[Dict[str, object]] = None
 _CACHE_DOC_STAMP: Optional[Tuple[str, int, int]] = None
+_CACHE_DIRTY = False
+_CACHE_DEFER_DEPTH = 0
 
 
 def _cached_arg(kind: str):
@@ -397,7 +421,7 @@ def _fingerprint_tree(base: Path, pattern: str) -> str:
             parts.append("%s:%d:%d" % (path.relative_to(_REPO_ROOT), st.st_mtime_ns, st.st_size))
     import hashlib
 
-    return hashlib.sha1("|".join(parts).encode("utf-8")).hexdigest()
+    return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()
 
 
 @_cached_arg("script_stamp")
@@ -440,6 +464,8 @@ def _cache_load() -> Dict[str, object]:
     global _CACHE_DOC, _CACHE_DOC_STAMP
     if not _cache_enabled:
         return {}
+    if _CACHE_DIRTY and _CACHE_DOC is not None:
+        return _CACHE_DOC  # unflushed merges are newer than the file
     try:
         stat = AUDIT_CACHE_FILE.stat()
         stamp = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
@@ -474,7 +500,6 @@ def _cache_read(domain: str) -> Optional[Dict[str, object]]:
 def _cache_merge(domain: str, kind: str, payload: object) -> None:
     if not _cache_enabled:
         return
-    global _CACHE_DOC, _CACHE_DOC_STAMP
     fingerprint = _DOMAINS[domain]()
     raw = _cache_load()
     if raw.get("version") != _CACHE_VERSION:
@@ -490,16 +515,46 @@ def _cache_merge(domain: str, kind: str, payload: object) -> None:
     fresh = dict(raw)
     fresh["fingerprints"] = fingerprints
     fresh["data"] = data
+    _cache_store(fresh)
+
+
+def _cache_store(doc: Dict[str, object]) -> None:
+    """Adopt `doc` as the cache document: write it now, or — inside
+    `deferred_cache_writes()` — keep it in memory for the block's single flush."""
+    global _CACHE_DOC, _CACHE_DOC_STAMP, _CACHE_DIRTY
+    _CACHE_DOC, _CACHE_DOC_STAMP = doc, None
+    if _CACHE_DEFER_DEPTH:
+        _CACHE_DIRTY = True
+        return
+    _cache_write(doc)
+
+
+def _cache_write(doc: Dict[str, object]) -> None:
+    global _CACHE_DOC_STAMP
     tmp = AUDIT_CACHE_FILE.with_name(AUDIT_CACHE_FILE.name + ".tmp")
-    _CACHE_DOC, _CACHE_DOC_STAMP = fresh, None
     try:
         tmp.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(fresh, separators=(",", ":")), encoding="utf-8")
+        tmp.write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
         os.replace(tmp, AUDIT_CACHE_FILE)
         stat = AUDIT_CACHE_FILE.stat()
         _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
     except OSError:
         pass  # a read-only or vanished cache location must never fail the audit
+
+
+@contextlib.contextmanager
+def deferred_cache_writes() -> Iterator[None]:
+    """Hold cache merges in memory and write the file once when the outermost block
+    ends — one audit run used to rewrite the multi-MB file once per rebuilt index."""
+    global _CACHE_DEFER_DEPTH, _CACHE_DIRTY
+    _CACHE_DEFER_DEPTH += 1
+    try:
+        yield
+    finally:
+        _CACHE_DEFER_DEPTH -= 1
+        if not _CACHE_DEFER_DEPTH and _CACHE_DIRTY and _CACHE_DOC is not None:
+            _CACHE_DIRTY = False
+            _cache_write(_CACHE_DOC)
 
 
 def _files_section(domain: str, kind: str) -> Dict[str, list]:
@@ -518,7 +573,6 @@ def _files_section(domain: str, kind: str) -> Dict[str, list]:
 def _files_merge(domain: str, kind: str, partials: Dict[str, list]) -> None:
     if not _cache_enabled:
         return
-    global _CACHE_DOC, _CACHE_DOC_STAMP
     raw = _cache_load()
     if raw.get("version") != _CACHE_VERSION:
         raw = {"version": _CACHE_VERSION, "fingerprints": {}, "data": {}, "files": {}}
@@ -528,16 +582,7 @@ def _files_merge(domain: str, kind: str, partials: Dict[str, list]) -> None:
     files[domain] = stored
     fresh = dict(raw)
     fresh["files"] = files
-    tmp = AUDIT_CACHE_FILE.with_name(AUDIT_CACHE_FILE.name + ".tmp")
-    _CACHE_DOC, _CACHE_DOC_STAMP = fresh, None
-    try:
-        tmp.parent.mkdir(parents=True, exist_ok=True)
-        tmp.write_text(json.dumps(fresh, separators=(",", ":")), encoding="utf-8")
-        os.replace(tmp, AUDIT_CACHE_FILE)
-        stat = AUDIT_CACHE_FILE.stat()
-        _CACHE_DOC_STAMP = (str(AUDIT_CACHE_FILE), stat.st_mtime_ns, stat.st_size)
-    except OSError:
-        pass
+    _cache_store(fresh)
 
 
 def _file_stamp(path: Path) -> str:
@@ -661,11 +706,13 @@ def _cached(kind: str, *, domain: Optional[str] = None, encode=None, decode=None
 def reset_caches() -> None:
     """Drop every in-process index, argument memo and the loaded cache document.
     The single reset seam for tests and `--refresh`."""
-    global _CACHE_DOC, _CACHE_DOC_STAMP
+    global _CACHE_DOC, _CACHE_DOC_STAMP, _CACHE_DIRTY, _CLASS_CHECKLIST_INDEX
     _INDEXES.clear()
     for memo in _MEMOS.values():
         memo.clear()
     _CACHE_DOC = _CACHE_DOC_STAMP = None
+    _CACHE_DIRTY = False
+    _CLASS_CHECKLIST_INDEX = None
 
 
 def _cache_rows_encode(rows: Dict[Tuple[str, str, str], object]) -> List:
@@ -803,6 +850,9 @@ ANY_ROW_RE = re.compile(r"^#\s*\[[ x—]\]\s+(\S+)\s+\[([ x—])\]\s*impl\s+\[([
 HEADER_RE_TMPL = r"^\s*#\s+{}\s+method parity checklist:\s*$"
 
 RELEASE_TOKEN = r"\((?:R\d{2}-\d{2}|\d+\.\d+\.\d+)\)"
+FRAMEWORK_LINE = "# Framework:"
+FRAMEWORK_MARKER = "# Framework verified:"
+_RELEASE_COLUMN_RE = re.compile(r"^(?:R\d{2}-\d{2}|R?\d+\.\d+(?:\.\d+)?)$")
 
 
 class Report:
@@ -1026,6 +1076,8 @@ def check_rows(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
     methods = [n.name for n in node.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
     rows: List[str] = []
     unparsed: List[str] = []
+    bad_tokens: List[str] = []
+    framework_block = _framework_only_block(blk_lines)
     for line in blk_lines:
         m = ANY_ROW_RE.match(line)
         if not m:
@@ -1033,10 +1085,18 @@ def check_rows(rep: Report, cls: str, node: ast.ClassDef, blk_lines: Sequence[st
         rm = ROW_RE.match(line)
         if rm:
             rows.append(rm.group(2))
+            name, reader, writer, release = rm.group(2), rm.group(6), rm.group(7), rm.group(8)
+            if release == "framework":
+                if not framework_block or reader != "—" or writer != "—":
+                    bad_tokens.append("%s (`framework` is only valid on internal-member rows of a framework helper class: `[—] reader [—] writer`)" % name)
+            elif not _RELEASE_COLUMN_RE.match(release):
+                bad_tokens.append("%s (`%s` is not a valid AUTOSAR release token)" % (name, release))
         else:
             unparsed.append(m.group(1))
     if unparsed:
         rep.fail("ROWS", "row(s) not in the 6-column format (impl/docstring/test/reader/writer/release): %s" % ", ".join(unparsed))
+    if bad_tokens:
+        rep.fail("ROWS", "invalid release column token(s): %s" % "; ".join(bad_tokens))
     if rows != methods:
         missing = [m for m in methods if m not in rows]
         extra = [r for r in rows if r not in methods]
@@ -1206,6 +1266,36 @@ def _release_span_index() -> Dict[str, Set[str]]:
             if name in upper:
                 declared.setdefault(name, set()).add(rel)
     return {cls: declared.get(upper_name, set()) for upper_name, cls in upper.items()}
+
+
+@_cached_arg("active_span_segments")
+def _active_span_segments(cls: str) -> List[List[str]]:
+    """Contiguous runs of XSD-active releases for `cls` in canonical order."""
+    active = _release_span_index().get(cls, set())
+    segments: List[List[str]] = []
+    run: List[str] = []
+    for rel in _span_canonical_releases():
+        if rel in active:
+            run.append(rel)
+        elif run:
+            segments.append(run)
+            run = []
+    if run:
+        segments.append(run)
+    return segments
+
+
+@_cached_arg("gapped_xsd_span")
+def _gapped_xsd_span(cls: str) -> bool:
+    """True when inactive gap releases separate the class's active XSD segments
+    (e.g. R3.0.4/R3.1.2 empty groups plus the R4.0.3+ group)."""
+    return len(_active_span_segments(cls)) > 1
+
+
+@_cached_arg("release_declares_upper_group")
+def _release_declares_upper_group(release: str, cls: str) -> bool:
+    """Does `release`'s XSD declare the class's UPPER-SNAKE group at all?"""
+    return _upper_group_name(cls) in (_xsd_schema(release)["declared"] or set())
 
 
 _SPAN_LINE_RE = re.compile(r"^# Releases:\s*(.+)$")
@@ -1415,28 +1505,14 @@ def check_doc_tail(rep: Report, node: ast.ClassDef, lines: Sequence[str], start:
         rep.ok("DOCTAIL", "`Tags:`/`Stereotypes:` tails reach every accessor docstring")
 
 
-@_cached("spec_tables", domain="corpus")
+@_cached("spec_tables")
 def _spec_tables() -> Dict[str, Dict[str, List[str]]]:
-    """{corpus: {document: {table id: [captions]}}} built from the markdown corpus.
+    """`{corpus: {document: {table id: [captions]}}}` from the shared markdown index.
 
-    Table ids are only unique *within* a document — E.38 is `EnumerationMappingTable`
-    in GenericStructureTemplate and `Referrable` in SoftwareComponentTemplate — so a
-    citation can only be validated as a (document, table id) pair.
+    Table IDs are unique only within a document; retain release and document identity
+    in the outer mapping used by citation checks.
     """
-    out: Dict[str, Dict[str, List[str]]] = {}
-    for corpus in _corpora():
-        base = _REPO_ROOT / "autosar" / corpus / "markdown"
-        docs: Dict[str, List[str]] = {}
-        if not base.is_dir():
-            out[corpus] = {}
-            continue
-        for path in sorted(base.glob("*.md")):
-            found: Dict[str, List[str]] = {}
-            for m in re.finditer(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$", path.read_text(encoding="utf-8", errors="replace"), re.M):
-                found.setdefault(m.group(1), []).append(m.group(2).strip())
-            docs[path.stem] = found
-        out[corpus] = docs
-    return out
+    return {corpus: {doc: payload["tables"] for doc, payload in docs.items()} for corpus, docs in _markdown_corpus_index().items()}
 
 
 _CAPTION_TAG_RE = re.compile(r"<<[^>]*>>")
@@ -1451,77 +1527,133 @@ def _norm_caption(name: str) -> str:
     return _CAPTION_SPACE_RE.sub("", name).strip().lower()
 
 
-@_cached("spec_package_rows", domain="corpus", encode=_cache_rows_encode, decode=lambda v: _cache_rows_decode(v, tuple_values=False))
-def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
-    """{(corpus, doc, table id): spec `Package` row} for tables declaring a class.
+_MARKDOWN_CAPTION_RE = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
+_MARKDOWN_DECL_RE = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
+_MARKDOWN_PACKAGE_RE = re.compile(r"^\s*\|\s*Package\s*\|\s*([^|]+)")
 
-    Same attribution stance as `_spec_base_rows`: a markdown block is tied to the
-    caption that names the class the block declares (page-split rendering repeats
-    captions and puts them after the body). Segment spellings keep the spec's
-    rendering (`Data FormatTailoring`, `Protoype`); comparison strips spaces so
-    `TimingDescription Events` maps to the repo's `TimingDescriptionEvents`.
-    """
-    out: Dict[Tuple[str, str, str], str] = {}
-    caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
-    decl_re = re.compile(r"^\s*\|\s*(?:Class|Enumeration|Primitive)\s*\|\s*([A-Za-z0-9_]+)")
-    pkg_re = re.compile(r"^\s*\|\s*Package\s*\|\s*([^|]+)")
+
+def _markdown_files() -> List[Path]:
+    """Markdown paths in `_corpora()` release order, then filename order."""
+    out: List[Path] = []
     for corpus in _corpora():
         base = _REPO_ROOT / "autosar" / corpus / "markdown"
-        if not base.is_dir():
+        if base.is_dir():
+            out.extend(path.relative_to(_REPO_ROOT) for path in sorted(base.glob("*.md")))
+    return out
+
+
+def _markdown_file_partial(path: Path) -> Dict[str, object]:
+    """One read of a corpus markdown document extracts captions, Package and Base rows.
+
+    Attribution deliberately mirrors the former independent builders; the returned
+    payload is JSON-native for `_file_index` persistence.
+    """
+    lines = read(_REPO_ROOT / path).splitlines()
+    captions: List[Tuple[int, str, str]] = []
+    tables: Dict[str, List[str]] = {}
+    for line_num, line in enumerate(lines):
+        match = _MARKDOWN_CAPTION_RE.match(line)
+        if match:
+            table_id, title = match.group(1), match.group(2).strip()
+            captions.append((line_num, table_id, title))
+            tables.setdefault(table_id, []).append(title)
+    normalized_captions = [(line, table_id, title, _norm_caption(title)) for line, table_id, title in captions]
+
+    blocks: List[Tuple[int, int, str, Optional[str], Optional[str]]] = []
+    i = 0
+    while i < len(lines):
+        if not lines[i].lstrip().startswith("|"):
+            i += 1
             continue
-        for path in sorted(base.glob("*.md")):
-            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-            blocks: List[Tuple[int, int, str, Optional[str]]] = []
-            i = 0
-            while i < len(lines):
-                if lines[i].lstrip().startswith("|"):
-                    j = i
-                    cls_name: Optional[str] = None
-                    pkg: Optional[str] = None
-                    while j < len(lines) and lines[j].lstrip().startswith("|"):
-                        if cls_name is None:
-                            m = decl_re.match(lines[j])
-                            if m:
-                                cls_name = m.group(1)
-                        m = pkg_re.match(lines[j])
-                        if m and pkg is None:
-                            pkg = m.group(1).strip()
-                        j += 1
-                    blocks.append((i, j, cls_name or "", pkg))
-                    i = j
-                else:
-                    i += 1
-            caps: List[Tuple[int, str, str]] = []
-            for k, line in enumerate(lines):
-                m = caption_re.match(line)
-                if m:
-                    caps.append((k, m.group(1), m.group(2)))
-            # normalizing every caption against every declared name made this
-            # builder the #2 audit hot spot (12M regex calls); normalize once
-            ncaps = [(cap[0], cap[1], cap[2], _norm_caption(cap[2])) for cap in caps]
-            for idx, (b_start, b_end, cls_name, pkg) in enumerate(blocks):
-                if pkg is None:
-                    continue
-                # An image/blank line can split the declaration from the Package
-                # row into two '|' runs. Let the orphaned Package fragment reuse
-                # the declaration of the immediately preceding nearby run.
-                declared = cls_name
-                if not declared:
-                    for prev_start, prev_end, prev_cls, _ in reversed(blocks[:idx]):
-                        if prev_cls and b_start - prev_end <= 5:
-                            declared = prev_cls
-                            break
-                if not declared:
-                    continue
-                target = _norm_caption(declared)
-                best: Optional[Tuple[int, str, str]] = None
-                for cap in ncaps:
-                    if cap[3] == target:
-                        dist = abs(cap[0] - b_start)
-                        if best is None or dist < best[0]:
-                            best = (dist, cap[1], cap[2])
-                if best is not None:
-                    out.setdefault((corpus, path.stem, best[1]), pkg)
+        j = i
+        class_name: Optional[str] = None
+        base_declared: Optional[str] = None
+        package: Optional[str] = None
+        while j < len(lines) and lines[j].lstrip().startswith("|"):
+            class_match = _MARKDOWN_DECL_RE.match(lines[j])
+            if class_name is None and class_match:
+                class_name = class_match.group(1)
+            cells = [cell.strip() for cell in lines[j].strip().strip("|").split("|")]
+            if base_declared is None and len(cells) > 1 and cells[0].lower() in ("class", "enumeration", "primitive"):
+                base_declared = cells[1]
+            package_match = _MARKDOWN_PACKAGE_RE.match(lines[j])
+            if package is None and package_match:
+                package = package_match.group(1).strip()
+            j += 1
+        blocks.append((i, j, class_name or "", package, base_declared))
+        i = j
+
+    package_rows: Dict[str, str] = {}
+    for block_index, (start, end, class_name, package, _base_declared) in enumerate(blocks):
+        if package is None:
+            continue
+        declared = class_name
+        if not declared:
+            for previous_start, previous_end, previous_class, _previous_package, _previous_base in reversed(blocks[:block_index]):
+                if previous_class and start - previous_end <= 5:
+                    declared = previous_class
+                    break
+        if not declared:
+            continue
+        target = _norm_caption(declared)
+        best: Optional[Tuple[int, str, str]] = None
+        for caption_line, table_id, title, normalized in normalized_captions:
+            if normalized == target:
+                distance = abs(caption_line - start)
+                if best is None or distance < best[0]:
+                    best = (distance, table_id, title)
+        if best is not None:
+            package_rows.setdefault(best[1], package)
+
+    base_rows: Dict[str, List[str]] = {}
+    by_title: Dict[str, List[Tuple[int, str, str]]] = {}
+    for line_num, table_id, title in captions:
+        by_title.setdefault(_norm_caption(title), []).append((line_num, table_id, title))
+    for start, end, _class_name, _package, declared in blocks:
+        if not captions:
+            break
+        middle = (start + end - 1) / 2
+        candidates = by_title.get(_norm_caption(declared)) if declared else None
+        caption_line, table_id, _title = min(candidates or captions, key=lambda cap: abs(cap[0] - middle))
+        if candidates and abs(caption_line - start) > 250:
+            continue
+        for line in lines[start:end]:
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if not cells or cells[0].lower() != "base":
+                continue
+            for cell in cells[1:]:
+                for name in cell.split(","):
+                    name = name.strip()
+                    if name and name != "-":
+                        names = base_rows.setdefault(table_id, [])
+                        if name not in names:
+                            names.append(name)
+    return {"tables": tables, "packages": package_rows, "bases": base_rows}
+
+
+def _markdown_index_fold(parts: Sequence[Tuple[str, dict]]) -> Dict[str, Dict[str, Dict[str, object]]]:
+    out: Dict[str, Dict[str, Dict[str, object]]] = {}
+    for rel, payload in parts:
+        path = Path(rel)
+        release = path.parts[1]
+        out.setdefault(release, {})[path.stem] = payload
+    return out
+
+
+@_cached("markdown_corpus_index")
+def _markdown_corpus_index() -> Dict[str, Dict[str, Dict[str, object]]]:
+    """Per-document captions, Package and Base indexes from one markdown read."""
+    return _file_index("corpus", "markdown_tables", _markdown_files(), _markdown_file_partial, _markdown_index_fold)
+
+
+@_cached("spec_package_rows")
+def _spec_package_rows() -> Dict[Tuple[str, str, str], str]:
+    """`{(corpus, document, table ID): Package row}` projected from the shared file index."""
+    out: Dict[Tuple[str, str, str], str] = {}
+    for corpus, documents in _markdown_corpus_index().items():
+        for document, payload in documents.items():
+            for table_id, package in payload["packages"].items():
+                out.setdefault((corpus, document, table_id), package)
     return out
 
 
@@ -1546,6 +1678,26 @@ def _class_table_corpora(cls: str) -> List[Tuple[str, str, str]]:
     return list(_caption_index().get(_norm_caption(cls), ()))
 
 
+def _has_any_xsd_group_or_type(cls: str) -> bool:
+    """True when any bundled release schema declares an UPPER-SNAKE group or complexType for `cls`."""
+    upper = _upper_group_name(cls)
+    for release in _release_order():
+        schema = _xsd_schema(release)
+        if upper in schema["groups"] or upper in schema["types"]:
+            return True
+    return False
+
+
+def _framework_only_block(blk_lines: Sequence[str]) -> bool:
+    """True when the checklist declares framework-only provenance (Rule 0002)."""
+    return any(x.startswith((FRAMEWORK_LINE, FRAMEWORK_MARKER)) for x in blk_lines)
+
+
+def _framework_only_eligible(cls: str) -> bool:
+    """A pure code-side framework helper: no own spec table in any corpus and no XSD group/type."""
+    return not _class_table_corpora(cls) and not _has_any_xsd_group_or_type(cls)
+
+
 def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     """Rule 0002: the `# Spec:` citation must name a table that really defines this class.
 
@@ -1554,6 +1706,15 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     as warnings rather than failures — they are legitimate, just not the defining table.
     """
     specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if _framework_only_block(blk_lines):
+        if specs:
+            rep.fail(
+                "CITATION",
+                "framework-only helper class must not cite `# Spec:` (borrowing another class's table is a false citation; Rule 0002)",
+            )
+            return
+        rep.ok("CITATION", "framework-only helper — no own spec table or XSD group; provenance is the internal framework API")
+        return
     if not specs:
         return
     line = specs[0]
@@ -1581,6 +1742,14 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                 % (cls, stamped_release, newest[0], newest[1], newest[2], cls),
             )
             return
+    modeled_captions = {_norm_caption(n) for n in _model_base_map()}
+    for line in specs:
+        _check_citation_line(rep, cls, line, blk_lines, discovered, modeled_captions)
+    _check_row_release_backing(rep, blk_lines)
+
+
+def _check_citation_line(rep: Report, cls: str, line: str, blk_lines: Sequence[str], discovered: List[Tuple[str, str, str]], modeled_captions: Set[str]) -> None:
+    """Verify one `# Spec:` citation line (Rule 0002). Multiple lines back a multi-release checklist."""
     m = _CITATION_RE.search(line)
     if not m:
         rep.info("CITATION", "`# Spec:` line not in the `<pdf>, Table N.M` form — confirm the citation by hand")
@@ -1625,8 +1794,11 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
         return
     captions = docs[doc][table_id]
     # A src name that is the spec caption plus a disambiguating prefix is a recorded
-    # rename (ARList for `List`), not a mis-citation.
-    if any(cls.lower() in c.lower() or cls.lower().endswith(c.lower()) for c in captions):
+    # rename (ARList for `List`), not a mis-citation — but only when the caption is
+    # NOT itself a distinct modeled spec class's own table. Otherwise a prefix like
+    # `Abstract` in `AbstractAUTOSAR` would falsely claim `AUTOSAR`'s Table E.1.
+    modeled_captions = {_norm_caption(n) for n in _model_base_map()}
+    if any(cls.lower() in c.lower() or (cls.lower().endswith(c.lower()) and _norm_caption(c) not in modeled_captions) for c in captions):
         rep.ok("CITATION", "Table %s of %s defines %s" % (table_id, doc, cls))
         return
     # The caption is a different class. Either this class is documented elsewhere (a
@@ -1640,7 +1812,52 @@ def check_citation(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
                     % (table_id, doc, "/".join(captions), cls, cls, other, tid),
                 )
                 return
+    if not discovered and any(_norm_caption(c) in modeled_captions for c in captions):
+        rep.fail(
+            "CITATION",
+            "`# Spec:` cites %s, Table %s, captioned %s — that is %s's own defining table, not %s's; a framework helper with no own spec table must use `# Framework:` (Rule 0002)"
+            % (doc, table_id, "/".join(captions), "/".join(captions), cls),
+        )
+        return
     rep.fail("CITATION", "`# Spec:` cites %s, Table %s, captioned %s — that table does not define %s and no other table in the corpus does either" % (doc, table_id, "/".join(captions), cls))
+
+
+def _check_row_release_backing(rep: Report, blk_lines: Sequence[str]) -> None:
+    """Rule 0002: a multi-release checklist must cite a corpus for every distinct row release."""
+    row_releases = {ROW_RE.match(x).group(8) for x in blk_lines if ROW_RE.match(x)}
+    real = {r for r in row_releases if r != "framework"}
+    if len(real) < 2:
+        return  # single-release blocks may omit the explicit corpus prefix on `# Spec:`
+    cited: Set[str] = set()
+    for line in blk_lines:
+        if not line.startswith("# Spec:"):
+            continue
+        m = re.match(r"^# Spec:\s*(R?\d[\d.\-]*)/", line)
+        if m:
+            prefix = m.group(1)
+            cited.add(prefix if prefix.startswith("R") else "R" + prefix)
+        cited.update(re.findall(r"\((R\d{2}-\d{2}|\d+\.\d+\.\d+)\)", line))
+    marker = _marker_release(blk_lines)
+    if marker:
+        cited.add(marker)
+    # A canonical first `# Spec:` line without an explicit release prefix names the
+    # class's primary corpus implicitly (older combine blocks written before the
+    # unified format); its dominant row release is that line's backing release.
+    specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if specs and not (re.match(r"^# Spec:\s*(R?\d[\d.\-]*)/", specs[0]) or re.search(r"\((R\d{2}-\d{2}|\d+\.\d+\.\d+)\)", specs[0])):
+        counts = Counter(ROW_RE.match(x).group(8) for x in blk_lines if ROW_RE.match(x))
+        dominant = max((r for r in real), key=lambda r: counts[r], default=None)
+        if dominant:
+            cited.add(dominant)
+    missing = sorted(real - cited)
+    if missing:
+        rep.fail(
+            "CITATION",
+            "multi-release checklist row(s) carry release(s) %s with no matching `# Spec:` line (or marker release) — add one `# Spec:` line per distinct row release, newest first (Rule 0002)"
+            % ", ".join(missing),
+        )
+    else:
+        rep.ok("CITATION", "every per-row release is backed by a `# Spec:` citation or marker release (%s)" % ", ".join(sorted(real)))
 
 
 def check_location(rep: Report, cls: str, blk_lines: Sequence[str], path: Path) -> None:
@@ -1712,75 +1929,14 @@ def check_location(rep: Report, cls: str, blk_lines: Sequence[str], path: Path) 
     )
 
 
-@_cached("spec_base_rows", domain="corpus", encode=_cache_rows_encode, decode=lambda v: _cache_rows_decode(v, tuple_values=True))
+@_cached("spec_base_rows")
 def _spec_base_rows() -> Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]]:
-    """{(corpus, doc, table id): Base-row class names} extracted from the corpus.
-
-    Page-split rendering repeats a table's caption around page-break images and
-    may split the body into several '|' blocks. A block is attributed to the
-    caption whose title matches the class the block declares (normalised for
-    '<<...>>' prefixes / '(abstract)'), falling back to the nearest caption when
-    the block has no declaring Class/Enumeration/Primitive row. That prevents a
-    trailing-caption table from absorbing the following table's Base row (e.g.
-    Table 9.39 Tt absorbing Xdoc's row). A table id's Base row is the merge of its
-    attributed blocks' rows. Tables with no attributed Base row map to None.
-    """
-
-    def norm(name: str) -> str:
-        name = re.sub(r"<<[^>]*>>", "", name)
-        name = re.sub(r"\(abstract\)", "", name, flags=re.I)
-        return re.sub(r"\s+", "", name).strip().lower()
-
+    """`{(corpus, document, table ID): Base row}` projected from the shared markdown index."""
     out: Dict[Tuple[str, str, str], Optional[Tuple[str, ...]]] = {}
-    caption_re = re.compile(r"^#{0,3}\s*Table\s+([0-9A-Z]+\.[0-9]+):\s*(.+)$")
-    for corpus in _corpora():
-        base = _REPO_ROOT / "autosar" / corpus / "markdown"
-        if not base.is_dir():
-            continue
-        for path in sorted(base.glob("*.md")):
-            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-            blocks: List[Tuple[int, int]] = []
-            i = 0
-            while i < len(lines):
-                if lines[i].lstrip().startswith("|"):
-                    j = i
-                    while j < len(lines) and lines[j].lstrip().startswith("|"):
-                        j += 1
-                    blocks.append((i, j))
-                    i = j
-                else:
-                    i += 1
-            caps: List[Tuple[int, str, str]] = []
-            for k, line in enumerate(lines):
-                m = caption_re.match(line)
-                if m:
-                    caps.append((k, m.group(1), m.group(2)))
-            by_title: Dict[str, List[Tuple[int, str, str]]] = {}
-            for cap in caps:
-                by_title.setdefault(norm(cap[2]), []).append(cap)
-            attributed: Dict[str, List[str]] = {}
-            for b_start, b_end in blocks:
-                if not caps:
-                    break
-                mid = (b_start + b_end - 1) / 2
-                declared = None
-                for line in lines[b_start:b_end]:
-                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                    if cells and cells[0].lower() in ("class", "enumeration", "primitive") and len(cells) > 1:
-                        declared = cells[1]
-                        break
-                candidates = by_title.get(norm(declared)) if declared else None
-                pos, table_id, _ = min(candidates or caps, key=lambda c: abs(c[0] - mid))
-                for line in lines[b_start:b_end]:
-                    cells = [c.strip() for c in line.strip().strip("|").split("|")]
-                    if cells and cells[0].lower() == "base":
-                        for cell in cells[1:]:
-                            for n in cell.split(","):
-                                n = n.strip()
-                                if n and n != "-" and n not in attributed.setdefault(table_id, []):
-                                    attributed[table_id].append(n)
-            for table_id, names in attributed.items():
-                out[(corpus, path.stem, table_id)] = tuple(names) if names else None
+    for corpus, documents in _markdown_corpus_index().items():
+        for document, payload in documents.items():
+            for table_id, names in payload["bases"].items():
+                out[(corpus, document, table_id)] = tuple(names) if names else None
     return out
 
 
@@ -1821,13 +1977,16 @@ def _spec_attr_rows_for_doc(corpus: str, doc: str) -> Dict[str, List[Tuple[str, 
     return rows[key]
 
 
-def _spec_attr_rows_in(corpus: str, doc: str) -> Dict[str, List[Tuple[str, str, str]]]:
+def _spec_attr_rows_in(corpus: str, doc: str, with_type: bool = False) -> Dict[str, List[Tuple[str, ...]]]:
     """Mirrors `_spec_base_rows`' page-split attribution: a `|` block is tied to
     the caption naming the class it declares (captions may trail the body, page
     breaks repeat headers and captions). Attribute rows are recognised by their
     Mult/Kind columns in every fragment, since the `Attribute` header is often
-    printed only in the first one."""
-    out: Dict[str, List[Tuple[str, str, str]]] = {}
+    printed only in the first one.
+
+    Rows are `(name, mult, kind)`; `with_type=True` returns `(name, type, mult, kind)`
+    with the Type cell's PDF line-wrap spaces removed (spec_table.py, Phase 0)."""
+    out: Dict[str, List[Tuple[str, ...]]] = {}
     path = _REPO_ROOT / "autosar" / corpus / "markdown" / (doc + ".md")
     if not path.is_file():
         return out
@@ -1865,7 +2024,7 @@ def _spec_attr_rows_in(corpus: str, doc: str) -> Dict[str, List[Tuple[str, str, 
         pos, table_id = min(candidates or caps, key=lambda c: abs(c[0] - b_start))[:2]
         if candidates and abs(pos - b_start) > 250:
             continue  # page-split fragment too far from a same-name caption
-        attrs: List[Tuple[str, str, str]] = []
+        attrs: List[Tuple[str, ...]] = []
         # Collect attribute rows from EVERY fragment of a page-split table: the
         # `Attribute` header is often printed only in the first block while the
         # rest repeat just the `Class` row. A row is an attribute row when its
@@ -1881,7 +2040,7 @@ def _spec_attr_rows_in(corpus: str, doc: str) -> Dict[str, List[Tuple[str, str, 
                 continue
             if not mult_re.match(mult) or kind not in kinds:
                 continue
-            attrs.append((name, mult, kind))
+            attrs.append((name, re.sub(r"\s+", "", cells[1]), mult, kind) if with_type else (name, mult, kind))
         if attrs:
             merged = out.setdefault(table_id, [])
             for a in attrs:
@@ -2122,6 +2281,13 @@ def check_xsd_base(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
     if model_base == parent:
         rep.ok("XSD-BASE", "derives %s — the parent group the complexType sequences before the class's own" % parent)
         return
+    # Framework-layer bases: an intervening non-spec helper class that itself
+    # derives the spec Base and holds the class's spec attributes keeps the
+    # schema's parent group intact in the MRO (the R23-11 AUTOSAR sync's
+    # confirmed AbstractAUTOSAR(ARObject) layout).
+    if _model_base_map().get(model_base) == [parent]:
+        rep.ok("XSD-BASE", "derives framework base %s → %s (→ %s) — the spec Base and its group are inherited intact" % (model_base, parent, parent_tag))
+        return
     msg = "%s derives %s but the release schema sequences %s (→ %s) as the parent group — the model hierarchy contradicts the schema, so members sit one level away from where the class owns them" % (
         cls,
         model_base,
@@ -2139,29 +2305,38 @@ def check_xsd_base(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
 def check_stamp(rep: Report, blk_lines: Sequence[str]) -> None:
     spec_ver = [x for x in blk_lines if x.startswith("# Spec verified:")]
     xsd_ver = [x for x in blk_lines if x.startswith("# XSD verified:")]
-    markers = spec_ver + xsd_ver
+    fw_ver = [x for x in blk_lines if x.startswith(FRAMEWORK_MARKER)]
+    markers = spec_ver + xsd_ver + fw_ver
     if len(markers) > 1:
         rep.fail("STAMP", "%d provenance markers in one block (%s) — exactly one is allowed" % (len(markers), "; ".join(markers)))
         # Stop here: with two markers the block's provenance is ambiguous, so it is
         # meaningless to go on and report the first one as a clean certification.
         return
+    if fw_ver and not _framework_only_block(blk_lines):
+        rep.fail("STAMP", "`%s` requires a `# Framework:` provenance line (Rule 0002)" % FRAMEWORK_MARKER)
+        return
+    if fw_ver:
+        value = fw_ver[0][len(FRAMEWORK_MARKER) :].strip()
+        if _RELEASE_COLUMN_RE.match(value):
+            rep.fail("STAMP", "`%s` must not carry a release token (`%s`) — it certifies framework completeness, not spec provenance" % (FRAMEWORK_MARKER, value))
+            return
     # Rule 0012.1 adjacency: the marker sits immediately after the (last) `# Spec:`
-    # citation line, before `# Columns:` and the rows. A wrapped citation (`# Spec:`
-    # followed by a non-`key:` comment line) counts as part of the citation, so the
-    # scan skips continuation lines — a continuation is anything that is neither a
-    # `# Something:` key line nor a checklist row. Dual-corpus classes (Rule 0019)
-    # list all their `# Spec:` lines first, so keying on the LAST one is correct.
-    spec_idx = [i for i, x in enumerate(blk_lines) if x.startswith("# Spec:")]
-    if markers and spec_idx:
+    # (or `# Framework:`) provenance line, before `# Columns:` and the rows. A wrapped
+    # citation (`# Spec:` followed by a non-`key:` comment line) counts as part of the
+    # citation, so the scan skips continuation lines — a continuation is anything that
+    # is neither a `# Something:` key line nor a checklist row. Dual-corpus classes
+    # (Rule 0019) list all their `# Spec:` lines first, so keying on the LAST one is correct.
+    prov_idx = [i for i, x in enumerate(blk_lines) if x.startswith("# Spec:") or x.startswith(FRAMEWORK_LINE)]
+    if markers and prov_idx:
         key_like = re.compile(r"^#\s*[A-Za-z][A-Za-z0-9 .\-]*:\s")  # `# Columns:`, the marker itself, ...
         row_like = re.compile(r"^#\s*\[[ x—]\]")
-        j = spec_idx[-1] + 1
+        j = prov_idx[-1] + 1
         while j < len(blk_lines) and not key_like.match(blk_lines[j]) and not row_like.match(blk_lines[j]):
             j += 1  # wrapped continuation of the citation itself
-        if j >= len(blk_lines) or not (blk_lines[j].startswith("# Spec verified:") or blk_lines[j].startswith("# XSD verified:")):
+        if j >= len(blk_lines) or not (blk_lines[j].startswith("# Spec verified:") or blk_lines[j].startswith("# XSD verified:") or blk_lines[j].startswith(FRAMEWORK_MARKER)):
             rep.fail(
                 "STAMP",
-                "Rule 0012.1: the marker must sit immediately after the (last) `# Spec:` line — this marker is displaced (expected at block line %d, found at %d); move it up so the citation reads Spec → marker → Columns → rows"
+                "Rule 0012.1: the marker must sit immediately after the (last) `# Spec:`/`# Framework:` line — this marker is displaced (expected at block line %d, found at %d); move it up so the provenance reads Provenance → marker → Columns → rows"
                 % (j + 1 if j < len(blk_lines) else len(blk_lines) + 1, blk_lines.index(markers[0]) + 1),
             )
             return
@@ -2182,11 +2357,26 @@ def check_stamp(rep: Report, blk_lines: Sequence[str]) -> None:
 
 def check_specline(rep: Report, cls: str, blk_lines: Sequence[str]) -> None:
     specs = [x for x in blk_lines if x.startswith("# Spec:")]
+    if _framework_only_block(blk_lines):
+        fw_lines = [x for x in blk_lines if x.startswith(FRAMEWORK_LINE)]
+        if specs:
+            rep.fail("SPECLINE", "framework helper class must have no `# Spec:` citation line (Rule 0002)")
+        if len(fw_lines) != 1:
+            rep.fail("SPECLINE", "framework helper class needs exactly one `# Framework:` provenance line (found %d)" % len(fw_lines))
+            return
+        if not _framework_only_eligible(cls):
+            rep.fail("SPECLINE", "`%s` has its own spec table or XSD group — use `# Spec:` + `# Spec verified:` / `# XSD verified:`, not `# Framework:` (Rule 0002)" % cls)
+            return
+        rep.ok("SPECLINE", "framework helper — `# Framework:` provenance line with no own spec table or XSD group")
+        return
+    if any(x.startswith(FRAMEWORK_LINE) for x in blk_lines):
+        rep.fail("SPECLINE", "`# Framework:` is only valid on a framework helper class with no own spec table or XSD group (Rule 0002)")
+        return
     if not specs:
         rep.fail("SPECLINE", "no `# Spec:` citation line in the block")
         return
     if len(specs) > 1:
-        rep.ok("SPECLINE", "dual `# Spec:` line (%d citations) — combine case per Rule 0019" % len(specs))
+        rep.ok("SPECLINE", "multi-corpus `# Spec:` lines (%d citations) — one per distinct per-row release, newest first (Rule 0002 / 0019)" % len(specs))
         return
     line = specs[0]
     if re.search(r"^(R\d{2}-\d{2}|\d+\.\d+\.\d+)/", line):
@@ -2754,6 +2944,8 @@ _SIDE_PREFIXES = {"parser": ("read", "get"), "writer": ("write", "set")}
 _WRITER_TAG_RE = re.compile(r'(?:ET\.SubElement\(\s*\w+\s*,\s*|self\.\w+\(\s*\w+\s*,\s*)"([A-Z][A-Z0-9-]*)"')
 _DYNAMIC_WRITE_TAG_RE = re.compile(r"ET\.SubElement\(\s*\w+\s*,\s*[a-z_]\w*\s*[,)]|self\.\w+\(\s*\w+\s*,\s*[a-z_]\w*\s*,")
 _DYNAMIC_READ_TAG_RE = re.compile(r"self\.(?:getChild\w*|find\w*)\(\s*[^,()]+,\s*[a-z_]\w*\s*\)")
+_PLURAL_WRITER_CALL_RE = re.compile(r'self\.(?:setChildElementOptionalRefTypeList|setAnyInstanceRefList)\([^,]+,\s*"([A-Z][A-Z0-9-]*)"')
+_PLURAL_READER_CALL_RE = re.compile(r'self\.(?:getChildElementOptionalRefTypeList|getAnyInstanceRefList)\([^,]+,\s*"([A-Z][A-Z0-9-]*)"')
 
 
 def _first_tag_segment(literal: str) -> Optional[str]:
@@ -2772,14 +2964,20 @@ def _side_body(side: str, name: str) -> List[str]:
     return _parser_method_body(name) if side == "parser" else _writer_method_body(name)
 
 
-def _walk_side(side: str, method: str, depth: int = 0, seen: Optional[Set[str]] = None) -> List[List[str]]:
+def _walk_side(
+    side: str,
+    method: str,
+    depth: int = 0,
+    seen: Optional[Set[str]] = None,
+    body_override: Optional[List[str]] = None,
+) -> List[List[str]]:
     """Bodies of `method` plus every same-side helper it calls, to depth 3."""
     if seen is None:
         seen = set()
     if method in seen or depth > 3:
         return []
     seen.add(method)
-    body = _side_body(side, method)
+    body = body_override if body_override is not None else _side_body(side, method)
     if not body:
         return []
     out = [body]
@@ -2802,12 +3000,22 @@ def _xsd_member_trace(side: str, entry: str) -> Tuple[Set[str], bool]:
     """
     tags: Set[str] = set()
     dynamic = False
-    for body in _walk_side(side, entry):
+    if side == "writer":
+        real_bodies = [list(b) for b in _writer_method_bodies(entry) if not _is_writer_suppression(b)]
+        starts = real_bodies or [_writer_method_body(entry)]
+        bodies: List[List[str]] = []
+        for start in starts:
+            bodies.extend(_walk_side("writer", entry, body_override=start))
+    else:
+        bodies = _walk_side(side, entry)
+    for body in bodies:
         text = "\n".join(line for line in body if not line.lstrip().startswith("#"))
         if side == "writer":
             tags.update(_WRITER_TAG_RE.findall(text))
+            tags.update(key + "S" for key in _PLURAL_WRITER_CALL_RE.findall(text))
             dynamic = dynamic or bool(_DYNAMIC_WRITE_TAG_RE.search(text))
             continue
+        tags.update(key + "S" for key in _PLURAL_READER_CALL_RE.findall(text))
         for call in _READ_CALL_RE.finditer(text):
             for literal in re.findall(r'"([^"]*)"', call.group(2)):
                 segment = _first_tag_segment(literal)
@@ -3575,6 +3783,19 @@ def _keycount_partial(path: Path) -> Dict[str, List[list]]:
     return out
 
 
+_SKIPPED_DIRS = frozenset({".venv", "build", ".git", "__pycache__", "node_modules"})
+
+
+def _project_python_files() -> List[Path]:
+    """Every project `*.py`, skipping tool and VCS directories without walking into them
+    (a repo-wide `rglob` used to enumerate all of `.venv` and `.git` before filtering)."""
+    out: List[Path] = []
+    for dirpath, dirnames, filenames in os.walk(str(_REPO_ROOT)):
+        dirnames[:] = [name for name in dirnames if name not in _SKIPPED_DIRS]
+        out.extend(Path(dirpath) / name for name in filenames if name.endswith(".py"))
+    return sorted(out)
+
+
 @_cached("keycount_hits")
 def _keycount_hits() -> Dict[str, List[str]]:
     """Rule 0037 / KEYCOUNT: single-literal-key class helpers, by class name."""
@@ -3612,7 +3833,7 @@ def _keycount_hits() -> Dict[str, List[str]]:
                     calls.setdefault(called, []).append(actual)
         return {}
 
-    paths = [path for path in _REPO_ROOT.rglob("*.py") if not any(part in (".venv", "build", ".git", "__pycache__") for part in path.parts)]
+    paths = _project_python_files()
     _file_index("source", "keycount_hits", paths, _keycount_partial, flatten)
     hits: Dict[str, List[str]] = {}
     for name, (prefix, cls, _) in sorted(keyed.items()):
@@ -3726,53 +3947,62 @@ def _element_owner_arg0_creation(fn: Optional[ast.FunctionDef], line: int, arg0:
 
 @_cached("element_owner_hits")
 def _element_owner_hits() -> Dict[str, List[str]]:
-    """Rule 0046 / ELEMENT-OWNER: hoisted or double-created class tags, by class name."""
-    defs: Dict[str, List[Tuple[str, ast.FunctionDef, List[Tuple[int, str, str, str]]]]] = {}
-    calls: List[Tuple[str, int, str, str, List[Tuple[int, str, str, str]], ast.expr]] = []
-    lines_by_rel: Dict[str, Tuple[str, ...]] = {}
-    for path in sorted((_REPO_ROOT / "src/armodel/writer").rglob("*.py")):
-        rel = path.relative_to(_REPO_ROOT).as_posix()
-        try:
-            source = read(path)
-            tree = ast.parse(source)
-        except SyntaxError:
+    """Rule 0046 / ELEMENT-OWNER: hoisted or double-created class tags, by class name.
+
+    The per-module facts come from `_element_owner_partial`, cached per file, so an
+    unchanged writer tree re-parses nothing and an edit re-parses one module."""
+
+    def fold(parts: Sequence[Tuple[str, dict]]) -> Dict[str, List[str]]:
+        own_tags: Dict[str, Set[str]] = {}
+        for _rel, payload in parts:
+            for name, tags in payload["defs"]:
+                own_tags.setdefault(name, set()).update(tags)
+        hoisted: Dict[str, List[Tuple[str, int, str, str]]] = {}
+        polymorphic: Set[str] = set()
+        for rel, payload in parts:
+            for line, caller, callee, created in payload["calls"]:
+                canonical = _camel_to_xml_tag(callee[len("write") :])
+                if created != canonical:
+                    polymorphic.add(callee)
+                    continue
+                hoisted.setdefault(callee, []).append((rel, line, caller, canonical))
+        hits: Dict[str, List[str]] = {}
+        for callee, sites in hoisted.items():
+            if callee in polymorphic:
+                continue
+            for rel, line, caller, tag in sites:
+                double = tag in own_tags.get(callee, set())
+                kind = "both caller and %s create <%s>" % (callee, tag) if double else "caller creates <%s> but %s does not" % (tag, callee)
+                hits.setdefault(callee[len("write") :], []).append("%s:%d (%s) — %s; %s must own its class-named ET.SubElement (Rule 0046)" % (rel, line, caller, kind, callee))
+        return hits
+
+    return _file_index("source", "element_owner", _relative_rglob(Path("src/armodel/writer")), _element_owner_partial, fold)
+
+
+def _element_owner_partial(path: Path) -> Dict[str, list]:
+    """One writer module's ELEMENT-OWNER facts, JSON-native: `defs` = [write method, tags it
+    creates on its own element] (none for a suppression stub); `calls` = [line, caller,
+    callee, literal tag of a freshly created first argument or None] per `self.write*` call."""
+    tree = _ast_tree(_REPO_ROOT / path, _file_stamp(path))
+    if tree is None:
+        return {"defs": [], "calls": []}
+    lines = read(_REPO_ROOT / path).splitlines()
+    defs: List[list] = []
+    calls: List[list] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.ClassDef):
             continue
-        lines_by_rel[rel] = tuple(source.splitlines())
-        for node in ast.walk(tree):
-            if isinstance(node, ast.ClassDef):
-                for fn in node.body:
-                    if not isinstance(fn, ast.FunctionDef):
-                        continue
-                    events, fn_calls = _element_owner_scan_fn(fn)
-                    if fn.name.startswith("write"):
-                        defs.setdefault(fn.name, []).append((rel, fn, events))
-                    for line, callee, arg0 in fn_calls:
-                        calls.append((rel, line, fn.name, callee, events, arg0))
-    own_tags: Dict[str, Set[str]] = {}
-    for name, places in defs.items():
-        tags: Set[str] = set()
-        for p, fn, events in places:
-            if not _is_writer_suppression("\n".join(lines_by_rel[p][fn.lineno - 1 : fn.end_lineno])):
-                tags |= _element_owner_own_tags(fn, events)
-        own_tags[name] = tags
-    hoisted: Dict[str, List[Tuple[str, int, str, str]]] = {}
-    polymorphic: Set[str] = set()
-    for rel, line, caller, callee, events, arg0 in calls:
-        canonical = _camel_to_xml_tag(callee[len("write") :])
-        creation = _element_owner_arg0_creation(None, line, arg0, events)
-        if creation is None or creation[1] != canonical:
-            polymorphic.add(callee)
-            continue
-        hoisted.setdefault(callee, []).append((rel, line, caller, canonical))
-    hits: Dict[str, List[str]] = {}
-    for callee, sites in hoisted.items():
-        if callee in polymorphic:
-            continue
-        for rel, line, caller, tag in sites:
-            double = tag in own_tags.get(callee, set())
-            kind = "both caller and %s create <%s>" % (callee, tag) if double else "caller creates <%s> but %s does not" % (tag, callee)
-            hits.setdefault(callee[len("write") :], []).append("%s:%d (%s) — %s; %s must own its class-named ET.SubElement (Rule 0046)" % (rel, line, caller, kind, callee))
-    return hits
+        for fn in node.body:
+            if not isinstance(fn, ast.FunctionDef):
+                continue
+            events, fn_calls = _element_owner_scan_fn(fn)
+            if fn.name.startswith("write"):
+                stub = _is_writer_suppression(lines[fn.lineno - 1 : fn.end_lineno])
+                defs.append([fn.name, [] if stub else sorted(_element_owner_own_tags(fn, events))])
+            for line, callee, arg0 in fn_calls:
+                creation = _element_owner_arg0_creation(None, line, arg0, events)
+                calls.append([line, fn.name, callee, creation[1] if creation else None])
+    return {"defs": defs, "calls": calls}
 
 
 def check_element_owner(rep: Report, cls: str, enum: bool, index: Optional[Dict[str, List[str]]] = None) -> None:
@@ -3786,6 +4016,50 @@ def check_element_owner(rep: Report, cls: str, enum: bool, index: Optional[Dict[
             rep.fail("ELEMENT-OWNER", hint)
     else:
         rep.ok("ELEMENT-OWNER", "no hoisted or double-created <%s> in writer call sites" % _camel_to_xml_tag(cls))
+
+
+_SET_LIST_WRAPPER_RE = re.compile(r'(?:(\w+)\s*=\s*)?ET\.SubElement\(\s*\w+\s*,\s*"([A-Z][A-Z0-9-]*S)"\s*\)')
+_SET_LIST_LOOP_RE = re.compile(r"for\s+(\w+)\s+in\s+\w+(?:\.\w+\(\))?\s*:")
+_SET_LIST_REF_RE = re.compile(r'self\.(?:setChildElementOptionalRefType|setAnyInstanceRef)\(\s*(\w+)\s*,\s*"([A-Z][A-Z0-9-]*)"\s*,\s*(\w+)\s*\)')
+_SET_LIST_READER_LOOP_RE = re.compile(r'for\s+(\w+)\s+in\s+self\.findall\(\s*\w+\s*,\s*"(?:[A-Z][A-Z0-9-]*S/)?([A-Z][A-Z0-9-]*)"\s*\)\s*:')
+_SET_LIST_READER_ITEM_RE = re.compile(r"self\.(?:getAnyInstanceRefFromElement|getChildElementRefTypeList)\(\s*(\w+)\s*\)")
+
+
+def check_ref_list_helper(rep: Report, cls: str, enum: bool) -> None:
+    """Rule 0013.3 / SET-LIST: emit and read plain ref-list wrappers via the shared *List helpers."""
+    if enum:
+        rep.ok("SET-LIST", "enum — no ref-list wrapper")
+        return
+    hits: Set[str] = set()
+    for body in _writer_method_bodies("write" + cls):
+        for i, line in enumerate(body):
+            m = _SET_LIST_WRAPPER_RE.search(line)
+            if not m:
+                continue
+            wrapper, plural = m.group(1), m.group(2)
+            window = "\n".join(body[i + 1 : i + 7])
+            loop = _SET_LIST_LOOP_RE.search(window)
+            ref = _SET_LIST_REF_RE.search(window)
+            if loop and ref and ref.group(2) == plural[:-1] and ref.group(3) == loop.group(1) and (wrapper is None or ref.group(1) == wrapper):
+                hits.add(plural)
+    reader_body = _parser_method_body("read" + cls)
+    for i, line in enumerate(reader_body):
+        loop = _SET_LIST_READER_LOOP_RE.search(line)
+        if not loop:
+            continue
+        var, singular = loop.group(1), loop.group(2)
+        window = "\n".join(reader_body[i + 1 : i + 4])
+        item = _SET_LIST_READER_ITEM_RE.search(window)
+        if item and item.group(1) == var:
+            hits.add(singular + "S")
+    if hits:
+        rep.fail(
+            "SET-LIST",
+            "Rule 0013.3: %s hand-rolls ref-list wrapper(s) %s; call self.setChildElementOptionalRefTypeList / self.setAnyInstanceRefList and self.getChildElementOptionalRefTypeList / self.getAnyInstanceRefList directly instead of ET.SubElement/findall + loop"
+            % (cls, ", ".join(sorted(hits))),
+        )
+    else:
+        rep.ok("SET-LIST", "%s emits and reads ref-list wrappers via the shared *List helpers" % cls)
 
 
 def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
@@ -4386,6 +4660,8 @@ def check_writer_release_doc(rep: Report, cls: str, enum: bool, blk_lines: Seque
 
 
 def _is_writer_suppression(lines: Sequence[str]) -> bool:
+    if isinstance(lines, str):
+        lines = lines.splitlines()
     code = [line for line in lines if line.strip() and not line.strip().startswith("#")]
     if not any("notImplemented(" in line for line in code):
         return False
@@ -4492,7 +4768,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         if release in active:
             if not real_defs:
                 subtractive.append("%s (active but only stub)" % release)
-        elif real_defs:
+        elif real_defs and not (_gapped_xsd_span(cls) and not _release_declares_upper_group(release, cls)):
             subtractive.append("%s (inherits real body from %s)" % (release, real_defs[0][0]))
     if subtractive:
         rep.fail(
@@ -4516,7 +4792,9 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
         # version deviation); an identical duplicate is redundant.
         group = _upper_group_name(cls)
         group_members = _all_release_group_members()
-        inherited: Dict[Tuple[str, Tuple[Tuple[str, ...], Tuple[str, ...]]], Tuple[str, str]] = {}
+        segments = _active_span_segments(cls)
+        segment_of = {rel: i for i, seg in enumerate(segments) for rel in seg}
+        inherited: Dict[Tuple[int, str, Tuple[Tuple[str, ...], Tuple[str, ...]], str], Tuple[str, str]] = {}
         duplicates: List[str] = []
         for release in _release_order():
             if release not in active or _xsd_path(release) is None:
@@ -4528,7 +4806,7 @@ def check_additive(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] =
             signature = group_members.get(release, {}).get(group, ((), ()))
             owner = real[0]
             family = "legacy" if release.startswith(("R2.", "R3.")) else "r4x"
-            key = (family, signature, _xsd_group_status(release, group))
+            key = (segment_of.get(release, 0), family, signature, _xsd_group_status(release, group))
             if key in inherited and inherited[key][0] != owner:
                 both_removed = _xsd_group_status(release, group) == "removed" and _xsd_group_status(inherited[key][1], group) == "removed"
                 if not both_removed:
@@ -4573,7 +4851,7 @@ def check_xsd_activation(rep: Report, cls: str, enum: bool, blk_lines: Sequence[
         if release in active:
             if suppressed:
                 active_missing.append("%s (%s)" % (release, definition[0] if definition else "absent"))
-        elif not suppressed:
+        elif not suppressed and not (_gapped_xsd_span(cls) and not _release_declares_upper_group(release, cls)):
             inactive_active.append("%s (%s)" % (release, definition[0]))
     if inactive_active:
         rep.fail("ACTIVATION", "%s writer active without XSD declaration in: %s" % (cls, ", ".join(inactive_active[:6])))
@@ -5007,42 +5285,53 @@ _CLASS_CHECKLIST_INDEX: Optional[Dict[str, Tuple[str, str]]] = None
 
 
 def _class_checklist_index() -> Dict[str, Tuple[str, str]]:
-    """Map every model class with a parity checklist to (file, provenance marker)."""
+    """Map every model class with a parity checklist to (file, provenance marker).
+
+    Per-module facts come from `_class_checklist_partial`, cached per file; the
+    model tree is resolved against the project root, not the working directory."""
     global _CLASS_CHECKLIST_INDEX
     if _CLASS_CHECKLIST_INDEX is not None:
         return _CLASS_CHECKLIST_INDEX
-    out: Dict[str, Tuple[str, str]] = {}
-    for path in sorted(MODELS_DIR.rglob("*.py")):
-        try:
-            rel = str(path.resolve().relative_to(_REPO_ROOT.resolve()))
-        except ValueError:
-            rel = str(path)
-        cur: Optional[str] = None
-        has_checklist = False
-        has_spec = False
-        marker = ""
-        for line in read(path).splitlines():
-            found = re.match(r"^class\s+(\w+)\b", line)
-            if found:
-                if cur is not None and has_checklist and has_spec:
-                    out.setdefault(cur, (rel, marker))
-                cur = found.group(1)
-                has_checklist = False
-                has_spec = False
-                marker = ""
-                continue
-            if cur is None:
-                continue
-            if "method parity checklist" in line:
-                has_checklist = True
-            stripped = line.strip()
-            if stripped.startswith("# Spec:"):
-                has_spec = True
-            if stripped.startswith(("# Spec verified:", "# XSD verified:")):
-                marker = stripped
-        if cur is not None and has_checklist and has_spec:
-            out.setdefault(cur, (rel, marker))
-    _CLASS_CHECKLIST_INDEX = out
+
+    def fold(parts: Sequence[Tuple[str, list]]) -> Dict[str, Tuple[str, str]]:
+        out: Dict[str, Tuple[str, str]] = {}
+        for rel, payload in parts:
+            for cls, marker in payload:
+                out.setdefault(cls, (rel, marker))
+        return out
+
+    _CLASS_CHECKLIST_INDEX = _file_index("source", "class_checklists", _relative_rglob(MODELS_DIR), _class_checklist_partial, fold)
+    return _CLASS_CHECKLIST_INDEX
+
+
+def _class_checklist_partial(path: Path) -> List[list]:
+    """One model module's [class, provenance marker] pairs for classes carrying a parity checklist with a `# Spec:` line."""
+    out: List[list] = []
+    cur: Optional[str] = None
+    has_checklist = False
+    has_spec = False
+    marker = ""
+    for line in read(_REPO_ROOT / path).splitlines():
+        found = re.match(r"^class\s+(\w+)\b", line)
+        if found:
+            if cur is not None and has_checklist and has_spec:
+                out.append([cur, marker])
+            cur = found.group(1)
+            has_checklist = False
+            has_spec = False
+            marker = ""
+            continue
+        if cur is None:
+            continue
+        if "method parity checklist" in line:
+            has_checklist = True
+        stripped = line.strip()
+        if stripped.startswith("# Spec:"):
+            has_spec = True
+        if stripped.startswith(("# Spec verified:", "# XSD verified:")):
+            marker = stripped
+    if cur is not None and has_checklist and has_spec:
+        out.append([cur, marker])
     return out
 
 
@@ -5398,6 +5687,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_keyed(rep, cls, enum)
     check_keycount(rep, cls, enum)
     check_element_owner(rep, cls, enum)
+    check_ref_list_helper(rep, cls, enum)
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)
@@ -5423,16 +5713,26 @@ def iter_classes(path: Path) -> List[str]:
 
 
 SYMBOL = {"FAIL": "x", "WARN": "!", "INFO": "i", "ok": "."}
+LEGEND = "  legend: " + ", ".join("%s = %s" % (symbol, level) for level, symbol in SYMBOL.items())
+
+
+def configure_console() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(errors="replace")
 
 
 def render(name: str, path: Path, rep: Report) -> str:
     out = ["%s  (%s)" % (name, path)]
     width = max((len(c) for _, c, _ in rep.rows), default=0)
     for lvl, code, msg in rep.rows:
-        out.append("  %s %-*s %s" % (SYMBOL.get(lvl, "?"), width, code, msg))
+        symbol = SYMBOL.get(lvl, "?")
+        out.append(f"  {symbol} {code:<{width}} {msg}")
     n_fail = sum(1 for lvl, _, _ in rep.rows if lvl == "FAIL")
     n_warn = sum(1 for lvl, _, _ in rep.rows if lvl == "WARN")
     out.append("  => %s" % ("PASS" if not n_fail else "FAIL (%d failure(s))" % n_fail) + ("" if not n_warn else ", %d warning(s)" % n_warn))
+    out.append(LEGEND)
     return "\n".join(out)
 
 
@@ -5463,15 +5763,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     results: Dict[str, object] = {}
     failed = 0
-    for cls, p in targets:
-        rep = audit_one(cls, p)
-        results[cls] = rep.as_dict()
-        has_warnings = any(lvl == "WARN" for lvl, _, _ in rep.rows)
-        if rep.failed or (args.strict and has_warnings):
-            failed += 1
-        if not args.json:
-            print(render(cls, p, rep))
-            print()
+    with deferred_cache_writes():
+        for cls, p in targets:
+            rep = audit_one(cls, p)
+            results[cls] = rep.as_dict()
+            has_warnings = any(lvl == "WARN" for lvl, _, _ in rep.rows)
+            if rep.failed or (args.strict and has_warnings):
+                failed += 1
+            if not args.json:
+                print(render(cls, p, rep))
+                print()
     if args.json:
         print(json.dumps(results, indent=2))
     else:
@@ -5479,5 +5780,28 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     return 1 if failed else 0
 
 
+def _project_path(value: str) -> str:
+    """A --file argument as the project-relative path the audit's relative constants expect."""
+    path = Path(value)
+    absolute = (path if path.is_absolute() else Path.cwd() / path).resolve()
+    try:
+        return str(absolute.relative_to(_REPO_ROOT.resolve()))
+    except ValueError:
+        return str(absolute)
+
+
+def run_cli(argv: Optional[Sequence[str]] = None) -> int:
+    """Command-line entry: the audit resolves `src/...` paths against the project root, so run from there."""
+    args = list(sys.argv[1:] if argv is None else argv)
+    for i, arg in enumerate(args):
+        if arg == "--file" and i + 1 < len(args):
+            args[i + 1] = _project_path(args[i + 1])
+        elif arg.startswith("--file="):
+            args[i] = "--file=" + _project_path(arg[len("--file=") :])
+    os.chdir(str(_REPO_ROOT))
+    return main(args)
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    configure_console()
+    sys.exit(run_cli())

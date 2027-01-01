@@ -25,7 +25,19 @@ OLD_PATH = REPO_ROOT / "src/armodel/writer/base/arxml_writer.py"
 SCHEMAS_ROOT = REPO_ROOT / "src/armodel/validation/schemas"
 MODELS_ROOT = REPO_ROOT / "src/armodel/models"
 XSD_NS = "{http://www.w3.org/2001/XMLSchema}"
-REVIEWED = {"writeCanNmEcu", "writeFlexrayNmEcu", "writeUdpNmEcu", "setCanControllerConfiguration", "writeClientServerToSignalGroupMapping", "writeApplicationErrorMapping", "writeIdentifiable", "writeSdgCaption"}
+REVIEWED = {
+    "writeCanNmEcu",
+    "writeFlexrayNmEcu",
+    "writeUdpNmEcu",
+    "setCanControllerConfiguration",
+    "writeClientServerToSignalGroupMapping",
+    "writeApplicationErrorMapping",
+    "writeIdentifiable",
+    "writeSdgCaption",
+    "writeHwElement",
+    "writeARPackage",
+    "writeARPackages",
+}
 NON_MODEL_TYPES = {"ET", "Element", "Optional", "List", "Dict", "Set", "Tuple", "Type", "Union", "Any", "Callable"}
 REFERENCE_TYPES = {"Ref", "RefType", "TRefType"}
 SPEC_VERIFIED = re.compile(r"#\s*Spec verified:\s*([A-Za-z0-9.\-]+)")

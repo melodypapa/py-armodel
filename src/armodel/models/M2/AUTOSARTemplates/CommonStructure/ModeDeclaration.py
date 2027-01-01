@@ -456,7 +456,6 @@ class ModeDeclarationGroupPrototype(AtpPrototype, VariationPointCapable):
 
     # ModeDeclarationGroupPrototype method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table 4.9, p.42
-    # Spec verified: R23-11
     # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11

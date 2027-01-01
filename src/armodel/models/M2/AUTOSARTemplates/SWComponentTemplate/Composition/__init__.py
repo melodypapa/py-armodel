@@ -24,7 +24,6 @@ class SwComponentPrototype(AtpPrototype, VariationPointCapable):
 
     # SwComponentPrototype method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.11, p.77
-    # Spec verified: R23-11
     # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11

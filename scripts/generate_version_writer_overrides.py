@@ -77,7 +77,17 @@ R4_ONLY_MEMBERS: Dict[str, Tuple[str, ...]] = {
 # R4.3.1-only members that the base writer does not emit, so the generator must not
 # duplicate them.
 MANUAL_OVERRIDES: Dict[str, Set[str]] = {
-    "R4.3.1": {"DataPrototypeWithApplicationDataTypeInSystemRef", "ImplementationDataTypeElementInSystemRef", "DiagnosticEventNeeds", "SignalServiceTranslationPropsSet", "TopicContent", "CouplingPort", "GlobalTimeGateway", "UserDefinedCommunicationController"},
+    "R4.3.1": {
+        "DataPrototypeWithApplicationDataTypeInSystemRef",
+        "ImplementationDataTypeElementInSystemRef",
+        "DiagnosticEventNeeds",
+        "SignalServiceTranslationPropsSet",
+        "TopicContent",
+        "CouplingPort",
+        "GlobalTimeGateway",
+        "UserDefinedCommunicationController",
+        "Collection",
+    },
     "R23-11": {
         "DataPrototypeTransformationProps",
         "DataPrototypeWithApplicationDataTypeInSystemRef",
@@ -372,12 +382,12 @@ def _whole_object_writer_call(call: ast.Call, container: Optional[str]) -> Optio
         if (
             isinstance(sub, ast.Call)
             and isinstance(sub.func, ast.Attribute)
-            and sub.func.attr == "SubElement"
             and len(sub.args) >= 2
             and isinstance(sub.args[0], ast.Name)
             and sub.args[0].id == params[0]
             and isinstance(sub.args[1], ast.Constant)
             and isinstance(sub.args[1].value, str)
+            and (sub.func.attr == "SubElement" or sub.func.attr == "setChildElementOptionalRefTypeList")
         ):
             return func.attr
     return None
@@ -480,8 +490,13 @@ def _subelement_target(call: ast.AST) -> Optional[Tuple[str, str]]:
             return call.args[0].id, call.args[1].value
         return None
     if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name) and func.value.id == "self":
+        if func.attr.startswith("setElementOptional") and func.attr.endswith("Attrib"):
+            return None
         if len(call.args) >= 2 and isinstance(call.args[0], ast.Name) and isinstance(call.args[1], ast.Constant) and isinstance(call.args[1].value, str):
-            return call.args[0].id, call.args[1].value
+            tag = call.args[1].value
+            if func.attr in ("setChildElementOptionalRefTypeList", "setAnyInstanceRefList"):
+                tag += "S"
+            return call.args[0].id, tag
     return None
 
 

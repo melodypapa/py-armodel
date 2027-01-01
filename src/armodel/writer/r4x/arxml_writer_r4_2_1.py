@@ -1,13 +1,38 @@
 """AUTOSAR 4.2.1 writer."""
 
 import xml.etree.ElementTree as ET
+from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.DiagnosticExtract.Dcm.DiagnosticService.ResponseOnEvent import DiagnosticDataChangeTrigger, DiagnosticResponseOnEventTrigger
+from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq
 from armodel.writer.r4x.arxml_writer_r4_1_3 import ARXMLWriterR4_1_3
 
 
 class ARXMLWriterR4_2_1(ARXMLWriterR4_1_3):
     """Writer for AUTOSAR 4.2.1."""
+
+    def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.2.1 - R4.2.2
+        """
+        if structured_req is not None:
+            child_element = ET.SubElement(element, "STRUCTURED-REQ")
+            self.writeIdentifiable(child_element, structured_req)
+            self.writeTraceableLevel(child_element, structured_req)
+            self.setChildElementOptionalLiteral(child_element, "DATE", structured_req.getDate())
+            self.setChildElementOptionalLiteral(child_element, "ISSUED-BY", structured_req.getIssuedBy())
+            self.setChildElementOptionalLiteral(child_element, "TYPE", structured_req.getType())
+            self.setChildElementOptionalLiteral(child_element, "IMPORTANCE", structured_req.getImportance())
+            self.setDocumentationBlock(child_element, "DESCRIPTION", structured_req.getDescription())
+            self.setDocumentationBlock(child_element, "RATIONALE", structured_req.getRationale())
+            self.setDocumentationBlock(child_element, "DEPENDENCIES", structured_req.getDependencies())
+            self.setDocumentationBlock(child_element, "USE-CASE", structured_req.getUseCase())
+            self.setDocumentationBlock(child_element, "CONFLICTS", structured_req.getConflicts())
+            self.setDocumentationBlock(child_element, "SUPPORTING-MATERIAL", structured_req.getSupportingMaterial())
+            self.setDocumentationBlock(child_element, "REMARK", structured_req.getRemark())
+            self.setChildElementOptionalRefTypeList(child_element, "TESTED-ITEM-REF", structured_req.getTestedItemRefs())
+            self.writeVariationPoint(child_element, structured_req.getVariationPoint())
 
     def writeDiagnosticResponseOnEventTrigger(self, element: ET.Element, trigger: DiagnosticResponseOnEventTrigger):
         """

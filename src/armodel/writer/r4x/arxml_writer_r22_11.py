@@ -40,11 +40,7 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             if is_default is not None:
                 self._warn_obsolete_member("ReferenceBase", "IS-DEFAULT")
                 self.setChildElementOptionalBooleanValue(child_element, "IS-DEFAULT", is_default)
-            global_in_package_refs = base.getGlobalInPackageRefs()
-            if len(global_in_package_refs) > 0:
-                refs_tag = ET.SubElement(child_element, "GLOBAL-IN-PACKAGE-REFS")
-                for ref in global_in_package_refs:
-                    self.setChildElementOptionalRefType(refs_tag, "GLOBAL-IN-PACKAGE-REF", ref)
+            self.setChildElementOptionalRefTypeList(child_element, "GLOBAL-IN-PACKAGE-REF", base.getGlobalInPackageRefs())
             global_elements = base.getGlobalElements()
             if len(global_elements) > 0:
                 elements_tag = ET.SubElement(child_element, "GLOBAL-ELEMENTS")
@@ -85,8 +81,8 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             child_element = ET.SubElement(element, "IPV-4-RULE")
             self.writeARObject(child_element, rule)
             self.setChildElementOptionalBooleanValue(child_element, "CHECKSUM-VERIFICATION", rule.getChecksumVerification())
-            self.setChildElementOptionalLiteral(child_element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(child_element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
+            self.setChildElementOptionalIp4AddressString(child_element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
+            self.setChildElementOptionalIp4AddressString(child_element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
             self.setChildElementOptionalPositiveInteger(child_element, "DIFFERENTIATED-SERVICE-CODE-POINT", rule.getDifferentiatedServiceCodePoint())
             self.setChildElementOptionalBooleanValue(child_element, "DO-NOT-FRAGMENT", rule.getDoNotFragment())
             self.setChildElementOptionalPositiveInteger(child_element, "EXPLICIT-CONGESTION-NOTIFICATION", rule.getExplicitCongestionNotification())
@@ -96,8 +92,8 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
             self.setChildElementOptionalPositiveInteger(child_element, "INTERNET-HEADER-LENGTH", rule.getInternetHeaderLength())
             self.setChildElementOptionalBooleanValue(child_element, "MORE-FRAGMENTS", rule.getMoreFragments())
             self.setChildElementOptionalPositiveInteger(child_element, "PROTOCOL", rule.getProtocol())
-            self.setChildElementOptionalLiteral(child_element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(child_element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
+            self.setChildElementOptionalIp4AddressString(child_element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
+            self.setChildElementOptionalIp4AddressString(child_element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
             self.setChildElementOptionalPositiveInteger(child_element, "TTL-MAX", rule.getTtlMax())
             self.setChildElementOptionalPositiveInteger(child_element, "TTL-MIN", rule.getTtlMin())
 
@@ -109,16 +105,16 @@ class ARXMLWriterR22_11(ARXMLWriterR21_11):
         if rule is not None:
             child_element = ET.SubElement(element, "IPV-6-RULE")
             self.writeARObject(child_element, rule)
-            self.setChildElementOptionalLiteral(child_element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
-            self.setChildElementOptionalLiteral(child_element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
+            self.setChildElementOptionalIp6AddressString(child_element, "DESTINATION-IP-ADDRESS", rule.getDestinationIpAddress())
+            self.setChildElementOptionalIp6AddressString(child_element, "DESTINATION-NETWORK-MASK", rule.getDestinationNetworkMask())
             self.setChildElementOptionalPositiveInteger(child_element, "FLOW-LABEL", rule.getFlowLabel())
             self.setChildElementOptionalPositiveInteger(child_element, "HOP-LIMIT", rule.getHopLimit())
             icmpRule_value = rule.getIcmpRule()
             if icmpRule_value is not None:
                 self.writeIcmpRule(child_element, icmpRule_value)
             self.setChildElementOptionalPositiveInteger(child_element, "NEXT-HEADER", rule.getNextHeader())
-            self.setChildElementOptionalLiteral(child_element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
-            self.setChildElementOptionalLiteral(child_element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
+            self.setChildElementOptionalIp6AddressString(child_element, "SOURCE-IP-ADDRESS", rule.getSourceIpAddress())
+            self.setChildElementOptionalIp6AddressString(child_element, "SOURCE-NETWORK-MASK", rule.getSourceNetworkMask())
             self.setChildElementOptionalPositiveInteger(child_element, "TRAFFIC-CLASS", rule.getTrafficClass())
 
     def writeTransportLayerRule(self, element: ET.Element, rule: Optional[TransportLayerRule]):

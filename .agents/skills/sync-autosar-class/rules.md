@@ -56,7 +56,7 @@ Rule 0016 use).
 - Rule 0010 — Enums Inherit `AREnum`
 - Rule 0011 — Enum Specification Sync
 - Rule 0012 — Docstring & Comment Sync: 0012.1, 0012.2, 0012.2.5.3, 0012.3
-- Rule 0013 — Reader / Writer Source Style: 0013.1, 0013.2
+- Rule 0013 — Reader / Writer Source Style: 0013.1, 0013.2, 0013.3
 - Rule 0014 — Deviation Tracking
 - Rule 0015 — XSD vs PDF/markdown attribute authority
 - Rule 0016 — Class Closure & Spec Availability Discovery: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8
@@ -308,7 +308,7 @@ all agree; Rule 0001.3). Do not stop at the field default:
   `setFigureCaption(self, value)` (no annotations) used to slip past `CREATE`
   even though Rule 0003 requires annotations, so a `# Spec verified:` marker is
   no evidence that every `Referrable` child has a `createXxx` factory. Regression
-  tests: `tests/test_scripts/test_audit_class_create.py`.
+  tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_create.py`.
 - A working `setXxx`/`getXxx` pair for a `0..1` `Referrable` child is a **violation
   even when implemented/tested** — migrate to `createXxx(short_name)` + `getXxx()`.
 - For a `*` non-Identifiable child: `addXxx(value)` + `getXxxs()` — do **not** invent a
@@ -486,8 +486,12 @@ spec table supplied that row's text — the newest corpus carrying the table (to
 `R23-11`, or a newer release such as `R26-11` once its markdown/PDF corpus is in
 `autosar/`), an older fallback release for a Rule 0016.3 class (e.g. `R4.3.1`), and
 per-row `<OLDER>` for attributes merged from an older corpus under
-Rule 0019 (a class may then carry mixed per-row releases; see Rule 0019). The `# Spec:` line
-and the method rows are written in **Step 7**; the `# Spec verified: <RELEASE>` marker is
+Rule 0019 (a class may then carry mixed per-row releases; see Rule 0019). A
+**framework helper class** (no own spec table and no XSD group) may carry the
+non-release token `framework`, but **only** on internal-member rows with no spec
+counterpart; accessors implementing an associated spec class's attributes keep that
+spec table's real release token — see the category below. The `# Spec:`
+line and the method rows are written in **Step 7**; the `# Spec verified: <RELEASE>` marker is
 added in **Step 9b** (after the user confirms every rule-compliance item) — never in
 Step 7. The block's final form (marker present only once 9b has passed;
 `<RELEASE>` = the release of the corpus the table came from):
@@ -502,6 +506,54 @@ Step 7. The block's final form (marker present only once 9b has passed;
 # [x] getFoos      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
 # [x] setBar       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
 # [x] getBar       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+```
+
+**Multi-release checklist (per-member provenance).** The `release` column is
+**member-scoped, not class-scoped**: each row records the corpus release whose spec
+table supplied **that row's** verbatim `Note`/docstring text, so one checklist can
+carry any number of distinct AUTOSAR releases across its rows (e.g. `R26-11`,
+`R4.0.3`, `R2.0.3`, `R4.3.1` together — no limit to two, and no requirement that
+all rows share the marker release). The rules that make a mixed checklist verifiable:
+
+- **One `# Spec:` line per distinct release appearing in the rows**, newest first,
+  in the unified form `# Spec: <RELEASE>/<pdf name>, Table N.M, p.NN (RELEASE)`
+  (the older-corpus line may add a `legacy combine member` note). The first
+  `# Spec:` line is the class's defining/newest carrying table — the line
+  `CITATION`, `LOCATION` and `SPEC-BASE` verify against `cls`; every additional
+  line is checked by `CITATION` too. `SPECLINE` accepts any count ≥ 1.
+- **A single `# Spec verified: <PRIMARY>` marker**, where `<PRIMARY>` is the
+  newest corpus carrying the class's own table (Rule 0016.3), placed immediately
+  after the last `# Spec:` line (Rule 0012.1). The marker certifies the class's
+  table; the per-row tokens certify each member's source corpus. Never stamp a
+  release for a row whose text came from a different corpus, and never put
+  `framework` on a spec-backed row.
+- **Every member's docstring/inline comment must be verbatim from the corpus named
+  on its row** (Rule 0012.2 applies per corpus, including `Tags:`/`Stereotypes:`
+  tails). `# Releases:` (Rule 0042) is a separate concept: it states the XSD
+  activation span of the class, not the set of corpus releases cited in the rows.
+- **Rule 0019 is a specific multi-release case** (a legacy attribute **absent** from
+  the target table but documented in an older corpus and kept for fixture round-trips,
+  with a confirmed deviation); general per-member release provenance — where the
+  member **is** in the target table and its verbatim `Note` is sourced from an older
+  corpus — needs no Rule 0014 deviation because each member's `Note` traces verbatim
+  to its cited corpus. Never mix releases to paper over a word-for-word `Note`
+  mismatch — sync that member properly instead.
+
+```
+# ClassName method parity checklist:
+# Spec: R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.14, p.72 (R26-11)
+# Spec: R4.0.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5, p.54 (R4.0.3)
+# Spec: R2.0.3/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.2, p.41 (R2.0.3 legacy combine member)
+# Spec verified: R26-11
+# Releases: R2.0 - R26-11
+# Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+# [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+# [x] getNewMember   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+# [x] setNewMember   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+# [x] getMiddle      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R4.0.3
+# [x] setMiddle      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R4.0.3
+# [x] getLegacy      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R2.0.3
+# [x] setLegacy      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R2.0.3
 ```
 
 **Older-corpus fallback class (no table in the newest corpus) — `# Spec verified: <OLDER>`.**
@@ -572,6 +624,53 @@ next sync/drift pass (Rule 0012.3), which adds it.
   with no open deviation certifies the class is synced to the XSD to the same effect as
   `Spec verified` certifies a PDF-synced class.
 
+- **Framework helper class — `# Framework:` + `# Framework verified:` variant.**
+  A class with **no own `Class`/`Enumeration` table in any corpus on disk** and **no XSD
+  group or complexType in any bundled schema** is a code-side framework helper (e.g.
+  `AbstractAUTOSAR`, `AUTOSARDoc`). Such a class has **no own spec table to cite** — do
+  **not** write a `# Spec:` line borrowed from an associated class's table (a suffix match
+  like `AbstractAUTOSAR` → `AUTOSAR` is a false citation), do **not** stamp
+  `# Spec verified:`, and do **not** claim a `# Releases:` span from a table that does
+  not define it. Instead:
+  - `# Framework:` states that the class has no own spec table or XSD group, names the
+    associated spec class's table as the source of any spec-backed rows it implements
+    (`cf. AUTOSAR, R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443`),
+    explicitly **not** as this class's defining citation, and states that internal-member
+    rows carry the `framework` token.
+  - `# Framework verified: no own spec table` sits immediately after the `# Framework:`
+    line (Rule 0012.1 placement) and is added in **Step 9b** after explicit user
+    confirmation, in place of `# Spec verified:` / `# XSD verified:`. The value is never
+    an AUTOSAR release token — it certifies framework completeness, not spec provenance.
+  - **Two sections, in source order (Rule 0024):**
+    1. **Spec-backed accessor rows** — accessors whose docstrings are verbatim `Note`s
+       from the associated spec class's table (e.g. `getAdminData`/`setAdminData` for
+       `adminData` in `AUTOSAR` Table E.1) keep that table's **real release token**
+       (`R26-11`), verbatim Notes, and `reader [x]` on the mutator / `writer [x]` on the
+       getter as called by the associated class's `read<Spec>`/`write<Spec>`. These are
+       spec members; **never** tag them `framework`.
+    2. **Internal-member rows** — members with no spec counterpart (constructor,
+       `removeAdminData`, `reload`/`fullName`/`clear`, registry/lookup/UUID helpers,
+       release/schema management) carry the literal `framework` (the non-release token
+       reserved for this category) and `reader [—]` / `writer [—]`.
+  - `framework` is **valid only** on internal-member rows of a framework helper class
+    (and only when both `reader` and `writer` are `[—]`); every other row — and every
+    row of a spec-table or XSD-only class — carries a real AUTOSAR release token
+    (`audit_class.py ROWS` enforces both directions).
+
+  ```
+  # AbstractAUTOSAR method parity checklist:
+  # Framework: no own spec table in any corpus and no XSD group; holds the four
+  # attributes of AUTOSAR (cf. R26-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table E.1, p.443
+  # — not a defining table for this class). Accessors with verbatim Table E.1 Notes carry R26-11;
+  # internal framework members carry `framework`.
+  # Framework verified: no own spec table
+  # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
+  # [x] getAdminData    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+  # [x] setAdminData    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+  # [x] __init__        [x] impl  [ ] docstring  [x] test  [—] reader  [—] writer  framework
+  # [x] removeAdminData [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  framework
+  ```
+
 - **`reader [x]` on the mutator row** (`setXxx`/`addXxx`/`createXxx`) — the reader's
   `readXxx` populates the model via that method. **`writer [x]` on the getter row**
   (`getXxx`/`getXxxs`) — the writer's `writeXxx` reads via that method. **`[—]`** (N/A)
@@ -599,10 +698,13 @@ next sync/drift pass (Rule 0012.3), which adds it.
   (where `Class <Name>` first appears), in format `Table X.Y, p.NN`. A class rendered in >1 PDF
   cites the PDF its sibling family uses. For the enum attribute type, cite the PDF that
   renders the enum's own `Enumeration` table (independent of the class's PDF). A class
-  with attributes merged from an older corpus (Rule 0019) carries **one `# Spec:` line
-  per corpus** in the unified format `# Spec: <RELEASE>/<pdf name>, Table N.M, pages
-  (RELEASE)` — e.g. `# Spec: R4.3.1/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5,
-  pp.54-55 (R4.3.1)` — in addition to the target-release line.
+  with members sourced from more than one corpus (Rule 0019 legacy merge, or the
+  general multi-release per-member provenance above) carries **one `# Spec:` line
+  per distinct release, newest first**, in the unified format `# Spec:
+  <RELEASE>/<pdf name>, Table N.M, pages (RELEASE)` — e.g. `# Spec:
+  R4.3.1/AUTOSAR_TPS_GenericStructureTemplate.pdf, Table 4.5, pp.54-55 (R4.3.1)`
+  — in addition to the newest/target-release line; a checklist may cite three or
+  more releases (e.g. `R26-11`, `R4.0.3`, `R2.0.3`).
 - **PDF page check (mandatory before Step 7):** the `# Spec:` line carries `p.NN`
   whenever the class's caption exists in a bundled PDF — a markdown-line citation is
   valid **only** when the caption is genuinely absent. Run
@@ -629,6 +731,14 @@ next sync/drift pass (Rule 0012.3), which adds it.
   <RELEASE>` (PDF is authoritative, Rule 0015). An empty-attribute-rendering class
   (own table, all attrs inherited) is **not** this exception — it has the line, the
   `Spec verified` marker, and `[x]` rows for the methods it defines.
+- **Exception — no own spec table and no XSD group (framework helper class):** a
+  code-side framework helper with neither a PDF/markdown table nor an XSD group carries
+  **`# Framework:` + `# Framework verified: no own spec table`**; spec-backed accessors
+  implementing an associated spec class's attributes keep that table's real release token,
+  and only internal-member rows carry `framework` — see the `# Framework:` variant above.
+  It must **not** borrow a `# Spec:` citation from a related spec class's table (e.g.
+  `AbstractAUTOSAR` cannot cite `AUTOSAR`'s Table E.1 as its own defining table), even
+  when a suffix match passes `audit_class.py CITATION`.
 - **Field-to-spec cross-check (both directions):** walk each model field → spec (catches
   fabricated fields) **and** each spec attr → code (catches missing). A tracker built
   only spec→code is not evidence of completeness. Strip suffixes, search the `Attribute`
@@ -890,18 +1000,18 @@ exactly these rows, and the ask reports each one with what was compared.
 | 16 | Member quota shape matches the table's multiplicity column (`0..1`/`1` → `Optional[T]`, `0..*` → `List[T]`) and the annotation equals the getter return type — the gate test verifies form only | 0022 | — | 3 |
 | 17 | The defining module matches the cited table's `Package` row; that row outranks XSD `mmt.packagePath` (Rule 0007) | 0007 | LOCATION | 1 |
 | 18 | What `LOCATION` hands off (file shape, tail naming, an `X.py` + `X/` shadowing pair), the runtime import chain (explicit imports, `armodel.<ClassName>` resolves), and membership in neither `INTENTIONALLY_UNEXPORTED_MODULES` nor `KNOWN_NAME_COLLISION_CLASSES` | 0007 | — | 1, 3 |
-| 19 | The `# Spec:` line is in Rule 0002 form (single corpus, older-corpus fallback, or a dual-line Rule 0019 combine) | 0002, 0019 | SPECLINE | 7 |
-| 20 | The cited table id exists in the cited document and is captioned for this class; XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table | 0002, 0016.3 | CITATION | 1, 7 |
+| 19 | Every `# Spec:` line is in Rule 0002 form (one per distinct per-row release, newest first; single corpus, older-corpus fallback, or multi-corpus Rule 0019 combine), or a framework-only helper class carries `# Framework:` with no `# Spec:` line | 0002, 0019 | SPECLINE | 7 |
+| 20 | Every cited `# Spec:` table id exists in its cited document and is captioned for this class (a suffix-match caption that is itself a distinct modeled class's own table is a false citation); every distinct per-row release is backed by a `# Spec:` line (or the marker release); XSD-only provenance is not contradicted by any corpus table and the stamp matches the newest corpus carrying the table; a framework-only helper class carries no `# Spec:` citation | 0002, 0016.3 | CITATION | 1, 7 |
 | 21 | The checklist is one contiguous block above `__init__` | 0024 | BLOCK | 7 |
-| 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023) | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
-| 23 | Exactly one marker, present iff every row is `[x]`, immediately after the last `# Spec:` line | 0012.1 | STAMP | 8 |
+| 22 | Block rows equal the class's methods in source order; a legacy 4- or 5-column block is a full re-sync (0023); every row's `release` token is a real AUTOSAR release, or `framework` iff the class is a framework helper **and** the row is an internal member (`[—] reader [—] writer`) — spec-backed accessor rows keep their real release | 0002, 0023 | ROWS | 1 (legacy block), else 7 |
+| 23 | Exactly one marker (`# Spec verified:` / `# XSD verified:` / `# Framework verified:`), present iff every row is `[x]`, immediately after the last `# Spec:` (or `# Framework:`) line | 0012.1 | STAMP | 8 |
 | 24 | Reader and writer entry points call a base helper (`readARObject`/`writeARObject`, `readReferrable`/`writeReferrable`, `readIdentifiable`/`writeIdentifiable`) — once, never zero times | 0025, 0013.1 | BASE | 5, 6 |
 | 25 | The writer emits schema elements in the XSD group's `xsd:sequence` order | 0029 | WRITE-ORDER | 6 |
 | 26 | A class whose XSD group differs between its synced release and the base release has the matching release parser/writer override | 0030 | VERSION | 6 |
 | 27 | A constrained literal class declares `PATTERN` from the XSD facet (numerical subclasses exempt) | 0028 | PATTERN | 3 |
 | 28 | Every `naming`/`type`/`missing` deviation row is fixed and **removed**; only accepted deviations remain (`atpDerived`, `added convenience property`, a Rule 0015 fixture carve-out, a user-confirmed Rule 0019 `legacy (…)` row, an `atp.Status` review row under Rule 0044) | 0014 | — | 8 |
-| 29 | `# Spec verified: <RELEASE>` is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
-| 30 | The per-row `release` column and the marker's `<RELEASE>` record the corpus the text was actually read from (the newest corpus carrying the table, or the older fallback release) — never one stamped for the other | 0002, 0016.3 | — | 1, 7 |
+| 29 | `# Spec verified: <RELEASE>` (or `# XSD verified:` / `# Framework verified: no own spec table` for the Rule 0002 exceptions) is placed iff no to-fix deviation or Rule 0001.10 placeholder remains | 0012.1 | — | 8 |
+| 30 | Each row's `release` records the corpus that supplied **that member's** verbatim `Note` (a checklist may mix any number of AUTOSAR releases; `framework` only for internal members of a framework helper), while the marker's `<RELEASE>` records the newest corpus carrying the class's table — never one stamped for the other; `# Releases:` is the separate XSD activation span (Rule 0042) | 0002, 0016.3 | — | 1, 7 |
 | 31 | A Rule 0019 legacy merge is confirmed explicitly by the user — combine case only | 0019 | — | 8 |
 | 32 | Every element declared by the class's XSD group is emitted by the writer entry point **and** looked up by the reader entry point — presence, not order (an element nobody reads is silently dropped on parse; one nobody writes vanishes on save); `atp.Status="removed"`/`"obsolete"` group elements are **listed for 9b status review** by `XSD-REMOVED` with the AUTOSAR release version (Rule 0044), not required to be modeled as legacy members | 0032, 0044 | XSD-MEMBERS, XSD-REMOVED | 5, 6 |
 | 33 | The direct Python base is the class the release schema's complexType sequences as the parent group (`AR:AR-OBJECT` when the type lists no modeled parent) — the schema-side cross-check of row 2, independent of whether the citation resolved | 0001.2 | XSD-BASE | 3 |
@@ -920,6 +1030,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 46 | XSD member status (`atp.Status="obsolete"`/`"removed"`, read from the target release XSD, never hand-coded) follows Rule 0044: obsolete → write + one deduped warning per (class, tag) per save naming the AUTOSAR release; removed non-empty → skip silently (never emit, no raise, no warning); removed unset → write nothing. `XSD-REMOVED` lists both statuses for 9b review | 0044 | XSD-REMOVED, VERSION-ALL | 6 |
 | 47 | The target class's uncommitted model-source diff touches only the target class block — no unrelated class's checklist, citation or body line is rewritten in the same pass; a file-wide mechanical fix is reverted and redone per class | 0045 | SCOPE | 7 |
 | 48 | Every concrete `write<Cls>` whose callers create its canonical class-named `ET.SubElement(parent, "<TAG>")` owns that creation itself (callers pass the parent): no hoisted tag, no double creation | 0046 | ELEMENT-OWNER | 6 |
+| 49 | A `write<Cls>` emitting a `<KEY>S` wrapper whose only content is `<KEY>` ref or `AnyInstanceRef` children calls `self.setChildElementOptionalRefTypeList(parent, "<KEY>", getter())` or `self.setAnyInstanceRefList(parent, "<KEY>", getter())` directly, and the matching `read<Cls>` calls `self.getChildElementOptionalRefTypeList(element, "<KEY>")` or `self.getAnyInstanceRefList(element, "<KEY>")` — no hand-rolled `ET.SubElement(parent, "<KEY>S")` + `for` loop or `self.findall(element, "<KEY>S/<KEY>")` + `for` loop (Rule 0013.3) | 0013.3 | SET-LIST | 6 |
 
 **Reading the table:**
 
@@ -934,7 +1045,7 @@ exactly these rows, and the ask reports each one with what was compared.
   row — answer it in the ask with your finding; a **state note** (`no marker,
   checklist incomplete — correct for an unsynced class`, `tail kept verbatim …
   nothing to fix`, `enum — no version-specific parser/writer override required`)
-  needs nothing. `tests/test_scripts/test_sync_skill_docs.py` holds the audit to
+  needs nothing. `.agents/skills/sync-autosar-class/tests/test_sync_skill_docs.py` holds the audit to
   this: every `INFO` line it emits is a hand-off or a listed state note. A `PASS`
   verdict with an unanswered hand-off is not a clean 9a.
 - **Docstrings are diffed, not read (Rule 0012.2).** The text in the inline
@@ -1218,15 +1329,26 @@ is one ordered procedure per class (Rule 0006's mechanical check only confirms t
   table exists, use `# Spec verified: <RELEASE>` (PDF is authoritative, Rule 0015).
   An empty-attribute-rendering class (own table, attrs inherited) is **not** this
   exception — it gets the `Spec verified` marker and `[x]` rows.
+- **Exception — no own spec table and no XSD group (framework helper class):** a
+  code-side framework helper (e.g. `AbstractAUTOSAR`, `AUTOSARDoc`) carries no
+  `# Spec verified:` marker; when complete, record `# Framework:` +
+  `# Framework verified: no own spec table`, with that table's real release token on
+  spec-backed accessor rows and `framework` on internal-member rows (Rule 0002). It is a
+  completed class, not an unreviewed one — verify both the no-table and no-XSD-group
+  conditions before treating it as this exception.
 
 ### 0012.2 Per-class sync procedure (run in order)
 
-0. **Exception gate:** XSD-only class (no own PDF/markdown table in the repo corpus)?
+0. **Exception gate:** XSD-only class (no own PDF/markdown table in the repo corpus) or
+   framework helper class (no own table **and** no XSD group)?
    If it has **not** been synced, stop — no `# Spec:`, no marker, `[ ]` rows; record in
    the tracker. If it **has** been fully synced from the XSD with no deviation, it
    carries `# Spec: … <xsd-file> line <NNNN> (XSD-only; …)` and
    `# XSD verified: <xsd-file>` (Rule 0002) and the workflow is done — treat it like a
-   `Spec verified` class. Otherwise continue.
+   `Spec verified` class. If it is a completed framework helper, it carries
+   `# Framework:` + `# Framework verified: no own spec table`, with real release tokens
+   on spec-backed rows and `framework` on internal-member rows — workflow done.
+   Otherwise continue.
 1. Locate the spec table in the **markdown of the class's corpus** (`grep "Table N.M: <ClassName>" autosar/<release>/markdown/*.md`, searching corpora newest-first; see Rule 0016.3) — its `Note`/`Attribute`/`Base` text and the `Table N.M` id are
    the extraction source; then read **only the page number** for the `p.NN` citation with the
    page-number script: `python .agents/skills/sync-autosar-class/pdf_page.py <ClassName>`
@@ -1432,6 +1554,52 @@ fixed by renaming to the common name, never by documenting the mismatch:
   (EcucParameterValue, EcucModuleConfigurationValues); `setValueIRef`/`getValueIRef`
   backed by the wrong field `valueRef` (EcucInstanceReferenceValue — queued fix).
 
+### 0013.3 Reuse `setChildElementOptionalRefTypeList` / `setAnyInstanceRefList` for plain ref-list wrappers
+
+When a `write<Cls>` emits a `<KEY>S` wrapper whose sole content is `<KEY>` ref children
+drawn from a `get<...>Refs()` list, call the shared helper directly —
+`setChildElementOptionalRefTypeList` for `RefType` lists
+(`src/armodel/writer/base/abstract_arxml_writer.py`) or `setAnyInstanceRefList` for
+`AnyInstanceRef` lists (`src/armodel/writer/base/arxml_writer.py`):
+
+```python
+self.setChildElementOptionalRefTypeList(child_element, "ELEMENT-REF", collection.getElementRefs())
+self.setAnyInstanceRefList(child_element, "COLLECTED-INSTANCE-IREF", collection.getCollectedInstanceIRefs())
+```
+
+The matching `read<Cls>` uses the paired plural getter — `getChildElementOptionalRefTypeList`
+(`src/armodel/parser/abstract_arxml_parser.py`) or `getAnyInstanceRefList`
+(`src/armodel/parser/arxml_parser.py`):
+
+```python
+for element_ref in self.getChildElementOptionalRefTypeList(element, "ELEMENT-REF"):
+    collection.addElementRef(element_ref)
+for instance_ref in self.getAnyInstanceRefList(element, "COLLECTED-INSTANCE-IREF"):
+    collection.addCollectedInstanceIRef(instance_ref)
+```
+
+Do **not** hand-roll the wrapper and loop on either side:
+
+```python
+refs_tag = ET.SubElement(child_element, "ELEMENT-REFS")   # wrong: re-implements the helper
+for element_ref in collection.getElementRefs():
+    self.setChildElementOptionalRefType(refs_tag, "ELEMENT-REF", element_ref)
+
+irefs_tag = ET.SubElement(child_element, "COLLECTED-INSTANCE-IREFS")   # wrong: same duplication
+for instance_ref in collection.getCollectedInstanceIRefs():
+    self.setAnyInstanceRef(irefs_tag, "COLLECTED-INSTANCE-IREF", instance_ref)
+
+for child_element in self.findall(element, "COLLECTED-INSTANCE-IREFS/COLLECTED-INSTANCE-IREF"):   # wrong: re-implements the getter
+    collection.addCollectedInstanceIRef(self.getAnyInstanceRefFromElement(child_element))
+```
+
+Nor add a thin per-class `write<Cls>Refs` / `read<Cls>Refs` wrapper whose body is a single
+delegation to these helpers — call the shared helper from `write<Cls>` / `read<Cls>` itself.
+The origin helpers already create the plural wrapper only when the list is non-empty and
+emit each `<KEY>` child in XSD order (`key + "S"`), and `audit_class.py` traces that plural
+wrapper through the literal `key` on both sides (`SET-LIST`, `XSD-MEMBERS`). Hand-rolled loops
+duplicate the helper's logic across every release override.
+
 ---
 
 ## Rule 0014 — Deviation Tracking *(conventions from the project deviation tracker)*
@@ -1471,9 +1639,10 @@ and a deviation table:
     legacy attribute; accepted once user-confirmed at 9b,
     `atp.Status="obsolete"/"removed" in <RELEASE>` — Rule 0044 status review.
   - **`atp.Status="removed"` members follow Rule 0044, not the legacy merge path.**
-    A `removed` member is not modeled by default: a non-empty value raises naming the
-    AUTOSAR release (`options={"warning": True}` downgrades to a release-bearing
-    warning), and an unset value writes nothing. An `obsolete` member is written with
+    A `removed` member is not modeled by default; if a field is retained (Rule 0015
+    fixture carve-out or a confirmed Rule 0019 merge), a non-empty value is skipped
+    silently on write — never emitted, no raise, no warning, regardless of
+    `options={"warning": True}` — and an unset value writes nothing. An `obsolete` member is written with
     one deduped release-bearing warning per (class, tag) per save. `audit_class.py`'s
     `XSD-REMOVED` check (Rule 0044) lists both statuses for 9b review; it does not
     require modeling a `removed` member.
@@ -1514,9 +1683,9 @@ rendering gap" guidance in Rule 0001.3.
 - Treat an XSD-only attribute as an upstream XSD artifact, **not** a rendering gap to
   preserve. The Stale-XSD caveat in Rule 0001.3 reaches the same conclusion: no field.
 - **`atp.Status="obsolete"` / `"removed"` members follow Rule 0044.** A `removed` group
-  element is **not** modeled by default — a non-empty value raises naming the AUTOSAR
-  release (`options={"warning": True}` downgrades to a release-bearing warning), unset
-  writes nothing; an `obsolete` element is written with one deduped release-bearing
+  element is **not** modeled by default; a retained field skips a non-empty value
+  silently on write (never emitted, no raise, no warning, regardless of
+  `options={"warning": True}`), and unset writes nothing; an `obsolete` element is written with one deduped release-bearing
   warning per (class, tag) per save. `audit_class.py`'s `XSD-REMOVED` (Rule 0044) lists
   both statuses for 9b review; it does not fail an unmodeled `removed` member. A field
   retained for an integration fixture (fixture carve-out) must honor the same status
@@ -1564,6 +1733,16 @@ For input class C, the closure contains:
 Recursion depth: member types of member types are **not** pulled in automatically;
 each closure class gets its own Phase 0 pass when its sync turn arrives. Only the
 referenced classes of C are collected here.
+
+**Read the rows with the helper, not by grepping the markdown.** The corpus renders class
+tables as very wide, page-split markdown; grep cannot reliably tie a row to its table.
+`python .agents/skills/sync-autosar-class/spec_table.py <C> [<Base> ...]` prints, for the
+newest release carrying each table, its `Package`, `Base` and `Attribute | Type | Mult. |
+Kind` rows (PDF line-wrap spaces removed), using the same table attribution as
+`audit_class.py`; `--all` adds the older releases and `--json` is machine-readable. The
+member type is the **Type** cell, never the attribute name. A class with no markdown table
+exits 1 — continue with the PDFs (16.3) before calling it missing. Regression tests:
+`.agents/skills/sync-autosar-class/tests/test_spec_table.py`.
 
 ### 16.2 Confirm the closure with the end user (gate)
 
@@ -2831,7 +3010,7 @@ independent of the Python member order. `audit_class.py` enforces this mechanica
 3. Compare the emitted tags that belong to that sequence against their XSD positions. An
    out-of-order emission is a `FAIL`; a class with no matching group, no writer entry point,
    or fewer than two schema-level emissions across all entry points is `INFO` (verify by hand
-   at 9b). Regression tests: `tests/test_scripts/test_audit_class_write_order.py`.
+   at 9b). Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_write_order.py`.
 
 A real finding: `writeBswInternalBehavior` emitted `MODE-RECEIVER-POLICYS` before
 `MODE-SENDER-POLICYS` and eight other elements out of sequence; the emitted XML was invalid
@@ -2916,7 +3095,7 @@ release (`R4.3.1` when the class is base-release-synced, else the base release):
    same-named `read<Cls>`/`get<Cls>` entry (`FAIL` otherwise).
 4. No finding is `ok`; a group missing from either release is `INFO`.
 
-Regression tests: `tests/test_scripts/test_audit_class_version_override.py`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py`.
 
 ### 30.5 All-release per-class writer gate (`VERSION-ALL`)
 
@@ -2958,7 +3137,7 @@ override section. Do not add release leaves to
 implement the class's overrides in the release writers per Rule 0030.2 and
 re-run `audit_class.py <ClassName>` until `VERSION-ALL` is green.
 
-Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestReleaseWriterGroups`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py::TestReleaseWriterGroups`.
 
 ### 30.6 Writer-method release docstring (`VERSION-DOC`)
 
@@ -3002,7 +3181,7 @@ equal `\nWriter for AUTOSAR versions:\n  - ` followed by the comma-separated eff
 or a canonical Rule 0042 range run resolving to that same release set.
 A missing or mismatched docstring is a `FAIL`; no definition or an enum is `INFO`.
 
-Regression tests: `tests/test_scripts/test_audit_class_version_override.py::TestWriterReleaseDoc`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py::TestWriterReleaseDoc`.
 
 
 ## Rule 0031 — Enum values are XSD tokens; validation lives in the `AREnum.value` setter *(updated 2026-12-06)*
@@ -3073,7 +3252,7 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    No matching group, no entry point, or an enum (serialized as an attribute value) is `INFO`/`ok`
    and stays a 9b eye item.
 5. Run it whenever the class gains or changes a reader/writer element, and always in the 9a
-   battery (Rule 0006). Regression tests: `tests/test_scripts/test_audit_class_xsd_members.py`.
+   battery (Rule 0006). Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_xsd_members.py`.
 6. **`XSD-REMOVED` — list `atp.Status="obsolete"`/`"removed"` members for 9b review
    (Rule 0044).** The same XSD group scan collects every direct `xsd:element` whose
    `appinfo` carries `atp.Status="removed"` or `atp.Status="obsolete"` together with its
@@ -3084,7 +3263,7 @@ validate. `audit_class.py` enforces the coverage mechanically with the `XSD-MEMB
    A `removed` member is **not** required to be modeled; if a legacy field remains, its
    writer path skips it silently on a non-empty value (never emitted, no raise, no
    warning).
-   Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py`.
+   Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_xsd_removed.py`.
 
 ---
 
@@ -3135,7 +3314,7 @@ class-named-child test uses the first literal `ET.SubElement` tag, normalized
 `ADMIN-DATA` → `AdminData`; a method whose child tag comes from a variable is left
 alone. `ok` quotes the entry points it found, and `WARN`/`FAIL` name the file and
 line plus the rename to apply. Regression tests:
-`tests/test_scripts/test_audit_class_prefix.py`.
+`.agents/skills/sync-autosar-class/tests/test_audit_class_prefix.py`.
 
 When a rename lands, update every caller and test in the same pass (the commit
 touched 34 files) and regenerate the writer table and checklist; writer output
@@ -3190,7 +3369,7 @@ lossless, only the naming lies to its callers. The families are:
 emits `PAIRING` (FAIL since the backlog sweep landed):
 a cross pair names the rename with file:line on both sides, a stray double says
 delete-or-merge, a proper pair emits `ok`. Regression tests:
-`tests/test_scripts/test_audit_class_pairing.py` — its real-tree test pins the renamed
+`.agents/skills/sync-autosar-class/tests/test_audit_class_pairing.py` — its real-tree test pins the renamed
 cluster and asserts the swept `Sdg` pair is clean (`readSdg` ↔ `writeSdg`).
 
 Verify the cluster rename landed (model accessors such as `content.setTt(...)` are
@@ -3238,7 +3417,7 @@ emits `PARENT` (FAIL) with file:line whenever the parser constructs that
 `Referrable`-derived class with `AUTOSAR.getInstance()`, `None`,
 `cast(ARObject, None)`, or an empty short name as the parent/short-name arguments;
 a clean class emits `ok`. Regression tests:
-`tests/test_scripts/test_audit_class_parent.py`. Verify the parser tree directly:
+`.agents/skills/sync-autosar-class/tests/test_audit_class_parent.py`. Verify the parser tree directly:
 
 ```bash
 grep -nE 'AUTOSAR\.getInstance\(\)' src/armodel/parser/arxml_parser.py
@@ -3269,7 +3448,7 @@ before the inline loop) — make the skip explicit if such a loop is audited.
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
 emits `DISPATCH` (WARN while the backlog remains) with file:line for in-loop
 tag/type dispatch chains that contain no `notImplemented`; a clean class emits
-`ok`. Regression tests: `tests/test_scripts/test_audit_class_dispatch.py`.
+`ok`. Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_dispatch.py`.
 Parser/writer raise-mode and warning-mode coverage:
 `tests/test_armodel/parser/test_unsupported_dispatch.py` and
 `tests/test_armodel/writer/test_unsupported_dispatch.py`.
@@ -3325,14 +3504,14 @@ emits `KEYED` (WARN while the backlog remains) with file:line when a keyed
 `get<Cls>`/`set<Cls>` helper targets a class whose MRO reaches `Referrable`;
 a clean class emits `ok`. Whole-object `read`/`write` on a no-SHORT-NAME class
 is always `ok`. Regression tests:
-`tests/test_scripts/test_audit_class_keyed.py`.
+`.agents/skills/sync-autosar-class/tests/test_audit_class_keyed.py`.
 
 `KEYCOUNT` (FAIL) covers the single-literal-key case: a keyed `get<Cls>` /
 `set<Cls>` helper for a model class whose `key` is the same literal tag at every
 repo-wide call site is a fixed tag in disguise and must drop `key`, hardcode
 the tag and become `read<Cls>` / `write<Cls>`. Genuine multi-tag helpers and
 the polymorphic tag dispatcher `TransportProtocolConfiguration` stay silent.
-Regression tests: `tests/test_scripts/test_audit_class_keycount.py`.
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_keycount.py`.
 
 
 ---
@@ -3704,7 +3883,7 @@ Rule 0039.3 additive opt-in shape (one raising stub in a base, one real body in
 the earliest active release leaf); `@abstractmethod` without a
 raising body, or with no satisfaction point below it in the ladder, **fails**;
 a union-body parent with a release-leaf override is `ok` (case B).
-Regression tests: `tests/test_scripts/test_audit_class_abs.py`. A conversion
+Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_abs.py`. A conversion
 additionally adds an abstractness assertion beside the
 existing tests in
 `tests/test_armodel/writer/r4x/test_abstract_arxml_writer.py`
@@ -3779,7 +3958,7 @@ placed between the stamp and the `# Columns:` line:
 
 **Mechanical.** `python .agents/skills/sync-autosar-class/audit_class.py <ClassName>`
 emits `SPAN`. Regression tests:
-`tests/test_scripts/test_audit_class_span.py` — run-notation expansion
+`.agents/skills/sync-autosar-class/tests/test_audit_class_span.py` — run-notation expansion
 (hyphenated names, FIRST/LAST, disjoint runs, single release), the
 verifiable/unverifiable distinction, backlog WARN, mismatch FAIL, INFO
 hand-off, and real-tree pins (`SwRecordLayoutV` present through `R26-11` and
@@ -3820,8 +3999,8 @@ emits `XSD-REMOVED`, which **lists** every `atp.Status="obsolete"` and
 `atp.Status="removed"` group element of the target release for the 9b status review,
 each with the release version and required behavior in the message; it does not FAIL
 an unmodeled `removed` member. `VERSION-ALL` enforces non-emission of `removed`
-members and of members absent from any release's active/obsolete group. Regression tests: `tests/test_scripts/test_audit_class_xsd_removed.py` and
-`tests/test_scripts/test_audit_class_version_override.py`.
+members and of members absent from any release's active/obsolete group. Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_xsd_removed.py` and
+`.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py`.
 
 ---
 
@@ -3871,8 +4050,8 @@ Two review failures passed `audit_class.py` and shipped in per-class commits:
 
 **Mechanical.** `SCOPE` check and `--strict` flag in
 `.agents/skills/sync-autosar-class/audit_class.py`; regression tests:
-`tests/test_scripts/test_audit_class_scope.py` and the `VERSION-ALL` tests in
-`tests/test_scripts/test_audit_class_version_override.py`.
+`.agents/skills/sync-autosar-class/tests/test_audit_class_scope.py` and the `VERSION-ALL` tests in
+`.agents/skills/sync-autosar-class/tests/test_audit_class_version_override.py`.
 
 ---
 
@@ -3922,4 +4101,4 @@ emits `ELEMENT-OWNER` (FAIL) with file:line on every hoisted or double-created
 call site of `write<Cls>`; a clean class emits `ok`. The check derives the
 canonical tag from `Cls` (`TDEventVfbReference` → `TD-EVENT-VFB-REFERENCE`,
 `Ipv4Rule` → `IPV-4-RULE`) and stays silent for tag-polymorphic content-level
-helpers. Regression tests: `tests/test_scripts/test_audit_class_element_owner.py`.
+helpers. Regression tests: `.agents/skills/sync-autosar-class/tests/test_audit_class_element_owner.py`.

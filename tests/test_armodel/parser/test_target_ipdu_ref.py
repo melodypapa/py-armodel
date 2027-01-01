@@ -74,8 +74,7 @@ class TestGetTargetIPduRef:
         assert ARXMLParser().readTargetIPduRef(root, TargetIPduRef()) is None
 
     def test_dispatch_via_ipdu_mappings(self):
-        gateway_xml = (
-            """<GATEWAY xmlns='%s'>
+        gateway_xml = """<GATEWAY xmlns='%s'>
             <I-PDU-MAPPINGS>
                 <I-PDU-MAPPING>
                     <SOURCE-I-PDU-REF DEST="I-SIGNAL-I-PDU">/Cluster/Src</SOURCE-I-PDU-REF>
@@ -89,12 +88,10 @@ class TestGetTargetIPduRef:
                     </TARGET-I-PDU>
                 </I-PDU-MAPPING>
             </I-PDU-MAPPINGS>
-        </GATEWAY>"""
-            % NS
-        )
+        </GATEWAY>""" % NS
         root = ET.fromstring(gateway_xml)
 
-        mappings = ARXMLParser().getIPduMappings(root)
+        mappings = ARXMLParser().getIPduMappings(root, "I-PDU-MAPPINGS")
         assert len(mappings) == 1
         target = mappings[0].getTargetIPdu()
         assert target.getTargetIPduRef().getValue() == "/Cluster/PT_Target"

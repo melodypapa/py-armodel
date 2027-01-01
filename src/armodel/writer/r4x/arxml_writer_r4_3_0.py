@@ -1,16 +1,47 @@
 """AUTOSAR 4.3.0 writer."""
 
 import xml.etree.ElementTree as ET
+from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeInSystemRef, DataPrototypeWithApplicationDataTypeInSystemRef, ImplementationDataTypeElementInSystemRef
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer.InstanceRef import ApplicationDataPrototypeInSystemInstanceRef
+from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq
 from armodel.release import AUTOSARRelease
 from armodel.writer.r4x.arxml_writer_r4_2_2 import ARXMLWriterR4_2_2
 
 
 class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
     """Writer for AUTOSAR 4.3.0."""
+
+    def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.0 - R26-11
+        """
+        if structured_req is not None:
+            child_element = ET.SubElement(element, "STRUCTURED-REQ")
+            self.writeIdentifiable(child_element, structured_req)
+            self.writeTraceableLevel(child_element, structured_req)
+            self.setChildElementOptionalLiteral(child_element, "DATE", structured_req.getDate())
+            self.setChildElementOptionalLiteral(child_element, "ISSUED-BY", structured_req.getIssuedBy())
+            self.setChildElementOptionalLiteral(child_element, "TYPE", structured_req.getType())
+            self.setChildElementOptionalLiteral(child_element, "IMPORTANCE", structured_req.getImportance())
+            self.setDocumentationBlock(child_element, "DESCRIPTION", structured_req.getDescription())
+            self.setDocumentationBlock(child_element, "RATIONALE", structured_req.getRationale())
+            applies_to = structured_req.getAppliesTos()
+            if len(applies_to) > 0:
+                applies_to_tag = ET.SubElement(child_element, "APPLIES-TO-DEPENDENCIES")
+                for value in applies_to:
+                    applies_to_element = ET.SubElement(applies_to_tag, "APPLIES-TO")
+                    applies_to_element.text = value.getValue()
+            self.setDocumentationBlock(child_element, "DEPENDENCIES", structured_req.getDependencies())
+            self.setDocumentationBlock(child_element, "USE-CASE", structured_req.getUseCase())
+            self.setDocumentationBlock(child_element, "CONFLICTS", structured_req.getConflicts())
+            self.setDocumentationBlock(child_element, "SUPPORTING-MATERIAL", structured_req.getSupportingMaterial())
+            self.setDocumentationBlock(child_element, "REMARK", structured_req.getRemark())
+            self.setChildElementOptionalRefTypeList(child_element, "TESTED-ITEM-REF", structured_req.getTestedItemRefs())
+            self.writeVariationPoint(child_element, structured_req.getVariationPoint())
 
     def writeDataPrototypeInSystemRef(self, element: ET.Element, iref: DataPrototypeInSystemRef):
         """
@@ -51,18 +82,10 @@ class ARXMLWriterR4_3_0(ARXMLWriterR4_2_2):
         if iref is not None:
             self.writeDataPrototypeInSystemRef(element, iref)
             self.setChildElementOptionalRefType(element, "BASE-REF", iref.getBaseRef())
-            swc_refs = iref.getContextSwcPrototypeRefs()
-            if len(swc_refs) > 0:
-                swcs_element = ET.SubElement(element, "CONTEXT-SWC-PROTOTYPE-REFS")
-                for ref in swc_refs:
-                    self.setChildElementOptionalRefType(swcs_element, "CONTEXT-SWC-PROTOTYPE-REF", ref)
+            self.setChildElementOptionalRefTypeList(element, "CONTEXT-SWC-PROTOTYPE-REF", iref.getContextSwcPrototypeRefs())
             self.setChildElementOptionalRefType(element, "CONTEXT-PORT-PROTOTYPE-REF", iref.getContextPortPrototypeRef())
             self.setChildElementOptionalRefType(element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
-            impl_refs = iref.getContextImplementationDataElementRefs()
-            if len(impl_refs) > 0:
-                impls_element = ET.SubElement(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REFS")
-                for ref in impl_refs:
-                    self.setChildElementOptionalRefType(impls_element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF", ref)
+            self.setChildElementOptionalRefTypeList(element, "CONTEXT-IMPLEMENTATION-DATA-ELEMENT-REF", iref.getContextImplementationDataElementRefs())
             self.setChildElementOptionalRefType(element, "TARGET-IMPLEMENTATION-DATA-TYPE-ELEMENT-REF", iref.getTargetImplementationDataTypeElementRef())
 
     def writeApplicationDataPrototypeInSystemInstanceRef(self, element: ET.Element, iref: ApplicationDataPrototypeInSystemInstanceRef):

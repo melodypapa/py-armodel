@@ -2,7 +2,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple, TypeVar
 from xml.dom import minidom
 
 from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import ModuleConfiguration
@@ -18,16 +18,22 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     CseCodeType,
     DateTime,
     DiagRequirementIdString,
+    Float,
     Identifier,
+    Integer,
     Ip4AddressString,
     Ip6AddressString,
     MacAddressString,
     McdIdentifier,
     MetaClassName,
+    MimeTypeString,
     NameToken,
     NameTokens,
     Numerical,
+    PositiveInteger,
     PositiveUnlimitedInteger,
+    PrimitiveIdentifier,
+    Ref,
     RefType,
     RegularExpression,
     RevisionLabelString,
@@ -38,8 +44,12 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UnlimitedInteger,
     UriString,
     VerbatimString,
+    ViewTokens,
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
+from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import TableSeparatorString
+
+_EnumT = TypeVar("_EnumT", bound=ARLiteral)
 
 
 class AbstractARXMLWriter(ABC):
@@ -133,16 +143,8 @@ class AbstractARXMLWriter(ABC):
         Writer for AUTOSAR versions:
           - R2.0 - LAST
         """
-        checksum = ar_obj.getChecksum()
-        if checksum is not None:
-            value = checksum.getValue()
-            if value is not None:
-                element.attrib["S"] = value
-        timestamp = ar_obj.getTimestamp()
-        if timestamp is not None:
-            value = timestamp.getValue()
-            if value is not None:
-                element.attrib["T"] = value
+        self.setElementOptionalStringAttrib(element, "S", ar_obj.getChecksum())
+        self.setElementOptionalDateTimeAttrib(element, "T", ar_obj.getTimestamp())
         # The uuid attribute (Table 4.4) is owned by Identifiable (see
         # Identifiable.py) and is emitted by writeIdentifiable.
 
@@ -152,13 +154,62 @@ class AbstractARXMLWriter(ABC):
         # primitives carry only S/T — the uuid attribute lives in the IDENTIFIABLE
         # attributeGroup and is emitted by writeIdentifiable (see the uuid move in
         # docs/plan/sync-todo/Group1.md).
-        if ar_type.timestamp is not None:
-            element.attrib["T"] = ar_type.timestamp
+        self.setElementOptionalStrAttrib(element, "T", ar_type.timestamp)
 
-    def setChildElementOptionalValue(self, element: ET.Element, key: str, value: str):
-        if value is not None:
-            child_element = ET.SubElement(element, key)
-            child_element.text = value
+    def _setElementOptionalAttribValue(self, element: ET.Element, key: str, value: Optional[ARLiteral]):
+        if value is None:
+            return
+        value_text = value.getText()
+        if value_text:
+            element.attrib[key] = value_text
+
+    def setElementOptionalAttrib(self, element: ET.Element, key: str, value: Optional[String]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalStringAttrib(self, element: ET.Element, key: str, value: Optional[String]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalStrAttrib(self, element: ET.Element, key: str, value: Optional[str]):
+        if value:
+            element.attrib[key] = value
+
+    def setElementOptionalBooleanAttrib(self, element: ET.Element, key: str, value: Optional[Boolean]):
+        if value is not None and value.getValue() is not None:
+            self.setElementOptionalStrAttrib(element, key, value.getText())
+
+    def setElementOptionalNumericalAttrib(self, element: ET.Element, key: str, value: Optional[Numerical]):
+        if value is not None and value.getValue() is not None:
+            self.setElementOptionalStrAttrib(element, key, value.getText())
+
+    def setElementOptionalIntegerAttrib(self, element: ET.Element, key: str, value: Optional[Integer]):
+        self.setElementOptionalNumericalAttrib(element, key, value)
+
+    def setElementOptionalDateTimeAttrib(self, element: ET.Element, key: str, value: Optional[DateTime]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalIdentifierAttrib(self, element: ET.Element, key: str, value: Optional[Identifier]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalMimeTypeStringAttrib(self, element: ET.Element, key: str, value: Optional[MimeTypeString]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalNameTokenAttrib(self, element: ET.Element, key: str, value: Optional[NameToken]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalNameTokensAttrib(self, element: ET.Element, key: str, value: Optional[NameTokens]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalPrimitiveIdentifierAttrib(self, element: ET.Element, key: str, value: Optional[PrimitiveIdentifier]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalRefAttrib(self, element: ET.Element, key: str, value: Optional[Ref]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalTableSeparatorStringAttrib(self, element: ET.Element, key: str, value: Optional[TableSeparatorString]):
+        self._setElementOptionalAttribValue(element, key, value)
+
+    def setElementOptionalViewTokensAttrib(self, element: ET.Element, key: str, value: Optional[ViewTokens]):
+        self._setElementOptionalAttribValue(element, key, value)
 
     def setChildElementOptionalStringValue(self, element: ET.Element, key: str, value: Optional[str]):
         if value is not None:
@@ -169,15 +220,13 @@ class AbstractARXMLWriter(ABC):
         if numerical is not None:
             child_element = ET.SubElement(element, key)
             self.writeARType(child_element, numerical)
-            short_label = numerical.getShortLabel()
-            if short_label is not None:
-                child_element.attrib["SHORT-LABEL"] = short_label
+            self.setElementOptionalStrAttrib(child_element, "SHORT-LABEL", numerical.getShortLabel())
             child_element.text = numerical.getText()
 
-    def setChildElementOptionalIntegerValue(self, element: ET.Element, key: str, value: Optional[Numerical]):
+    def setChildElementOptionalIntegerValue(self, element: ET.Element, key: str, value: Optional[Integer]):
         self.setChildElementOptionalNumericalValue(element, key, value)
 
-    def setChildElementOptionalPositiveInteger(self, element: ET.Element, key: str, value: Optional[Numerical]):
+    def setChildElementOptionalPositiveInteger(self, element: ET.Element, key: str, value: Optional[PositiveInteger]):
         self.setChildElementOptionalNumericalValue(element, key, value)
 
     def setChildElementOptionalPositiveUnlimitedInteger(self, element: ET.Element, key: str, value: Optional[PositiveUnlimitedInteger]):
@@ -244,9 +293,7 @@ class AbstractARXMLWriter(ABC):
         if value is not None:
             child_element = ET.SubElement(element, key)
             self.writeARType(child_element, value)
-            name_pattern = value.getNamePattern()
-            if name_pattern is not None:
-                child_element.attrib["NAME-PATTERN"] = name_pattern.getValue()
+            self.setElementOptionalStringAttrib(child_element, "NAME-PATTERN", value.getNamePattern())
             child_element.text = value.getText()
         return element
 
@@ -259,19 +306,21 @@ class AbstractARXMLWriter(ABC):
     def setChildElementOptionalVerbatimString(self, element: ET.Element, key: str, literal: Optional[VerbatimString]):
         self.setChildElementOptionalLiteral(element, key, literal)
 
-    def setChildElementOptionalRefType(self, parent: ET.Element, child_tag_name: str, ref: Optional[RefType]):
-        if ref is not None:
-            child_tag = ET.SubElement(parent, child_tag_name)
-            base = ref.getBase()
-            if base is not None:
-                child_tag.attrib["BASE"] = base
-            dest = ref.getDest()
-            if dest is not None:
-                child_tag.attrib["DEST"] = dest
-            if ref.value is not None:
-                child_tag.text = ref.value
+    def setChildElementOptionalRefType(self, element: ET.Element, key: str, value: Optional[RefType]):
+        if value is not None:
+            child_tag = ET.SubElement(element, key)
+            self.setElementOptionalStrAttrib(child_tag, "BASE", value.getBase())
+            self.setElementOptionalStrAttrib(child_tag, "DEST", value.getDest())
+            if value.value is not None:
+                child_tag.text = value.value
 
-    def setChildElementOptionalFloatValue(self, element: ET.Element, key: str, value: Optional[Numerical]):
+    def setChildElementOptionalRefTypeList(self, element: ET.Element, key: str, value: Optional[List[RefType]]):
+        if value:
+            wrapper_tag_element = ET.SubElement(element, key + "S")
+            for ref in value:
+                self.setChildElementOptionalRefType(wrapper_tag_element, key, ref)
+
+    def setChildElementOptionalFloatValue(self, element: ET.Element, key: str, value: Optional[Float]):
         if value is not None:
             child_element = ET.SubElement(element, key)
             self.writeARType(child_element, value)
@@ -287,7 +336,7 @@ class AbstractARXMLWriter(ABC):
             child_element.text = value.getText()
         return element
 
-    def setChildElementOptionalEnumValue(self, element: ET.Element, key: str, value: Optional[ARLiteral]) -> ET.Element:
+    def setChildElementOptionalEnumValue(self, element: ET.Element, key: str, value: Optional[_EnumT]) -> ET.Element:
         return self.setChildElementOptionalLiteral(element, key, value)
 
     def setChildElementOptionalUriString(self, element: ET.Element, key: str, value: Optional[UriString]):

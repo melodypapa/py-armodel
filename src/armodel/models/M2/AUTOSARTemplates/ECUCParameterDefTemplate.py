@@ -675,7 +675,7 @@ class EcucContainerDef(EcucDefinitionElement, ABC):
         super().__init__(parent, short_name)
 
         # Several destinationUris can be defined for an EcucContainerDef. With such destinationUris an EcucContainerDef is applicable for several EcucUriReferenceDefs. Stereotypes: atpUriDef
-        self.destinationUriRefs: List[RefType] = []
+        self.destinationUriRefs: List[EcucDestinationUriDefRefType] = []
 
         # Specifies which MultiplicityConfigurationClass this container is available for which ConfigurationVariant. This aggregation is optional if the surrounding EcucModuleDef has the Category STANDARDIZED_MODULE_DEFINITION. If the category attribute of the EcucModuleDef is set to VENDOR_SPECIFIC_MODULE_DEFINITION and if the upperMultiplicity is greater than the lowerMultiplicity then this aggregation is mandatory. Tags: xml.namePlural=MULTIPLICITY-CONFIG-CLASSES
         self.multiplicityConfigClasses: List[EcucMultiplicityConfigurationClass] = []
@@ -692,13 +692,13 @@ class EcucContainerDef(EcucDefinitionElement, ABC):
         # Used to define whether the value element for this definition shall be provided with an index.
         self.requiresIndex: Optional[Boolean] = None
 
-    def getDestinationUriRefs(self) -> List[RefType]:
+    def getDestinationUriRefs(self) -> List[EcucDestinationUriDefRefType]:
         """
         Several destinationUris can be defined for an EcucContainerDef. With such destinationUris an EcucContainerDef is applicable for several EcucUriReferenceDefs. Stereotypes: atpUriDef
         """
         return self.destinationUriRefs
 
-    def addDestinationUriRef(self, value: RefType) -> EcucContainerDef:
+    def addDestinationUriRef(self, value: EcucDestinationUriDefRefType) -> EcucContainerDef:
         """
         Several destinationUris can be defined for an EcucContainerDef. With such destinationUris an EcucContainerDef is applicable for several EcucUriReferenceDefs. Stereotypes: atpUriDef
         A None value is a no-op.

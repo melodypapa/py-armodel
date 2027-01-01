@@ -3,21 +3,53 @@
 import xml.etree.ElementTree as ET
 from typing import Optional
 
+from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortPrototypeBlueprint import (
     PortPrototypeBlueprintMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.EcuResourceTemplate import HwPin
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ReferenceBase
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PackageableElement, ReferenceBase
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import MultilanguageReferrable
 from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
     PortInterfaceBlueprintMapping,
 )
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
+from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R4.0.3."""
+
+    def writeAUTOSAR(self, element: ET.Element, document: AUTOSAR):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.3.0
+        """
+        self.writeARObject(element, document)
+        self.writeAdminData(element, document.getAdminData())
+        self.setDocumentationBlock(element, "INTRODUCTION", document.getIntroduction())
+        self.writeARPackages(element, document.getARPackages())
+
+    def writePackageableElement(self, parent: ET.Element, packageable_element: PackageableElement):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
+        self.writeIdentifiable(parent, packageable_element)
+        self.writeVariationPointCapable(parent, packageable_element)
+
+    def writeCollection(self, element: ET.Element, collection: Collection):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3
+        """
+        if collection is not None:
+            child_element = ET.SubElement(element, "COLLECTION")
+            self.writeIdentifiable(child_element, collection)
+            self.setChildElementOptionalRefTypeList(child_element, "ELEMENT-REF", collection.getElementRefs())
+            self.writeVariationPointCapable(child_element, collection)
 
     def writeFMFeatureModel(self, element, feature_model):
         self.notImplemented("Unsupported FMFeatureModel in release <4.0.3>")
@@ -61,6 +93,39 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
             self.writeHwDescriptionEntity(child_element, hw_pin)
             self.setChildElementOptionalIntegerValue(child_element, "PIN-NUMBER", hw_pin.getPinNumber())
             self.writeVariationPoint(child_element, hw_pin.getVariationPoint())
+
+    def writeStructuredReq(self, element: ET.Element, structured_req: Optional[StructuredReq]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.1.3
+        """
+        if structured_req is not None:
+            child_element = ET.SubElement(element, "STRUCTURED-REQ")
+            self.writeIdentifiable(child_element, structured_req)
+            self.writeTraceableLevel(child_element, structured_req)
+            self.setChildElementOptionalLiteral(child_element, "DATE", structured_req.getDate())
+            self.setChildElementOptionalLiteral(child_element, "ISSUED-BY", structured_req.getIssuedBy())
+            self.setChildElementOptionalLiteral(child_element, "TYPE", structured_req.getType())
+            self.setChildElementOptionalLiteral(child_element, "IMPORTANCE", structured_req.getImportance())
+            self.setDocumentationBlock(child_element, "DESCRIPTION", structured_req.getDescription())
+            self.setDocumentationBlock(child_element, "RATIONALE", structured_req.getRationale())
+            self.setDocumentationBlock(child_element, "DEPENDENCIES", structured_req.getDependencies())
+            self.setDocumentationBlock(child_element, "USE-CASE", structured_req.getUseCase())
+            self.setDocumentationBlock(child_element, "CONFLICTS", structured_req.getConflicts())
+            self.setDocumentationBlock(child_element, "SUPPORTING-MATERIAL", structured_req.getSupportingMaterial())
+            self.setDocumentationBlock(child_element, "REMARK", structured_req.getRemark())
+            self.writeVariationPoint(child_element, structured_req.getVariationPoint())
+
+    def writeTraceableText(self, element: ET.Element, traceable_text: Optional[TraceableText]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
+        if traceable_text is not None:
+            child_element = ET.SubElement(element, "TRACE")
+            self.writeIdentifiable(child_element, traceable_text)
+            self.writeTraceableLevel(child_element, traceable_text)
+            self.writeDocumentationBlockContent(child_element, traceable_text.getText(), write_ar_object=False)
 
     def writeMultilanguageReferrable(self, element: ET.Element, referrable: MultilanguageReferrable):
         """

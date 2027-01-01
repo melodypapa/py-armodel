@@ -346,24 +346,27 @@ class TestReadMethods:
         admin_data = parser.readAdminData(element, AdminData())
         assert admin_data is None
 
-    def test_readElementOptionalAttrib_present(self, parser):
-        """Test readElementOptionalAttrib with present attribute."""
+    def test_getElementOptionalAttrib_present(self, parser):
+        """Test getElementOptionalAttrib with present attribute."""
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import String
+
         element = ET.fromstring(
             f"""<ELEMENT xmlns='{NS}' T="2023-01-01T00:00:00">
             <SHORT-NAME>Test</SHORT-NAME>
         </ELEMENT>"""
         )
-        result = parser.readElementOptionalAttrib(element, "T")
-        assert result == "2023-01-01T00:00:00"
+        result = parser.getElementOptionalAttrib(element, "T")
+        assert isinstance(result, String)
+        assert result.getValue() == "2023-01-01T00:00:00"
 
-    def test_readElementOptionalAttrib_missing(self, parser):
-        """Test readElementOptionalAttrib with missing attribute."""
+    def test_getElementOptionalAttrib_missing(self, parser):
+        """Test getElementOptionalAttrib with missing attribute."""
         element = ET.fromstring(
             f"""<ELEMENT xmlns='{NS}'>
             <SHORT-NAME>Test</SHORT-NAME>
         </ELEMENT>"""
         )
-        result = parser.readElementOptionalAttrib(element, "T")
+        result = parser.getElementOptionalAttrib(element, "T")
         assert result is None
 
 

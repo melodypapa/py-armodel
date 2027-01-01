@@ -2,7 +2,7 @@ import logging
 import re
 import xml.etree.ElementTree as ET
 from abc import ABC
-from typing import List, Optional, Type, TypeVar
+from typing import Any, List, Optional, Type, TypeVar, cast
 
 from colorama import Fore
 
@@ -29,11 +29,14 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     MacAddressString,
     McdIdentifier,
     MetaClassName,
+    MimeTypeString,
     NameToken,
     NameTokens,
     Numerical,
     PositiveInteger,
     PositiveUnlimitedInteger,
+    PrimitiveIdentifier,
+    Ref,
     RefType,
     RegularExpression,
     RevisionLabelString,
@@ -44,10 +47,13 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     UnlimitedInteger,
     UriString,
     VerbatimString,
+    ViewTokens,
 )
 from armodel.models.M2.MSR.DataDictionary.RecordLayout import AsamRecordLayoutSemantics, AxisIndexType
+from armodel.models.M2.MSR.Documentation.BlockElements.OasisExchangeTable import TableSeparatorString
 
 _EnumT = TypeVar("_EnumT", bound=ARLiteral)
+_AttribT = TypeVar("_AttribT", bound=ARType)
 
 
 class AbstractARXMLParser(ABC):
@@ -98,7 +104,7 @@ class AbstractARXMLParser(ABC):
     def raiseWarning(self, error_msg):
         self.logger.warning(error_msg)
 
-    def getPureTagName(self, tag):
+    def getPureTagName(self, tag: str) -> str:
         return re.sub(r"\{[\w:\/.]+\}(\w+)", r"\1", tag)
 
     """
@@ -333,9 +339,9 @@ class AbstractARXMLParser(ABC):
         if child_element is not None:
             symbol = SymbolString()
             self.readARType(child_element, symbol)
-            name_pattern = child_element.attrib.get("NAME-PATTERN")
+            name_pattern = self.getElementOptionalStringAttrib(child_element, "NAME-PATTERN")
             if name_pattern is not None:
-                symbol.setNamePattern(String().setValue(name_pattern))
+                symbol.setNamePattern(name_pattern)
             symbol.setValue("" if child_element.text is None else child_element.text)
         return symbol
 
@@ -523,8 +529,9 @@ class AbstractARXMLParser(ABC):
             return None
         numerical = Numerical()
         self.readARType(child_element, numerical)
-        if "SHORT-LABEL" in child_element.attrib:
-            numerical.setShortLabel(child_element.attrib["SHORT-LABEL"])
+        short_label_value = self.getElementOptionalStrAttrib(child_element, "SHORT-LABEL")
+        if short_label_value is not None:
+            numerical.setShortLabel(short_label_value)
         numerical.setValue(child_element.text)
         return numerical
 
@@ -626,10 +633,12 @@ class AbstractARXMLParser(ABC):
 
     def _getChildElementRefTypeDestAndValue(self, element: ET.Element) -> RefType:
         ref = RefType()
-        if "BASE" in element.attrib:
-            ref.setBase(element.attrib["BASE"])
-        if "DEST" in element.attrib:
-            ref.setDest(element.attrib["DEST"])
+        base_value = self.getElementOptionalStrAttrib(element, "BASE")
+        if base_value is not None:
+            ref.setBase(base_value)
+        dest_value = self.getElementOptionalStrAttrib(element, "DEST")
+        if dest_value is not None:
+            ref.setDest(dest_value)
         if element.text is not None:
             ref.setValue(element.text)
         return ref
@@ -652,31 +661,82 @@ class AbstractARXMLParser(ABC):
         results = []
         for child_element in child_elements:
             ref = RefType()
-            if "BASE" in child_element.attrib:
-                ref.setBase(child_element.attrib["BASE"])
-            if "DEST" in child_element.attrib:
-                ref.setDest(child_element.attrib["DEST"])
+            base_value = self.getElementOptionalStrAttrib(child_element, "BASE")
+            if base_value is not None:
+                ref.setBase(base_value)
+            dest_value = self.getElementOptionalStrAttrib(child_element, "DEST")
+            if dest_value is not None:
+                ref.setDest(dest_value)
             if child_element.text is not None:
                 ref.setValue(child_element.text)
             results.append(ref)
         return results
 
-    def readElementOptionalAttrib(self, element: ET.Element, key: str) -> Optional[str]:
-        if key in element.attrib:
-            return element.attrib[key]
-        return None
+    def getChildElementOptionalRefTypeList(self, element: ET.Element, key: str) -> List[RefType]:
+        wrapper = self.find(element, key + "S")
+        if wrapper is None:
+            return []
+        return self.getChildElementRefTypeList(wrapper, key)
+
+    def _getElementOptionalAttribValue(self, element: ET.Element, key: str, attrib_type: Type[_AttribT]) -> Optional[_AttribT]:
+        if key not in element.attrib:
+            return None
+        value = attrib_type()
+        cast(Any, value).setValue(element.attrib[key])
+        return value
+
+    def getElementOptionalAttrib(self, element: ET.Element, key: str) -> Optional[String]:
+        return self._getElementOptionalAttribValue(element, key, String)
+
+    def getElementOptionalStringAttrib(self, element: ET.Element, key: str) -> Optional[String]:
+        return self._getElementOptionalAttribValue(element, key, String)
+
+    def getElementOptionalStrAttrib(self, element: ET.Element, key: str) -> Optional[str]:
+        return element.attrib.get(key)
+
+    def getElementOptionalBooleanAttrib(self, element: ET.Element, key: str) -> Optional[Boolean]:
+        return self._getElementOptionalAttribValue(element, key, Boolean)
+
+    def getElementOptionalIntegerAttrib(self, element: ET.Element, key: str) -> Optional[Integer]:
+        return self._getElementOptionalAttribValue(element, key, Integer)
+
+    def getElementOptionalNumericalAttrib(self, element: ET.Element, key: str) -> Optional[Numerical]:
+        return self._getElementOptionalAttribValue(element, key, Numerical)
+
+    def getElementOptionalDateTimeAttrib(self, element: ET.Element, key: str) -> Optional[DateTime]:
+        return self._getElementOptionalAttribValue(element, key, DateTime)
+
+    def getElementOptionalIdentifierAttrib(self, element: ET.Element, key: str) -> Optional[Identifier]:
+        return self._getElementOptionalAttribValue(element, key, Identifier)
+
+    def getElementOptionalMimeTypeStringAttrib(self, element: ET.Element, key: str) -> Optional[MimeTypeString]:
+        return self._getElementOptionalAttribValue(element, key, MimeTypeString)
+
+    def getElementOptionalNameTokenAttrib(self, element: ET.Element, key: str) -> Optional[NameToken]:
+        return self._getElementOptionalAttribValue(element, key, NameToken)
+
+    def getElementOptionalNameTokensAttrib(self, element: ET.Element, key: str) -> Optional[NameTokens]:
+        return self._getElementOptionalAttribValue(element, key, NameTokens)
+
+    def getElementOptionalPrimitiveIdentifierAttrib(self, element: ET.Element, key: str) -> Optional[PrimitiveIdentifier]:
+        return self._getElementOptionalAttribValue(element, key, PrimitiveIdentifier)
+
+    def getElementOptionalRefAttrib(self, element: ET.Element, key: str) -> Optional[Ref]:
+        return self._getElementOptionalAttribValue(element, key, Ref)
+
+    def getElementOptionalTableSeparatorStringAttrib(self, element: ET.Element, key: str) -> Optional[TableSeparatorString]:
+        return self._getElementOptionalAttribValue(element, key, TableSeparatorString)
+
+    def getElementOptionalViewTokensAttrib(self, element: ET.Element, key: str) -> Optional[ViewTokens]:
+        return self._getElementOptionalAttribValue(element, key, ViewTokens)
 
     def readARObject(self, element: ET.Element, ar_object: ARObject):
-        checksum = self.readElementOptionalAttrib(element, "S")  # read the checksum
+        checksum = self.getElementOptionalStringAttrib(element, "S")
         if checksum is not None:
-            checksum_value = String()
-            checksum_value.setValue(checksum)
-            ar_object.setChecksum(checksum_value)
-        timestamp = self.readElementOptionalAttrib(element, "T")  # read the timestamp
+            ar_object.setChecksum(checksum)
+        timestamp = self.getElementOptionalDateTimeAttrib(element, "T")
         if timestamp is not None:
-            timestamp_value = DateTime()
-            timestamp_value.setValue(timestamp)
-            ar_object.setTimestamp(timestamp_value)
+            ar_object.setTimestamp(timestamp)
 
     def readARType(self, element: ET.Element, ar_type: ARType):
         # The ARType hierarchy (AUTOSAR primitive types) carries the timestamp as a
@@ -684,12 +744,13 @@ class AbstractARXMLParser(ABC):
         # primitives carry only S/T — the uuid attribute lives in the IDENTIFIABLE
         # attributeGroup and is read by readIdentifiable (see the uuid move in
         # docs/plan/sync-todo/Group1.md).
-        ar_type.timestamp = self.readElementOptionalAttrib(element, "T")
+        ar_type.timestamp = self.getElementOptionalStrAttrib(element, "T")
 
-    def getAUTOSARInfo(self, element: ET.Element, document: AUTOSAR):
+    def getAUTOSARInfo(self, element: ET.Element, document: AUTOSAR) -> None:
         key = "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation"
-        if key in element.attrib:
-            document.setSchemaLocation(element.attrib[key])
+        schema_location = self.getElementOptionalStrAttrib(element, key)
+        if schema_location is not None:
+            document.setSchemaLocation(schema_location)
 
         self.logger.debug("schemaLocation %s" % document.schema_location)
 

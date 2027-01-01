@@ -31,8 +31,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 |---|---:|
 | Writer methods checked | 1993 |
 | `correct` | 1984 |
-| `incorrect` | 1 |
-| `other` | 8 |
+| `incorrect` | 0 |
+| `other` | 9 |
 
 ## Model checklist
 
@@ -210,7 +210,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `BLUEPRINT-FORMULA` | `writeBlueprintFormula()` | `BlueprintFormula` | R23-11 | 4.1.2 | correct |
 | `FORMAL-BLUEPRINT-GENERATOR` | `writeBlueprintGenerator()` | `BlueprintGenerator` | R23-11 | 4.4.0 | correct |
 | `BLUEPRINT-MAPPING` | `writeBlueprintMapping()` | `BlueprintMapping` | R23-11 | 4.0.3 | correct |
-| `BLUEPRINT-MAPPING-SET` | `writeBlueprintMappingSet()` | `BlueprintMappingSet` | R23-11 | 4.0.3 | correct |
+| `BLUEPRINT-MAPPING-SET` | `writeBlueprintMappingSet()` | `BlueprintMappingSet` | R26-11 | 4.0.3 | correct |
 | `BOOLEAN-VALUE` | `writeBooleanValue()` | `BooleanValue` | R3.2.3 | 2.0 | correct |
 | `BR` | `writeBr()` | `Br` | R23-11 | 2.0 | correct |
 | `ENABLE-TAKE-ADDRESS` | `writeBswApiOptions()` | `BswApiOptions` | R23-11 | 3.0.1 | correct |
@@ -461,8 +461,8 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `REG-REQUIRES-STABILITYS` | `writeConsistencyNeedsRegRequiresStabilitys()` | `ConsistencyNeeds` | — | 4.1.1 | correct |
 | `CONSTANT-REFERENCE` | `writeConstantReference()` | `ConstantReference` | R23-11 | 2.0 | correct |
 | `CONSTANT-SPECIFICATION` | `writeConstantSpecification()` | `ConstantSpecification` | R23-11 | 2.0 | correct |
-| `CONSTANT-SPECIFICATION-MAPPING` | `writeConstantSpecificationMapping()` | `ConstantSpecificationMapping` | R23-11 | 4.0.3 | correct |
-| `CONSTANT-SPECIFICATION-MAPPING-SET` | `writeConstantSpecificationMappingSet()` | `ConstantSpecificationMappingSet` | R23-11 | 4.0.3 | correct |
+| `CONSTANT-SPECIFICATION-MAPPING` | `writeConstantSpecificationMapping()` | `ConstantSpecificationMapping` | R26-11 | 4.0.3 | correct |
+| `CONSTANT-SPECIFICATION-MAPPING-SET` | `writeConstantSpecificationMappingSet()` | `ConstantSpecificationMappingSet` | R26-11 | 4.0.3 | correct |
 | `CONSUMED-EVENT-GROUP` | `writeConsumedEventGroup()` | `ConsumedEventGroup` | R23-11 | 4.1.1 | correct |
 | `ROUTING-GROUP-REFS` | `writeConsumedEventGroupRoutingGroupRefs()` | `ConsumedEventGroup` | — | 4.1.1 | correct |
 | `CONSUMED-PROVIDED-SERVICE-INSTANCE-GROUP` | `writeConsumedProvidedServiceInstanceGroup()` | `ConsumedProvidedServiceInstanceGroup` | R23-11 | R19-11 | correct |
@@ -1100,7 +1100,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `HW-TYPE-REF` | `writeHwDescriptionEntity()` | `HwDescriptionEntity` | R23-11 | 4.0.3 | correct |
 | `HW-ATTRIBUTE-VALUES` | `writeHwDescriptionEntityHwAttributeValues()` | `HwDescriptionEntity` | — | 4.0.3 | correct |
 | `HW-CATEGORY-REFS` | `writeHwDescriptionEntityHwCategoryRefs()` | `HwDescriptionEntity` | — | 4.0.3 | correct |
-| `HW-ELEMENT` | `writeHwElement()` | `HwElement` | R26-11 | 2.0 | incorrect |
+| `HW-ELEMENT` | `writeHwElement()` | `HwElement` | R26-11 | 2.0 | other |
 | `HW-ELEMENT-CONNECTOR` | `writeHwElementConnector()` | `HwElementConnector` | R26-11 | 4.0.3 | correct |
 | `HW-ELEMENT-CONNECTIONS` | `writeHwElementHwElementConnections()` | `HwElement` | — | 4.0.3 | correct |
 | `NESTED-ELEMENTS` | `writeHwElementHwNestedElementRefs()` | `HwElement` | — | 4.0.3 | correct |
@@ -1151,7 +1151,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRANSFORMATION-I-SIGNAL-PROPSS` | `writeISignalTransformationISignalProps()` | `ISignal` | — | 4.2.1 | correct |
 | `I-SIGNAL-TRIGGERING` | `writeISignalTriggering()` | `ISignalTriggering` | R23-11 | 3.0.1 | correct |
 | `ICMP-RULE` | `writeIcmpRule()` | `IcmpRule` | R26-11 | R22-11 | correct |
-| `CATEGORY`, `DESC`, `LONG-NAME`, `SHORT-NAME-FRAGMENTS` | `writeIdentifiable()` | `Identifiable` | R23-11 | 2.0 | other |
+| `CATEGORY`, `DESC`, `LONG-NAME`, `SHORT-NAME-FRAGMENTS` | `writeIdentifiable()` | `Identifiable` | R26-11 | 2.0 | other |
 | `IDS-DESIGN` | `writeIdsDesign()` | `IdsDesign` | R23-11 | R20-11 | correct |
 | `IDS-MGR-CUSTOM-TIMESTAMP-NEEDS` | `writeIdsMgrCustomTimestampNeeds()` | `IdsMgrCustomTimestampNeeds` | R23-11 | R20-11 | correct |
 | `IDS-MGR-NEEDS` | `writeIdsMgrNeeds()` | `IdsMgrNeeds` | R23-11 | R20-11 | correct |
@@ -1720,7 +1720,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DESTINATION-MAC-ADDRESS`, `ETHER-TYPE`, `SOURCE-MAC-ADDRESS`, `VLAN-ID`, `VLAN-PRIORITY` | `writeStreamFilterRuleDataLinkLayer()` | `StreamFilterRuleDataLinkLayer` | R23-11 | 4.3.0 | correct |
 | `DESTINATION-IPV-4-ADDRESS`, `DESTINATION-IPV-6-ADDRESS`, `DESTINATION-PORTS`, `SOURCE-IPV-4-ADDRESS`, `SOURCE-IPV-6-ADDRESS`, `SOURCE-PORTS` | `writeStreamFilterRuleIpTp()` | `StreamFilterRuleIpTp` | R23-11 | R23-11 | correct |
 | `STRING-VALUE` | `writeStringValue()` | `StringValue` | R3.2.3 | 2.0 | correct |
-| `STRUCTURED-REQ` | `writeStructuredReq()` | `StructuredReq` | R23-11 | 4.0.3 | correct |
+| `STRUCTURED-REQ` | `writeStructuredReq()` | `StructuredReq` | R26-11 | 4.0.3 | correct |
 | `SUB-ELEMENT-MAPPING` | `writeSubElementMapping()` | `SubElementMapping` | R23-11 | 4.0.3 | correct |
 | `SUPERVISED-ENTITY-CHECKPOINT-NEEDS` | `writeSupervisedEntityCheckpointNeeds()` | `SupervisedEntityCheckpointNeeds` | R23-11 | 4.3.0 | correct |
 | `SUPERVISED-ENTITY-NEEDS` | `writeSupervisedEntityNeeds()` | `SupervisedEntityNeeds` | R23-11 | 2.1.18 | correct |
@@ -1938,7 +1938,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `TRACEABLE` (group) | `writeTraceable()` | `Traceable` | R23-11 | 4.0.3 | correct |
 | `TRACE-REFS` | `writeTraceableLevel()` | `Traceable` | — | 4.0.3 | correct |
 | `TRACEABLE-TABLE` | `writeTraceableTable()` | `TraceableTable` | R26-11 | R19-11 | correct |
-| `TRACE` | `writeTraceableText()` | `TraceableText` | R23-11 | 4.0.3 | correct |
+| `TRACE` | `writeTraceableText()` | `TraceableText` | R26-11 | 4.0.3 | correct |
 | `ID` | `writeTracedFailure()` | `TracedFailure` | R23-11 | 4.0.3 | correct |
 | — | `writeTransformationComSpecProps()` | `TransformationComSpecProps` | R23-11 | — | correct |
 | `TRANSFORMATION-COM-SPEC-PROPSS` | `writeTransformationComSpecPropss()` | `TransformationComSpecPropss` | — | 4.2.1 | correct |

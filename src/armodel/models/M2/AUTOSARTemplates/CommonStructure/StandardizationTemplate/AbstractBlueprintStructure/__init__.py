@@ -22,7 +22,6 @@ class AtpBlueprintable(Identifiable, ABC):
 
     # AtpBlueprintable method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.14, p.162 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__            [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     #
@@ -46,7 +45,6 @@ class BlueprintPolicy(ARObject, ABC):
 
     # BlueprintPolicy method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.18, p.164 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAttributeName     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
@@ -77,8 +75,6 @@ class AtpBlueprint(Identifiable, ABC):
     # AtpBlueprint method parity checklist:
     # Spec: R23-11/AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf, Table D.11, p.305 (R23-11)
     # Spec: R4.1.3/AUTOSAR_TPS_StandardizationTemplate.pdf, Table 4.1, p.32 (R4.1.3)
-    # Spec verified: R23-11 (2026-12-13 re-sync: legacy shortNamePattern merged per Rule 0019;
-    # 2026-09-26 user 9b acceptance of the concrete-BlueprintPolicy-subclass placeholder)
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] addBlueprintPolicy   [x] impl  [x] docstring  [x] test  [ ] reader  [—] writer  R23-11
@@ -95,7 +91,8 @@ class AtpBlueprint(Identifiable, ABC):
     # complexType: SHORT-NAME-PATTERN is read/written by the concrete in-model subclass
     # readers/writers (LifeCycleState.read/writeLifeCycleState and
     # ConsistencyNeeds.read/writeConsistencyNeeds), keeping the IDENTIFIABLE-then-
-    # ATP-BLUEPRINT sequence. ARPackage keeps its documented parallel-chain choice.
+    # ATP-BLUEPRINT sequence. ARPackage derives AtpBlueprint directly per the
+    # R26-11 AR-PACKAGE complexType parent group (AUTOSAR_00055.xsd L8281).
     # Accepted Rule 0001.10 deviation carried from the 2026-09-26 9b: the
     # blueprintPolicy aggregation's reader/writer rows stay [ ] because the concrete
     # XML-bearing BlueprintPolicy subclasses (BlueprintPolicyList,
@@ -147,7 +144,6 @@ class AtpBlueprintMapping(ARObject, ABC):
 
     # AtpBlueprintMapping method parity checklist:
     # Spec: R23-11/AUTOSAR_FO_TPS_StandardizationTemplate.pdf, Table C.13, p.162 (R23-11)
-    # Spec verified: R23-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
     # [x] getAtpBlueprintRef        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11

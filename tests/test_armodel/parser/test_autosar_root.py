@@ -1,18 +1,16 @@
 """Parser/writer round-trip tests for the AUTOSAR top-level root element
-(R23-11, AUTOSAR_FO_TPS_GenericStructureTemplate, Table E.1, p.421).
+(R26-11, AUTOSAR_FO_TPS_GenericStructureTemplate, Table E.1, p.443).
 
 The root carries four spec attributes: adminData, arPackage, fileInfoComment,
-introduction. There is no dedicated readAUTOSAR/writeAUTOSAR — the parser's
-load() populates the root via getAdminData/readARPackages/getFileInfoComment/
-getDocumentationBlock and the writer's save() via setAdminData/writeARPackages/
-setFileInfoComment/writeDocumentationBlock (XSD group AUTOSAR sequence order).
+introduction. load() delegates to readAUTOSAR and save() to writeAUTOSAR
+(XSD group AUTOSAR sequence order).
 """
 
 import pytest
 
 from armodel.models import AUTOSAR
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_3_1 import ARXMLWriterR4_3_1
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -88,7 +86,7 @@ def test_save_root_round_trips_all_four_attributes(parser, tmp_path):
     parser.load(_write_doc(tmp_path, ROOT_INNER), document)
 
     out = tmp_path / "out.arxml"
-    ARXMLWriterR4_0_3(options={"warning": True}).save(str(out), document)
+    ARXMLWriterR4_3_1(options={"warning": True}).save(str(out), document)
 
     document2 = AUTOSAR.getInstance()
     document2.new()

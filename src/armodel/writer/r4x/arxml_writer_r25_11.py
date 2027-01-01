@@ -20,11 +20,7 @@ class ARXMLWriterR25_11(ARXMLWriterR24_11):
             child_element = ET.SubElement(element, "REFERENCE-BASE")
             self.writeARObject(child_element, base)
             self.setChildElementOptionalLiteral(child_element, "SHORT-LABEL", base.getShortLabel())
-            global_in_package_refs = base.getGlobalInPackageRefs()
-            if len(global_in_package_refs) > 0:
-                refs_tag = ET.SubElement(child_element, "GLOBAL-IN-PACKAGE-REFS")
-                for ref in global_in_package_refs:
-                    self.setChildElementOptionalRefType(refs_tag, "GLOBAL-IN-PACKAGE-REF", ref)
+            self.setChildElementOptionalRefTypeList(child_element, "GLOBAL-IN-PACKAGE-REF", base.getGlobalInPackageRefs())
             global_elements = base.getGlobalElements()
             if len(global_elements) > 0:
                 elements_tag = ET.SubElement(child_element, "GLOBAL-ELEMENTS")

@@ -17,6 +17,7 @@ from armodel.models.M2.AUTOSARTemplates.ECUCDescriptionTemplate import (
     ReferenceValue,
     StringValue,
 )
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARPackage
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import (
     ApplicationErrorMapping,
@@ -45,9 +46,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
         long_name_value = identifiable.getLongName()
         if long_name_value is not None:
             self.setMultilanguageLongName(element, "LONG-NAME", long_name_value)
-        uuid_value = identifiable.getUuid()
-        if uuid_value is not None:
-            element.attrib["UUID"] = uuid_value.getValue()
+        self.setElementOptionalStringAttrib(element, "UUID", identifiable.getUuid())
         self.setMultiLanguageOverviewParagraph(element, "DESC", identifiable.getDesc())
         self.setChildElementOptionalCategoryString(element, "CATEGORY", identifiable.getCategory())
         self.writeAdminData(element, identifiable.getAdminData())
@@ -78,7 +77,7 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
             child_element = ET.SubElement(element, "MODULE-CONFIGURATION")
             self.writeIdentifiable(child_element, module_configuration)
             self.setChildElementOptionalRefType(child_element, "DEFINITION-REF", module_configuration.getDefinitionRef())
-            self.setChildElementOptionalLiteral(child_element, "IMPLEMENTATION-CONFIG-VARIANT", module_configuration.getImplementationConfigVariant())
+            self.setChildElementOptionalEnumValue(child_element, "IMPLEMENTATION-CONFIG-VARIANT", module_configuration.getImplementationConfigVariant())
             self.setChildElementOptionalRefType(child_element, "MODULE-DESCRIPTION-REF", module_configuration.getModuleDescriptionRef())
             containers = module_configuration.getContainers()
             if len(containers) > 0:
@@ -248,3 +247,24 @@ class BaseARXMLWriterLegacy(ARXMLWriter):
         """
         if hw_element is not None:
             ET.SubElement(element, "HW-ELEMENT")
+
+    def writeARPackages(self, element: ET.Element, pkgs):
+        if len(pkgs) > 0:
+            child_element = ET.SubElement(element, "SUB-PACKAGES")
+            for pkg in pkgs:
+                if isinstance(pkg, ARPackage):
+                    self.writeARPackage(child_element, pkg)
+                else:
+                    self.notImplemented("Unsupported ARPackage <%s>" % type(pkg))
+
+    def writeARPackage(self, element: ET.Element, pkg: ARPackage):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0 - R3.2.3
+        """
+        self.logger.debug("Write ARPackage %s", pkg.getFullName())
+        child_element = ET.SubElement(element, "AR-PACKAGE")
+
+        self.writeIdentifiable(child_element, pkg)
+        self.writeARPackageElements(child_element, pkg)
+        self.writeARPackages(child_element, pkg.getARPackages())
