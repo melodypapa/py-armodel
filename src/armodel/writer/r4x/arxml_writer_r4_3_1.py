@@ -275,6 +275,20 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.writeVariationPointCapable(controller_element, controller)
             ET.SubElement(controller_element, "USER-DEFINED-COMMUNICATION-CONTROLLER-VARIANTS")
 
+    def writeFileInfoComment(self, element: ET.Element, file_info_comment: Optional[FileInfoComment]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1 - R26-11
+        """
+        if file_info_comment is not None:
+            child_element = ET.SubElement(element, "FILE-INFO-COMMENT")
+            self.writeARObject(child_element, file_info_comment)
+            sdgs = file_info_comment.getSdgs()
+            if len(sdgs) > 0:
+                sdgs_tag = ET.SubElement(child_element, "SDGS")
+                for sdg in sdgs:
+                    self.writeSdg(sdgs_tag, sdg)
+
     # BEGIN GENERATED VERSION OVERRIDES
     def writeAbstractAccessPoint(self, element: ET.Element, obj: AbstractAccessPoint):
         self.writeIdentifiable(element, obj)
@@ -1169,20 +1183,6 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeExecutionOrderConstraintOrderedElement(child_element, constraint)
         self.setChildElementOptionalBooleanValue(child_element, "PERMIT-MULTIPLE-REFERENCES-TO-EE", constraint.getPermitMultipleReferencesToEE())
         self.writeVariationPointCapable(child_element, constraint)
-
-    def writeFileInfoComment(self, element: ET.Element, file_info_comment: Optional[FileInfoComment]):
-        """
-        Writer for AUTOSAR versions:
-          - R4.3.1 - R26-11
-        """
-        if file_info_comment is not None:
-            child_element = ET.SubElement(element, "FILE-INFO-COMMENT")
-            self.writeARObject(child_element, file_info_comment)
-            sdgs = file_info_comment.getSdgs()
-            if len(sdgs) > 0:
-                sdgs_tag = ET.SubElement(child_element, "SDGS")
-                for sdg in sdgs:
-                    self.writeSdg(sdgs_tag, sdg)
 
     def writeFlatInstanceDescriptor(self, element: ET.Element, desc: FlatInstanceDescriptor):
         self.logger.debug("Set FlatInstanceDescriptor %s", desc.getShortName())
