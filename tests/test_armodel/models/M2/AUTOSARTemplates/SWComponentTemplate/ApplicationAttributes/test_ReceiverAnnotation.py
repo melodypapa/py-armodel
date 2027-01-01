@@ -7,6 +7,7 @@ CLASS_NOTE = (
     "Annotation of a receiver port, specifying properties of data elements that don't affect communication or generation of the RTE. The given attributes are requirements on the required data."
 )
 SIGNAL_AGE_NOTE = "The maximum allowed age of the signal since it was originally read by a sensor. This is a requirement specified on the receiver side."
+SIGNAL_AGE_TAIL = "Tags: atp.Splitkey=signalAge"
 
 
 class TestReceiverAnnotation:
@@ -38,8 +39,17 @@ class TestReceiverAnnotation:
         assert ReceiverAnnotation.__doc__.strip() == CLASS_NOTE
 
     def test_docstrings_verbatim(self):
-        assert ReceiverAnnotation.getSignalAge.__doc__.strip() == SIGNAL_AGE_NOTE
-        assert ReceiverAnnotation.setSignalAge.__doc__.strip().splitlines()[0] == SIGNAL_AGE_NOTE
+        assert ReceiverAnnotation.getSignalAge.__doc__.strip() == SIGNAL_AGE_NOTE + " " + SIGNAL_AGE_TAIL
+        assert ReceiverAnnotation.setSignalAge.__doc__.strip().splitlines()[0] == SIGNAL_AGE_NOTE + " " + SIGNAL_AGE_TAIL
+
+    def test_checklist_r26_11(self):
+        import inspect
+
+        source = inspect.getsource(ReceiverAnnotation)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.46, p.157" in source
+        assert "# Spec verified: R26-11" in source
+        assert "# Releases: R2.0 - R26-11" in source
+        assert "# [x] getSignalAge       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11" in source
 
     def test_get_type_hints_pins(self):
         hints = typing.get_type_hints(ReceiverAnnotation.getSignalAge)
