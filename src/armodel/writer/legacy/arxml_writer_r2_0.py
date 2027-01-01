@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import IoHwAbstractionServerAnnotation
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import DataPrototype
 from armodel.writer.legacy.base_arxml_writer_legacy import BaseARXMLWriterLegacy
 
 
@@ -17,6 +18,13 @@ class ARXMLWriterR2_0(BaseARXMLWriterLegacy):
         """
         self.writeARObject(element, document)
         self.writeTopLevelARPackages(element, document.getARPackages())
+
+    def writeDataPrototype(self, element: ET.Element, prototype: DataPrototype):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0
+        """
+        self.writeIdentifiable(element, prototype)
 
     def writeIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         """
