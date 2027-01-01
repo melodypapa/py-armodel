@@ -157,17 +157,19 @@ class SenderReceiverAnnotation(GeneralAnnotation):
     """
 
     # SenderReceiverAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.41, p.152 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.44, p.157
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getComputed          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setComputed          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getLimitKind         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setLimitKind         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProcessingKind    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProcessingKind    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getComputed          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setComputed          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getLimitKind         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setLimitKind         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProcessingKind    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProcessingKind    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         if type(self) is SenderReceiverAnnotation:
@@ -178,7 +180,7 @@ class SenderReceiverAnnotation(GeneralAnnotation):
         # Flag whether this data element was not measured directly but instead was calculated from possibly several other measured or calculated values.
         self.computed: Optional[Boolean] = None
 
-        # The instance of VariableDataPrototype annotated.
+        # The instance of VariableDataPrototype annotated. Tags: atp.Splitkey=dataElement
         self.dataElementRef: Optional[RefType] = None
 
         # This min or max has not to be mismatched with the min- and max for data-value in a compu-method. For example, this annotation shows when the result of the calculation performed in a RunnableEntity owned by one AtomicSwComponentType is transmitted to another AtomicSwComponentType whose RunnableEntity will use this value as a limit, e.g. the max.power which can be used by that software-component, or the current min. slip.
@@ -204,13 +206,13 @@ class SenderReceiverAnnotation(GeneralAnnotation):
 
     def getDataElementRef(self) -> Optional[RefType]:
         """
-        The instance of VariableDataPrototype annotated.
+        The instance of VariableDataPrototype annotated. Tags: atp.Splitkey=dataElement
         """
         return self.dataElementRef
 
     def setDataElementRef(self, value: Optional[RefType]) -> "SenderReceiverAnnotation":
         """
-        The instance of VariableDataPrototype annotated.
+        The instance of VariableDataPrototype annotated. Tags: atp.Splitkey=dataElement
         A None value is a no-op and does not overwrite an existing dataElementRef.
         """
         if value is not None:
