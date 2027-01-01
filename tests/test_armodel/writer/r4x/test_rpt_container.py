@@ -26,7 +26,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptContainer, RptExecutableEntityProperties, RptHook, RptImplPolicy
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_3_0 import ARXMLWriterR4_3_0
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -101,7 +101,7 @@ def _full_container():
 
 def _write_rpt_container(container):
     parent = ET.Element("PARENT")
-    ARXMLWriterR4_0_3().writeRptContainer(parent, container)
+    ARXMLWriterR4_3_0().writeRptContainer(parent, container)
     return parent
 
 
@@ -215,3 +215,24 @@ class TestWriteRptContainer:
         assert reloaded.getRptImplPolicy() is None
         assert reloaded.getRptSwPrototypingAccess() is None
         assert reloaded.getVariationPoint() is None
+
+
+def test_rpt_container_writer_activation_and_group_by_release():
+    """RptContainer is active from R4.1.1 with a 4-tag group, regaining 4 tags at R4.3.0 (Rule 0039.3)."""
+    from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+    from armodel.writer.r4x.arxml_writer_r4_1_1 import ARXMLWriterR4_1_1
+    from armodel.writer.r4x.arxml_writer_r26_11 import ARXMLWriterR26_11
+
+    container = _full_container()
+
+    with pytest.raises(NotImplementedError, match="Unsupported RptContainer"):
+        ARXMLWriterR4_0_3().writeRptContainer(ET.Element("PARENT"), container)
+
+    reduced = ET.Element("PARENT")
+    ARXMLWriterR4_1_1().writeRptContainer(reduced, container)
+    assert [child.tag for child in reduced.find("RPT-CONTAINER") if child.tag in XSD_ORDER] == ["BY-PASS-POINT-IREFS", "RPT-CONTAINERS", "RPT-HOOKS", "VARIATION-POINT"]
+
+    for writer_cls in (ARXMLWriterR4_3_0, ARXMLWriterR26_11):
+        parent = ET.Element("PARENT")
+        writer_cls().writeRptContainer(parent, container)
+        assert [child.tag for child in parent.find("RPT-CONTAINER") if child.tag in XSD_ORDER] == XSD_ORDER

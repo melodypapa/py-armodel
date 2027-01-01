@@ -22,7 +22,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import CIdentifier, Identifier, PositiveInteger, RefType, String
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RapidPrototypingScenario, RptHook
 from armodel.parser.arxml_parser import ARXMLParser
-from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+from armodel.writer.r4x.arxml_writer_r4_3_0 import ARXMLWriterR4_3_0
 
 NS = "http://autosar.org/schema/r4.0"
 
@@ -74,7 +74,7 @@ def _full_scenario():
 
 def _write_scenario(scenario):
     parent = ET.Element("PARENT")
-    ARXMLWriterR4_0_3().writeRapidPrototypingScenario(parent, scenario)
+    ARXMLWriterR4_3_0().writeRapidPrototypingScenario(parent, scenario)
     return parent
 
 
@@ -185,7 +185,7 @@ class TestWriteRapidPrototypingScenario:
 
         file_path = tempfile.mktemp(suffix=".arxml")
         try:
-            ARXMLWriterR4_0_3().save(file_path, document)
+            ARXMLWriterR4_3_0().save(file_path, document)
 
             document_2 = AUTOSAR.getInstance()
             document_2.clear()
