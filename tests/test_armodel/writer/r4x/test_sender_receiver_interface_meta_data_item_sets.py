@@ -5,7 +5,6 @@ Round-trip counterpart: tests/test_armodel/parser/test_sender_receiver_interface
 """
 
 import xml.etree.ElementTree as ET
-from typing import cast
 
 import pytest
 
@@ -14,18 +13,17 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import (
     TextValueSpecification,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
-    VerbatimString,
     DateTime,
     PositiveInteger,
     RefType,
     String,
+    VerbatimString,
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
     MetaDataItem,
     MetaDataItemSet,
     SenderReceiverInterface,
 )
-from armodel.writer.base.arxml_writer import ARXMLWriter
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 from armodel.writer.r4x.arxml_writer_r19_11 import ARXMLWriterR19_11
 from armodel.writer.r4x.arxml_writer_r20_11 import ARXMLWriterR20_11
@@ -161,9 +159,9 @@ class TestWriteSenderReceiverInterfaceMetaDataItemSets:
 
     def test_inactive_releases_refuse_activation(self):
         item = MetaDataItem()
-        writer = cast(ARXMLWriter, ARXMLWriterR4_0_3())
+        writer = ARXMLWriterR4_0_3()
         with pytest.raises(NotImplementedError, match="Unsupported MetaDataItem in releases before R19-11"):
-            writer.writeMetaDataItem(ET.Element("META-DATA-ITEMS"), item)
+            getattr(writer, "writeMetaDataItem")(ET.Element("META-DATA-ITEMS"), item)
         mapping_set = MetaDataItemSet()
         with pytest.raises(NotImplementedError, match="Unsupported MetaDataItemSet in releases before R19-11"):
-            writer.writeMetaDataItemSet(ET.Element("META-DATA-ITEM-SETS"), mapping_set)
+            getattr(writer, "writeMetaDataItemSet")(ET.Element("META-DATA-ITEM-SETS"), mapping_set)

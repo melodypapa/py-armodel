@@ -56,8 +56,7 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
         metaDataItems with LENGTH and META-DATA-ITEM-TYPE values.
         """
         sr_interface = _sr_interface()
-        element = ET.fromstring(
-            f"""<SENDER-RECEIVER-INTERFACE xmlns='{NS}'>
+        element = ET.fromstring(f"""<SENDER-RECEIVER-INTERFACE xmlns='{NS}'>
                 <META-DATA-ITEM-SETS>
                     <META-DATA-ITEM-SET>
                         <DATA-ELEMENT-REFS>
@@ -77,8 +76,7 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
                         </META-DATA-ITEMS>
                     </META-DATA-ITEM-SET>
                 </META-DATA-ITEM-SETS>
-            </SENDER-RECEIVER-INTERFACE>"""
-        )
+            </SENDER-RECEIVER-INTERFACE>""")
 
         parser.readSenderReceiverInterfaceMetaDataItemSets(element, sr_interface)
 
@@ -113,8 +111,7 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
         Test that multiple META-DATA-ITEM-SET elements are all appended in order.
         """
         sr_interface = _sr_interface()
-        element = ET.fromstring(
-            f"""<SENDER-RECEIVER-INTERFACE xmlns='{NS}'>
+        element = ET.fromstring(f"""<SENDER-RECEIVER-INTERFACE xmlns='{NS}'>
                 <META-DATA-ITEM-SETS>
                     <META-DATA-ITEM-SET>
                         <DATA-ELEMENT-REFS>
@@ -123,8 +120,7 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
                     </META-DATA-ITEM-SET>
                     <META-DATA-ITEM-SET/>
                 </META-DATA-ITEM-SETS>
-            </SENDER-RECEIVER-INTERFACE>"""
-        )
+            </SENDER-RECEIVER-INTERFACE>""")
 
         parser.readSenderReceiverInterfaceMetaDataItemSets(element, sr_interface)
 
@@ -139,8 +135,7 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
         Test that S/T attributes on META-DATA-ITEM-SET are read onto the set itself.
         """
         sr_interface = _sr_interface()
-        element = ET.fromstring(
-            f"""<SENDER-RECEIVER-INTERFACE xmlns='{NS}'>
+        element = ET.fromstring(f"""<SENDER-RECEIVER-INTERFACE xmlns='{NS}'>
                 <META-DATA-ITEM-SETS>
                     <META-DATA-ITEM-SET S='chk-set' T='2023-11-01T10:00:00Z'>
                         <META-DATA-ITEMS>
@@ -150,8 +145,7 @@ class TestReadSenderReceiverInterfaceMetaDataItemSets:
                         </META-DATA-ITEMS>
                     </META-DATA-ITEM-SET>
                 </META-DATA-ITEM-SETS>
-            </SENDER-RECEIVER-INTERFACE>"""
-        )
+            </SENDER-RECEIVER-INTERFACE>""")
 
         parser.readSenderReceiverInterfaceMetaDataItemSets(element, sr_interface)
 
