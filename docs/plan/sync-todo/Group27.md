@@ -677,7 +677,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-01 (audit PASS, 0 WARNs recorded; model test 8 passed + parser/writer tests 126 passed + integration 55 passed; npm run lint incl. ty clean); stamps cleared 2027-01-01 (user instruction); #1197 resync audit — no source changes needed; sync commit `a5e2f7c62`; 9b deferred to batch confirmation
   - note (Step 1): concrete Class, Base GeneralAnnotation; attr operation (0..1 ref → operationRef); OPERATION-REF verified in XSD order; checklist reader/writer columns re-split (both were [x] on both rows); no deviations; no stamp; tracked in #1197
 
-- [ ] `IoHwAbstractionServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.50, p.161)
+- [x] `IoHwAbstractionServerAnnotation` — GeneralAnnotation — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.47, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.50, p.161)
   - module: M2/AUTOSARTemplates/SWComponentTemplate/ApplicationAttributes/__init__.py
   - [x] Step 1 — Sync members & description from spec
   - [x] Step 2 — Write model class unit test (Red)
@@ -689,6 +689,7 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations
   - [x] Step 9 — Verify (9a) + confirm (9b)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — reader-extraction fix 2027-01-01 (user found readIoHwAbstractionServerAnnotation missing — inline in readPortPrototype while writeIoHwAbstractionServerAnnotation is a named entry point; audit's one-sided XSD-MEMBERS branch silently degraded to INFO and was upgraded to WARN in `06472ff0a`; named reader readIoHwAbstractionServerAnnotation(element, obj) extracted and dispatch wired in `a6cf07e4f` — XSD-MEMBERS now traces all 8 elements on both sides, PAIRING read↔write); 9a passed (audit PASS, 1 WARN [DEP-STAMP FilterDebouncingEnum, PulseTestEnum — same-batch deps]; model 15 + parser/writer 205 + integration 55; lint/ty + black clean); #1197 resync; sync commit `a6cf07e4f`; 9b deferred to batch confirmation
+  - [x] Step 9 — Verify (9a) + confirm (9b) — 9b confirmed by user 2027-01-01 (individual ask) — `# Spec verified: R26-11` written; DEP-STAMP deferral recorded (FilterDebouncingEnum, PulseTestEnum — same-batch, stamped at batch closeout); commit `bfd49c55f`
   - note (Step 1): concrete Class, Base GeneralAnnotation; 8 attrs in display order (age aggr, argument/bswResolution/dataElement/failureMonitoring/filteringDebouncing/pulseTest/trigger); XSD order AGE→ARGUMENT-REF→BSW-RESOLUTION→DATA-ELEMENT-REF→FAILURE-MONITORING-REF→FILTERING-DEBOUNCING→PULSE-TEST→TRIGGER-REF verified; sequenceOffset Tags tails dropped per Rule 0012.2.5.2; no deviations; no stamp; tracked in #1197
 
 - [ ] `FilterDebouncingEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.48, p.157 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.51, p.162)
