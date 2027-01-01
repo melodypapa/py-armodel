@@ -274,3 +274,24 @@ class TestReadParameterPortAnnotation:
         ARXMLParser().readParameterPortAnnotation(element, annotation)
 
         assert annotation.getParameterRef() is None
+
+
+class TestReadTriggerPortAnnotation:
+    NS = "http://autosar.org/schema/r4.0"
+
+    def test_named_reader_fills_passed_instance(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<TRIGGER-PORT-ANNOTATION xmlns='%s'>" "<TRIGGER-REF DEST='IDENTIFIABLE'>/Swc/Trig</TRIGGER-REF>" "</TRIGGER-PORT-ANNOTATION>" % self.NS)
+        annotation = TriggerPortAnnotation()
+        ARXMLParser().readTriggerPortAnnotation(element, annotation)
+
+        assert annotation.getTriggerRef().getValue() == "/Swc/Trig"
+        assert annotation.getTriggerRef().getDest() == "IDENTIFIABLE"
+
+    def test_named_reader_absent_member_stays_none(self):
+        AUTOSAR.getInstance().setARRelease("R23-11")
+        element = ET.fromstring("<TRIGGER-PORT-ANNOTATION xmlns='%s'/>" % self.NS)
+        annotation = TriggerPortAnnotation()
+        ARXMLParser().readTriggerPortAnnotation(element, annotation)
+
+        assert annotation.getTriggerRef() is None

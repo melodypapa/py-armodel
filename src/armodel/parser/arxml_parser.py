@@ -8878,9 +8878,7 @@ class ARXMLParser(AbstractARXMLParser):
             prototype.addSenderReceiverAnnotation(receiver_annotation)
         for child in self.findall(element, "TRIGGER-PORT-ANNOTATIONS/TRIGGER-PORT-ANNOTATION"):
             trigger_annotation = TriggerPortAnnotation()
-            self.readARObject(child, trigger_annotation)
-            self.readGeneralAnnotation(child, trigger_annotation)
-            trigger_annotation.setTriggerRef(self.getChildElementOptionalRefType(child, "TRIGGER-REF"))
+            self.readTriggerPortAnnotation(child, trigger_annotation)
             prototype.addTriggerPortAnnotation(trigger_annotation)
         self.readVariationPointCapable(element, prototype)
 
@@ -8926,6 +8924,11 @@ class ARXMLParser(AbstractARXMLParser):
         self.readARObject(element, annotation)
         self.readGeneralAnnotation(element, annotation)
         annotation.setParameterRef(self.getChildElementOptionalRefType(element, "PARAMETER-REF"))
+
+    def readTriggerPortAnnotation(self, element: ET.Element, annotation: TriggerPortAnnotation):
+        self.readARObject(element, annotation)
+        self.readGeneralAnnotation(element, annotation)
+        annotation.setTriggerRef(self.getChildElementOptionalRefType(element, "TRIGGER-REF"))
 
     def readIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         self.readARObject(element, annotation)
