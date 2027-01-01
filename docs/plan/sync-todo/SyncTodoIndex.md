@@ -1409,7 +1409,7 @@ Status: **6/75** completed
 | `ClientServerAnnotation`                    | R23-11         | [ ] Pending*    | a5e2f7c628 |
 | `IoHwAbstractionServerAnnotation`           | R23-11         | [ ] Pending*    | 315b01de98 |
 | `FilterDebouncingEnum`                      | R23-11         | [ ] Pending*    | c23b544607 |
-| `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b532d9a217 |
+| `PulseTestEnum`                             | R23-11         | [ ] Pending*    | b74624dd56 |
 | `ParameterPortAnnotation`                   | R23-11         | [ ] Pending*    | 9d56752e39 |
 | `ModePortAnnotation`                        | R23-11         | [ ] Pending*    | 2849ecb9cd |
 | `TriggerPortAnnotation`                     | R23-11         | [ ] Pending*    | f2d78fca39 |

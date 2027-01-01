@@ -1494,7 +1494,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ProcessingKindEnum`                                    | R23-11               | [ ] Deferred| 97030aba64                               | Group27          |
 | `ProgramminglanguageEnum`                               | R23-11               | [x] Deferred| be79d7993b                               | Group1           |
 | `ProvidedServiceInstance`                               | R23-11               | [ ] Deferred| N/A                                      | Group32          |
-| `PulseTestEnum`                                         | R23-11               | [ ] Deferred| b532d9a217                               | Group27          |
+| `PulseTestEnum`                                         | R23-11               | [ ] Deferred| b74624dd56                               | Group27          |
 | `QueuedReceiverComSpec`                                 | R23-11               | [x] Done    | bb5804989f                               | Group10          |
 | `QueuedSenderComSpec`                                   | R23-11               | [x] Done    | 4a7d82ffc7                               | Group5           |
 | `RModeGroupInAtomicSWCInstanceRef`                      | R23-11               | [x] Done    | 7dd87307dd                               | Group11          |
