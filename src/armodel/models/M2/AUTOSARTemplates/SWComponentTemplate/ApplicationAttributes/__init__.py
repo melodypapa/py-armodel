@@ -254,27 +254,29 @@ class ClientServerAnnotation(GeneralAnnotation):
     """
 
     # ClientServerAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.46, p.155 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.49, p.160
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getOperationRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setOperationRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getOperationRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setOperationRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # This represents the ClientServerOperation that the Client ServerAnnotation corresponds to.
+        # This represents the ClientServerOperation that the Client ServerAnnotation corresponds to. Tags: atp.Splitkey=operation
         self.operationRef: Optional[RefType] = None
 
     def getOperationRef(self) -> Optional[RefType]:
         """
-        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to.
+        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to. Tags: atp.Splitkey=operation
         """
         return self.operationRef
 
     def setOperationRef(self, value: Optional[RefType]) -> "ClientServerAnnotation":
         """
-        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to.
+        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to. Tags: atp.Splitkey=operation
         A None value is a no-op and does not overwrite an existing operationRef.
         """
         if value is not None:
