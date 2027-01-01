@@ -15,9 +15,9 @@ class DataLimitKindEnum(AREnum):
     """
 
     # DataLimitKindEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.45, p.154 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.48, p.158
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     # Limitation to maximum value Tags: atp.EnumerationLiteralIndex=0
     MAX = "MAX"
@@ -44,9 +44,9 @@ class FilterDebouncingEnum(AREnum):
     """
 
     # FilterDebouncingEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.48, p.157 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.51, p.162
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     # The signal is a mean value Tags: atp.EnumerationLiteralIndex=0
     DEBOUNCE_DATA = "DEBOUNCE-DATA"
@@ -73,9 +73,9 @@ class ProcessingKindEnum(AREnum):
     """
 
     # ProcessingKindEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.44, p.153 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.47, p.158
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     # Indicates that a raw signal has been manipulated by some application software components by using filters. Tags: atp.EnumerationLiteralIndex=0
     FILTERED = "FILTERED"
@@ -102,9 +102,9 @@ class PulseTestEnum(AREnum):
     """
 
     # PulseTestEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.49, p.157 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.52, p.162
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     # Disables the pulse test Tags: atp.EnumerationLiteralIndex=0
     DISABLE = "DISABLE"
@@ -127,9 +127,9 @@ class SignalFanEnum(AREnum):
     """
 
     # SignalFanEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.55, p.162 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.57, p.166
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     # The connections internally in the CompositionSwComponentType via DelegationSwConnectors and AssemblySwConnectors are defined in a way that at least one data element present in the S/R interface or one ClientServerOperation in the C/S interface of the outer PortPrototype is involved in a 1:n or n:1 communication pattern. Tags: atp.EnumerationLiteralIndex=0
     NFOLD = "NFOLD"
@@ -152,17 +152,18 @@ class SenderReceiverAnnotation(GeneralAnnotation):
     """
 
     # SenderReceiverAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.41, p.152 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.44, p.157
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getComputed          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setComputed          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getLimitKind         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setLimitKind         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getProcessingKind    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setProcessingKind    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getComputed          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setComputed          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getLimitKind         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setLimitKind         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getProcessingKind    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setProcessingKind    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         if type(self) is SenderReceiverAnnotation:
@@ -173,7 +174,7 @@ class SenderReceiverAnnotation(GeneralAnnotation):
         # Flag whether this data element was not measured directly but instead was calculated from possibly several other measured or calculated values.
         self.computed: Optional[Boolean] = None
 
-        # The instance of VariableDataPrototype annotated.
+        # The instance of VariableDataPrototype annotated. Tags: atp.Splitkey=dataElement
         self.dataElementRef: Optional[RefType] = None
 
         # This min or max has not to be mismatched with the min- and max for data-value in a compu-method. For example, this annotation shows when the result of the calculation performed in a RunnableEntity owned by one AtomicSwComponentType is transmitted to another AtomicSwComponentType whose RunnableEntity will use this value as a limit, e.g. the max.power which can be used by that software-component, or the current min. slip.
@@ -199,13 +200,13 @@ class SenderReceiverAnnotation(GeneralAnnotation):
 
     def getDataElementRef(self) -> Optional[RefType]:
         """
-        The instance of VariableDataPrototype annotated.
+        The instance of VariableDataPrototype annotated. Tags: atp.Splitkey=dataElement
         """
         return self.dataElementRef
 
     def setDataElementRef(self, value: Optional[RefType]) -> "SenderReceiverAnnotation":
         """
-        The instance of VariableDataPrototype annotated.
+        The instance of VariableDataPrototype annotated. Tags: atp.Splitkey=dataElement
         A None value is a no-op and does not overwrite an existing dataElementRef.
         """
         if value is not None:
@@ -249,27 +250,28 @@ class ClientServerAnnotation(GeneralAnnotation):
     """
 
     # ClientServerAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.46, p.155 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.49, p.160
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getOperationRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setOperationRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getOperationRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setOperationRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # This represents the ClientServerOperation that the Client ServerAnnotation corresponds to.
+        # This represents the ClientServerOperation that the Client ServerAnnotation corresponds to. Tags: atp.Splitkey=operation
         self.operationRef: Optional[RefType] = None
 
     def getOperationRef(self) -> Optional[RefType]:
         """
-        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to.
+        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to. Tags: atp.Splitkey=operation
         """
         return self.operationRef
 
     def setOperationRef(self, value: Optional[RefType]) -> "ClientServerAnnotation":
         """
-        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to.
+        This represents the ClientServerOperation that the Client ServerAnnotation corresponds to. Tags: atp.Splitkey=operation
         A None value is a no-op and does not overwrite an existing operationRef.
         """
         if value is not None:
@@ -283,62 +285,63 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
     """
 
     # IoHwAbstractionServerAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.47, p.157 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.50, p.161
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getAge                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setAge                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getArgumentRef            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setArgumentRef            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getBswResolution          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setBswResolution          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataElementRef         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDataElementRef         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getFailureMonitoringRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setFailureMonitoringRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getFilteringDebouncing    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setFilteringDebouncing    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getPulseTest              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setPulseTest              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTriggerRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTriggerRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getAge                    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setAge                    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getArgumentRef            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setArgumentRef            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getBswResolution          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setBswResolution          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDataElementRef         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDataElementRef         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getFailureMonitoringRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setFailureMonitoringRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getFilteringDebouncing    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setFilteringDebouncing    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getPulseTest              [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setPulseTest              [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTriggerRef             [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTriggerRef             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer
+        # In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer Tags: atp.Splitkey=age xml.sequenceOffset=10
         self.age: Optional[MultidimensionalTime] = None
 
-        # Reference to the corresponding ArgumentDataPrototype.
+        # Reference to the corresponding ArgumentDataPrototype. Tags: atp.Splitkey=argument xml.sequenceOffset=20
         self.argumentRef: Optional[RefType] = None
 
-        # This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1)
+        # This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1) Tags: xml.sequenceOffset=30
         self.bswResolution: Optional[Float] = None
 
-        # Reference to the corresponding VariableDataPrototype.
+        # Reference to the corresponding VariableDataPrototype. Tags: atp.Splitkey=dataElement xml.sequenceOffset=40
         self.dataElementRef: Optional[RefType] = None
 
-        # This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component.
+        # This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component. Tags: atp.Splitkey=failureMonitoring xml.sequenceOffset=50
         self.failureMonitoringRef: Optional[RefType] = None
 
-        # This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time
+        # This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time Tags: xml.sequenceOffset=60
         self.filteringDebouncing: Optional[FilterDebouncingEnum] = None
 
-        # This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer
+        # This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer Tags: xml.sequenceOffset=70
         self.pulseTest: Optional[PulseTestEnum] = None
 
-        # Reference to the corresponding Trigger.
+        # Reference to the corresponding Trigger. Tags: atp.Splitkey=trigger xml.sequenceOffset=80
         self.triggerRef: Optional[RefType] = None
 
     def getAge(self) -> Optional[MultidimensionalTime]:
         """
-        In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer
+        In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer Tags: atp.Splitkey=age xml.sequenceOffset=10
         """
         return self.age
 
     def setAge(self, value: Optional[MultidimensionalTime]) -> "IoHwAbstractionServerAnnotation":
         """
-        In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer
+        In case of a SET operation, the age will be interpreted as Delay while in a GET operation (input) it specifies the Lifetime of the signal within the IoHwAbstraction Layer Tags: atp.Splitkey=age xml.sequenceOffset=10
         A None value is a no-op and does not overwrite an existing age.
         """
         if value is not None:
@@ -347,13 +350,13 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     def getArgumentRef(self) -> Optional[RefType]:
         """
-        Reference to the corresponding ArgumentDataPrototype.
+        Reference to the corresponding ArgumentDataPrototype. Tags: atp.Splitkey=argument xml.sequenceOffset=20
         """
         return self.argumentRef
 
     def setArgumentRef(self, value: Optional[RefType]) -> "IoHwAbstractionServerAnnotation":
         """
-        Reference to the corresponding ArgumentDataPrototype.
+        Reference to the corresponding ArgumentDataPrototype. Tags: atp.Splitkey=argument xml.sequenceOffset=20
         A None value is a no-op and does not overwrite an existing argumentRef.
         """
         if value is not None:
@@ -362,13 +365,13 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     def getBswResolution(self) -> Optional[Float]:
         """
-        This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1)
+        This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1) Tags: xml.sequenceOffset=30
         """
         return self.bswResolution
 
     def setBswResolution(self, value: Optional[Float]) -> "IoHwAbstractionServerAnnotation":
         """
-        This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1)
+        This value is determined by an appropriate combination of the range, the unit as well as the data-elements type, i.e. (ecuSignalRange.upperLimit-ecuSignalRange.lower Limit) / (2ˆdatatypelength - 1) Tags: xml.sequenceOffset=30
         A None value is a no-op and does not overwrite an existing bswResolution.
         """
         if value is not None:
@@ -377,13 +380,13 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     def getDataElementRef(self) -> Optional[RefType]:
         """
-        Reference to the corresponding VariableDataPrototype.
+        Reference to the corresponding VariableDataPrototype. Tags: atp.Splitkey=dataElement xml.sequenceOffset=40
         """
         return self.dataElementRef
 
     def setDataElementRef(self, value: Optional[RefType]) -> "IoHwAbstractionServerAnnotation":
         """
-        Reference to the corresponding VariableDataPrototype.
+        Reference to the corresponding VariableDataPrototype. Tags: atp.Splitkey=dataElement xml.sequenceOffset=40
         A None value is a no-op and does not overwrite an existing dataElementRef.
         """
         if value is not None:
@@ -392,13 +395,13 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     def getFailureMonitoringRef(self) -> Optional[RefType]:
         """
-        This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component.
+        This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component. Tags: atp.Splitkey=failureMonitoring xml.sequenceOffset=50
         """
         return self.failureMonitoringRef
 
     def setFailureMonitoringRef(self, value: Optional[RefType]) -> "IoHwAbstractionServerAnnotation":
         """
-        This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component.
+        This is only applicable in SET operations. If it is enabled, the IoHwAbstraction layer will monitor the result of the operation and issue an diagnostic signal. This means especially, that an additional client-server port has to be created. Tools can use this information to cross-check whether for each data-element in a SET operation with FailureMonitoring enabled an additional port is created The referenced port monitors a failure in the to be monitored VariableDataPrototype of the IoHwAbstraction layer. The referenced port has to be another port of the same Actuator or Sensor Component. Tags: atp.Splitkey=failureMonitoring xml.sequenceOffset=50
         A None value is a no-op and does not overwrite an existing failureMonitoringRef.
         """
         if value is not None:
@@ -407,13 +410,13 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     def getFilteringDebouncing(self) -> Optional[FilterDebouncingEnum]:
         """
-        This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time
+        This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time Tags: xml.sequenceOffset=60
         """
         return self.filteringDebouncing
 
     def setFilteringDebouncing(self, value: Optional[FilterDebouncingEnum]) -> "IoHwAbstractionServerAnnotation":
         """
-        This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time
+        This attribute is used to indicate what kind of filtering/ debouncing has been put to the signal in the IoHw Abstraction layer. rawData means that no modification of the signal has been applied. This is the default value debounceData means that the signal is a mean value waitTimeData means that the signal is delivered by a GET operation after a certain amount of time Tags: xml.sequenceOffset=60
         A None value is a no-op and does not overwrite an existing filteringDebouncing.
         """
         if value is not None:
@@ -422,13 +425,13 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     def getPulseTest(self) -> Optional[PulseTestEnum]:
         """
-        This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer
+        This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer Tags: xml.sequenceOffset=70
         """
         return self.pulseTest
 
     def setPulseTest(self, value: Optional[PulseTestEnum]) -> "IoHwAbstractionServerAnnotation":
         """
-        This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer
+        This attribute indicates to the connected SensorActuator SwComponentType whether the VariableDataPrototype can be used to generate pulse test sequences using the IoHwAbstraction layer Tags: xml.sequenceOffset=70
         A None value is a no-op and does not overwrite an existing pulseTest.
         """
         if value is not None:
@@ -437,13 +440,13 @@ class IoHwAbstractionServerAnnotation(GeneralAnnotation):
 
     def getTriggerRef(self) -> Optional[RefType]:
         """
-        Reference to the corresponding Trigger.
+        Reference to the corresponding Trigger. Tags: atp.Splitkey=trigger xml.sequenceOffset=80
         """
         return self.triggerRef
 
     def setTriggerRef(self, value: Optional[RefType]) -> "IoHwAbstractionServerAnnotation":
         """
-        Reference to the corresponding Trigger.
+        Reference to the corresponding Trigger. Tags: atp.Splitkey=trigger xml.sequenceOffset=80
         A None value is a no-op and does not overwrite an existing triggerRef.
         """
         if value is not None:
@@ -457,27 +460,28 @@ class ModePortAnnotation(GeneralAnnotation):
     """
 
     # ModePortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.51, p.159 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.54, p.164
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getModeGroupRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setModeGroupRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getModeGroupRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setModeGroupRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The instance of annotated ModeDeclarationGroup Prototype.
+        # The instance of annotated ModeDeclarationGroup Prototype. Tags: atp.Splitkey=modeGroup
         self.modeGroupRef: Optional[RefType] = None
 
     def getModeGroupRef(self) -> Optional[RefType]:
         """
-        The instance of annotated ModeDeclarationGroup Prototype.
+        The instance of annotated ModeDeclarationGroup Prototype. Tags: atp.Splitkey=modeGroup
         """
         return self.modeGroupRef
 
     def setModeGroupRef(self, value: Optional[RefType]) -> "ModePortAnnotation":
         """
-        The instance of annotated ModeDeclarationGroup Prototype.
+        The instance of annotated ModeDeclarationGroup Prototype. Tags: atp.Splitkey=modeGroup
         A None value is a no-op and does not overwrite an existing modeGroupRef.
         """
         if value is not None:
@@ -491,11 +495,12 @@ class NvDataPortAnnotation(GeneralAnnotation):
     """
 
     # NvDataPortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.53, p.160 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.56, p.165
+    # Releases: R3.2.2 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getVariableRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setVariableRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getVariableRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setVariableRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -525,27 +530,28 @@ class ParameterPortAnnotation(GeneralAnnotation):
     """
 
     # ParameterPortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.50, pp.158-159 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.53, p.163
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getParameterRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setParameterRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getParameterRef   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setParameterRef   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The instance of annotated ParameterDataPrototype.
+        # The instance of annotated ParameterDataPrototype. Tags: atp.Splitkey=parameter
         self.parameterRef: Optional[RefType] = None
 
     def getParameterRef(self) -> Optional[RefType]:
         """
-        The instance of annotated ParameterDataPrototype.
+        The instance of annotated ParameterDataPrototype. Tags: atp.Splitkey=parameter
         """
         return self.parameterRef
 
     def setParameterRef(self, value: Optional[RefType]) -> "ParameterPortAnnotation":
         """
-        The instance of annotated ParameterDataPrototype.
+        The instance of annotated ParameterDataPrototype. Tags: atp.Splitkey=parameter
         A None value is a no-op and does not overwrite an existing parameterRef.
         """
         if value is not None:
@@ -559,27 +565,28 @@ class TriggerPortAnnotation(GeneralAnnotation):
     """
 
     # TriggerPortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.52, p.160 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.55, p.164
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getTriggerRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setTriggerRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__         [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getTriggerRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setTriggerRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The instance of annotated trigger.
+        # The instance of annotated trigger. Tags: atp.Splitkey=trigger
         self.triggerRef: Optional[RefType] = None
 
     def getTriggerRef(self) -> Optional[RefType]:
         """
-        The instance of annotated trigger.
+        The instance of annotated trigger. Tags: atp.Splitkey=trigger
         """
         return self.triggerRef
 
     def setTriggerRef(self, value: Optional[RefType]) -> "TriggerPortAnnotation":
         """
-        The instance of annotated trigger.
+        The instance of annotated trigger. Tags: atp.Splitkey=trigger
         A None value is a no-op and does not overwrite an existing triggerRef.
         """
         if value is not None:
@@ -593,11 +600,12 @@ class DelegatedPortAnnotation(GeneralAnnotation):
     """
 
     # DelegatedPortAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.54, p.162 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.58, p.167
+    # Releases: R3.0.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSignalFan    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSignalFan    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getSignalFan    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSignalFan    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
@@ -646,27 +654,28 @@ class ReceiverAnnotation(SenderReceiverAnnotation):
     """
 
     # ReceiverAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.43, p.153 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.46, p.157
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSignalAge       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSignalAge       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getSignalAge       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSignalAge       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # The maximum allowed age of the signal since it was originally read by a sensor. This is a requirement specified on the receiver side.
+        # The maximum allowed age of the signal since it was originally read by a sensor. This is a requirement specified on the receiver side. Tags: atp.Splitkey=signalAge
         self.signalAge: Optional[MultidimensionalTime] = None
 
     def getSignalAge(self) -> Optional[MultidimensionalTime]:
         """
-        The maximum allowed age of the signal since it was originally read by a sensor. This is a requirement specified on the receiver side.
+        The maximum allowed age of the signal since it was originally read by a sensor. This is a requirement specified on the receiver side. Tags: atp.Splitkey=signalAge
         """
         return self.signalAge
 
     def setSignalAge(self, value: Optional[MultidimensionalTime]) -> "ReceiverAnnotation":
         """
-        The maximum allowed age of the signal since it was originally read by a sensor. This is a requirement specified on the receiver side.
+        The maximum allowed age of the signal since it was originally read by a sensor. This is a requirement specified on the receiver side. Tags: atp.Splitkey=signalAge
         A None value is a no-op and does not overwrite an existing signalAge.
         """
         if value is not None:
@@ -680,9 +689,10 @@ class SenderAnnotation(SenderReceiverAnnotation):
     """
 
     # SenderAnnotation method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.42, p.153 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.45, p.157
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [ ] __init__  [ ] impl  [ ] docstring  [ ] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()

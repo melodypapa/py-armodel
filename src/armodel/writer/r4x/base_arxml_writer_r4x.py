@@ -1073,19 +1073,43 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalBooleanValue(child_element, "SUPPORTS-ASYNCHRONOUS-MODE-SWITCH", com_spec.getSupportsAsynchronousModeSwitch())
 
     def writeClientServerAnnotation(self, element: ET.Element, annotation: ClientServerAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "CLIENT-SERVER-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalRefType(child_element, "OPERATION-REF", annotation.getOperationRef())
 
     def writeModePortAnnotation(self, element: ET.Element, annotation: ModePortAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "MODE-PORT-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalRefType(child_element, "MODE-GROUP-REF", annotation.getModeGroupRef())
 
     def writeParameterPortAnnotation(self, element: ET.Element, annotation: ParameterPortAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "PARAMETER-PORT-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalRefType(child_element, "PARAMETER-REF", annotation.getParameterRef())
 
     def writeTriggerPortAnnotation(self, element: ET.Element, annotation: TriggerPortAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "TRIGGER-PORT-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalRefType(child_element, "TRIGGER-REF", annotation.getTriggerRef())
 
     def writeParameterSwComponentType(self, element: ET.Element, sw_component: ParameterSwComponentType):

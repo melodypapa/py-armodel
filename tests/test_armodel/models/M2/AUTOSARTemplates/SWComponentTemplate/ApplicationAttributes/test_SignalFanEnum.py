@@ -1,3 +1,5 @@
+import inspect
+
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import AREnum
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import SignalFanEnum
 
@@ -23,3 +25,13 @@ class TestSignalFanEnum:
 
     def test_class_docstring_verbatim(self):
         assert SignalFanEnum.__doc__.strip() == CLASS_NOTE
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.57 (p.166) is the newest carrying corpus."""
+        source = inspect.getsource(SignalFanEnum)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.57, p.166" in source
+        assert "R26-11" in source.split("# Columns:")[1]
+        enum = SignalFanEnum()
+        for literal in (SignalFanEnum.NFOLD, SignalFanEnum.SINGLE):
+            assert enum.setValue(literal) is enum
+            assert enum.getValue() == literal

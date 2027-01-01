@@ -269,74 +269,66 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
     """
 
     # PortPrototype method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.2, p.66 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.2, p.65
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                        [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] addClientServerAnnotation       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getClientServerAnnotations      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDelegatedPortAnnotation      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDelegatedPortAnnotation      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addIoHwAbstractionServerAnnotation [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getIoHwAbstractionServerAnnotations [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addModePortAnnotation           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getModePortAnnotations          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addNvDataPortAnnotation         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getNvDataPortAnnotations        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addParameterPortAnnotation      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getParameterPortAnnotations     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addSenderReceiverAnnotation     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getSenderReceiverAnnotations    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addTriggerPortAnnotation        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTriggerPortAnnotations       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__                          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getClientServerAnnotations        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addClientServerAnnotation         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDelegatedPortAnnotation        [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDelegatedPortAnnotation        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getIoHwAbstractionServerAnnotations [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addIoHwAbstractionServerAnnotation  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getModePortAnnotations            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addModePortAnnotation             [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNvDataPortAnnotations          [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addNvDataPortAnnotation           [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getParameterPortAnnotations       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addParameterPortAnnotation        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getSenderReceiverAnnotations      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addSenderReceiverAnnotation       [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTriggerPortAnnotations         [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addTriggerPortAnnotation          [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is PortPrototype:
             raise TypeError("PortPrototype is an abstract class.")
         super().__init__(parent, short_name)
 
-        # Annotation of this PortPrototype with respect to client/server communication.
+        # Annotation of this PortPrototype with respect to client/ server communication. Tags: atp.Splitkey=clientServerAnnotation
         self.clientServerAnnotations: List[ClientServerAnnotation] = []
 
-        # Annotations on this delegated port.
+        # Annotations on this delegated port. Tags: atp.Splitkey=delegatedPortAnnotation
         self.delegatedPortAnnotation: Optional[DelegatedPortAnnotation] = None
 
-        # Annotations on this IO Hardware Abstraction port.
+        # Annotations on this IO Hardware Abstraction port. Tags: atp.Splitkey=ioHwAbstractionServerAnnotation
         self.ioHwAbstractionServerAnnotations: List[IoHwAbstractionServerAnnotation] = []
 
-        # Annotations on this mode port.
+        # Annotations on this mode port. Tags: atp.Splitkey=modePortAnnotation
         self.modePortAnnotations: List[ModePortAnnotation] = []
 
-        # Annotations on this non voilatile data port.
+        # Annotations on this non voilatile data port. Tags: atp.Splitkey=nvDataPortAnnotation
         self.nvDataPortAnnotations: List[NvDataPortAnnotation] = []
 
-        # Annotations on this parameter port.
+        # Annotations on this parameter port. Tags: atp.Splitkey=parameterPortAnnotation
         self.parameterPortAnnotations: List[ParameterPortAnnotation] = []
 
-        # Collection of annotations of this ports sender/receiver communication.
+        # Collection of annotations of this ports sender/receiver communication. Tags: atp.Splitkey=senderReceiverAnnotation
         self.senderReceiverAnnotations: List[SenderReceiverAnnotation] = []
 
-        # Annotations on this trigger port.
+        # Annotations on this trigger port. Tags: atp.Splitkey=triggerPortAnnotation
         self.triggerPortAnnotations: List[TriggerPortAnnotation] = []
 
     def getClientServerAnnotations(self) -> List[ClientServerAnnotation]:
         """
-        Gets the annotations of this PortPrototype with respect to client/server communication.
-
-        Returns:
-            List of ClientServerAnnotation instances
+        Annotation of this PortPrototype with respect to client/ server communication. Tags: atp.Splitkey=clientServerAnnotation
         """
         return self.clientServerAnnotations
 
     def addClientServerAnnotation(self, value: Optional[ClientServerAnnotation]) -> PortPrototype:
         """
-        Adds an annotation of this PortPrototype with respect to client/server communication.
+        Annotation of this PortPrototype with respect to client/ server communication. Tags: atp.Splitkey=clientServerAnnotation
         A None value is a no-op and does not append anything.
-
-        Args:
-            value: The ClientServerAnnotation to add
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.clientServerAnnotations.append(value)
@@ -344,23 +336,14 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
 
     def getDelegatedPortAnnotation(self) -> Optional[DelegatedPortAnnotation]:
         """
-        Gets the annotations on this delegated port.
-
-        Returns:
-            DelegatedPortAnnotation, or None if not set
+        Annotations on this delegated port. Tags: atp.Splitkey=delegatedPortAnnotation
         """
         return self.delegatedPortAnnotation
 
     def setDelegatedPortAnnotation(self, value: Optional[DelegatedPortAnnotation]) -> PortPrototype:
         """
-        Sets the annotations on this delegated port.
-        A None value is a no-op and does not overwrite an existing annotation.
-
-        Args:
-            value: The DelegatedPortAnnotation to set
-
-        Returns:
-            self for method chaining
+        Annotations on this delegated port. Tags: atp.Splitkey=delegatedPortAnnotation
+        A None value is a no-op and does not overwrite an existing delegatedPortAnnotation.
         """
         if value is not None:
             self.delegatedPortAnnotation = value
@@ -368,23 +351,14 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
 
     def getIoHwAbstractionServerAnnotations(self) -> List[IoHwAbstractionServerAnnotation]:
         """
-        Gets the annotations on this IO Hardware Abstraction port.
-
-        Returns:
-            List of IoHwAbstractionServerAnnotation instances
+        Annotations on this IO Hardware Abstraction port. Tags: atp.Splitkey=ioHwAbstractionServerAnnotation
         """
         return self.ioHwAbstractionServerAnnotations
 
     def addIoHwAbstractionServerAnnotation(self, value: Optional[IoHwAbstractionServerAnnotation]) -> PortPrototype:
         """
-        Adds an annotation on this IO Hardware Abstraction port.
+        Annotations on this IO Hardware Abstraction port. Tags: atp.Splitkey=ioHwAbstractionServerAnnotation
         A None value is a no-op and does not append anything.
-
-        Args:
-            value: The IoHwAbstractionServerAnnotation to add
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.ioHwAbstractionServerAnnotations.append(value)
@@ -392,23 +366,14 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
 
     def getModePortAnnotations(self) -> List[ModePortAnnotation]:
         """
-        Gets the annotations on this mode port.
-
-        Returns:
-            List of ModePortAnnotation instances
+        Annotations on this mode port. Tags: atp.Splitkey=modePortAnnotation
         """
         return self.modePortAnnotations
 
     def addModePortAnnotation(self, value: Optional[ModePortAnnotation]) -> PortPrototype:
         """
-        Adds an annotation on this mode port.
+        Annotations on this mode port. Tags: atp.Splitkey=modePortAnnotation
         A None value is a no-op and does not append anything.
-
-        Args:
-            value: The ModePortAnnotation to add
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.modePortAnnotations.append(value)
@@ -416,23 +381,14 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
 
     def getNvDataPortAnnotations(self) -> List[NvDataPortAnnotation]:
         """
-        Gets the annotations on this non voilatile data port.
-
-        Returns:
-            List of NvDataPortAnnotation instances
+        Annotations on this non voilatile data port. Tags: atp.Splitkey=nvDataPortAnnotation
         """
         return self.nvDataPortAnnotations
 
     def addNvDataPortAnnotation(self, value: Optional[NvDataPortAnnotation]) -> PortPrototype:
         """
-        Adds an annotation on this non voilatile data port.
+        Annotations on this non voilatile data port. Tags: atp.Splitkey=nvDataPortAnnotation
         A None value is a no-op and does not append anything.
-
-        Args:
-            value: The NvDataPortAnnotation to add
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.nvDataPortAnnotations.append(value)
@@ -440,23 +396,14 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
 
     def getParameterPortAnnotations(self) -> List[ParameterPortAnnotation]:
         """
-        Gets the annotations on this parameter port.
-
-        Returns:
-            List of ParameterPortAnnotation instances
+        Annotations on this parameter port. Tags: atp.Splitkey=parameterPortAnnotation
         """
         return self.parameterPortAnnotations
 
     def addParameterPortAnnotation(self, value: Optional[ParameterPortAnnotation]) -> PortPrototype:
         """
-        Adds an annotation on this parameter port.
+        Annotations on this parameter port. Tags: atp.Splitkey=parameterPortAnnotation
         A None value is a no-op and does not append anything.
-
-        Args:
-            value: The ParameterPortAnnotation to add
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.parameterPortAnnotations.append(value)
@@ -464,23 +411,14 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
 
     def getSenderReceiverAnnotations(self) -> List[SenderReceiverAnnotation]:
         """
-        Gets the collection of annotations of this ports sender/receiver communication.
-
-        Returns:
-            List of SenderReceiverAnnotation instances
+        Collection of annotations of this ports sender/receiver communication. Tags: atp.Splitkey=senderReceiverAnnotation
         """
         return self.senderReceiverAnnotations
 
     def addSenderReceiverAnnotation(self, value: Optional[SenderReceiverAnnotation]) -> PortPrototype:
         """
-        Adds an annotation of this ports sender/receiver communication.
+        Collection of annotations of this ports sender/receiver communication. Tags: atp.Splitkey=senderReceiverAnnotation
         A None value is a no-op and does not append anything.
-
-        Args:
-            value: The SenderReceiverAnnotation to add
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.senderReceiverAnnotations.append(value)
@@ -488,23 +426,14 @@ class PortPrototype(AtpPrototype, AtpBlueprintable, VariationPointCapable, ABC):
 
     def getTriggerPortAnnotations(self) -> List[TriggerPortAnnotation]:
         """
-        Gets the annotations on this trigger port.
-
-        Returns:
-            List of TriggerPortAnnotation instances
+        Annotations on this trigger port. Tags: atp.Splitkey=triggerPortAnnotation
         """
         return self.triggerPortAnnotations
 
     def addTriggerPortAnnotation(self, value: Optional[TriggerPortAnnotation]) -> PortPrototype:
         """
-        Adds an annotation on this trigger port.
+        Annotations on this trigger port. Tags: atp.Splitkey=triggerPortAnnotation
         A None value is a no-op and does not append anything.
-
-        Args:
-            value: The TriggerPortAnnotation to add
-
-        Returns:
-            self for method chaining
         """
         if value is not None:
             self.triggerPortAnnotations.append(value)

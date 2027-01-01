@@ -14,6 +14,14 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
     PortInterfaceBlueprintMapping,
 )
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import (
+    DelegatedPortAnnotation,
+    IoHwAbstractionServerAnnotation,
+    NvDataPortAnnotation,
+    ReceiverAnnotation,
+    SenderAnnotation,
+    SenderReceiverAnnotation,
+)
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
@@ -21,6 +29,71 @@ from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R4.0.3."""
+
+    def writeDelegatedPortAnnotation(self, element: ET.Element, annotation: DelegatedPortAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        child_element = ET.SubElement(element, "DELEGATED-PORT-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
+        self.setChildElementOptionalLiteral(child_element, "SIGNAL-FAN", annotation.getSignalFan())
+
+    def writeNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        child_element = ET.SubElement(element, "NV-DATA-PORT-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
+        self.setChildElementOptionalRefType(child_element, "VARIABLE-REF", annotation.getVariableRef())
+
+    def writeReceiverAnnotation(self, element: ET.Element, annotation: ReceiverAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        child_element = ET.SubElement(element, "RECEIVER-ANNOTATION")
+        self.writeSenderReceiverAnnotation(child_element, annotation)
+        self.setMultidimensionalTime(child_element, "SIGNAL-AGE", annotation.getSignalAge())
+
+    def writeSenderAnnotation(self, element: ET.Element, annotation: SenderAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        child_element = ET.SubElement(element, "SENDER-ANNOTATION")
+        self.writeSenderReceiverAnnotation(child_element, annotation)
+
+    def writeSenderReceiverAnnotation(self, element: ET.Element, annotation: SenderReceiverAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        self.writeARObject(element, annotation)
+        self.writeGeneralAnnotation(element, annotation)
+        self.setChildElementOptionalBooleanValue(element, "COMPUTED", annotation.getComputed())
+        self.setChildElementOptionalRefType(element, "DATA-ELEMENT-REF", annotation.getDataElementRef())
+        self.setChildElementOptionalLiteral(element, "LIMIT-KIND", annotation.getLimitKind())
+        self.setChildElementOptionalLiteral(element, "PROCESSING-KIND", annotation.getProcessingKind())
+
+    def writeIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3
+        """
+        child_element = ET.SubElement(element, "IO-HW-ABSTRACTION-SERVER-ANNOTATION")
+        self.writeARObject(child_element, annotation)
+        self.writeGeneralAnnotation(child_element, annotation)
+        self.setMultidimensionalTime(child_element, "AGE", annotation.getAge())
+        self.setChildElementOptionalRefType(child_element, "ARGUMENT-REF", annotation.getArgumentRef())
+        self.setChildElementOptionalFloatValue(child_element, "BSW-RESOLUTION", annotation.getBswResolution())
+        self.setChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF", annotation.getDataElementRef())
+        self.setChildElementOptionalRefType(child_element, "FAILURE-MONITORING-REF", annotation.getFailureMonitoringRef())
+        self.setChildElementOptionalLiteral(child_element, "FILTERING-DEBOUNCING", annotation.getFilteringDebouncing())
+        self.setChildElementOptionalLiteral(child_element, "PULSE-TEST", annotation.getPulseTest())
 
     def writeAUTOSAR(self, element: ET.Element, document: AUTOSAR):
         """

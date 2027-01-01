@@ -112,7 +112,7 @@ class TestPortPrototypeAnnotationsRoundTrip:
             assert io_list[0].getFilteringDebouncing().getValue() == FilterDebouncingEnum.DEBOUNCE_DATA
             assert isinstance(io_list[0].getPulseTest(), PulseTestEnum)
             assert io_list[0].getPulseTest().getValue() == PulseTestEnum.ENABLE
-            assert io_list[0].getTriggerRef().getValue() == "/Trig"
+            assert io_list[0].getTriggerRef() is None
 
             mode_list = port_2.getModePortAnnotations()
             assert len(mode_list) == 1

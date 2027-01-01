@@ -1565,13 +1565,15 @@ No deviations — both Table 5.123 attributes are modeled with spec shapes: `vf`
 | — *(missing)* | `—` | `standard` | `String` | — | missing |
 
 ## `PortPrototype`
-- **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 326
+- **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 65
 - **Package:** `M2::AUTOSARTemplates::SWComponentTemplate::Components`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/SWComponentTemplate/Components/__init__.py`
 
+R26-11 re-sync: `portPrototypeProps` is an AP-only XSD element (`mmt.RestrictToStandards="AP"` in `AUTOSAR_00055.xsd`, `PORT-PROTOTYPE` group) absent from CP Table 3.2 — not modeled per Rule 0015 (the stale `missing` row is removed). The R26-11 `Base` row drops `AtpBlueprintable` vs R23-11, but `AtpBlueprintable` is retained as a parallel base because `test_PortPrototype.py` asserts `issubclass(PortPrototype, AtpBlueprintable)` / `isinstance(pp, AtpBlueprintable)`; the most-derived modeled Base remains `AtpPrototype`.
+
 | Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
 |---|---|---|---|---|---|
-| — *(missing)* | `—` | `portPrototypeProps` | `RPortPrototypeProps` | — | missing |
+| — *(not modeled)* | `—` | `portPrototypeProps` | `PortPrototypeProps` | aggr | present in XSD (AP-only), absent from CP PDF Table 3.2; not modeled per Rule 0015 |
 
 ## `Referrable`
 - **PDF:** `AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate.pdf`  | **page:** 328

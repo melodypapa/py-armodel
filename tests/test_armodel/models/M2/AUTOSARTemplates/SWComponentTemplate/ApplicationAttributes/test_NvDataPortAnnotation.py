@@ -1,3 +1,4 @@
+import inspect
 import typing
 
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
@@ -46,3 +47,16 @@ class TestNvDataPortAnnotation:
         hints = typing.get_type_hints(NvDataPortAnnotation.setVariableRef)
         assert hints.get("value") == typing.Optional[RefType]
         assert hints.get("return") is NvDataPortAnnotation
+
+    def test_init_comment_verbatim(self):
+        source = inspect.getsource(NvDataPortAnnotation)
+        assert "# " + VARIABLE_NOTE in source
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.56 (p.165) is the newest carrying corpus."""
+        source = inspect.getsource(NvDataPortAnnotation)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.56, p.165\n" in source
+        assert "# Releases: R3.2.2 - R26-11\n" in source
+        rows = [line for line in source.splitlines() if line.strip().startswith("# [x] ")]
+        assert len(rows) == 3
+        assert all(line.rstrip().endswith("R26-11") for line in rows)

@@ -1,3 +1,4 @@
+import inspect
 import typing
 
 import pytest
@@ -13,7 +14,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
 
 CLASS_NOTE = "Annotation of the data elements in a port that realizes a sender/receiver interface."
 COMPUTED_NOTE = "Flag whether this data element was not measured directly but instead was calculated from possibly several other measured or calculated values."
-DATA_ELEMENT_NOTE = "The instance of VariableDataPrototype annotated."
+DATA_ELEMENT_NOTE = "The instance of VariableDataPrototype annotated. Tags: atp.Splitkey=dataElement"
 LIMIT_KIND_NOTE = "This min or max has not to be mismatched with the min- and max for data-value in a compu-method. For example, this annotation shows when the result of the calculation performed in a RunnableEntity owned by one AtomicSwComponentType is transmitted to another AtomicSwComponentType whose RunnableEntity will use this value as a limit, e.g. the max.power which can be used by that software-component, or the current min. slip."
 PROCESSING_KIND_NOTE = "This attribute controls how data is processed according to the possible values of ProcessingKindEnum."
 
@@ -126,3 +127,16 @@ class TestSenderReceiverAnnotation:
 
         hints = typing.get_type_hints(SenderReceiverAnnotation.getProcessingKind)
         assert hints.get("return") == typing.Optional[ProcessingKindEnum]
+
+    def test_init_comment_verbatim(self):
+        source = inspect.getsource(SenderReceiverAnnotation)
+        assert "# " + DATA_ELEMENT_NOTE in source
+
+    def test_r26_11_provenance(self):
+        """R26-11 Table 4.44 (p.157) is the newest carrying corpus."""
+        source = inspect.getsource(SenderReceiverAnnotation)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.44, p.157\n" in source
+        assert "# Releases: R2.0 - R26-11\n" in source
+        rows = [line for line in source.splitlines() if line.strip().startswith("# [x] ")]
+        assert len(rows) == 9
+        assert all(line.rstrip().endswith("R26-11") for line in rows)

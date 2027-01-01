@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 888 | 44.9% |
-| [x] Deferred | 72 | 3.6% |
+| [x] Done | 890 | 45.0% |
+| [x] Deferred | 70 | 3.5% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 928 | 46.9% |
 | [ ] Implemented | 70 | 3.5% |
@@ -117,9 +117,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AtpBlueprintMapping`                                   | R26-11               | [x] Deferred| 493e272da6                               | Group1           |
 | `AtpBlueprintable`                                      | R23-11               | [x] Deferred| b7cf03094f                               | Group1           |
 | `AtpDefinition`                                         | R23-11               | [x] Deferred| 38eb1e817c                               | Group1           |
-| `AtpPrototype`                                          | R23-11               | [x] Deferred| eb4c4bf308                               | Group1           |
+| `AtpPrototype`                                          | R26-11               | [x] Done    | eb4c4bf308                               | Group1           |
 | `AtpStructureElement`                                   | R23-11               | [x] Deferred| 5eff088fa5                               | Group1           |
-| `AtpType`                                               | R23-11               | [x] Deferred| 451ad38330                               | Group1           |
+| `AtpType`                                               | R26-11               | [x] Done    | 451ad38330                               | Group1           |
 | `AttributeCondition`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AttributeTailoring`                                    | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AttributeValueVariationPoint`                          | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
