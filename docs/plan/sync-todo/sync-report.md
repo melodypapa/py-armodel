@@ -1469,7 +1469,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortInterfaceBlueprintMapping`                         | R4.1.3               | [x] Done    | aec046b9cc                               | Group1           |
 | `PortInterfaceMapping`                                  | R23-11               | [x] Deferred| ca6a372382                               | Group1           |
 | `PortInterfaceMappingSet`                               | R23-11               | [x] Done    | 5aa1b7460c                               | Group2           |
-| `PortPrototype`                                         | R23-11               | [x] Deferred| 74e4c8242f                               | Group1           |
+| `PortPrototype`                                         | R23-11               | [x] Deferred| 98935f089c                               | Group1           |
 | `PortPrototypeBlueprint`                                | R23-11               | [x] Done    | 8782a8ffe8                               | Group7           |
 | `PortPrototypeBlueprintInitValue`                       | R23-11               | [x] Done    | 57509a2e7d                               | Group7           |
 | `PortPrototypeBlueprintMapping`                         | R4.1.3               | [x] Done    | f87babf31b                               | Group1           |

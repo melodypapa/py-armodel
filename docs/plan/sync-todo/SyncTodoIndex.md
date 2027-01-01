@@ -39,7 +39,7 @@ Status: **90/90** completed
 | `Collection`                            | R26-11         | [x] Done  | 75f4005552 |
 | `AtpType`                               | R26-11         | [x] Done  | 451ad38330 |
 | `AtpPrototype`                          | R26-11         | [x] Done  | eb4c4bf308 |
-| `PortPrototype`                         | R23-11         | [x] Done* | 74e4c8242f |
+| `PortPrototype`                         | R23-11         | [x] Done* | 98935f089c |
 | `DataPrototype`                         | R23-11         | [x] Done* | d74b0f9e33 |
 | `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done* | da40b4e852 |
 | `RootSwCompositionPrototype`            | R23-11         | [x] Done* | 14b29a621c |
