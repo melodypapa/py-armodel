@@ -1467,7 +1467,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortInCompositionTypeInstanceRef`                      | R23-11               | [x] Done    | a6d84b2601                               | Group2           |
 | `PortInterface`                                         | R23-11               | [ ] Deferred| ea81891ead                               | Group27          |
 | `PortInterfaceBlueprintMapping`                         | R4.1.3               | [x] Done    | aec046b9cc                               | Group1           |
-| `PortInterfaceMapping`                                  | R23-11               | [x] Deferred| ca6a372382                               | Group1           |
+| `PortInterfaceMapping`                                  | R23-11               | [x] Deferred| cef0e26a76                               | Group1           |
 | `PortInterfaceMappingSet`                               | R23-11               | [x] Done    | 5aa1b7460c                               | Group2           |
 | `PortPrototype`                                         | R26-11               | [x] Done    | ab70b21ad4                               | Group1           |
 | `PortPrototypeBlueprint`                                | R23-11               | [x] Done    | 8782a8ffe8                               | Group7           |
