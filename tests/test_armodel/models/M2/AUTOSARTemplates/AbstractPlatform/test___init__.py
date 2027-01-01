@@ -18,6 +18,18 @@ class TestApplicationDeferredDataType:
 
         assert obj.shortName == "test_applicationdeferreddatatype"
 
+    def test_class_docstring_verbatim_r26_11(self):
+        """Rule 0012.2.4: class docstring == R26-11 Table 3.17 Note verbatim."""
+        assert ApplicationDeferredDataType.__doc__ == "A placeholder data type in which the precise application data type is deferred to a later stage."
+
+    def test_heritage_application_data_type(self):
+        """R26-11 Table 3.17 Base closure: most-derived modeled base is ApplicationDataType."""
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import PackageableElement
+        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.Datatypes import ApplicationDataType
+
+        assert ApplicationDeferredDataType.__bases__ == (ApplicationDataType,)
+        assert issubclass(ApplicationDeferredDataType, PackageableElement)
+
 
 """
 Auto-generated test cases for ApplicationInterface.

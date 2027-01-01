@@ -2346,6 +2346,10 @@ class ARXMLWriter(AbstractARXMLWriter):
                     value_element.text = mult.getText()
 
     def writeApplicationDeferredDataType(self, element: ET.Element, data_type: ApplicationDeferredDataType):
+        """
+        Writer for AUTOSAR versions:
+          - R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("writeApplicationDeferredDataType %s", data_type.getShortName())
         data_type_tag = ET.SubElement(element, "APPLICATION-DEFERRED-DATA-TYPE")
         self.writeApplicationDataType(data_type_tag, data_type)
