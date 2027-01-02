@@ -46,6 +46,7 @@ class PortInterface(ARElement, ABC):
     # PortInterface method parity checklist:
     # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.88
     # Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 4.7, p.164
+    # Spec verified: R26-11
     # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
