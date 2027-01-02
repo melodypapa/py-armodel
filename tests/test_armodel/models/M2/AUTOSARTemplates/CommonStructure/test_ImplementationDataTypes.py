@@ -45,6 +45,14 @@ class TestAbstractImplementationDataTypeElement:
         assert element is not None
         assert element.getShortName() == "TestElement"
 
+    def test_r26_11_spec_provenance(self):
+        import inspect
+
+        src = inspect.getsource(AbstractImplementationDataTypeElement)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.16, p.273" in src
+        assert "# Releases: R4.4.0 - R26-11" in src
+        assert "# [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11" in src
+
 
 class TestImplementationDataTypeElement:
     def test_spec_notes_are_verbatim(self):

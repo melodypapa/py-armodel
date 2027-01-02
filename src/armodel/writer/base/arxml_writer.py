@@ -12193,7 +12193,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefTypeList(element, "RECOMMENDED-CONFIGURATION-REF", parent.getRecommendedConfigurationRefs())
 
     def writeAbstractImplementationDataTypeElement(self, element: ET.Element, impl_data_type_element: AbstractImplementationDataTypeElement):
-        self.writeARElement(element, cast(ARElement, impl_data_type_element))
+        """
+        Writer for AUTOSAR versions:
+          - R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        self.writeIdentifiable(element, cast(Identifiable, impl_data_type_element))
+        self.writeVariationPointCapable(element, impl_data_type_element)
 
     def writeImplementationDataTypeElementSubElements(self, element: ET.Element, parent: ImplementationDataTypeElement):
         sub_elements = parent.getSubElements()
