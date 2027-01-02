@@ -11,25 +11,35 @@ import xml.etree.ElementTree as ET
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
-from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import RefType
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
+    DateTime,
+    RefType,
+    String,
+)
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface.InstanceRefs import (
     ApplicationCompositeElementInPortInterfaceInstanceRef,
 )
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
+def _document() -> AUTOSAR:
+    document = AUTOSAR.getInstance()
+    assert document is not None
+    return document
+
+
 @pytest.fixture(autouse=True)
 def reset_autosar():
     """Reset AUTOSAR singleton before each test."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     yield
-    AUTOSAR.getInstance().new()
+    _document().new()
 
 
 @pytest.fixture
 def writer():
     """Create ARXML writer instance."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     return ARXMLWriterR4_0_3()
 
 
@@ -51,6 +61,8 @@ class TestSetApplicationCompositeElementInPortInterfaceInstanceRef:
         ROOT(15) → CONTEXT(20, unbounded) → TARGET(30).
         """
         iref = ApplicationCompositeElementInPortInterfaceInstanceRef()
+        iref.setChecksum(String().setValue("chk-iref"))
+        iref.setTimestamp(DateTime().setValue("2023-11-01T10:00:00Z"))
         iref.setRootDataPrototypeRef(_ref("/pkg/root", "AUTOSAR-DATA-PROTOTYPE"))
         iref.addContextDataPrototypeRef(_ref("/pkg/ctx1", "APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE"))
         iref.addContextDataPrototypeRef(_ref("/pkg/ctx2", "APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE"))
@@ -61,6 +73,8 @@ class TestSetApplicationCompositeElementInPortInterfaceInstanceRef:
 
         iref_tag = element.find("LEAF-ELEMENT-IREF")
         assert iref_tag is not None
+        assert iref_tag.attrib["S"] == "chk-iref"
+        assert iref_tag.attrib["T"] == "2023-11-01T10:00:00Z"
 
         children = list(iref_tag)
         assert [child.tag for child in children] == [
@@ -71,6 +85,7 @@ class TestSetApplicationCompositeElementInPortInterfaceInstanceRef:
         ]
 
         root_tag = iref_tag.find("ROOT-DATA-PROTOTYPE-REF")
+        assert root_tag is not None
         assert root_tag.text == "/pkg/root"
         assert root_tag.attrib["DEST"] == "AUTOSAR-DATA-PROTOTYPE"
 
@@ -81,6 +96,7 @@ class TestSetApplicationCompositeElementInPortInterfaceInstanceRef:
         assert ctx_tags[1].text == "/pkg/ctx2"
 
         target_tag = iref_tag.find("TARGET-DATA-PROTOTYPE-REF")
+        assert target_tag is not None
         assert target_tag.text == "/pkg/target"
 
     def test_write_none(self, writer):
