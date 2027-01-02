@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **21/75** completed
+Status: **22/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1386,7 +1386,7 @@ Status: **21/75** completed
 | `InstantiationTimingEventProps`             | R23-11         | [ ] Pending*    | 38df536d98 |
 | `InstantiationRTEEventProps`                | R23-11         | [ ] Pending*    | aaffe85cbf |
 | `PortInterface`                             | R23-11         | [ ] Pending*    | ea81891ead |
-| `ServiceProviderEnum`                       | R23-11         | [ ] Pending*    | 5935adb517 |
+| `ServiceProviderEnum`                       | R26-11         | [x] Done        | c1b47e4f27 |
 | `ClientServerInterface`                     | R23-11         | [ ] Pending*    | d1b24784a9 |
 | `ClientServerOperation`                     | R23-11         | [x] Done        | 15345a61f7 |
 | `ArgumentDataPrototype`                     | R23-11         | [ ] Implemented | 6f30a16016 |

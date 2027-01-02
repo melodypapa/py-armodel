@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 928 | 46.9% |
+| [x] Done | 929 | 47.0% |
 | [x] Deferred | 46 | 2.3% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 913 | 46.2% |
+| [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 71 | 3.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -1652,7 +1652,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ServiceDiagnosticRelevanceEnum`                        | R23-11               | [x] Done    | da3a2d3532                               | Group14          |
 | `ServiceInstanceCollectionSet`                          | R23-11               | [ ] Deferred| N/A                                      | Group32          |
 | `ServiceNeeds`                                          | R23-11               | [x] Done    | 5fd6271d70                               | Group4           |
-| `ServiceProviderEnum`                                   | R23-11               | [ ] Deferred| 5935adb517                               | Group27          |
+| `ServiceProviderEnum`                                   | R26-11               | [x] Done    | c1b47e4f27                               | Group27          |
 | `ServiceProxySwComponentType`                           | R23-11               | [x] Done    | 74e821ccb8                               | Group11          |
 | `ServiceSwComponentType`                                | R23-11               | [ ] Deferred| f5ecdcb0a4                               | Group29          |
 | `SeverityEnum`                                          | R23-11               | [ ] Deferred| N/A                                      | Group36          |
