@@ -10,6 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure impor
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable, Referrable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Integer, RefType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import SymbolProps
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
     ApplicationError,
     ArgumentDataPrototype,
@@ -50,6 +51,70 @@ class TestPortInterface:
         ar_root = document.createARPackage("AUTOSAR")
         with pytest.raises(TypeError):
             PortInterface(ar_root, "TestPortInterface")
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        class_note = "Abstract base class for an interface that is either provided or required by a port of a software component."
+        is_service_note = (
+            "This flag is set if the PortInterface is to be used for communication between an "
+            "• ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or "
+            "• ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a "
+            "ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. "
+            "Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime "
+            "This Attribute is only used by the AUTOSAR Classic Platform."
+        )
+        service_kind_note = "This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform."
+        namespace_note = (
+            "This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the "
+            "generation of code artifacts out of the definition of a ServiceInterface. "
+            "This Attribute is only used by the AUTOSAR Adaptive Platform."
+        )
+        src = inspect.getsource(PortInterface)
+
+        assert inspect.cleandoc(PortInterface.__doc__ or "") == class_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.88" in src
+        assert "# Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 4.7, p.164" in src
+        assert "# Releases: R2.0 - R26-11" in src
+        for note in (is_service_note, service_kind_note, namespace_note):
+            assert "# " + note in src
+        assert inspect.cleandoc(PortInterface.getIsService.__doc__ or "") == is_service_note
+        assert inspect.cleandoc(PortInterface.getServiceKind.__doc__ or "") == service_kind_note
+        assert inspect.cleandoc(PortInterface.getNamespaces.__doc__ or "") == namespace_note
+        assert inspect.cleandoc(PortInterface.createNamespace.__doc__ or "") == namespace_note
+        assert inspect.cleandoc(PortInterface.getNamespace.__doc__ or "") == namespace_note
+        assert inspect.cleandoc(PortInterface.setIsService.__doc__ or "") == is_service_note + " A None value is a no-op and does not overwrite an existing isService."
+        assert inspect.cleandoc(PortInterface.setServiceKind.__doc__ or "") == service_kind_note + " A None value is a no-op and does not overwrite an existing serviceKind."
+
+    def test_namespace_accessors(self):
+        document = AUTOSAR.getInstance()
+        ar_root = document.createARPackage("AUTOSAR")
+        interface = NvDataInterface(ar_root, "NsIf")
+        assert interface.getNamespaces() == []
+        first = interface.createNamespace("ns1")
+        assert isinstance(first, SymbolProps)
+        assert first.parent is interface
+        assert interface.getNamespaces() == [first]
+        assert interface.getNamespace("ns1") is first
+        assert interface.createNamespace("ns1") is first
+        assert len(interface.getNamespaces()) == 1
+        second = interface.createNamespace("ns2")
+        assert interface.getNamespaces() == [first, second]
+
+    def test_namespace_field_is_annotated_list(self):
+        import typing
+
+        assert typing.get_type_hints(PortInterface.getNamespaces)["return"] == typing.List[SymbolProps]
+        assert typing.get_type_hints(PortInterface.createNamespace)["short_name"] is str
+        assert typing.get_type_hints(PortInterface.createNamespace)["return"] is SymbolProps
+        assert typing.get_type_hints(PortInterface.getNamespace)["return"] is SymbolProps
+
+    def test_heritage_direct_base_is_arelement(self):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        assert PortInterface.__mro__[1] is ARElement
+        assert issubclass(PortInterface, ARElement)
+        assert AtpType not in PortInterface.__mro__
 
 
 class TestDataInterface:

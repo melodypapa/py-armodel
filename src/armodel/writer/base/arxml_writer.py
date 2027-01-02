@@ -16830,9 +16830,19 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPointCapable(child_element, port_group)
 
     def writePortInterface(self, element: ET.Element, port_interface: PortInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0 - R3.2.3
+        """
         self.writeIdentifiable(element, port_interface)
         self.setChildElementOptionalBooleanValue(element, "IS-SERVICE", port_interface.getIsService())
-        self.setChildElementOptionalLiteral(element, "SERVICE-KIND", port_interface.getServiceKind())
+
+    def writePortInterfaceNamespaces(self, element: ET.Element, port_interface: PortInterface):
+        namespaces = port_interface.getNamespaces()
+        if len(namespaces) > 0:
+            namespaces_tag = ET.SubElement(element, "NAMESPACES")
+            for namespace in namespaces:
+                self.writeSymbolProps(namespaces_tag, namespace)
 
     def writeQueuedReceiverComSpec(self, element: ET.Element, com_spec: QueuedReceiverComSpec):
         child_element = ET.SubElement(element, "QUEUED-RECEIVER-COM-SPEC")

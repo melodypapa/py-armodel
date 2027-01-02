@@ -107,7 +107,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         data_if = NvDataInterface(ar_root, "NvDataInterface")
 
         assert isinstance(data_if, ARObject)
-        assert isinstance(data_if, AtpType)
+        assert isinstance(data_if, ARElement)
         assert isinstance(data_if, DataInterface)
         assert isinstance(data_if, Identifiable)
         assert isinstance(data_if, MultilanguageReferrable)
@@ -142,7 +142,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         data_if = ParameterInterface(ar_root, "ParameterInterface")
 
         assert isinstance(data_if, ARObject)
-        assert isinstance(data_if, AtpType)
+        assert isinstance(data_if, ARElement)
         assert isinstance(data_if, DataInterface)
         assert isinstance(data_if, Identifiable)
         assert isinstance(data_if, MultilanguageReferrable)
@@ -175,7 +175,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         sr_if = SenderReceiverInterface(ar_root, "sr_if")
 
         assert isinstance(sr_if, ARObject)
-        assert isinstance(sr_if, AtpType)
+        assert isinstance(sr_if, ARElement)
         assert isinstance(sr_if, DataInterface)
         assert isinstance(sr_if, Identifiable)
         assert isinstance(sr_if, MultilanguageReferrable)
@@ -290,7 +290,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         ar_root = document.createARPackage("AUTOSAR")
         cs_if = ClientServerInterface(ar_root, "client_server_interface")
         assert isinstance(cs_if, ARObject)
-        assert isinstance(cs_if, AtpType)
+        assert isinstance(cs_if, ARElement)
         assert isinstance(cs_if, Identifiable)
         assert isinstance(cs_if, MultilanguageReferrable)
         assert isinstance(cs_if, PortInterface)
@@ -978,16 +978,19 @@ class TestPortInterfaceSpecSync:
         "This flag is set if the PortInterface is to be used for communication between an "
         "• ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or "
         "• ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a "
-        "ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set."
+        "ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. "
+        "Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime "
+        "This Attribute is only used by the AUTOSAR Classic Platform."
     )
-    SERVICE_KIND_NOTE = "This attribute provides further details about the nature of the applied service."
+    SERVICE_KIND_NOTE = "This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform."
     CLASS_NOTE = "Abstract base class for an interface that is either provided or required by a port of a software component."
 
     def test_class_docstring_matches_spec_note(self):
         assert PortInterface.__doc__.strip() == self.CLASS_NOTE
 
-    def test_base_is_most_derived_atp_type_branch(self):
-        assert issubclass(PortInterface, AtpType)
+    def test_base_is_most_derived_arelement_branch(self):
+        assert issubclass(PortInterface, ARElement)
+        assert AtpType not in PortInterface.__mro__
 
     def test_field_annotations_match_spec_multiplicity(self):
         document = AUTOSAR.getInstance()

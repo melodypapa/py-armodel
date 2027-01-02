@@ -9728,7 +9728,25 @@ class ARXMLParser(AbstractARXMLParser):
     def readPortInterface(self, element: ET.Element, port_interface: PortInterface):
         self.readIdentifiable(element, port_interface)
         port_interface.setIsService(self.getChildElementOptionalBooleanValue(element, "IS-SERVICE"))
-        port_interface.setServiceKind(cast(Optional[ServiceProviderEnum], self.getChildElementOptionalLiteral(element, "SERVICE-KIND")))
+        self.readPortInterfaceNamespaces(element, port_interface)
+        literal = self.getChildElementOptionalLiteral(element, "SERVICE-KIND")
+        if literal is not None:
+            service_kind = ServiceProviderEnum()
+            try:
+                service_kind.setValue(literal.getText())
+            except ValueError:
+                self.notImplemented("Unsupported SERVICE-KIND <%s>" % literal.getText())
+            else:
+                port_interface.setServiceKind(service_kind)
+
+    def readPortInterfaceNamespaces(self, element: ET.Element, port_interface: PortInterface):
+        for child_element in self.findall(element, "NAMESPACES/*"):
+            tag_name = self.getTagName(child_element)
+            if tag_name == "SYMBOL-PROPS":
+                namespace = port_interface.createNamespace(self.getShortName(child_element))
+                self.readSymbolProps(child_element, namespace)
+            else:
+                self.notImplemented("Unsupported Namespace <%s>" % tag_name)
 
     def readParameterInterfaceParameters(self, element: ET.Element, param_interface: ParameterInterface):
         for child_element in self.findall(element, "PARAMETERS/*"):

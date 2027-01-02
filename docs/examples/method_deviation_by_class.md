@@ -1881,13 +1881,11 @@ The previous `dataTransformation` "type (spec many vs py single)" row was stale 
 | — *(missing)* | `—` | `updateKind` | `DiagnosticMonitorUpdateKindEnum` | — | missing |
 
 ## `PortInterface`
-- **PDF:** `AUTOSAR_CP_TPS_DiagnosticExtractTemplate.pdf`  | **page:** 326
+- **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 88
 - **Package:** `M2::AUTOSARTemplates::SWComponentTemplate::PortInterface`
 - **Source:** `src/armodel/models/M2/AUTOSARTemplates/SWComponentTemplate/PortInterface/__init__.py`
 
-| Name in source code | Type (source) | Member name (spec) | Type (PDF) | Kind | Deviation |
-|---|---|---|---|---|---|
-| — *(missing)* | `—` | `namespace` | `SymbolProps` | — | missing |
+No deviations — R26-11 sync models all three attributes: CP Table 4.1 `isService` (Boolean, `0..1`, attr) and `serviceKind` (ServiceProviderEnum, `0..1`, attr), plus the AP-only `namespace` (ordered `*` aggr → `namespaces: List[SymbolProps]` with `createNamespace`/`getNamespaces`/`getNamespace`) documented by AP ManifestSpecification Table 4.7 (p.164). Base settled on `ARElement` (parallel Base chains collapsed per Rule 0001.2 / AutosarDataType precedent). Writer `writePortInterface` is release-split per the XSD group: `ARXMLWriter` legacy (`R2.0 - R3.2.3`, IS-SERVICE only), `ARXMLWriterR4_0_3` (`R4.0.3 - R4.3.0`, IS-SERVICE + SERVICE-KIND), `ARXMLWriterR4_3_1` (`R4.3.1 - R26-11`, IS-SERVICE + NAMESPACES + SERVICE-KIND in XSD order); reader reads all three elements. Pending 9b: explicit user deferral for the unstamped `ServiceProviderEnum` dependency (Rule 0016.8).
 
 ## `SwComponentType`
 - **PDF:** `AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf`  | **page:** 65

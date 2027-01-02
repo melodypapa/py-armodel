@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     SenderAnnotation,
     SenderReceiverAnnotation,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import InvalidationPolicy, NvDataInterface, PortInterfaceMapping, SenderReceiverInterface
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import InvalidationPolicy, NvDataInterface, PortInterface, PortInterfaceMapping, SenderReceiverInterface
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
@@ -100,6 +100,15 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
         self.writeARObject(child_element, annotation)
         self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalLiteral(child_element, "SIGNAL-FAN", annotation.getSignalFan())
+
+    def writePortInterface(self, element: ET.Element, port_interface: PortInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.3.0
+        """
+        self.writeIdentifiable(element, port_interface)
+        self.setChildElementOptionalBooleanValue(element, "IS-SERVICE", port_interface.getIsService())
+        self.setChildElementOptionalLiteral(element, "SERVICE-KIND", port_interface.getServiceKind())
 
     def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
         """

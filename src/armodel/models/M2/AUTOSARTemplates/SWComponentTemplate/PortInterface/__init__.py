@@ -23,6 +23,7 @@ if TYPE_CHECKING:
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement, AtpType
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -35,61 +36,77 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import AutosarDataPrototype, ParameterDataPrototype, VariableDataPrototype
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import SymbolProps
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface.InstanceRefs import ApplicationCompositeElementInPortInterfaceInstanceRef
 
 
-class PortInterface(AtpType, ABC):
+class PortInterface(ARElement, ABC):
     """Abstract base class for an interface that is either provided or required by a port of a software component."""
 
     # PortInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.18, p.87 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.88
+    # Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 4.7, p.164
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getIsService   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIsService   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceKind [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceKind [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getIsService      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setIsService      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceKind    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceKind    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNamespaces     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createNamespace   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNamespace      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is PortInterface:
             raise TypeError("PortInterface is an abstract class.")
         super().__init__(parent, short_name)
 
-        # This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set.
+        # This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime This Attribute is only used by the AUTOSAR Classic Platform.
         self.isService: Optional[Boolean] = None
 
-        # This attribute provides further details about the nature of the applied service.
+        # This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform.
         self.serviceKind: Optional[ServiceProviderEnum] = None
 
+        # This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform.
+        self.namespaces: List[SymbolProps] = []
+
     def getIsService(self) -> Optional[Boolean]:
-        """
-        This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set.
-        """
+        """This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime This Attribute is only used by the AUTOSAR Classic Platform."""
         return self.isService
 
     def setIsService(self, value: Optional[Boolean]) -> PortInterface:
-        """
-        This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set.
-        A None value is a no-op and does not overwrite an existing isService.
-        """
+        """This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime This Attribute is only used by the AUTOSAR Classic Platform. A None value is a no-op and does not overwrite an existing isService."""
         if value is not None:
             self.isService = value
         return self
 
     def getServiceKind(self) -> Optional[ServiceProviderEnum]:
-        """
-        This attribute provides further details about the nature of the applied service.
-        """
+        """This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform."""
         return self.serviceKind
 
     def setServiceKind(self, value: Optional[ServiceProviderEnum]) -> PortInterface:
-        """
-        This attribute provides further details about the nature of the applied service.
-        A None value is a no-op and does not overwrite an existing serviceKind.
-        """
+        """This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform. A None value is a no-op and does not overwrite an existing serviceKind."""
         if value is not None:
             self.serviceKind = value
         return self
+
+    def getNamespaces(self) -> List[SymbolProps]:
+        """This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform."""
+        return self.namespaces
+
+    def createNamespace(self, short_name: str) -> SymbolProps:
+        """This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform."""
+        if self.IsReferrableElementExists(short_name, SymbolProps):
+            return cast(SymbolProps, self.getReferrableElement(short_name, SymbolProps))
+        namespace = SymbolProps(self, short_name)
+        self.addReferrableElement(namespace)
+        self.namespaces.append(namespace)
+        return namespace
+
+    def getNamespace(self, short_name: str) -> SymbolProps:
+        """This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform."""
+        return cast(SymbolProps, self.getReferrableElement(short_name, SymbolProps))
 
 
 class DataInterface(PortInterface, ABC):
