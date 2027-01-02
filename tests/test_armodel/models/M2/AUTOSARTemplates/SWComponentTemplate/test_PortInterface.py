@@ -70,6 +70,14 @@ class TestDataInterface:
         )
         assert {name for name in DataInterface.__dict__ if not name.startswith("_")} == set()
 
+    def test_r26_11_spec_provenance(self):
+        import inspect
+
+        src = inspect.getsource(DataInterface)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.2, p.88" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# [x] __init__ [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11" in src
+
 
 class TestNvDataInterface:
     """Test class for NvDataInterface class."""

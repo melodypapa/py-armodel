@@ -2380,6 +2380,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, operation)
 
     def writeDataInterface(self, element: ET.Element, interface: DataInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.writePortInterface(element, interface)
 
     def writeParameterInterface(self, element: ET.Element, interface: ParameterInterface):
