@@ -2,6 +2,7 @@
 
 import xml.etree.ElementTree as ET
 
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import SenderReceiverInterface
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ClientServerToSignalGroupMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.Transformer import DataPrototypeTransformationProps
 from armodel.writer.r4x.arxml_writer_r19_03 import ARXMLWriterR19_03
@@ -9,6 +10,18 @@ from armodel.writer.r4x.arxml_writer_r19_03 import ARXMLWriterR19_03
 
 class ARXMLWriterR19_11(ARXMLWriterR19_03):
     """Writer for AUTOSAR R19-11."""
+
+    def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R19-11 - R26-11
+        """
+        self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())
+        child_element = ET.SubElement(element, "SENDER-RECEIVER-INTERFACE")
+        self.writePortInterface(child_element, sr_interface)
+        self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
+        self.writeSenderReceiverInterfaceInvalidationPolicies(child_element, sr_interface)
+        self.writeSenderReceiverInterfaceMetaDataItemSets(child_element, sr_interface)
 
     def writeDataPrototypeTransformationProps(self, element: ET.Element, props: DataPrototypeTransformationProps):
         """

@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     SenderAnnotation,
     SenderReceiverAnnotation,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import InvalidationPolicy, NvDataInterface, PortInterfaceMapping
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import InvalidationPolicy, NvDataInterface, PortInterfaceMapping, SenderReceiverInterface
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
@@ -100,6 +100,17 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
         self.writeARObject(child_element, annotation)
         self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalLiteral(child_element, "SIGNAL-FAN", annotation.getSignalFan())
+
+    def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R19-03
+        """
+        self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())
+        child_element = ET.SubElement(element, "SENDER-RECEIVER-INTERFACE")
+        self.writePortInterface(child_element, sr_interface)
+        self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
+        self.writeSenderReceiverInterfaceInvalidationPolicies(child_element, sr_interface)
 
     def writeInvalidationPolicy(self, element: ET.Element, policy: InvalidationPolicy):
         """

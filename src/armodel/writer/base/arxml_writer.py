@@ -17049,12 +17049,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(element, "COMPUTED", annotation.getComputed())
 
     def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0 - R3.2.3
+        """
         self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())
         child_element = ET.SubElement(element, "SENDER-RECEIVER-INTERFACE")
         self.writePortInterface(child_element, sr_interface)
         self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
-        self.writeSenderReceiverInterfaceInvalidationPolicies(child_element, sr_interface)
-        self.writeSenderReceiverInterfaceMetaDataItemSets(child_element, sr_interface)
 
     def writeSenderReceiverToSignalGroupMapping(self, element: ET.Element, mapping: SenderReceiverToSignalGroupMapping):
         child_element = ET.SubElement(element, "SENDER-RECEIVER-TO-SIGNAL-GROUP-MAPPING")

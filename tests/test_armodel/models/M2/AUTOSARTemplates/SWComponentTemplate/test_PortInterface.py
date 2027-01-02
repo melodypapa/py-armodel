@@ -333,6 +333,32 @@ class TestSenderReceiverInterface:
         assert policy_created is not None
         assert policy_created in sr_interface.getInvalidationPolicies()
 
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        class_note = "A sender/receiver interface declares a number of data elements to be sent and received. Tags: atp.recommendedPackage=PortInterfaces"
+        data_element_note = "The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"
+        invalidation_note = "InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy"
+        metadata_note = "This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet"
+        src = inspect.getsource(SenderReceiverInterface)
+
+        assert inspect.cleandoc(SenderReceiverInterface.__doc__ or "") == class_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.4, p.94" in src
+        assert "# Releases: R2.0 - R26-11" in src
+        for note in (data_element_note, invalidation_note, metadata_note):
+            assert "# " + note in src
+        for accessor, note in (
+            (SenderReceiverInterface.createDataElement, data_element_note),
+            (SenderReceiverInterface.getDataElements, data_element_note),
+            (SenderReceiverInterface.getDataElement, data_element_note),
+            (SenderReceiverInterface.addInvalidationPolicy, invalidation_note),
+            (SenderReceiverInterface.createInvalidationPolicy, invalidation_note),
+            (SenderReceiverInterface.getInvalidationPolicies, invalidation_note),
+            (SenderReceiverInterface.getMetaDataItemSets, metadata_note),
+        ):
+            assert inspect.cleandoc(accessor.__doc__ or "") == note or inspect.cleandoc(accessor.__doc__ or "").startswith(note + " A None value is a no-op")
+        assert inspect.cleandoc(SenderReceiverInterface.addMetaDataItemSet.__doc__ or "").startswith(metadata_note + " A None value is a no-op")
+
 
 class TestServerArgumentImplPolicyEnum:
     """Test class for ServerArgumentImplPolicyEnum class."""

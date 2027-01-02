@@ -326,37 +326,37 @@ class MetaDataItemSet(ARObject):
 
 
 class SenderReceiverInterface(DataInterface):
-    """A sender/receiver interface declares a number of data elements to be sent and received."""
+    """A sender/receiver interface declares a number of data elements to be sent and received. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # SenderReceiverInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.94 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.4, p.94
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createDataElement         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataElements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getDataElement            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addInvalidationPolicy     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createInvalidationPolicy  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInvalidationPolicies   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addMetaDataItemSet        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMetaDataItemSets       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] createDataElement         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDataElements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getDataElement            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addInvalidationPolicy     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] createInvalidationPolicy  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getInvalidationPolicies   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addMetaDataItemSet        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMetaDataItemSets       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # The data elements of this SenderReceiverInterface.
+        # The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName
         self.dataElements: List[VariableDataPrototype] = []
 
-        # InvalidationPolicy for a particular dataElement
+        # InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy
         self.invalidationPolicies: List[InvalidationPolicy] = []
 
-        # This aggregation defines fixed sets of meta-data items associated with dataElements of the enclosing Sender ReceiverInterface
+        # This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet
         self.metaDataItemSets: List[MetaDataItemSet] = []
 
     def createDataElement(self, short_name: str) -> VariableDataPrototype:
-        """
-        The data elements of this SenderReceiverInterface.
-        """
+        """The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"""
         if not self.IsReferrableElementExists(short_name, VariableDataPrototype):
             data_element = VariableDataPrototype(self, short_name)
             self.addReferrableElement(data_element)
@@ -364,51 +364,37 @@ class SenderReceiverInterface(DataInterface):
         return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
 
     def getDataElements(self) -> List[VariableDataPrototype]:
-        """
-        The data elements of this SenderReceiverInterface.
-        """
+        """The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"""
         return self.dataElements
 
     def getDataElement(self, short_name: str) -> VariableDataPrototype:
-        """
-        The data elements of this SenderReceiverInterface.
-        """
+        """The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"""
         return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
 
     def addInvalidationPolicy(self, value: InvalidationPolicy) -> SenderReceiverInterface:
-        """
-        InvalidationPolicy for a particular dataElement
-        """
+        """InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy A None value is a no-op and does not append to invalidationPolicies."""
         if value is not None:
             self.invalidationPolicies.append(value)
         return self
 
     def createInvalidationPolicy(self) -> InvalidationPolicy:
-        """
-        InvalidationPolicy for a particular dataElement
-        """
+        """InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy"""
         policy = InvalidationPolicy()
         self.invalidationPolicies.append(policy)
         return policy
 
     def getInvalidationPolicies(self) -> List[InvalidationPolicy]:
-        """
-        InvalidationPolicy for a particular dataElement
-        """
+        """InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy"""
         return self.invalidationPolicies
 
     def addMetaDataItemSet(self, value: MetaDataItemSet) -> SenderReceiverInterface:
-        """
-        This aggregation defines fixed sets of meta-data items associated with dataElements of the enclosing Sender ReceiverInterface
-        """
+        """This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet A None value is a no-op and does not append to metaDataItemSets."""
         if value is not None:
             self.metaDataItemSets.append(value)
         return self
 
     def getMetaDataItemSets(self) -> List[MetaDataItemSet]:
-        """
-        This aggregation defines fixed sets of meta-data items associated with dataElements of the enclosing Sender ReceiverInterface
-        """
+        """This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet"""
         return self.metaDataItemSets
 
 
