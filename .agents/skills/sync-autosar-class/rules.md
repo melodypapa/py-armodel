@@ -1451,12 +1451,12 @@ before the new-release text is written, so stale sentences cannot survive the up
 proof — see Rule 0006.1), then update the marker, run tests, commit with the spec
 notes.
 
-**The marker is honored only if the class still passes the mechanical audit.** Before
-skipping a stamped class (Rule 0017.1 resume, or any "already verified" short-circuit),
-run `audit_class.py <Class>`. A FAIL means the class was certified under an older bar
-(legacy/5-column checklist, missing base reader/writer call, rows ≠ methods) → treat it
-as drift and re-sync from Step 1. Skipping on the strength of the marker alone is what
-let exactly those defects survive to 9b.
+**The marker is honored only if the class still passes the mechanical audit.** The
+entry audit (`audit_class.py <Class>`, Rule 0017.1) runs on every row a session takes.
+A FAIL means the class was certified under an older bar (legacy/5-column checklist,
+missing base reader/writer call, rows ≠ methods) → treat it as drift: remove the
+marker at session start and re-sync from Step 1. A marker never licenses skipping the
+workflow — trusting it alone is what let exactly those defects survive to 9b.
 
 ---
 
@@ -1873,8 +1873,8 @@ dependency order wins.
 
 Skip classes that already carry `# Spec verified: <RELEASE>` **unless** the spec
 changed (Rule 0012.3 drift) or the class is being extended — those re-enter the
-queue at Step 1. The skip is the Rule 0017.1 short-circuit, so it is conditional:
-run `audit_class.py <Class>` on each and skip only on a PASS. A FAIL, a legacy
+queue at Step 1. The skip is conditional: run `audit_class.py <Class>` on each and
+skip only on a PASS. A FAIL, a legacy
 4- or 5-column checklist (Rule 0023), or a marker for another corpus queues the
 class at Step 1 like an unstamped one.
 
@@ -1960,12 +1960,9 @@ Input class: <InputClassName> · Generated: <YYYY-MM-DD> · Queue order = row or
   It flips `[x]` only when the batch ask confirms it (Rule 0026), which checks Step 9
   and the row in the same edit — the all-9-`[x]` condition above is for a class
   finished by its own session.
-- **An already-verified row (Rule 0017.1 short-circuit) has no 9-step sub-checklist**;
-  its whole record is one line:
-
-  ```markdown
-  - [x] `<Class>` — already verified (`# Spec verified: <RELEASE>` in <file>; audit PASS <YYYY-MM-DD>; checklist provenance: <hash>)
-  ```
+- Every queued row carries its full 9-step sub-checklist — there is no marker-only
+  row shape (the former already-verified short-circuit row was removed with the
+  Rule 0017.1 short-circuit on 2027-01-02).
 
 - Already-stamped classes skipped by 16.5 are not queued either; list them under
   "Not queued" with "already stamped `# Spec verified: <RELEASE>`".
@@ -2066,8 +2063,7 @@ state (queue, Skip/XSD decisions) is lost the moment a session dies.
 
   | Row state | Audit | Resume at |
   |---|---|---|
-  | 9 steps `[ ]`, marker in the class's own body | PASS | the short-circuit below |
-  | 9 steps `[ ]`, marker in the class's own body | FAIL | drift (Rule 0012.3): remove the marker at session start, Step 1 |
+  | 9 steps `[ ]`, marker in the class's own body | any | Step 1 — the full workflow; a marker is provenance, never a skip (remove a stale marker first: audit FAIL or a Rule 0023 legacy checklist; replace the marker at 9b) |
   | 9 steps `[ ]`, no marker | any | Step 1 — the full workflow, both Red→Green pairs |
   | steps 1–k `[x]`, the rest `[ ]` | PASS | step k+1 |
   | steps 1–k `[x]`, the rest `[ ]` | FAIL | re-open the step the failing check maps to (Rule 0006.1 table); redo it and the steps after it |
@@ -2078,30 +2074,13 @@ state (queue, Skip/XSD decisions) is lost the moment a session dies.
   existing model test instead), and 9b re-verifies every step's output against the
   rules. A FAIL is the one piece of evidence that a checked step drifted, which is why
   it re-opens steps.
-- **Already-verified short-circuit (Rule 0012.3; the Group22 header rule).** A queued
-  class whose own class body carries a marker for its own corpus (its synced release,
-  e.g. `R23-11` or `R26-11`, or an older 16.3 fallback release) is confirmed, not re-synced. All of:
-  (1) `audit_class.py <Class>` PASSes — a FAIL is drift, full workflow;
-  (2) the checklist is 6-column (Rule 0023);
-  (3) the five deviation checks find nothing new — base vs the spec `Base` closure,
-  member types vs its table, verbatim docstrings, reader/writer coverage, checklist
-  shape (Rules 0002 / 0012). A `grep` hit elsewhere in the file is not a marker for
-  *this* class, and "verified months ago" is not evidence. Then write the evidence on
-  the row and flip it:
-
-  ```markdown
-  - [x] `<Class>` — already verified (`# Spec verified: <RELEASE>` in <file>; audit PASS <YYYY-MM-DD>; checklist provenance: <hash>)
-  ```
-
-  The flip changes no source, so cite the class's earlier sync commit on the row as
-  `checklist provenance: <hash>` — the tier `scripts/regen_sync_todo.py` falls back to
-  for audit-only flips. Commit the flip: the
-  flipped row and the regenerated reports ride in one `docs:` commit
-  (`docs: <Group> already-verified short-circuit flip (<Class>)`). A new deviation is **not** short-circuited: keep the row
-  queued, remove the marker at session start and run the full workflow, recording the
-  deviation in Step 8. The short-circuit is not a class sync, so it does not use up
-  the session's one class — but its checks include the verbatim docstring diff, so do
-  not chain many of them in one context, and never flip a row from the marker alone.
+- **No already-verified short-circuit (removed 2027-01-02, user ruling).** The former
+  marker-based skip — a stamped class with an audit PASS, a 6-column checklist and
+  clean deviation checks was confirmed and its row flipped without running the 9
+  steps — no longer exists. A marker in the class body is provenance, never a
+  substitute for the workflow: every row a session takes runs the full 9 steps, and
+  the 9b confirmation replaces (never appends) the marker. An audit FAIL on a stamped
+  class is drift (Rule 0012.3): remove the marker at session start.
 - **One class per session.** After a class leaves 9a — confirmed, or deferred to the
   batch (17.2) — stop and tell the user to start a new session for the next class,
   even when the context "still feels fresh". A session may run Phase 0 (then stop) or
@@ -2865,11 +2844,10 @@ the **delta from what the row claimed** ("row said 6-col checklist; the accessor
 were inside `__init__`"), not a restatement of the work. A row that says only
 "9a passed, 9b confirmed" teaches the next session nothing and will be re-litigated.
 
-**What "already-verified short-circuit" means here.** The short-circuit (defined in
-Rule 0017.1) is about the *marker* in the source. It never licenses skipping the source
-audit of rows that have **no** marker, and it never applies to a batch 9b: confirming N
-classes at once is precisely the situation where the per-class verification is most
-likely to have been skipped and least likely to be noticed.
+**What "already synced" claims mean here.** A marker in the source is provenance about
+a past pass, never a license to skip the source audit of rows, and it never shortens a
+batch 9b: confirming N classes at once is precisely the situation where the per-class
+verification is most likely to have been skipped and least likely to be noticed.
 
 ## Rule 0027 — The emitted XML must satisfy the XSD, not just the round-trip *(added after the 2026-10-11 schema-gate exposures)*
 

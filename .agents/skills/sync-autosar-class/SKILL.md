@@ -5,7 +5,7 @@ author: melodypapa
 repository: https://github.com/melodypapa/py-armodel
 license: MIT
 metadata:
-  version: "1.18.0"
+  version: "1.19.0"
   keywords:
     - AUTOSAR
     - model-class
@@ -78,7 +78,7 @@ document.setARRelease('R23-11')
 
 ## Phase 1 — Session loop (Rules 0017–0018)
 
-- **Entry:** todo file exists ⇒ **resume, never re-run Phase 0**. Take the first `[ ]` row not deferred to a batch 9b, run `audit_class.py <Class>`, and resume per the Rule 0017.1 table: stamped + PASS ⇒ already-verified short-circuit; stamped + FAIL ⇒ drift, remove the marker, Step 1; checked steps + PASS ⇒ first open step; checked steps + FAIL ⇒ re-open the step the failing check maps to.
+- **Entry:** todo file exists ⇒ **resume, never re-run Phase 0**. Take the first `[ ]` row not deferred to a batch 9b, run `audit_class.py <Class>`, and resume per the Rule 0017.1 table: a marker in the class body is provenance, never a skip — the row runs the full workflow (remove a stale marker first: audit FAIL or a Rule 0023 legacy checklist; replace the marker at 9b); checked steps + PASS ⇒ first open step; checked steps + FAIL ⇒ re-open the step the failing check maps to.
 - **One class per session.** After a class leaves 9a — confirmed, or deferred to the batch — stop and tell the user to start a new session. Only exception: autonomous mode chains per-class subagents (Rule 0017.5); 9b stays mandatory.
 - **Drift / extension of a finished `[x]` row** — only when the user asks explicitly: reset the row to `[ ]` with a `drift <RELEASE>` note, remove the stale marker at session start, re-run the full workflow including the 0012.2.3 docstring wipe and the full 9b, then write exactly one new marker (replace, never append) after the user confirms (Rules 0017.1, 0012.3).
 - **9 session todos** mirror the 9 steps (*Rule 0018*). Mark each completed the moment its step finishes and flip the same step in the todo file in the same action. Never merge or batch-check. Step 9 completes only on 9b confirmation.
@@ -170,7 +170,7 @@ Never write an implementation before its failing test.
 | "Deviation is minor — stamp now, clear it later" | Marker is withheld while any to-fix deviation remains (*Rule 0014*). |
 | "The package move is a separate cleanup" | The move is Step 1 work; syncing in place re-stamps a violation (*Rule 0007*). |
 | "Tests pass, round-trip clean — stamp" / "already stamped — skip 9b" | Only 9b produces the marker; a stale marker certifies nothing (*Rule 0006.1*, *Rule 0012.3*). |
-| "It was verified months ago and the todo header says a quick check is enough" | The short-circuit needs this session's `audit_class.py` PASS, a 6-column checklist and the five deviation checks (*Rule 0017.1*, *Rule 0012.3*). |
+| "It was verified months ago and the todo header says a quick check is enough" | The marker-based skip was removed (2027-01-02, user ruling): every taken row runs all 9 steps (*Rule 0017.1*); a marker is provenance only. |
 | "The row says steps 1-8 are done, batch 9b is paperwork" | Rows are claims; re-run the battery over every row (*Rule 0026*). |
 | "CI runs `ty` anyway" | `npm run ty` is part of 9a (*Rule 0006*). |
 | "Context feels fresh — next class in this session" | 9b diffs degrade silently; one class per session (*Rule 0017.1*). |

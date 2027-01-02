@@ -563,25 +563,11 @@ def test_skill_md_one_class_bullet_names_the_two_exit_states():
     assert "confirmed, or deferred" in window, "SKILL.md's one-class bullet reads as 'stop before 9b' — Rule 0017.1 qualifies it with 'confirmed, or deferred to the batch'"
 
 
-def test_skill_md_short_circuit_row_names_the_deviation_checks():
-    row = next(line for line in SKILL_MD.splitlines() if "verified months ago" in line)
-    assert "deviation check" in row, "SKILL.md's short-circuit red-flag row reduces Rule 0017.1's five deviation checks to 'a field↔table match'"
-
-
-def test_already_verified_template_carries_the_provenance_clause():
-    missing = []
-    for code, section in (("17.1", _sub_section("17.1")), ("16.6", _sub_section("16.6"))):
-        blocks = [block for block in re.findall(r"```markdown\n(.*?)```", section, re.S) if "already verified" in block]
-        assert blocks, "Rule %s lost its already-verified template block" % code
-        for block in blocks:
-            if "checklist provenance" not in block:
-                missing.append("Rule %s: %s" % (code, block.strip().splitlines()[0][:110]))
-    assert not missing, "the already-verified row template does not show where `checklist provenance: <hash>` goes: %s" % missing
-
-
-def test_rule_0017_1_prescribes_the_flip_commit():
+def test_no_marker_based_short_circuit_remains():
+    assert "short-circuit" not in SKILL_MD, "SKILL.md still offers a marker-based short-circuit; it was removed on 2027-01-02 (user ruling) — every taken row runs all 9 steps"
     section = _sub_section("17.1")
-    assert "docs:" in section, "Rule 0017.1 leaves an audit-only flip's commit undefined; house style is a docs: commit carrying the flipped row and the regenerated reports"
+    assert "the short-circuit below" not in section, "the Rule 0017.1 resume table still routes a stamped PASS to the removed short-circuit"
+    assert "never a" in section and "provenance" in section, "Rule 0017.1 lost the removal ruling: a marker is provenance, never a substitute for the 9 steps"
 
 
 def test_rule_0006_battery_bullets_name_the_coverage_snippet():
