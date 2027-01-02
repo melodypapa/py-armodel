@@ -57,7 +57,7 @@ Status: **90/90** completed
 | `AbstractImplementationDataTypeElement` | R26-11         | [x] Done  | 8310074bc4 |
 | `DataInterface`                         | R26-11         | [x] Done  | 7f2b891c05 |
 | `ParameterInterface`                    | R26-11         | [x] Done  | f7009f9272 |
-| `NvDataInterface`                       | R23-11         | [x] Done* | 1d666bc11b |
+| `NvDataInterface`                       | R26-11         | [x] Done  | f967f35ef5 |
 | `HandleInvalidEnum`                     | R23-11         | [x] Done* | 18271ddd84 |
 | `InvalidationPolicy`                    | R23-11         | [x] Done* | 1000053d88 |
 | `SenderReceiverInterface`               | R23-11         | [x] Done* | e4e4770fb7 |
@@ -106,54 +106,54 @@ Status: **90/90** completed
 
 ## Group2
 
-Status: **44/44** completed
+Status: **43/44** completed
 
-| Class Name                                              | Standard / XSD | Status   | Commit ID  |
-| ------------------------------------------------------- | -------------- | -------- | ---------- |
-| `PortInterfaceMappingSet`                               | R23-11         | [x] Done | 5aa1b7460c |
-| `MetaDataItem`                                          | R23-11         | [x] Done | e69a025254 |
-| `MetaDataItemSet`                                       | R23-11         | [x] Done | e69a025254 |
-| `ApplicationCompositeElementInPortInterfaceInstanceRef` | R23-11         | [x] Done | 399b647757 |
-| `SymbolProps`                                           | R23-11         | [x] Done | 2d21a9108b |
-| `PPortPrototype`                                        | R23-11         | [x] Done | 0927333086 |
-| `RPortPrototype`                                        | R23-11         | [x] Done | 2cd6f3c46e |
-| `PRPortPrototype`                                       | R23-11         | [x] Done | 043de7436d |
-| `PortGroup`                                             | R23-11         | [x] Done | d6512dbbec |
-| `InnerPortGroupInCompositionInstanceRef`                | R23-11         | [x] Done | 919fbc0d11 |
-| `RTEEvent`                                              | R23-11         | [x] Done | f0483d5732 |
-| `ServerCallPoint`                                       | R23-11         | [x] Done | 774620a3b1 |
-| `VariableDataPrototype`                                 | R23-11         | [x] Done | d3b5d680e2 |
-| `PerInstanceMemory`                                     | R23-11         | [x] Done | f35aa0cd0a |
-| `PortInCompositionTypeInstanceRef`                      | R23-11         | [x] Done | a6d84b2601 |
-| `AssemblySwConnector`                                   | R23-11         | [x] Done | 2a104a061c |
-| `DataTypeMappingSet`                                    | R23-11         | [x] Done | 21ab486b53 |
-| `ApplicationDataType`                                   | R23-11         | [x] Done | b8d0878d98 |
-| `ApplicationCompositeElementDataPrototype`              | R23-11         | [x] Done | 031d5c7848 |
-| `InitEvent`                                             | R23-11         | [x] Done | 64ab725d50 |
-| `BackgroundEvent`                                       | R23-11         | [x] Done | 27b88a942c |
-| `SynchronousServerCallPoint`                            | R23-11         | [x] Done | 9182987d97 |
-| `AsynchronousServerCallPoint`                           | R23-11         | [x] Done | 3223dde420 |
-| `AsynchronousServerCallResultPoint`                     | R23-11         | [x] Done | 724f490c7a |
-| `VariableInAtomicSwcInstanceRef`                        | R23-11         | [x] Done | 0369005450 |
-| `VariableInAtomicSWCTypeInstanceRef`                    | R23-11         | [x] Done | c8ac9ef7de |
-| `ArVariableInImplementationDataInstanceRef`             | R23-11         | [x] Done | 910009eecc |
-| `DelegationSwConnector`                                 | R23-11         | [x] Done | 503344170e |
-| `ApplicationPrimitiveDataType`                          | R23-11         | [x] Done | 4a9ccae9b8 |
-| `ApplicationCompositeDataType`                          | R23-11         | [x] Done | de9d3fe0a4 |
-| `ApplicationRecordElement`                              | R23-11         | [x] Done | ae4ed75065 |
-| `RunnableEntityArgument`                                | R23-11         | [x] Done | 3857c2a435 |
-| `ExternalTriggeringPointIdent`                          | R23-11         | [x] Done | c04ca0f5b3 |
-| `PortDefinedArgumentValue`                              | R23-11         | [x] Done | 7fc79e4b73 |
-| `CompositionSwComponentType`                            | R23-11         | [x] Done | 6b46fb26a9 |
-| `ApplicationRecordDataType`                             | R23-11         | [x] Done | 0a06e0fae3 |
-| `DataTransformationErrorHandlingEnum`                   | R23-11         | [x] Done | 7fc79e4b73 |
-| `DataTransformationStatusForwardingEnum`                | R23-11         | [x] Done | 7c67628122 |
-| `SwcSupportedFeature`                                   | R23-11         | [x] Done | 7c67628122 |
-| `CommunicationBufferLocking`                            | R23-11         | [x] Done | 7c67628122 |
-| `SupportBufferLockingEnum`                              | R23-11         | [x] Done | 7c67628122 |
-| `PortAPIOption`                                         | R23-11         | [x] Done | 7c67628122 |
-| `IncludedModeDeclarationGroupSet`                       | R23-11         | [x] Done | b9ac782d1e |
-| `SwcInternalBehavior`                                   | R23-11         | [x] Done | 4043dc013a |
+| Class Name                                              | Standard / XSD | Status          | Commit ID  |
+| ------------------------------------------------------- | -------------- | --------------- | ---------- |
+| `PortInterfaceMappingSet`                               | R23-11         | [x] Done        | 5aa1b7460c |
+| `MetaDataItem`                                          | R23-11         | [x] Done        | e69a025254 |
+| `MetaDataItemSet`                                       | R23-11         | [x] Done        | e69a025254 |
+| `ApplicationCompositeElementInPortInterfaceInstanceRef` | R23-11         | [x] Done        | 399b647757 |
+| `SymbolProps`                                           | R23-11         | [x] Done        | 2d21a9108b |
+| `PPortPrototype`                                        | R23-11         | [x] Done        | 0927333086 |
+| `RPortPrototype`                                        | R23-11         | [x] Done        | 2cd6f3c46e |
+| `PRPortPrototype`                                       | R23-11         | [x] Done        | 043de7436d |
+| `PortGroup`                                             | R23-11         | [x] Done        | d6512dbbec |
+| `InnerPortGroupInCompositionInstanceRef`                | R23-11         | [x] Done        | 919fbc0d11 |
+| `RTEEvent`                                              | R23-11         | [x] Done        | f0483d5732 |
+| `ServerCallPoint`                                       | R23-11         | [x] Done        | 774620a3b1 |
+| `VariableDataPrototype`                                 | R23-11         | [x] Done        | d3b5d680e2 |
+| `PerInstanceMemory`                                     | R23-11         | [x] Done        | f35aa0cd0a |
+| `PortInCompositionTypeInstanceRef`                      | R23-11         | [x] Done        | a6d84b2601 |
+| `AssemblySwConnector`                                   | R23-11         | [x] Done        | 2a104a061c |
+| `DataTypeMappingSet`                                    | R23-11         | [x] Done        | 21ab486b53 |
+| `ApplicationDataType`                                   | R23-11         | [x] Done        | b8d0878d98 |
+| `ApplicationCompositeElementDataPrototype`              | R23-11         | [x] Done        | 031d5c7848 |
+| `InitEvent`                                             | R23-11         | [x] Done        | 64ab725d50 |
+| `BackgroundEvent`                                       | R23-11         | [x] Done        | 27b88a942c |
+| `SynchronousServerCallPoint`                            | R23-11         | [x] Done        | 9182987d97 |
+| `AsynchronousServerCallPoint`                           | R23-11         | [x] Done        | 3223dde420 |
+| `AsynchronousServerCallResultPoint`                     | R23-11         | [x] Done        | 724f490c7a |
+| `VariableInAtomicSwcInstanceRef`                        | R23-11         | [x] Done        | 0369005450 |
+| `VariableInAtomicSWCTypeInstanceRef`                    | R23-11         | [x] Done        | c8ac9ef7de |
+| `ArVariableInImplementationDataInstanceRef`             | R23-11         | [x] Done        | 910009eecc |
+| `DelegationSwConnector`                                 | R23-11         | [x] Done        | 503344170e |
+| `ApplicationPrimitiveDataType`                          | R23-11         | [x] Done        | 4a9ccae9b8 |
+| `ApplicationCompositeDataType`                          | R23-11         | [x] Done        | de9d3fe0a4 |
+| `ApplicationRecordElement`                              | R23-11         | [x] Done        | ae4ed75065 |
+| `RunnableEntityArgument`                                | R23-11         | [x] Done        | 3857c2a435 |
+| `ExternalTriggeringPointIdent`                          | R23-11         | [x] Done        | c04ca0f5b3 |
+| `PortDefinedArgumentValue`                              | R23-11         | [x] Done        | 7fc79e4b73 |
+| `CompositionSwComponentType`                            | R23-11         | [x] Done        | 6b46fb26a9 |
+| `ApplicationRecordDataType`                             | R23-11         | [x] Done        | 0a06e0fae3 |
+| `DataTransformationErrorHandlingEnum`                   | R23-11         | [x] Done        | 7fc79e4b73 |
+| `DataTransformationStatusForwardingEnum`                | R23-11         | [x] Done        | 7c67628122 |
+| `SwcSupportedFeature`                                   | R23-11         | [x] Done        | 7c67628122 |
+| `CommunicationBufferLocking`                            | R23-11         | [x] Done        | 7c67628122 |
+| `SupportBufferLockingEnum`                              | R23-11         | [x] Done        | 7c67628122 |
+| `PortAPIOption`                                         | R23-11         | [x] Done        | 7c67628122 |
+| `IncludedModeDeclarationGroupSet`                       | R23-11         | [x] Done        | b9ac782d1e |
+| `SwcInternalBehavior`                                   | R23-11         | [ ] Implemented | 4043dc013a |
 
 ## Group3
 

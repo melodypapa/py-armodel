@@ -13,10 +13,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | Status | Classes | Percent |
 | --- | --- | --- |
 | [x] Done | 924 | 46.7% |
-| [x] Deferred | 52 | 2.6% |
+| [x] Deferred | 51 | 2.6% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
-| [ ] Implemented | 70 | 3.5% |
+| [ ] Implemented | 71 | 3.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
 
@@ -1396,7 +1396,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `NvBlockNeedsReliabilityEnum`                           | R23-11               | [x] Done    | 90b381db32                               | Group10          |
 | `NvBlockNeedsWritingPriorityEnum`                       | R23-11               | [x] Done    | 5a36c87687                               | Group10          |
 | `NvBlockSwComponentType`                                | R23-11               | [ ] Deferred| d70be3bb2d                               | Group29          |
-| `NvDataInterface`                                       | R23-11               | [x] Deferred| 1d666bc11b                               | Group1           |
+| `NvDataInterface`                                       | R26-11               | [x] Done    | f967f35ef5                               | Group1           |
 | `NvDataPortAnnotation`                                  | R26-11               | [x] Done    | 52d105b870                               | Group27          |
 | `NvProvideComSpec`                                      | R23-11               | [x] Done    | a5c437cc82                               | Group10          |
 | `NvRequireComSpec`                                      | R23-11               | [x] Done    | cbdf05b372                               | Group10          |
@@ -1771,7 +1771,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SwcBswSynchronizedTrigger`                             | R23-11               | [x] Done    | c7756e2bea                               | Group13          |
 | `SwcExclusiveAreaPolicy`                                | R23-11               | [x] Done    | 95119649ae                               | Group29          |
 | `SwcImplementation`                                     | R23-11               | [x] Done    | 6eae95f556                               | Group10          |
-| `SwcInternalBehavior`                                   | R23-11               | [x] Done    | 4043dc013a                               | Group2           |
+| `SwcInternalBehavior`                                   | R23-11               | [ ] Implemented| 4043dc013a                               | Group2           |
 | `SwcModeManagerErrorEvent`                              | R23-11               | [ ] Deferred| 545278ad92                               | Group29          |
 | `SwcModeSwitchEvent`                                    | R23-11               | [ ] Deferred| 8ea809a12f                               | Group28          |
 | `SwcServiceDependency`                                  | R23-11               | [ ] Deferred| 38630f7a82                               | Group29          |
