@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 926 | 46.8% |
-| [x] Deferred | 49 | 2.5% |
+| [x] Done | 927 | 46.9% |
+| [x] Deferred | 48 | 2.4% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 71 | 3.6% |
@@ -1638,7 +1638,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `SenderRecRecordTypeMapping`                            | R23-11               | [x] Done    | abbfc40109                               | Group17          |
 | `SenderReceiverAnnotation`                              | R26-11               | [x] Done    | 21808a1f74                               | Group27          |
 | `SenderReceiverCompositeElementToSignalMapping`         | R23-11               | [ ] Deferred| N/A                                      | Group31          |
-| `SenderReceiverInterface`                               | R23-11               | [x] Deferred| e4e4770fb7                               | Group1           |
+| `SenderReceiverInterface`                               | R26-11               | [x] Done    | fd82412a2a                               | Group1           |
 | `SenderReceiverToSignalGroupMapping`                    | R23-11               | [x] Done    | f921dd6fb4                               | Group17          |
 | `SenderReceiverToSignalMapping`                         | R23-11               | [x] Done    | 44442b8b6a                               | Group17          |
 | `SensorActuatorSwComponentType`                         | R23-11               | [ ] Deferred| 5395714191                               | Group29          |
