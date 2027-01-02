@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 923 | 46.7% |
-| [x] Deferred | 53 | 2.7% |
+| [x] Done | 924 | 46.7% |
+| [x] Deferred | 52 | 2.6% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 70 | 3.5% |
@@ -1429,7 +1429,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `ParameterAccess`                                       | R23-11               | [x] Done    | N/A                                      | Group12          |
 | `ParameterDataPrototype`                                | R23-11               | [x] Done    | 70ce06f500                               | Group22          |
 | `ParameterInAtomicSWCTypeInstanceRef`                   | R23-11               | [ ] Deferred| N/A                                      | Group28          |
-| `ParameterInterface`                                    | R23-11               | [x] Deferred| 6bf99879eb                               | Group1           |
+| `ParameterInterface`                                    | R26-11               | [x] Done    | f7009f9272                               | Group1           |
 | `ParameterPortAnnotation`                               | R26-11               | [x] Done    | aa5c796a78                               | Group27          |
 | `ParameterProvideComSpec`                               | R23-11               | [ ] Deferred| e41ac253ae                               | Group27          |
 | `ParameterRequireComSpec`                               | R23-11               | [x] Done    | 6cf8476adb                               | Group10          |
