@@ -69,8 +69,32 @@ class TestHandleInvalidEnum:
         )
 
     def test_handle_invalid_enum_spec_note(self):
-        """Test the Table 4.3 class note."""
+        """Test the R26-11 Table 4.6 class note."""
         assert HandleInvalidEnum.__doc__.strip() == "Strategies of handling the reception of invalidValue."
+
+    def test_r26_11_spec_provenance_and_verbatim_literal_comments(self):
+        import inspect
+
+        src = inspect.getsource(HandleInvalidEnum)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.6, p.97" in src
+        assert "# Releases: 4.0.3 - R26-11" in src
+        assert "# [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11" in src
+
+        provenance = (
+            "# AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 3.0.7, 3.1.5, 3.2.1-R26-11 XSD (active).",
+            "# AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 4.2.1-R26-11 XSD (active).",
+            "# AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 2.1.18-R26-11 XSD (active).",
+            "# AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 2.1.18-R26-11 XSD (active).",
+        )
+        descriptions = (
+            "# Invalidation is switched off. Tags: atp.EnumerationLiteralIndex=0",
+            "# Replace a received invalidValue. The replacement value is sourced from the aggregation in the role replaceWith. Tags: atp.EnumerationLiteralIndex=1",
+            "# The application software is supposed to handle signal invalidation on RTE API level either by Data ReceiveErrorEvent or check of error code on read access. Tags: atp.EnumerationLiteralIndex=2",
+            "# Replace a received invalidValue. The replacement value is specified by the initValue. Tags: atp.EnumerationLiteralIndex=3",
+        )
+        for prov, desc in zip(provenance, descriptions):
+            assert prov in src
+            assert desc in src
 
 
 class TestPPortComSpec:

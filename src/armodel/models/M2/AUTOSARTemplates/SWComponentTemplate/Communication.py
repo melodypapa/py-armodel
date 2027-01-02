@@ -28,17 +28,23 @@ class HandleInvalidEnum(AREnum):
     """
 
     # HandleInvalidEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.3, p.97
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.6, p.97
+    # Spec verified: R26-11
+    # Releases: 4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
     # (no methods) — enum value form serialized on InvalidationPolicy.handleInvalid
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
+    # AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 3.0.7, 3.1.5, 3.2.1-R26-11 XSD (active).
     # Invalidation is switched off. Tags: atp.EnumerationLiteralIndex=0
     DONT_INVALIDATE = "DONT-INVALIDATE"
+    # AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 4.2.1-R26-11 XSD (active).
     # Replace a received invalidValue. The replacement value is sourced from the aggregation in the role replaceWith. Tags: atp.EnumerationLiteralIndex=1
     EXTERNAL_REPLACEMENT = "EXTERNAL-REPLACEMENT"
+    # AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 2.1.18-R26-11 XSD (active).
     # The application software is supposed to handle signal invalidation on RTE API level either by Data ReceiveErrorEvent or check of error code on read access. Tags: atp.EnumerationLiteralIndex=2
     KEEP = "KEEP"
+    # AUTOSAR releases: R22-11, R23-11, R26-11 (active PDF literal); 2.1.18-R26-11 XSD (active).
     # Replace a received invalidValue. The replacement value is specified by the initValue. Tags: atp.EnumerationLiteralIndex=3
     REPLACE = "REPLACE"
 
