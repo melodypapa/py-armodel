@@ -16637,10 +16637,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPointCapable(child_element, sw_component)
 
     def writeNvDataInterface(self, element: ET.Element, interface: NvDataInterface):
-        self.logger.debug("Write NvDataInterface %s", interface.getShortName())
-        child_element = ET.SubElement(element, "NV-DATA-INTERFACE")
-        self.writeDataInterface(child_element, interface)
-        self.writeNvDataInterfaceNvDatas(child_element, interface)
+        self.notImplemented("Unsupported NvDataInterface in releases before R3.2.2")
 
     def writeNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
         self.notImplemented("Unsupported NvDataPortAnnotation in releases before R3.2.2")

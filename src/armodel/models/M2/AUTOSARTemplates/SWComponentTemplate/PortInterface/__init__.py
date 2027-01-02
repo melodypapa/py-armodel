@@ -109,27 +109,30 @@ class DataInterface(PortInterface, ABC):
 
 
 class NvDataInterface(DataInterface):
-    """A non volatile data interface declares a number of VariableDataPrototypes to be exchanged between non volatile block components and atomic software components."""
+    """A non volatile data interface declares a number of VariableDataPrototype s to be exchanged between non volatile block components and atomic software components. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # NvDataInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 11.5, p.664 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 11.5, p.696
+    # Spec verified: R26-11
+    # Releases: R3.2.2 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getNvDatas     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createNvData   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getNvData      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getNvDatas     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createNvData   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNvData      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
-        # The VariableDataPrototype of this nv data interface.
+
+        # The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName
         self.nvDatas: List[VariableDataPrototype] = []
 
     def getNvDatas(self) -> List[VariableDataPrototype]:
-        """The VariableDataPrototype of this nv data interface."""
+        """The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"""
         return self.nvDatas
 
     def createNvData(self, short_name: str) -> VariableDataPrototype:
-        """The VariableDataPrototype of this nv data interface."""
+        """The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"""
         if self.IsReferrableElementExists(short_name, VariableDataPrototype):
             return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
         prototype = VariableDataPrototype(self, short_name)
@@ -138,7 +141,7 @@ class NvDataInterface(DataInterface):
         return prototype
 
     def getNvData(self, short_name: str) -> VariableDataPrototype:
-        """The VariableDataPrototype of this nv data interface."""
+        """The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"""
         return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
 
 

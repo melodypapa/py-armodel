@@ -9746,7 +9746,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readNvDataInterfaceNvDatas(self, element: ET.Element, nv_interface: NvDataInterface):
         for child_element in self.findall(element, "NV-DATAS/*"):
             tag_name = self.getTagName(child_element)
-            if tag_name == "VARIABLE-DATA-PROTOTYPE":
+            if tag_name in ("VARIABLE-DATA-PROTOTYPE", "DATA-ELEMENT-PROTOTYPE"):
                 prototype = nv_interface.createNvData(self.getShortName(child_element))
                 self.readVariableDataPrototype(child_element, prototype)
             else:

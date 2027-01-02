@@ -98,6 +98,23 @@ class TestNvDataInterface:
         var_data = nv_interface.createNvData("TestVarData")
         assert var_data in nv_interface.getNvDatas()
         assert nv_interface.getNvData("TestVarData") == var_data
+        assert nv_interface.createNvData("TestVarData") is var_data
+        assert len(nv_interface.getNvDatas()) == 1
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        spec_note = "A non volatile data interface declares a number of VariableDataPrototype s to be exchanged between non volatile block components and atomic software components. Tags: atp.recommendedPackage=PortInterfaces"
+        nv_data_note = "The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"
+        src = inspect.getsource(NvDataInterface)
+
+        assert inspect.cleandoc(NvDataInterface.__doc__ or "") == spec_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 11.5, p.696" in src
+        assert "# Releases: R3.2.2 - R26-11" in src
+        assert "# [x] __init__" in src and "R26-11" in src
+        assert "# " + nv_data_note in src
+        for accessor in (NvDataInterface.getNvDatas, NvDataInterface.createNvData, NvDataInterface.getNvData):
+            assert inspect.cleandoc(accessor.__doc__ or "") == nv_data_note
 
 
 class TestParameterInterface:

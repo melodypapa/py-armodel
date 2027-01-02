@@ -23,7 +23,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     SenderAnnotation,
     SenderReceiverAnnotation,
 )
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import PortInterfaceMapping
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import NvDataInterface, PortInterfaceMapping
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
@@ -100,6 +100,16 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
         self.writeARObject(child_element, annotation)
         self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalLiteral(child_element, "SIGNAL-FAN", annotation.getSignalFan())
+
+    def writeNvDataInterface(self, element: ET.Element, interface: NvDataInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        self.logger.debug("Write NvDataInterface %s", interface.getShortName())
+        child_element = ET.SubElement(element, "NV-DATA-INTERFACE")
+        self.writeDataInterface(child_element, interface)
+        self.writeNvDataInterfaceNvDatas(child_element, interface)
 
     def writeNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
         """
