@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 924 | 46.7% |
-| [x] Deferred | 51 | 2.6% |
+| [x] Done | 925 | 46.8% |
+| [x] Deferred | 50 | 2.5% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 71 | 3.6% |
@@ -1053,7 +1053,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Graphic`                                               | R23-11               | [x] Done    | 06b46f32ba                               | Group3           |
 | `GraphicFitEnum`                                        | R23-11               | [x] Done    | 5b543a21d4                               | Group3           |
 | `GraphicNotationEnum`                                   | R23-11               | [x] Done    | f25e765d8b                               | Group3           |
-| `HandleInvalidEnum`                                     | R23-11               | [x] Deferred| 18271ddd84                               | Group1           |
+| `HandleInvalidEnum`                                     | R26-11               | [x] Done    | 232468e017                               | Group1           |
 | `HandleOutOfRangeEnum`                                  | R23-11               | [ ] Deferred| fd8d9ec9f7                               | Group27          |
 | `HandleOutOfRangeStatusEnum`                            | R23-11               | [ ] Deferred| N/A                                      | Group27          |
 | `HandleTimeoutEnum`                                     | R23-11               | [ ] Deferred| cd413d6680                               | Group27          |

@@ -58,7 +58,7 @@ Status: **90/90** completed
 | `DataInterface`                         | R26-11         | [x] Done  | 7f2b891c05 |
 | `ParameterInterface`                    | R26-11         | [x] Done  | f7009f9272 |
 | `NvDataInterface`                       | R26-11         | [x] Done  | f967f35ef5 |
-| `HandleInvalidEnum`                     | R23-11         | [x] Done* | 18271ddd84 |
+| `HandleInvalidEnum`                     | R26-11         | [x] Done  | 232468e017 |
 | `InvalidationPolicy`                    | R23-11         | [x] Done* | 1000053d88 |
 | `SenderReceiverInterface`               | R23-11         | [x] Done* | e4e4770fb7 |
 | `Trigger`                               | R23-11         | [x] Done* | 131473204c |
