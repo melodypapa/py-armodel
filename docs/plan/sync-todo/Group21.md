@@ -40,37 +40,48 @@ pending that confirmation.
 
 ## Queue (page order per document segment)
 
-- [x] `Identifier` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.5, p.61; also FO_TPS_StandardizationTemplate Table 4.4, p.43 — already verified (short-circuit 2026-09-30)
+- [ ] `Identifier` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.5, p.61; also FO_TPS_StandardizationTemplate Table 4.4, p.43 — already verified (short-circuit 2026-09-30) — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note: 9b confirmed 2026-10-09 (Rule 0026 audit vs source). The prior "short-circuit" note was STALE — the `# Spec verified:` marker was NOT actually present in src and the `Tags:` tails (atp.Status=draft on blueprintValue, xml.xsd.* block on the class, xml.attribute=true on namePattern) had been dropped, a Rule 0012.2.5.3 verbatim gap. Fixed docstrings to verbatim parity (matching the stamped sibling CIdentifier), re-audited clean; marker written (sync commit 6336d00e1). Marker position aligned to the canonical location (after the # Spec: line) in 8e187f157.
-- [x] `LLongName` — LanguageSpecific — R23-11 FO_TPS_GenericStructureTemplate Table 4.8, p.62; also CP_TPS_DiagnosticExtractTemplate Table 4.166, p.180
+- [ ] `LLongName` — LanguageSpecific — R23-11 FO_TPS_GenericStructureTemplate Table 4.8, p.62; also CP_TPS_DiagnosticExtractTemplate Table 4.166, p.180 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/LanguageDataModel.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note: 9b confirmed 2026-10-09 (Rule 0026 audit vs source). The prior "short-circuit" note was STALE — the `# Spec verified:` marker was NOT present in src, and blueprintValue had drifted: dropped `Tags:` tail (atp.Status=draft xml.attribute=true), wrong type `Optional[str]` (spec `String`), and NO reader/writer coverage of BLUEPRINT-VALUE (silent round-trip loss). Fixed to verbatim parity with the stamped sibling LOverviewParagraph: restored Tags tail on inline/getter/setter, retyped `Optional[String]`, added BLUEPRINT-VALUE read in readLLongName + write in setLLongName (XSD L-LONG-NAME attributeGroup confirms it on L-4). Re-audited clean; marker written (sync commit c09bc8067).
-- [x] `MixedContentForLongName` (input · R23-11 markdown · Table 4.9, p.63 · fdc7811f8)
+- [ ] `MixedContentForLongName` (input · R23-11 markdown · Table 4.9, p.63 · fdc7811f8) — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit fdc7811f8) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit fdc7811f8): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/LanguageDataModel.py
   - Note: row reopened 2026-10-10. The prior "already verified (short-circuit
     2026-09-30)" note was **STALE** — `# Spec verified: R23-11` was **not** present
     in src (same defect as the `Identifier` / `LLongName` rows above). Unstamped ⇒
     sync from the beginning (Rule 0012.1 / Rule 0026).
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): `AUTOSAR_FO_TPS_GenericStructureTemplate.md` L1747-1758,
       **Table 4.9, p.63** (pdf_page.py: `R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf
       | Table 4.9: MixedContentForLongName | p.63`). R4.3.1 also carries it
@@ -91,7 +102,6 @@ pending that confirmation.
       `tt` Tt aggr "This is a technical term. Tags: xml.sequenceOffset=30".
       XSD child elements TT/E/SUP/SUB/IE ⇒ reader/writer XML order (Rule 0011, independent
       of member order). Member types `EmphasisText`/`IndexEntry`/`Superscript`/`Tt` all exist.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): **new `TestMixedContentForLongName`** added to
       `tests/test_armodel/models/M2/MSR/Documentation/TextModel/test_LanguageDataModel.py`
       (the class had **no** model test of its own — every sibling abstract class in this
@@ -104,7 +114,6 @@ pending that confirmation.
       **Red**: `test_member_notes_verbatim` fails — the source drops the
       `Tags: xml.sequenceOffset=NN` tail from all five Notes (`# This is emphasized text Tags: xml.sequenceOffset=40`
       not found). 1 failed, 6 passed.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): model contract re-verified against Table 4.9 — **no field or accessor
       change needed**: 5 `Optional[T]` PEP 526 members in spec row order `e/ie/sub/sup/tt`
       (all Mult. `1`), 10 accessors `getX`/`setX` in per-attribute order with getter-first
@@ -112,7 +121,6 @@ pending that confirmation.
       base `(ARObject, AtpMixedString, ABC)` + TypeError guard. 6 passed
       (`-k "not member_notes_verbatim"`); the single remaining Red is the docstring subset
       that Step 4 owns.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): full wipe of the class docstring, all 10 accessor docstrings and all
       5 inline `__init__` member comments (Rule 0012.2.3), then rewritten from the Table 4.9
       `Note` cells. **Fix**: every attribute Note had lost its `Tags: xml.sequenceOffset=NN`
@@ -125,7 +133,6 @@ pending that confirmation.
       getter + setter; types/mult/kind cross-checked `EmphasisText/IndexEntry/Superscript/
       Superscript/Tt`, all `1` ⇒ `Optional[T]`. XSD `AUTOSAR_00052.xsd` L81294-81327 agrees
       on the offsets (TT 30, E 40, SUP 50, SUB 60, IE 70). `TextModel` suite **179 passed**.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): **no Red observable** — the reader/writer already covered the group
       correctly; nothing to fix (same shape as `ReferrableSubtypesEnum` Step 2). The real
       gap was that **nothing pinned it**: the existing `test_l_long_name.py` pair only
@@ -139,7 +146,6 @@ pending that confirmation.
       (empty case), `test_mixed_content_write_read_roundtrip` (set → write → re-read,
       asserting `tt.value`/`tt.type`, `e.value`, `ie.value`, `sup`, `sub`).
       **10 passed** across the two files.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6): **no parser/writer change needed** — `readMixedContentForLongName`
       (`arxml_parser.py` L3261) already sets all five via mutators and calls `readARObject`
       (Rule 0025 satisfied); `writeMixedContentForLongName` (`arxml_writer.py` L2962) already
@@ -149,7 +155,6 @@ pending that confirmation.
       `set`/`create`/`add` on a receiver (Rule 0013) — the `grep` hits in this file are
       all pre-existing `obj.setX(Type().setValue(...))` constructor-nesting, not chains.
       Round-trip proven lossless by the new tests.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): **no change needed** — the block was already current 6-column format
       (`impl / docstring / test / reader / writer / release`, `[—]` where no XML element),
       11 rows in source order in one contiguous run above `__init__` (Rule 0024), and
@@ -158,7 +163,6 @@ pending that confirmation.
       CITATION/SPACING all clean. **`# Spec verified:` marker deliberately withheld** — it is
       written only in Step 9b after user confirmation (Rule 0012.1). The `test` column is
       now genuinely true: `TestMixedContentForLongName` did not exist before this pass.
-  - [x] Step 8 — Deviations
     - note (Step 8): no `naming` / `type` / `missing` deviation rows — the field-to-spec
       cross-check passes **in both directions** (every field traces to a Table 4.9 row;
       every Table 4.9 row has a field + accessor pair + reader + writer). Accepted
@@ -188,7 +192,6 @@ pending that confirmation.
       themselves unstamped** (same stale `[x]` short-circuit as this row) and carry
       paraphrase docstrings — flagged at 9b; not fixed here (one class per session,
       Rule 0017.1).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (Step 9): **9a** — full suite **25,826 passed / 1067 skipped** (integration
       round-trip included); `ruff check src/armodel tests` clean; `black --check` (200 cols)
       clean; `flake8 --select=E9,F63,F7,F82` clean; `mypy` **Success, 279 source files**;
@@ -207,78 +210,84 @@ pending that confirmation.
       member-type docstrings to be verbatim before the consuming class is stamped; the user
       confirmed the stamp scoped to this class's own table anyway. **Those rows are still
       owed a real sync pass** — see their rows further down this file.
-- [x] `Referrable` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.10, p.63
+- [ ] `Referrable` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.10, p.63 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/Identifiable.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.10 (**leading-caption page-split** — the attr rows precede the caption; the header `Class | Referrable (abstract)` block sits above it, so the rows must be read from that block, not the one captioned `Table 4.11`); p.63 via the pdf_page cache. Class kind = **Class** (not Enumeration), abstract per the header; Package `M2::AUTOSARTemplates::GenericStructure::GeneralTemplateClasses::Identifiable` ✓; Base `ARObject` → most-derived `ARObject` ✓; Subclasses row lists `Caption, DefItem, DocumentationContext, Identifiable, SdgCaption, TraceReferrable, Traceable`. 2 Attribute rows in displayed order, **shortName first**: `shortName` (Identifier, Mult `1`, attr) and `shortNameFragment` (ShortNameFragment, Mult `*`, aggr, `Tags: xml.sequenceOffset=-90`). XSD group `REFERRABLE` (AUTOSAR_00052.xsd l.96601) confirms the order SHORT-NAME → SHORT-NAME-FRAGMENTS and the shortName tail `xml.enforceMinMultiplicity=true xml.sequenceOffset=-100`.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): `TestReferrable` existed but pinned none of the spec Notes. Added 6 tests to `test_Identifiable.py`: class-docstring verbatim, `__init__` has no docstring, per-attribute Note verbatim (comment + getter + setter, `Tags:` tail included), the spec `*` → plural `List` shape, plus `shortName`-as-spec-field and `short_name`-deprecation (added in the later rename pass). **Red**: `test_short_name_member_notes_verbatim` + `test_short_name_fragment_member_notes_verbatim` both failed — the source paraphrased the Notes ("Gets the short name of this referrable element.") and `getShortNameFragments` dropped its `Tags:` tail.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check passes **both directions** — no field or accessor change needed. 2 spec attrs ↔ 2 fields; `shortNameFragments: List[ShortNameFragment]` for the spec `*` (Rule 0001.4); `getShortNameFragments`/`addShortNameFragment` match the writer/reader pair. Green except the docstring subset owned by Step 4.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): full wipe of the class docstring, all accessor docstrings and the inline `__init__` member comments (Rule 0012.2.3), then rewritten from the Table 4.10 `Note` cells. **Fix**: the shortName Note (incl. `Stereotypes: atpIdentityContributor Tags: xml.enforceMinMultiplicity=true xml.sequenceOffset=-100`) and the shortNameFragment Note (incl. `Tags: xml.sequenceOffset=-90`) now appear verbatim at all three levels. Verified by **AST diff against the markdown**, script-bound to the Table 4.10 block only (8/8 placements OK) — not by trusting the test constants. The audit's pre-existing DOCTAIL warning (`getShortNameFragments` omitting the `xml.*` tags) is resolved.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): the gap was coverage, not behaviour — nothing pinned `readReferrable`/`writeReferrable`. New `tests/test_armodel/parser/test_referrable.py` (5 tests: fragment read, empty wrapper, absent wrapper, multi-fragment order + typing, inherited S/T) and `tests/test_armodel/writer/test_referrable.py` (5 helper-level + a document-level save→load round-trip). Two Red items were **test-fixture defects, not product defects**: bare `ET.fromstring` elements lacked the AUTOSAR namespace the parser resolves through (fixed with the `NS` fixture), and the in-memory element hand-off cannot work at all because the writer emits un-namespaced children while the parser resolves via its namespace map — so the round-trip test was converted to a real save/load. XSD validation (Rule 0027) then caught a malformed `T` timestamp in the test data (`...T10:00:00` has no timezone); fixed to `...Z`.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): **no parser/writer change needed** — `readReferrable` (arxml_parser.py l.3209) already calls `readARObject` and populates both attributes via mutators; `writeReferrable` (arxml_writer.py l.2919) already calls `writeARObject` and reads both via getters. Rule 0025 satisfied and confirmed **independently on each side**. Name pairs match 1:1 (Rule 0013.2). No chained `set`/`create`/`add` on a receiver.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column, contiguous above `__init__`, 10 rows in source order (Rule 0024); `# Spec:` in canonical single-corpus form. `audit_class.py` BLOCK/ROWS/SPECLINE/CITATION/SPACING/DOCTAIL/BASE/MEMBER all clean. **Marker deliberately withheld until 9b** (Rule 0012.1).
-  - [x] Step 8 — Deviations
     - note (Step 8): field-to-spec cross-check passes both directions, so **no `naming`/`type`/`missing` row** — the section recorded only the framework members (`parent`, `fullName`) plus the two deprecated aliases. Section **deleted from the tracker at stamp time** per the standing decision (a stamped class leaves the work queue).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
 - note (Step 9): **9a** — full suite **26,135 passed**; ruff / mypy (279 files) / black / flake8 clean; member-annotation gate (Rule 0022) 3 passed; `audit_class.py` PASS on every gate. **9b** — confirmed by the user 2026-10-11; marker `# Spec verified: R23-11 (2026-10-11, user 9b confirmation)` written immediately after the `# Spec:` line; post-stamp audit STAMP clean. sync commit 4e60d3a34
   - note: row reopened 2026-10-10. The prior "already verified (short-circuit 2026-09-30)" note was **STALE** — `# Spec verified: R23-11` was **not** present in src (same defect as the `Identifier` / `LLongName` / `MixedContentForLongName` rows above). Unstamped ⇒ sync from the beginning (Rule 0012.1 / 0026). 9 steps re-run in full.
   - note (scope, user-directed 2026-10-11): this row's commit also carries two repo-wide member renames and a `parent`-validation fix, all user-requested in the same session — `short_name` → `shortName` (spec Attribute-column name, Rule 0001.5) and `full_name` → `fullName`, each keeping its old name as a deprecated warning alias; and `fullName`'s parent check moved off a blind `cast(Identifiable, ...)` to `isinstance(self.parent, (Identifiable, AbstractAUTOSAR))`. 165 src + 395 test call sites migrated; `parent` stays annotated `ARObject` (the `AUTOSAR` root is not an `Identifiable` and is the parent of top-level packages). Two stale fixtures were exposed by the stricter check and fixed. 100 files total.
-- [x] `ReferrableSubtypesEnum` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.15, p.73
+- [ ] `ReferrableSubtypesEnum` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.15, p.73 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (139 passed / 0 failed
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.15 (trailing-caption, p.73 via pdf_page.py); `| Primitive |`
       table kind — NOT an AREnum: the Note says the possible values are intentionally not
       shown (MMT-generated proxy; xml.xsd.type=string) → ARLiteral base kept with no
       literals; Note verbatim in docstring.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestReferrableSubtypesEnum pre-existed (init defaults) and passes —
       no Red observable, nothing to fix.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs, zero literal members —
       per the table's own Note the value set is MMT-generated and not displayed).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): FABRICATED class docstring ("Represents an enum for referrable
       subtypes in AUTOSAR models.") REPLACED with the Table 4.15 Note verbatim + Tags
       (Rule 0012.2.3 wipe-first); __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; REFERRABLE-SUBTYPES-ENUM value form on
       consumers (xml.mds.type attribute-form proxy).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.15, p.73`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): literal values not modeled — per the spec table's own Note the
       possible values are not shown (MMT-generated proxy for Referrable subclasses);
       recorded as accepted. No missing referenced classes.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (139 passed / 0 failed
     test_PrimitiveTypes.py); 9b confirmed 2026-10-08; sync commit a097cb3d4
-- [x] `SdgDef` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 4.24, p.99
+- [ ] `SdgDef` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 4.24, p.99 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.24 (trailing-caption page-split; p.99 via pdf_page.py); Package M2::...::GeneralTemplateClasses::SpecialDataDef — REHOUSED from the ARPackage.py stub to the spec package (new module); Base ARElement (most-derived); attr sdgClass (SdgClass, *, aggr) → sdgClasses + addSdgClass; ARPackage.createSdgDef factory added (late import, mirroring the VariantHandling pattern).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): ARElement subclass with (parent, short_name) ctor; sdgClasses List[SdgClass] PEP 526 under its Note.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.24 Note verbatim (the spec's own "similiar" spelling kept) + atp.recommendedPackage tag; attr Note verbatim on accessor docstrings.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -287,32 +296,33 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; consumer dispatch added to the ARPackage element writer/parser chains.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
     family suites; 14,043 passed / 0 failed models+parser+writer sweep); 9b confirmed
     2026-10-08; sync commit c7d395806
 
-- [x] `SdgElementWithGid` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.25, p.99
+- [ ] `SdgElementWithGid` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.25, p.99 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.25 (p.99 via pdf_page.py); abstract (spec header); REHOUSED from the ArObject.py stub; Base ARObject (most-derived); attr gid (NameToken, 0..1, attr).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): MIXIN-STYLE base: class-level gid default + accessors, NO __init__ — Referrable.__init__ calls ARObject.__init__ directly (bypassing super()), so a mixin __init__ may never run under combined inheritance and the class-level default is the only robust initialization (VariationPointCapable/StereotypeMixins precedent, recorded in-code); no instantiation guard as a consequence.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.25 Note verbatim; gid Note verbatim on accessor docstrings.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -321,11 +331,8 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): abstract instantiation guard dropped (mixin pattern — combined-inheritance constraint); no test asserts rejection for this class.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
     family suites; 14,043 passed / 0 failed models+parser+writer sweep); 9b confirmed
     2026-10-09 (Rule 0026 audit vs source: all 9a automated + 9b manual checks green;
     `# Spec verified: R23-11` marker written); sync commit f7d552948
@@ -411,24 +418,28 @@ pending that confirmation.
       (Rule 0012.1 — replace, never append; and a re-stamp would require its own 9b, which this
       follow-up retype did not re-run for the whole class).
 
-- [x] `SdgAttribute` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.27, p.100
+- [ ] `SdgAttribute` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.27, p.100 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.27 (p.100 via pdf_page.py); abstract (spec header); REHOUSED from the Identifiable.py stub; Base row: ARObject, AbstractMultiplicityRestriction, Identifiable, MLR, Referrable → SdgAttribute(Identifiable, AbstractMultiplicityRestriction, ABC); zero own attribute rows.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): abstract with (parent, short_name) ctor + type-guard; inherits the Identifiable member chain and the AbstractMultiplicityRestriction marker.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.27 Note verbatim; __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -437,33 +448,34 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): lowerMultiplicity/upperMultiplicity/upperMultiplicityInfinite (XSD group ABSTRACT-MULTIPLICITY-RESTRICTION) NOT modeled — the AbstractMultiplicityRestriction stub is empty and its members belong to that class's own (later-group) row.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
     family suites; 14,043 passed / 0 failed models+parser+writer sweep); 9b confirmed
     2026-10-09 (Rule 0026 audit vs source: all 9a automated + 9b manual checks green;
     `# Spec verified: R23-11` marker written); sync commit 41952ae2f
 
-- [x] `SdgAbstractPrimitiveAttribute` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.28, p.100
+- [ ] `SdgAbstractPrimitiveAttribute` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.28, p.100 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a re-run 2026-10-11 (15 family + 43 sdg
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.28 (p.100 via pdf_page.py); abstract (spec header); Base row adds AbstractValueRestriction → SdgAbstractPrimitiveAttribute(SdgElementWithGid, SdgAttribute, AbstractValueRestriction, ABC); zero own attribute rows.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): abstract with (parent, short_name) ctor + type-guard; MRO SdgAbstractPrimitiveAttribute → SdgElementWithGid (mixin) → SdgAttribute → Identifiable chain → AbstractMultiplicityRestriction → AbstractValueRestriction (mixin) → ARObject; value-restriction members initialize via class-level defaults.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.28 Note verbatim.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -472,11 +484,8 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none beyond the mixin-pattern notes on SdgElementWithGid/AbstractValueRestriction.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a re-run 2026-10-11 (15 family + 43 sdg
     parser/writer tests pass; ruff + mypy clean); 9b confirmed 2026-10-11 (user approval,
     `# Spec verified: R23-11` marker written in SpecialDataDef.py)
     2026-10-11 (Rule 0026 audit vs source: audit_class.py PASS — BLOCK/ROWS/STAMP/CITATION/
@@ -485,24 +494,28 @@ pending that confirmation.
     docstring verbatim from Table 4.27 Note via spec shifted Class-cell convention);
     sync commit 1b8f81805
 
-- [x] `SdgPrimitiveAttribute` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.29, p.101
+- [ ] `SdgPrimitiveAttribute` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.29, p.101 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a re-run 2026-10-11 (15 family tests pass;
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.29 (leading-caption page-split; p.101 via pdf_page.py); Base row: full chain → SdgPrimitiveAttribute(SdgAbstractPrimitiveAttribute); zero own attribute rows (category/pattern semantics come from the inherited value restriction).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): concrete pass-through subclass with (parent, short_name) ctor.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.29 Note verbatim.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -511,11 +524,8 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a re-run 2026-10-11 (15 family tests pass;
     ruff / mypy / black clean on SpecialDataDef.py); 9b confirmed 2026-10-11 (user approval,
     `# Spec verified: R23-11` marker written in SpecialDataDef.py)
     2026-10-11 (Rule 0026 audit vs source — re-verified rather than trusting the row's
@@ -624,24 +634,28 @@ pending that confirmation.
     path, getDest() SDG-CLASS));
     sync commit 207e9e324
 
-- [x] `SdgReference` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.32, p.101
+- [ ] `SdgReference` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.32, p.101 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a re-run 2026-10-11 (full suite 26,135
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.32 (leading-caption; p.101 via pdf_page.py); Base row has NO SdgElementWithGid (XSD SDG-REFERENCE group embeds no SDG-ELEMENT-WITH-GID) → SdgReference(SdgAttribute); attr destSdg (SdgClass, 0..1, ref) → destSdgRef.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): single-base SdgAttribute (Identifiable chain, no gid); destSdgRef Optional[RefType].
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.32 Note verbatim; destSdg long Note verbatim on accessor docstrings.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -650,11 +664,8 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a re-run 2026-10-11 (full suite 26,135
     passed; ruff / black / flake8 / mypy (279 files) clean; member-annotation gate 3 passed);
     9b confirmed 2026-10-11 (user approval, `# Spec verified: R23-11` marker written in
     SpecialDataDef.py)
@@ -674,24 +685,28 @@ pending that confirmation.
     values (path + getDest() SDG-CLASS));
     sync commit e9ff581c2
 
-- [x] `SdgAbstractForeignReference` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.33, p.102
+- [ ] `SdgAbstractForeignReference` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.33, p.102 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.33 (header-cell lookup; p.102 via pdf_page.py); abstract (spec header); Base row: ARObject, AMR, Identifiable, MLR, Referrable, SdgAttribute, SdgElementWithGid → SdgAbstractForeignReference(SdgElementWithGid, SdgAttribute, ABC); attr destMetaClass (MetaClassName, 0..1, attr → Optional[MetaClassName]; **retyped from Optional[str] at 9b**, see Step 9).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): abstract with (parent, short_name) ctor + type-guard; dual-base per the Base row.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.33 Note verbatim ("An abstract reference that can point to any referrable object in an AUTOSAR Model."); destMetaClass Note verbatim (lowercase "specifies..." as printed).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -700,9 +715,7 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): the recorded `Optional[str]` type deviation is **RESOLVED and removed**
       (Rule 0014 to-fix, not accepted). Its stated rationale — "MetaClassName primitive has no
       src class" — had gone stale: MetaClassName was synced 2026-10-12 (Table 4.36, commit
@@ -713,7 +726,6 @@ pending that confirmation.
       follow-up debt here and has since been retyped to `Optional[MetaClassName]` on its own
       row, reusing the same leaf-helper pair. Both `MetaClassName`-typed Sdg attributes are now
       spec-typed; no `Optional[str]` stands in for this primitive anywhere in the family.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (362 passed / 0 failed
     family suites; 14,043 passed / 0 failed models+parser+writer sweep); **9b run and confirmed
     2026-10-12** (Rule 0026 audit vs source, not trusting the row's steps-1-8 prose — the audit
     itself passed, so the drift was confined to the Step 8 note).
@@ -744,24 +756,28 @@ pending that confirmation.
     - note: `# Spec verified: R23-11 (2026-10-12, user 9b confirmation)` written immediately after
       the `# Spec:` line (Rule 0012.1); post-stamp audit STAMP clean, `=> PASS`; sync commit 47b29adc7.
 
-- [x] `SdgForeignReference` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.34, p.102
+- [ ] `SdgForeignReference` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.34, p.102 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/SpecialDataDef.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.34 (trailing-caption; p.102 via pdf_page.py); Base row: full chain incl. SdgAbstractForeignReference → SdgForeignReference(SdgAbstractForeignReference); zero own attribute rows.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests added in test_SpecialDataDef.py (family suite: abstract
       rejections, member round-trips, adder chaining) — seen Red (classes did not exist
       in this module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): concrete pass-through subclass with (parent, short_name) ctor.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.34 Note verbatim (the "Sdx" sentence belongs to THIS class, not the abstract).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): family parser test (tests/test_armodel/parser/test_sdg_def.py —
       full SDG-DEF document with all 6 attribute kinds) + writer round-trip test
       (tests/test_armodel/writer/test_sdg_def.py — build → save → re-parse → field-value
       compare); Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readSdgDef/writeSdgDef + the SDG-DEF ARPackage-element dispatch;
       readSdgClass/writeSdgClass (GID, EXTENDS-META-CLASS, CAPTION, ATTRIBUTES choice
       over the 6 concrete Sdg attribute classes, SDG-CONSTRAINT-REFS); per-concrete
@@ -770,11 +786,8 @@ pending that confirmation.
       XML element order per the XSD group sequences; new active
       setChildElementOptionalStringValue/getChildElementOptionalStringValue pair in the
       abstract writer/parser (the old same-named helpers were docstring relics).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, re-run 2026-10-12): full suite **26,150 passed / 0 failed**
       (integration round-trip included); member-annotation gate (Rule 0022) 3 passed;
       Sdg family 18 passed (model + parser + writer); `ruff check src/armodel tests
@@ -869,154 +882,159 @@ pending that confirmation.
     - note (9b, Rule 0026 re-derived from source, user confirmed 2026-10-12): Table 4.35 is a concrete `Class` with zero own attributes; Base → `SdgForeignReferenceWithVariation(SdgAbstractForeignReference, AbstractVariationRestriction)` (most-derived dual base, matches the Base row); XSD `abstract="false"`, sequence GID → DEST-META-CLASS → variation. Reader and writer each call their own base helpers (`readIdentifiable`/`writeIdentifiable`) and `read/writeAbstractVariationRestriction`, checked independently. Class docstring byte-equal to the Table 4.35 Note and the XSD doc ("Sdxf"). No deviations. Marker `# Spec verified: R23-11 (2026-10-12, user 9b confirmation)` written after the `# Spec:` line; post-stamp audit PASS.
     - note: sync commit b9f42c0d6.
 
-- [x] `MetaClassName` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.36, p.102; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.39, p.83; also Table 4.66, p.94
+- [ ] `MetaClassName` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.36, p.102; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.39, p.83; also Table 4.66, p.94 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Primitive table (Package + Note + Tags only; no Attribute/Base rows):
       "Name of a class in the AUTOSAR Meta-Model." Tags: xml.xsd.customType=META-CLASS-NAME
       xml.xsd.pattern=[A-Z][a-zA-Z0-9_]* xml.xsd.type=string; p.102 via pdf_page.py;
       cross-checked against AUTOSAR_00052.xsd line 140348 (complexType META-CLASS-NAME);
       R4.3.1 Table 4.39 rendering is older ("Name of an class", no Tags) — R23-11 authoritative.
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): N/A — value-carried primitive with no own XML element and no synced
       consuming attribute (no parser/writer dispatch exists); checklist reader/writer [—]
       (audit MEMBER: "value-carried type — serialized as text/attribute value").
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6): N/A — no changes needed (type resolves from the consuming attribute).
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
     - note (Step 8): none.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-12): full suite **26,150 passed / 0 failed**; model + Sdg family + member-annotation gate 22 passed; ruff, flake8, black clean; no `# type:`; audit PASS; top-level export `armodel.MetaClassName` resolves. Repo-wide mypy has the same 13 pre-existing openpyxl errors in unrelated files.
     - note (9b, Rule 0026 re-derived from source, user confirmed 2026-10-12): Primitive table with Package/Note/Tags only → zero own members; `ARLiteral` base; class docstring byte-equal to the Table 4.36 Note (Tags tail kept, matching the XSD `META-CLASS-NAME` annotation); no `# type:`; no deviations. Value serializes through the existing `get/setChildElementOptionalMetaClassName` pair. Marker `# Spec verified: R23-11 (2026-10-12, user 9b confirmation)` written after the `# Spec:` line; post-stamp audit PASS.
     - note: Step 2 produced no Red (model test pre-existed and passes), same as the other ARLiteral primitives.
     - note: sync commit a8f36cd56.
 
-- [x] `AbstractValueRestriction` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.37, p.103; also FO_TPS_StandardizationTemplate Table 6.9, p.87
+- [ ] `AbstractValueRestriction` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.37, p.103; also FO_TPS_StandardizationTemplate Table 6.9, p.87 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ModelRestrictionTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.37 (header-cell lookup; p.103 via pdf_page.py); abstract
       (spec header "(abstract)"); REHOUSED
       from the ArObject.py stub hint to the spec package ModelRestrictionTypes; Base
       ARObject (most-derived); 5 attrs in displayed order max/maxLength/min/minLength/
       pattern (Limit, PositiveInteger, Limit, PositiveInteger, RegularExpression).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestAbstractValueRestriction added (abstract rejection + member
       round-trip + None defaults) — abstract rejection seen Red (DID NOT RAISE TypeError
       before the type-guard was added per the AtpInstanceRef house shape).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): ABC + instantiation guard; 5 Optional members PEP 526 under their
       Note comments (blank line between blocks); matched get/set pairs returning self;
       the dependent ValueRestrictionWithSeverity stub rehoused alongside (its Base
       references this class; its own sync row remains queued).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.37 Note verbatim; member comments +
       getter/setter docstrings = table attr Notes verbatim; __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): abstract-with-XML-attrs per Rule 0001.7 — helpers implemented
       and exercised directly: tests/test_armodel/parser/test_abstract_value_restriction.py
       (readAbstractValueRestriction: full + empty element) and
       tests/test_armodel/writer/test_abstract_value_restriction.py (write: populated +
       empty); concrete consumers (Sdg family) call these helpers.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readAbstractValueRestriction / writeAbstractValueRestriction
       added (MAX/MIN via setChildLimitElement+getChildLimitElement, MAX-LENGTH/
       MIN-LENGTH via the PositiveInteger pair, PATTERN via a new
       setChildElementOptionalRegularExpression/getChildElementOptionalRegularExpression
       pair in the abstract writer/parser); no chained mutators.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.37, p.103`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; referenced classes Limit/PositiveInteger pre-existed,
       RegularExpression synced earlier in this batch; Subclasses rows
       (PrimitiveAttributeCondition, SdgAbstractPrimitiveAttribute, ValueRestrictionWithSeverity)
       — SdgAbstractPrimitiveAttribute/ValueRestrictionWithSeverity handled in this
       batch/queue, PrimitiveAttributeCondition belongs to a later group row.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-12): full suite **26,152 passed / 0 failed**; targeted family/MRO/annotation gates 3,367 passed; ruff, flake8, black clean; no `# type:`; audit PASS; top-level export resolves. Repo-wide mypy has the same 13 pre-existing openpyxl errors in unrelated files.
     - note (9b, user confirmed 2026-10-12): fixes applied in this pass — abstract guard added (Red test `DID NOT RAISE TypeError` first, then `type(self) is` guard, plus the `__init__` checklist row); inline Note comments added above the five member declarations (were missing, Rule 0012.2); stale "no `__init__` here" comment rewritten. Docstrings verified verbatim against the Table 4.37 Note and each attribute Note. Class-level immutable defaults kept (Rule 0022). Marker `# Spec verified: R23-11 (2026-10-12, user 9b confirmation)` written after the `# Spec:` line.
     - note: sync commit 638ddf100.
-- [x] `AbstractVariationRestriction` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.38, p.104; also FO_TPS_StandardizationTemplate Table 6.13, p.89
+- [ ] `AbstractVariationRestriction` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 4.38, p.104; also FO_TPS_StandardizationTemplate Table 6.13, p.89 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ModelRestrictionTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.38 (header-cell lookup; p.104 via pdf_page.py); abstract
       (spec header "(abstract)"); REHOUSED from the ArObject.py stub hint to the spec
       package ModelRestrictionTypes; Base ARObject (most-derived); attrs in displayed
       order validBindingTime (FullBindingTimeEnum, *, xml.sequenceOffset=20 — modeled
       plural validBindingTimes per Rule 0001.5) and variation (Boolean, 0..1,
       xml.sequenceOffset=10); XSD order VARIATION then VALID-BINDING-TIMES.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestAbstractVariationRestriction added (abstract rejection + member
       round-trip + None/empty defaults) — rejection Red observable before the guard
       (same house shape as AbstractValueRestriction).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): ABC + instantiation guard; variation Optional[Boolean] +
       validBindingTimes List[FullBindingTimeEnum] PEP 526 under their Note comments;
       get/setVariation + get/set/addValidBindingTimes; the dependent
       VariationRestrictionWithSeverity stub rehoused alongside (its own sync row remains
       queued).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.38 Note verbatim; member comments +
       accessor docstrings = table attr Notes verbatim; __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): abstract-with-XML-attrs per Rule 0001.7 — helpers exercised
       directly: tests/test_armodel/parser/test_abstract_variation_restriction.py
       (readAbstractVariationRestriction: populated + empty) and
       tests/test_armodel/writer/test_abstract_variation_restriction.py (write:
       populated + empty); consumers (Sdg *WithVariation family) call these helpers.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readAbstractVariationRestriction / writeAbstractVariationRestriction
       added (VARIATION via the Boolean pair; VALID-BINDING-TIMES wrapper with
       VALID-BINDING-TIME element text read into FullBindingTimeEnum instances); no
       chained mutators.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.38, p.104`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; FullBindingTimeEnum synced earlier in this batch; Subclasses
       (SdgAggregationWithVariation, SdgForeignReferenceWithVariation,
       SdgPrimitiveAttributeWithVariation, VariationRestrictionWithSeverity) handled in
       this batch/queue.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-12): full suite **26,151 passed / 0 failed**; targeted family/MRO/annotation gates 3,368 passed; ruff, flake8, black clean; no `# type:`; audit PASS; top-level export resolves. Repo-wide mypy has the same 13 pre-existing openpyxl errors in unrelated files.
     - note (9b, user confirmed 2026-10-12): fixes applied in this pass — abstract guard added (Red test `DID NOT RAISE TypeError` first, then `type(self) is` guard, matching the house shape); `variation` moved into `__init__` after `validBindingTimes` (spec displayed order, Rule 0003); checklist `setValidBindingTimes` reader corrected to `[—]` (the reader populates via `addValidBindingTime`). Docstrings verified byte-equal to the Table 4.38 class and attribute Notes. Marker `# Spec verified: R23-11 (2026-10-12, user 9b confirmation)` written after the `# Spec:` line.
     - note: out of scope, recorded for their own rows: `VariationRestrictionWithSeverity` reader (`readVariationRestrictionWithSeverity`) overwrites the list via `setValidBindingTimes`; `AbstractValueRestriction` has the same missing abstract guard.
     - note: sync commit 731dacd64.
-- [x] `FullBindingTimeEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 4.39, p.105; also FO_TPS_StandardizationTemplate Table 6.14, p.89
+- [ ] `FullBindingTimeEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 4.39, p.105; also FO_TPS_StandardizationTemplate Table 6.14, p.89 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — 9a re-run 2026-10-12 (full suite 26,142
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/ModelRestrictionTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.39 (leading-caption, p.105 via pdf_page.py); Enumeration
       kind; Package M2::...::GeneralTemplateClasses::ModelRestrictionTypes — MODULE
       REHOUSED from the PrimitiveTypes.py stub hint to the spec package (new module);
       6 literals with verbatim descriptions and EnumerationLiteralIndex 0-5.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): test_ModelRestrictionTypes.py TestFullBindingTimeEnum added (init +
       6 literal member pins + getEnumValues order + setValue) — seen Red (module did not
       exist) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): AREnum subclass with the 6 UPPER_SNAKE literal members and the
       literal tuple passed to super().__init__ (ResolutionPolicyEnum house shape); the
       PrimitiveTypes.py stub removed; module exported via models/__init__.py.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.39 Note verbatim; each literal carries
       its table Description verbatim as the inline comment (house enum convention);
       __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; values serialize as VALID-BINDING-TIME
       element text under AbstractVariationRestriction.validBindingTimes (covered there).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column with the "(no methods)" enum-value
       note; `# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.39, p.105`;
       marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8, original wording, 2026-09-30 — RETRACTED as false, see below):
       "XSD-vs-PDF arbitration — the R23-11 XSD FULL-BINDING-TIME-ENUM (00052 l.136988)
       carries only 5 literals (SYSTEM-DESIGN-TIME absent) while the markdown/PDF table
@@ -1066,32 +1084,36 @@ pending that confirmation.
       stamped siblings `AbstractValueRestriction` / `AbstractVariationRestriction`), so the
       stamp was written once, in 9b, immediately after the `# Spec:` line (Rule 0012.1).
     - note: sync commit recorded on the Step 9 line.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a re-run 2026-10-12 (full suite 26,142
     passed / 0 failed; GeneralTemplateClasses 2,382 passed; Rule 0022 gate 3 passed;
     audit_class.py => PASS; ruff/flake8/black/mypy clean); 9b confirmed 2026-10-12
     (Rule 0026 audit vs source — the row's "steps 1-8 done" prose re-derived rather than
     trusted; it carried one false claim, corrected at Step 8); sync commit fdd8e3841
-- [x] `CIdentifier` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.45, p.108; also FO_TPS_StandardizationTemplate Table 4.5, p.43 — sync commit 8467b508b
+- [ ] `CIdentifier` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.45, p.108; also FO_TPS_StandardizationTemplate Table 4.5, p.43 — sync commit 8467b508b — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 8467b508b) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 8467b508b): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.45 (leading-caption page-split, p.108 via pdf_page.py);
       Note verbatim in docstring + Tags; attrs blueprintValue (String, 1, attr) +
       namePattern (String, 0..1, attr) — both pre-existed with matched accessors.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests pre-existed (TestCIdentifier: init defaults incl. both
       members, get/set chaining for blueprintValue and namePattern) and pass — no Red
       observable, nothing to fix.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3, REVISED at 9b): the original note claimed "field-to-spec cross-check
       both directions PASSES as-is (Optional[str] PEP 526 members)". **That was wrong.**
       The cross-check failed on the *element type*: the spec `Type` column is `String` and
       the source used `Optional[str]`. Corrected at 9b — see the Step 9 note.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4, REVISED at 9b): the original note claimed the attr Notes were verbatim
       and "byte-identical — no stale wording". **Not true for `blueprintValue`**, whose
       `Tags:` tail was **doubled** at all three placements. Corrected at 9b — see the Step 9
       note. `namePattern` and the class docstring were genuinely clean.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; value serializes as the C-IDENTIFIER
       literal on consuming elements; [—] reader/writer. Verified independently at 9b:
       `grep 'element name="C-IDENTIFIER"' src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd` returns
@@ -1099,13 +1121,10 @@ pending that confirmation.
       only as an attribute/element-text value on consumers. The typed leaf pair
       `getChildElementOptionalCIdentifier`/`setChildElementOptionalCIdentifier` exists on
       both parser and writer and is called at 10+ consumer sites (Rule 0013.2 pairs match).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block with release column written; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.45, p.108`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8, original wording, 2026-09-30 — **RETRACTED as false 2026-10-12**, see
       below): "blueprintValue table Mult=1 vs XSD attribute optional (00052 attributeGroup
       C-IDENTIFIER l.14065) → Optional[str] kept, same treatment as the stamped Identifier;
@@ -1128,7 +1147,6 @@ pending that confirmation.
       note mis-cited: `pureMM.minOccurs="1"` on C-IDENTIFIER's BLUEPRINT-VALUE (table `1` ✓,
       vs IDENTIFIER's `minOccurs="0"` / table `0..1`), `minOccurs="0"` on NAME-PATTERN
       (table `0..1` ✓).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-12): full suite **26,142 passed / 0 failed** (integration round-trip
       included); `test_PrimitiveTypes.py` 307 passed; Rule 0022 member-annotation gate 3
       passed; `mypy` **Success, no issues found in 279 source files**; `ruff check
@@ -1169,40 +1187,41 @@ pending that confirmation.
       `SymbolString.namePattern` (Table 4.65, l.1542) carries the **same** `Optional[str]`
       drift this row just fixed, and its Table 4.65 Note also references `CIdentifier` in
       its wording. Its own sync row still carries `9b deferred`.
-- [x] `CIdentifierWithIndex` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.46, p.108; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.52, p.90 — sync commit a81628868
+- [ ] `CIdentifierWithIndex` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.46, p.108; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.52, p.90 — sync commit a81628868 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit a81628868) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit a81628868): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.46 (p.108 via pdf_page.py; caption + body adjacent, content
       self-named CIdentifierWithIndex / C-IDENTIFIER-WITH-INDEX); Package + Note rows
       only, no Attribute rows — sole member is the inherited literal value; Note
       verbatim + Tags tail carried into the class docstring.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): 4 tests written first (init defaults, ARLiteral subclass, set/get
       chaining, None no-op) — pass against the pre-existing stub, no behavioral Red
       observable (stub already carried ARLiteral behavior, same as sibling
       CIdentifier); Red state was the entry-gate audit FAIL (BLOCK).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): explicit __init__ added (super-only — Table 4.46 has no Attribute
       rows, sole member is the inherited literal value); field-to-spec cross-check both
       directions passes (no own fields to match); kept at its existing position next to
       MetaClassName (same module — Rule 0007 package/file shape correct).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): old single-line docstring wiped; rewritten verbatim in sibling
       CIdentifier's bullet-Tags form (Note sentence + xml.xsd.customType/pattern/type);
       __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; value-carried literal rides
       consuming elements' literal serialization; zero parser/writer references (grep)
       — same finding as MetaClassName/CIdentifier; [—] reader/writer.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block with release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.46, p.108`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none — no Attribute rows, no missing referenced classes.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, re-run 2026-10-12, full battery): full suite **26,154 passed / 0 failed**
       (integration round-trip included, XSD validation gates ON per Rule 0027);
       `test_CIdentifierWithIndex.py` 4 passed; `test_PrimitiveTypes.py` 307 passed;
@@ -1254,31 +1273,32 @@ pending that confirmation.
     - note: marker `# Spec verified: R23-11 (2026-10-12, user 9b confirmation)` written
       immediately after the `# Spec:` line (Rule 0012.1); post-stamp audit `STAMP` clean
       ⇒ `=> PASS`.
-- [x] `CategoryString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.47, p.109
+- [ ] `CategoryString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.47, p.109 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.47 (trailing-caption, p.109 via pdf_page.py); Note verbatim
       in docstring + Tags; zero attribute rows (Primitive kind, pattern only).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestCategoryString added (init + setValue round-trip) — passes
       immediately (class pre-existed; no Red observable, nothing to fix).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; ARLiteral base; no
       fabricated members).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.47 Note verbatim + Tags (byte-identical);
       __init__ has no docstring; no members.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; CATEGORY-STRING literal on consumers.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.47, p.109`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9b, Rule 0026 re-derived from source 2026-10-12, not trusted from the row's
       steps-1-8 prose — user confirmed): **no drift found.** All 15 pre-stamp items pass.
       Table 4.47 is a trailing-caption `Primitive` table (md L2930-2935, body above the
@@ -1330,9 +1350,18 @@ pending that confirmation.
       immediately after the `# Spec:` line (Rule 0012.1); post-stamp audit STAMP clean,
       `=> PASS`; exactly 1 marker in the block.
     - note: sync commit 0608c2352.
-- [x] `DateTime` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.48, p.109 — sync commit ca33022d0
+- [ ] `DateTime` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.48, p.109 — sync commit ca33022d0 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit ca33022d0) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit ca33022d0): Deviations; Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-13 (full battery, below);
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.48 (leading-caption page-split, p.109 via pdf_page.py);
       Note verbatim in docstring (kept r-string for the pattern backslashes) + Tags;
       zero attribute rows.
@@ -1359,7 +1388,6 @@ pending that confirmation.
       `Examples:` block is rendered as a list in the source (the markdown runs the three
       examples inline) — same rendering as the stamped `CIdentifier` / `CIdentifierWithIndex`
       siblings. `__init__` carries no docstring; zero own members.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestDateTime added (init + setValue with a spec-format timestamp) —
       passes immediately (no Red observable, nothing to fix).
     - note (Step 2, REVISED 2026-10-13): the original note's "nothing to fix" was accurate
@@ -1376,13 +1404,11 @@ pending that confirmation.
       `ARLiteral` base already implements both contracts, so the new asserts passed on first
       run — the Red state for this row is the entry gate / the Step-5 coverage gap, not a
       behavioural failure.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
     - note (Step 3, RE-DERIVED 2026-10-13): confirmed in **both** directions — Table 4.48
       has zero Attribute rows and the class has zero own members / only `__init__`.
       Explicit super-only `__init__(self)` kept (no Base row ⇒ no `(parent, short_name)`).
       No change needed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.48 Note verbatim (line-wrapped, Examples
       block as rendered) + Tags; __init__ has no docstring.
     - note (Step 4, RE-DERIVED 2026-10-13): **no change needed** — the existing docstring
@@ -1391,7 +1417,6 @@ pending that confirmation.
       docstring like the `RegularExpression` / `UriString` rows in this file carried, so the
       Rule 0012.2.3 wipe-and-rewrite produced no diff. Audit `DOC`/`DOCTAIL` confirm the
       tail reaches every accessor (there are none — zero members).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; DATE literal on consumers.
     - note (Step 5, RE-DERIVED + CORRECTED 2026-10-13): the "N/A — no own XML element" half
       is right (XSD `complexType DATE` l.133333 is `xsd:simpleContent` over
@@ -1430,7 +1455,6 @@ pending that confirmation.
       first run). The observable Red was the coverage gap itself: nothing would have caught a
       regression that dropped `DateTime()` construction and degraded the value to a bare
       `ARLiteral`/plain `str`, which is the Rule 0013.2 failure mode.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, RE-DERIVED 2026-10-13): **no parser/writer change needed** — verified,
       not assumed. Reader and writer each checked separately (Rule 0025); Rule 0013.2 name
@@ -1445,7 +1469,6 @@ pending that confirmation.
       in the correct XSD sequence position inside `PERIOD-BEGIN`, re-parses as a real
       `DateTime` instance (not a bare literal), the value is preserved, and the unset case
       omits the element entirely and re-parses as `None`.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.48, p.109`; marker withheld
       (batch mode).
@@ -1458,7 +1481,6 @@ pending that confirmation.
       report INFO only (no Base row to read; marker correctly withheld pre-9b). Set-based
       checklist-vs-methods script green: `checklist == methods == ['__init__']`, same order,
       no `# type:` in the file, zero own annotated members (correct for a Primitive table).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
     - note (Step 8, RE-DERIVED 2026-10-13): **no deviations** — the field-to-spec cross-check
       passes in both directions, so no `naming` / `type` / `missing` / Rule 0010 placeholder
@@ -1483,7 +1505,6 @@ pending that confirmation.
       `ReferrableSubtypesEnum` have **no** leaf pair at all. For `CIdentifierWithIndex` this
       is already resolved and documented on its own row (nothing in the schema consumes it);
       the other three are still `[ ]` rows and should get the same audit when they are synced.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-13 (full battery, below);
     9b confirmed 2026-10-13 (all 14 pre-stamp items re-derived from source per Rule 0026 —
     the row's "steps 1-8 done" prose was audited, not trusted; marker
     `# Spec verified: R23-11 (2026-10-13, user 9b confirmation)` written immediately after
@@ -1506,10 +1527,19 @@ pending that confirmation.
       `src/armodel`, so the result cannot be affected by these changes.
     - note: `Step 9` stays `[ ]` until the user confirms 9b; the
       `# Spec verified:` marker is deliberately withheld (Rule 0012.1).
-- [x] `DiagRequirementIdString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.49, p.109; also CP_TPS_SoftwareComponentTemplate Table 13.16, p.754 — sync commit 14d04253a
+- [ ] `DiagRequirementIdString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.49, p.109; also CP_TPS_SoftwareComponentTemplate Table 13.16, p.754 — sync commit 14d04253a — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 14d04253a) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 14d04253a): Deviations; Verify (9a) + confirm (9b)
   - note (drift re-sync, user-directed 2026-10-13): the 2026-10-13 sync commits fc2e23abe / 4eff494db were reverted (fe70d66b6, 3b8942e92) because the 9b stamp was given on a leading question, not a reviewed checklist. Step checkboxes reset; the notes below are prior-session claims, re-verified step by step in this pass.
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1, drift pass 2026-10-13): Table 4.49, p.109 (pdf_page.py re-run). Primitive
       table, zero Attribute rows, no Base row ⇒ ARLiteral, __init__(self). Package
       GeneralTemplateClasses (leaf) ⇒ PrimitiveTypes.py. Docstring diff (anchored on the
@@ -1521,7 +1551,6 @@ pending that confirmation.
     - note (Step 1): Table 4.49 FO_TPS primary (p.109 via pdf_page.py; the CP_TPS
       SoftwareComponentTemplate Table 13.16 hit is the same class in the CP corpus);
       Note verbatim in docstring + Tags; zero attribute rows.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2, drift pass 2026-10-13): added test_pattern_value_round_trip (5 values from
       the Table 4.49 pattern, chaining asserted) and test_set_value_none_is_noop. **No Red
       observable** — ARLiteral.setValue already satisfies both contracts, so the tests pass
@@ -1529,14 +1558,12 @@ pending that confirmation.
       house bar, not behaviour.
     - note (Step 2): TestDiagRequirementIdString added (init + setValue round-trip) —
       passes immediately (no Red observable, nothing to fix).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3, drift pass 2026-10-13): AST check — checklist == methods == {__init__};
       zero own annotated members (Table 4.49 has no Attribute rows); __init__ has no
       docstring; (self) signature correct for a Primitive with no Base row; runtime
       __bases__ == (ARLiteral,); armodel.DiagRequirementIdString resolves to the same object.
       No implementation change needed.
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4, drift pass 2026-10-13): wiped the class docstring (including the leaked
       `# noqa W605` fragment at L1180 and its trailing spaces), rewrote from the Table 4.49
       Note. Diff after the rewrite: PROSE md==src, PROSE md==xsd, TAGS md==xsd,
@@ -1544,7 +1571,6 @@ pending that confirmation.
       the per-attribute loop is vacuous.
     - note (Step 4): class docstring = Table 4.49 Note verbatim + Tags (pattern kept in
       r-string form); __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5, drift pass 2026-10-13): the class has no own element, but the type is
       consumed by DiagnosticCapabilityElement.diagRequirement (XSD DIAG-REQUIREMENT l.32142).
       Existing coverage re-run: leaf tests on both sides (parser and writer
@@ -1555,20 +1581,16 @@ pending that confirmation.
       the 9a full-suite gate.
     - note (Steps 5/6): N/A — no own XML element; DIAG-REQUIREMENT-ID-STRING literal on
       consumers.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6, drift pass 2026-10-13): no parser/writer change needed. Reader leaf
       abstract_arxml_parser.py L292, consumer call arxml_parser.py L4453; writer leaf
       abstract_arxml_writer.py L184, consumer call arxml_writer.py L7596. Name pairs match 1:1
       (Rule 0013.2).
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7, drift pass 2026-10-13): checklist block is one contiguous run above
       __init__ (audit BLOCK/ROWS clean), # Spec line in canonical form, one row, no marker
       (9b pending).
-  - [x] Step 8 — Deviations
     - note (Step 8, drift pass 2026-10-13): no deviations. Zero members, no missing referenced
       classes, no placeholder.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9b, user confirmed 2026-10-13 after reviewing the 9-item checklist): marker
       `# Spec verified: R23-11 (2026-10-13, user 9b confirmation)` written after the # Spec line;
       post-stamp audit PASS. Sync commit 14d04253a. full suite 26,159 passed / 0 failed; ruff, black,
@@ -1576,32 +1598,42 @@ pending that confirmation.
       mypy shows the same 13 pre-existing openpyxl errors in connector_xlsx_parser,
       excel_parser, os_export. 9b PENDING: no marker written, row stays [ ] until the user
       confirms.
-- [x] `Ip4AddressString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.51, p.110; also CP_TPS_SystemTemplate Table 6.142, p.468 — sync commit 6262697a3
+- [ ] `Ip4AddressString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.51, p.110; also CP_TPS_SystemTemplate Table 6.142, p.468 — sync commit 6262697a3 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 6262697a3) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 6262697a3): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-13): no `# Spec verified:` marker in src, so the 2026-09-30 "steps 1-8 done" claims are not evidence. Steps reset to `[ ]` and walked again from Step 1 (Rule 0017.1 / 0026).
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1, drift pass 2026-10-13): Table 4.51, p.110 (pdf_page.py re-run). Primitive table, zero Attribute rows, no Base row ⇒ ARLiteral, __init__(self). Package GeneralTemplateClasses (leaf) ⇒ PrimitiveTypes.py. XSD complexType IP4-ADDRESS-STRING customType ✓ (AUTOSAR_00052.xsd l.138626). Markdown Note has `2[0-4] [0-9]` with a space — page-split artifact; XSD and the source both carry `2[0-4][0-9]`, so the XSD form is authoritative.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2, drift pass 2026-10-13): the 2026-09-30 test was init + one set/get only. Added `test_pattern_value_round_trip` (5 values: dotted quads + `ANY`, chaining asserted) and `test_set_value_none_is_noop` — house bar set by TestDiagRequirementIdString. **No Red observable**: the ARLiteral base already satisfies both contracts, so the new cases pass on first run (8 passed `-k Ip4AddressString`). Gap was coverage, not behaviour.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3, drift pass 2026-10-13): no implementation change needed. Table 4.51 has zero Attribute rows, so there are zero own members and no fabricated fields. AST: checklist == methods == {__init__}; `__init__` has no docstring; runtime `__bases__ == (ARLiteral,)`.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4, drift pass 2026-10-13): **real defect found and fixed** — the r-string pattern line carried a leaked `        # noqa E501` fragment inside the docstring (same leak shape as DiagRequirementIdString). Wiped and rewrote from the Table 4.51 Note. Verified by script diff: prose byte-equal to the markdown Note (whitespace-normalised); `customType` and `type` tags equal; pattern equal to the XSD appinfo pattern `AUTOSAR_00052.xsd` l.138626; markdown pattern equal to source once the page-split space in `2[0-4] [0-9]` is removed; no `noqa` remains.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6, drift pass 2026-10-13): N/A as a standalone class (no own XML element). Coverage of the value form verified on both sides: parser `TestIpAddressStringLeaf` (concrete `Ip4AddressString` type + missing ⇒ None); writer `TestIpAddressStringLeaf` had populated-only coverage, so **added `test_none_emits_nothing_ip4`** (the Ip6 sibling already had it). Consumer round-trips already pin the typed value (`test_network_endpoint_address` parser/writer, `test_dhcp_server_configuration` writer, `test_ipv4_rule`). Red state: the new None case passes on first run, so no behavioural Red — coverage gap only.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6, drift pass 2026-10-13): no parser/writer change needed. Reader `getChildElementOptionalIp4AddressString` (abstract_arxml_parser.py l.274) constructs `Ip4AddressString()` + `readARType` + `setValue`; writer `setChildElementOptionalIp4AddressString` (abstract_arxml_writer.py l.190) delegates to `setChildElementOptionalLiteral`. Name pair matches 1:1 (Rule 0013.2). Both checked independently (Rule 0025).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7, drift pass 2026-10-13): one contiguous 6-column block with release column above `__init__` (lines 1247-1250), `# Spec:` in canonical single-corpus form, 1 row. `audit_class.py Ip4AddressString` BLOCK/ROWS/SPECLINE/CITATION/SPACING/DOCTAIL/BASE/MEMBER/DOC all clean (`=> PASS`). Marker deliberately withheld until 9b (Rule 0012.1).
-  - [x] Step 8 — Deviations
     - note (Step 8, drift pass 2026-10-13): no deviations. No `naming`/`type`/`missing` row; the field-to-spec cross-check passes trivially (zero members). The Table 4.51 `2[0-4] [0-9]` space is a markdown page-split artifact, not a deviation, since the XSD is authoritative and the source matches it. No missing referenced classes.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, re-run 2026-10-13): full suite **26,178 passed / 0 failed** (integration round-trip included, XSD gates ON); Ip4 model + leaf-helper tests 15 passed; Rule 0022 member-annotation gate 3 passed; `ruff check src/armodel tests scripts` clean; `flake8 --select=E9,F63,F7,F82` clean; `black --check` clean on the 3 touched files; `mypy src/armodel` **13 errors in 3 unrelated files** (connector_xlsx_parser ×11, excel_parser, os_export — the openpyxl drift already recorded on earlier rows; none in PrimitiveTypes.py); `audit_class.py Ip4AddressString` => **PASS** (STAMP clean).
     - note (9b, user confirmed 2026-10-13): marker `# Spec verified: R23-11 (2026-10-13, user 9b confirmation)` written immediately after the `# Spec:` line (Rule 0012.1). Sync commit `6262697a3` — `feat: Ip4AddressString synced.` on `feature/g21-sync-fixes` (recorded in the row header).
-- [x] `Ip6AddressString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.52, p.110; also CP_TPS_SystemTemplate Table 6.143, p.468 — sync commit 9abf35e87e
+- [ ] `Ip6AddressString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.52, p.110; also CP_TPS_SystemTemplate Table 6.143, p.468 — sync commit 9abf35e87e — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 9abf35e87e) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 9abf35e87e): Deviations; Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-13 (full battery, below);
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-13): no `# Spec verified:` marker in src, so the 2026-09-30 "steps 1-8 done" claims are not evidence. Steps re-walked from Step 1 against source (Rule 0017.1 / 0026). **Citation defect found and fixed**: the row header cited `also CP_TPS_SystemTemplate Table 6.142` — that is **Ip4AddressString's** table (off-by-one, copied from the sibling row one above); `pdf_page.py Ip6AddressString` and the CP corpus both give **Table 6.143, p.468**, whose Note is identical to Table 4.52's. Corrected in the header.
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.52 FO_TPS primary (p.110 via pdf_page.py); Note verbatim in
       docstring + Tags; zero attribute rows.
     - note (Step 1, RE-DERIVED 2026-10-13 per Rule 0026 — the row's prose was re-checked
@@ -1638,7 +1670,6 @@ pending that confirmation.
       emits the same element; this is the whole-`ARLiteral`-family shape and is **identical
       for the just-stamped `Ip4AddressString` sibling** (0 typed writer consumers there too),
       so it is not a defect and not this row's to change (Rule 0017.1).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestIp6AddressString added (init + setValue round-trip) — passes
       immediately (no Red observable, nothing to fix).
     - note (Step 2, drift pass 2026-10-13): the 2026-09-30 test was init + one set/get only,
@@ -1658,7 +1689,6 @@ pending that confirmation.
       the pre-existing `ARLiteral` base already implements both contracts, so the new asserts
       passed on first run (8 passed for `-k Ip6AddressString`, was 2). The Red state for this
       row is the entry-gate audit + the Step 1 citation defect, not a behavioural failure.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
     - note (Step 3, drift pass 2026-10-13): **no implementation change needed**, re-derived
       from source rather than trusted. AST: checklist `==` methods `== ['__init__']` (1 row,
@@ -1666,7 +1696,6 @@ pending that confirmation.
       sole member is the inherited literal value); `__init__` has no docstring; `(self)`
       signature is correct for a Primitive with no Base row; runtime `__bases__ == (ARLiteral,)`;
       `armodel.Ip6AddressString` resolves to the same class object. No `# type:` in the file.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.52 Note verbatim + Tags (r-string pattern
       kept; Tags header colon normalized to house style); __init__ has no docstring.
     - note (Step 4, drift pass 2026-10-13): **no change needed** — the existing docstring is
@@ -1678,7 +1707,6 @@ pending that confirmation.
       **not** a fabricated docstring like the `RegularExpression` / `UriString` rows in this
       file carry, and the leaked-`# noqa` fragment found on the `Ip4AddressString` sibling is
       absent here. Zero own members ⇒ no per-attribute docstring loop to run.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; IP6-ADDRESS-STRING literal on consumers.
     - note (Step 5, drift pass 2026-10-13): the row's "N/A — nothing covered it" is **wrong in
       the same way it was for `DateTime`**, so the coverage was audited on both sides rather
@@ -1714,7 +1742,6 @@ pending that confirmation.
       `test_platform_module_ethernet_endpoint_configuration.py`. Those files belong to the
       `Ipv6Configuration` / `SwitchStreamFilterRule` /
       `PlatformModuleEthernetEndpointConfiguration` rows, not to this one.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-13): **no parser/writer change needed** — verified, not
       assumed. Reader and writer each checked **separately** (Rule 0025 — the writer's presence
@@ -1725,7 +1752,6 @@ pending that confirmation.
       Rule 0013.2 name pairs match 1:1. Both helpers are genuinely live, not dead code — the
       reader has 13 call sites and the values are emitted at 10+ writer sites via the generic
       literal helper. No chained `set(...).set(...)` in the Ip6 path; no Rule 0013.1 double-write.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.52, p.110`; marker withheld
       (batch mode).
@@ -1737,7 +1763,6 @@ pending that confirmation.
       independently in Step 1 (the XSD `complexType` is `simpleContent` with no child
       elements, yet the type *is* consumed at 17 XSD sites — the `DateTime` shape). Exactly one
       row, no `# type:`, release column `R23-11` on every row.
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
     - note (Step 8, drift pass 2026-10-13): **no deviation rows remain**, so nothing withholds
       the stamp (Rule 0014). The field↔spec cross-check passes in **both** directions (zero
@@ -1747,7 +1772,6 @@ pending that confirmation.
       fixed rather than recorded as deviations: the Step 1 `also`-citation defect (Table 6.142
       → 6.143, in the row header — the source `# Spec:` line was always correct) and the
       Step 5 duplicate-colon test fixtures.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-13 (full battery, below);
     9b confirmed 2026-10-13 (all 12 pre-stamp items re-derived from source per Rule 0026 —
     the row's 2026-09-30 "steps 1-8 done" prose was audited, not trusted; marker
     `# Spec verified: R23-11 (2026-10-13, user 9b confirmation)` written immediately after
@@ -1838,7 +1862,17 @@ pending that confirmation.
       as **out of scope debt** on other rows: the consumer tests for `Ipv6Configuration` /
       `SwitchStreamFilterRule` / `PlatformModuleEthernetEndpointConfiguration` still use
       `::`-short-cut values (Rule 0017.1 — one class per session).
-- [x] `McdIdentifier` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.54, p.111 — sync commit 44ba9b86
+- [ ] `McdIdentifier` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.54, p.111 — sync commit 44ba9b86 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 44ba9b86) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 44ba9b86): Deviations; Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-13 (full battery, below);
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, user-directed 2026-10-13): **no `# Spec verified:` marker in
     src**, so the 2026-09-30 "steps 1-8 done" prose is not evidence (Rule 0026). Steps
@@ -1846,7 +1880,6 @@ pending that confirmation.
     `Ip6AddressString` / `DiagRequirementIdString` siblings in this same file.
     Entry-gate `audit_class.py McdIdentifier` => **PASS** (BLOCK/ROWS/SPECLINE/CITATION/
     SPACING/DOCTAIL/BASE/MEMBER/DOC clean; STAMP INFO = marker correctly withheld).
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.54 (trailing-caption — body md L2983-2986, caption L2988;
       p.111 via pdf_page.py). Header cell `Primitive` ⇒ `ARLiteral` per Rule 0001.10, **no
       Base row** ⇒ `__init__(self)`; runtime `__bases__ == (ARLiteral,)` confirmed.
@@ -1894,7 +1927,6 @@ pending that confirmation.
       **`NameToken`**, so the source's `Optional[NameToken]` there is spec-correct
       (XSD `MCD-IDENTIFIER` at l.100054 is `AR:NMTOKEN-STRING`, a different type).
       No missing referenced classes (zero Attribute rows reference nothing).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): init + value round-trip tests pre-existed (parametrized
       test_remaining_primitive_types_... entry McdIdentifier "MCD-1") and pass — no Red
       observable, nothing to fix.
@@ -1931,7 +1963,6 @@ pending that confirmation.
       l.109-113), so the new asserts passed on first run — 10 passed for
       `-k McdIdentifier` (was 2). The observable Red state for this row is the fixture
       violation itself.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
     - note (Step 3, drift pass 2026-10-13): **no implementation change needed**, re-derived
       from source rather than trusted. AST: own methods == `['__init__']` (checklist ==
@@ -1945,7 +1976,6 @@ pending that confirmation.
       0008 (attribute spacing) are **vacuous** — zero own members, so there is nothing to
       name, shape, order or space; Rule 0022's quota shape is vacuous for the same reason
       (the class declares no member).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.54 Note verbatim (already verbatim,
       line-wrapped); __init__ has no docstring.
     - note (Step 4, drift pass 2026-10-13): full **wipe + rewrite** executed per Rule
@@ -1973,7 +2003,6 @@ pending that confirmation.
       No leaked `# noqa` fragment (the defect the `DiagRequirementIdString` /
       `Ip4AddressString` rows found) and no stale sentence survives the wipe.
       `test_PrimitiveTypes.py` 338 passed; audit still PASS.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; MCD-IDENTIFIER literal on consumers.
     - note (Step 5, drift pass 2026-10-13): the "N/A — no own XML element" half is right,
       but coverage was audited on **both** sides rather than assumed (the row's "nothing
@@ -2004,7 +2033,6 @@ pending that confirmation.
       writer `save` and parser `load` both validate against the bundled R23-11 schema.
       **No behavioural Red** — 3 passed on first run; the observable Red state is the
       unpinned path itself.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-13): **no parser/writer change needed** —
       verified, not assumed. Reader and writer checked **separately** (Rule 0025 — the
@@ -2050,7 +2078,6 @@ pending that confirmation.
       spec type preserved, proven by the Step 5 test. The new test deliberately asserts
       nothing about `McDataInstance`'s `S`/`T`, so it neither papers over that defect nor
       depends on it.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column (block inserted — the class had no
       checklist); `# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.54,
       p.111`; marker withheld (batch mode).
@@ -2067,7 +2094,6 @@ pending that confirmation.
       re-justified **independently of the writer** in Step 1. `audit_class.py` BLOCK /
       ROWS / SPECLINE / CITATION / SPACING / DOCTAIL / BASE / MEMBER / DOC all clean;
       SPEC-BASE and STAMP report INFO only, both expected before 9b.
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
     - note (Step 8, drift pass 2026-10-13): **no deviation rows remain**, so nothing
       withholds the stamp (Rule 0014). The field↔spec cross-check passes in **both**
@@ -2088,7 +2114,6 @@ pending that confirmation.
       `readMcDataInstance` Rule 0025 asymmetry — the last one belongs to the
       `McDataInstance` row (`docs/plan/sync-todo/Group23.md:157`) and is **not** this
       row's to fix (Rule 0017.1).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-13 (full battery, below);
     9b confirmed 2026-10-13 (all 12 pre-stamp items re-derived from source per Rule 0026 —
     the row's 2026-09-30 "steps 1-8 done" prose was audited, not trusted; marker
     `# Spec verified: R23-11 (2026-10-13, user 9b confirmation)` written immediately after
@@ -2128,7 +2153,17 @@ pending that confirmation.
       explicit user direction). That fix is tracked on the `McDataInstance` row in
       `docs/plan/sync-todo/Group23.md`, not here.
     - note: sync commit recorded on the row header.
-- [x] `RegularExpression` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.60, p.112 — sync commit 50da7d5e2
+- [ ] `RegularExpression` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.60, p.112 — sync commit 50da7d5e2 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 50da7d5e2) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 50da7d5e2): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-14): no `# Spec verified:` marker in src, so the 2026-09-30
     "steps 1-8 done" prose is not evidence (Rule 0026). Steps re-walked from Step 1 against
@@ -2144,7 +2179,6 @@ pending that confirmation.
     `DateTime` row's Step 8(a) already listed** (`RegularExpression` named among the 13
     primitives with a live pair and no leaf test) — the row was written before that audit.
     No product defect: no `src/` file changed in this pass.
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.60 (trailing-caption, p.112 via pdf_page.py); Note verbatim
       in docstring + Tags; zero attribute rows.
     - note (Step 1, drift pass 2026-10-14): the row's caption placement was **wrong** —
@@ -2172,7 +2206,6 @@ pending that confirmation.
       `REGULAR-EXPRESSION--SIMPLE` (l.141597) is a **bare `xsd:string` restriction with no
       `xsd:pattern` facet** — the opposite of `McdIdentifier` / `Ip6AddressString`, so no
       fixture value can be machine-validated against a pattern (see Step 2).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestRegularExpression added (init + setValue round-trip) — passes
       immediately (no Red observable; the prior instantiability-only test stays).
     - note (Step 2, drift pass 2026-10-14): the row's "nothing to fix" was accurate about
@@ -2194,7 +2227,6 @@ pending that confirmation.
       **No behavioural Red**: the pre-existing `ARLiteral` base already implements both
       contracts, so the new asserts passed on first run — 9 passed for `-k RegularExpression`
       (was 2). The observable Red state for this row is the two coverage gaps themselves.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
     - note (Step 3, drift pass 2026-10-14): **no implementation change needed**, re-derived
       from source rather than trusted. AST: own methods == `['__init__']` (checklist ==
@@ -2206,7 +2238,6 @@ pending that confirmation.
       0011 (member order) and 0008 (attribute spacing) are **vacuous** — zero own members,
       so there is nothing to name, shape, order or space; Rule 0022's quota shape is vacuous
       for the same reason (gate still run at 9a: 3 passed).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): FABRICATED class docstring ("Represents a regular expression in
       AUTOSAR models...") REPLACED with the Table 4.60 Note verbatim + Tags (Rule 0012.2.3
       wipe-first); __init__ has no docstring.
@@ -2219,7 +2250,6 @@ pending that confirmation.
       records on the `UriString` row). Zero own members ⇒ the per-attribute docstring loop
       is vacuous; `__init__` carries no docstring; `Tags:` tail kept at the class level
       (Rule 0012.2.5.3), which is the only place one exists.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; REGULAR-EXPRESSION literal on consumers.
     - note (Step 5, drift pass 2026-10-14): the "N/A — no own XML element" half is right
       (XSD `complexType REGULAR-EXPRESSION` l.141580 is `xsd:simpleContent` over
@@ -2253,7 +2283,6 @@ pending that confirmation.
       `test_sdg_def.py`, `test_writer_ecuc_def.py`) assert `getPattern().getValue()` /
       `getRegularExpression().getValue()` but **not** `isinstance(..., RegularExpression)` —
       that property was previously unpinned anywhere, which is what the new leaf tests fix.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-14): **no parser/writer change needed** — verified,
       not assumed. Reader and writer each checked **separately** (Rule 0025 — the writer's
@@ -2266,7 +2295,6 @@ pending that confirmation.
       **no Rule 0013.1 double-write** — the writer has exactly **1** call site of
       `setChildElementOptionalRegularExpression`. Round-trip proven lossless by the new
       Step 5 leaf tests.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.60, p.112`; marker withheld
       (batch mode).
@@ -2281,7 +2309,6 @@ pending that confirmation.
       same order, all `[x]`, no `# type:` in the file, exactly **0** provenance markers in
       the block (correctly withheld pre-9b). `reader [—] writer [—]` on the `__init__` row
       is correct and was re-justified **independently of the writer** in Step 5.
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
     - note (Step 8, drift pass 2026-10-14): **no deviation rows remain**, so nothing
       withholds the stamp (Rule 0014). The field↔spec cross-check passes in **both**
@@ -2311,7 +2338,6 @@ pending that confirmation.
       ECUC consumer classes' own rows, not to this one (Rule 0017.1). The same row-family
       debt the `Ip6AddressString` sibling recorded for its writer-side consumers, but here
       it is **reader-side too**, which makes it a stronger candidate for that pass.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, RE-RUN 2026-10-14, full battery): full suite **26,212 passed / 0 failed**
       (integration round-trip included, XSD validation gates ON per Rule 0027);
       `test_PrimitiveTypes.py -k RegularExpression` **9 passed** (was 2); both leaf-helper
@@ -2361,7 +2387,17 @@ pending that confirmation.
       **test-coverage** gaps (Steps 2 and 5), the same shape the `DateTime`,
       `Ip4AddressString`, `Ip6AddressString` and `McdIdentifier` drift passes each found.
     - note: sync commit recorded on the row header.
-- [x] `RevisionLabelString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.61, p.113 — sync commit 2b739f406
+- [ ] `RevisionLabelString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.61, p.113 — sync commit 2b739f406 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 2b739f406) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 2b739f406): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-14): **no `# Spec verified:` marker in src**, so the
     2026-09-30 "steps 1-8 done" prose is not evidence (Rule 0026). Steps re-walked from
@@ -2383,7 +2419,6 @@ pending that confirmation.
     claim that nothing needed pinning. **This is exactly the debt the `DateTime` row's
     Step 8(a) already listed** (`RevisionLabelString` named among the 13 primitives with a
     live pair and no leaf test) — the row was written before that audit.
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.61 (trailing-caption, p.113 via pdf_page.py); Note verbatim
       in docstring (bulleted legal-pattern list as rendered); zero attribute rows.
     - note (Step 1, drift pass 2026-10-14): Table 4.61 re-derived from the R23-11 markdown
@@ -2418,7 +2453,6 @@ pending that confirmation.
       *can* be machine-validated here (unlike the `RegularExpression` sibling, whose
       `--SIMPLE` is a bare `xsd:string`) — which is how the Step 2 fixture defect was
       proven.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): init + value round-trip tests pre-existed (parametrized entry
       RevisionLabelString "R23-11") and pass — no Red observable, nothing to fix.
     - note (Step 2, drift pass 2026-10-14): the row's "nothing to fix" was accurate about
@@ -2454,7 +2488,6 @@ pending that confirmation.
       contracts (`setValue` guards `None` and returns `self`, `PrimitiveTypes.py`
       l.109-113), so the new asserts passed on first run. The observable Red state for this
       row is the fixture violation + the two coverage gaps themselves.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
     - note (Step 3, drift pass 2026-10-14): **no implementation change needed**, re-derived
       from source rather than trusted. AST: own methods == `['__init__']` (checklist ==
@@ -2468,7 +2501,6 @@ pending that confirmation.
       (attribute spacing) are **vacuous** — zero own members, so there is nothing to name,
       shape, order or space; Rule 0022's quota shape is vacuous for the same reason (the
       gate is still run at 9a: 3 passed).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.61 Note verbatim (byte-identical, already
       carried the full pattern text); __init__ has no docstring.
     - note (Step 4, drift pass 2026-10-14): **real defect found and fixed** — the docstring
@@ -2488,7 +2520,6 @@ pending that confirmation.
       to markdown **and** to the XSD, all 3 `Tags:` still set- **and order-equal**, and
       `__init__` still carries no docstring (zero own members ⇒ the per-attribute loop is
       vacuous).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; REVISION-LABEL-STRING literal on
       consumers.
     - note (Step 5, drift pass 2026-10-14): the "N/A — no own XML element" half is right
@@ -2531,7 +2562,6 @@ pending that confirmation.
       instead of `RevisionLabelString()` turned the new parser cases Red with
       `isinstance(<ARLiteral object>, RevisionLabelString)`. Mutant reverted;
       `git diff --stat src/armodel/parser` empty afterwards.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-14): **no parser/writer change needed** — verified,
       not assumed. Reader and writer checked **separately** (Rule 0025 — the writer's
@@ -2559,7 +2589,6 @@ pending that confirmation.
       and `RegularExpression` rows); `arxml_writer.py` has **0** hits.
       Round-trip proven lossless by the new Step 5 leaf tests plus the pre-existing
       document-level `LifeCyclePeriod`/`LifeCycleInfo` round-trips.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): checklist had `# Spec:` + 5-column rows but no release column —
       rewritten to the 6-column format with release column (Rule 0012.3 gain-on-pass);
       marker withheld (batch mode).
@@ -2579,7 +2608,6 @@ pending that confirmation.
       `DateTime` shape). `audit_class.py` BLOCK / ROWS / SPECLINE / CITATION / SPACING /
       DOCTAIL / BASE / MEMBER / DOC all clean; SPEC-BASE and STAMP report INFO only, both
       expected before 9b.
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
     - note (Step 8, drift pass 2026-10-14): **no deviation rows remain**, so nothing
       withholds the stamp (Rule 0014). The field↔spec cross-check passes in **both**
@@ -2597,7 +2625,6 @@ pending that confirmation.
       **Non-deviation findings were fixed rather than recorded here**: the Step 1/4
       invented-colon docstring gap and the two Step 2/Step 5 coverage gaps. Rule 0016.3:
       the R23-11 table exists, so the R4.3.1 fallback does not apply.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, RE-RUN 2026-10-14, full battery): full suite **26,227 passed / 0 failed**
       (integration round-trip included, XSD validation gates **ON** per Rule 0027);
       `test_PrimitiveTypes.py` **353 passed** (was 338) and `-k RevisionLabelString`
@@ -2727,7 +2754,17 @@ pending that confirmation.
       are candidate leaf-test additions for a future drift pass; the rest are still `[ ]`
       rows further down this file.
     - note: sync commit recorded on the row header.
-- [x] `StrongRevisionLabelString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.64, p.114 — sync commit 953a92b70
+- [ ] `StrongRevisionLabelString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.64, p.114 — sync commit 953a92b70 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 953a92b70) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 953a92b70): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-10-12 (2383 passed
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-14): re-derived every Steps 1-8 claim from source and the
     spec rather than trusting the row prose (Rule 0026). The row held on almost every axis
@@ -2757,7 +2794,6 @@ pending that confirmation.
     retraction, the corrected owner list, and the user's decision on the resulting judgment
     call are in the Step 5 note below — **read that retraction before relying on anything
     in it.**
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.64 (trailing-caption render, p.114 via pdf_page.py); Package
       M2::...::GeneralTemplateClasses::PrimitiveTypes; kind Primitive — Package row + Note
       only, zero Attribute/Base rows (sole member = inherited literal value); Note verbatim
@@ -2777,7 +2813,6 @@ pending that confirmation.
       over `STRONG-REVISION-LABEL-STRING--SIMPLE` (l.143581, which carries the
       `xsd:pattern` facet), stereotype `primitive` (not `atpObject`), attributeGroup
       `AR:AR-OBJECT` only.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): test_StrongRevisionLabelString.py added (init + subclass-of-ARLiteral +
       setValue/getValue round-trip + None no-op), sibling test shape; 4 passed — no Red
       observable (pre-existing stub already inherits ARLiteral behavior, as with
@@ -2807,7 +2842,6 @@ pending that confirmation.
       Left the two pre-existing tests untouched (incl. the `test_set_value_none_no_op`
       name, which differs from the house `test_set_value_none_is_noop` but covers the same
       contract — renaming was judged churn without coverage gain; flagging for 9b).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): explicit `__init__` added (super().__init__()); ARLiteral base kept —
       zero own members, field-to-spec cross-check PASSES (no fabrication).
     - note (Step 3, drift pass 2026-10-14): **no implementation change needed** — re-derived
@@ -2830,7 +2864,6 @@ pending that confirmation.
       (`tests/test_armodel/test_model_imports.py`). Rules 0001.5/0001.6/0011/0008 and the
       Rule 0022 quota shape are **vacuous** — zero own members (the Rule 0022 gate is still
       run at 9a: 3 passed).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): single-blob stub docstring REPLACED (Rule 0012.2.3 wipe-first) with the
       Table 4.64 Note verbatim + bulleted legal patterns + Tags block (pattern per XSD
       ground truth); __init__ has no docstring.
@@ -2855,7 +2888,6 @@ pending that confirmation.
       verbatim (Rule 0012.2.5.3); `r"""` raw-string form matches the 13 other
       backslash-bearing pattern primitives in the module. `__init__` still carries no
       docstring, and the per-attribute loop is vacuous (zero own members).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — value-carried literal, no own XML element; consumed as
       attribute/text value on consumer elements; no parser/writer dispatch exists.
     - note (Step 5, drift pass 2026-10-14): **the row's "N/A" is WRONG as written** — a real
@@ -2936,7 +2968,6 @@ pending that confirmation.
       `assert False + where False = isinstance(<ARLiteral object>, StrongRevisionLabelString)`.
       Mutant reverted; `git diff --stat src/armodel/parser/abstract_arxml_parser.py` after
       the revert shows only the 14 intended added lines.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-14): the pair **is** now added —
       `getChildElementOptionalStrongRevisionLabelString`
@@ -2972,7 +3003,6 @@ pending that confirmation.
       Round-trip is **leaf-level** here (writer-emit + reader-materialize, both gated by the
       new Step 5 tests); there is no document-level consumer to round-trip, for the reason
       given in Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.64, p.114`; marker withheld
       (batch mode); audit PASS (BASE warn = value-carried type, expected).
@@ -2989,7 +3019,6 @@ pending that confirmation.
       count 0. `reader [—] writer [—]` on the `__init__` row stays **correct**: the XSD
       complexType is `simpleContent` with **zero** child elements (nothing to dispatch on),
       re-justified in Step 5 independently of the writer side.
-  - [x] Step 8 — Deviations
     - note (Step 8): none; markdown render artifacts grounded on XSD
       AUTOSAR_00052.xsd:143564 (see Step 1); no missing referenced classes.
     - note (Step 8, drift pass 2026-10-14): **no deviation rows remain**, so nothing withholds
@@ -3012,7 +3041,6 @@ pending that confirmation.
       rows, **not** a deviation row. Added the one-line entry there, next to `McdIdentifier`.
       **Non-deviation findings were fixed rather than recorded**: the Step 5/6 missing leaf
       pair and the Step 2 coverage gap.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-12 (2383 passed
     GeneralTemplateClasses + member-annotations; audit PASS — BASE warn = value-carried
     type; ruff/black/mypy clean; regen --check reports expected batch-deferral drift);
     9b deferred to batch confirmation (user instruction)
@@ -3170,10 +3198,19 @@ pending that confirmation.
       `SdgClass.sdgConstraint`, `SdgAbstractForeignReference.destMetaClass` and
       `FullBindingTimeEnum` in this file.
     - note: sync commit recorded on the row header.
-- [x] `SymbolString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.65, p.114 — sync commit cd5f8c7ac
+- [ ] `SymbolString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.65, p.114 — sync commit cd5f8c7ac — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit cd5f8c7ac) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit cd5f8c7ac): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-10-14 (26245 passed / 0 failed:
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - commit: cd5f8c7ac
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1, corrected 2026-10-14 by Rule 0026 re-audit): Table 4.65 (trailing-caption
       render, p.114 via pdf_page.py); Package M2::...::GeneralTemplateClasses::PrimitiveTypes;
       class Note verbatim in docstring + Tags; table kind Primitive (no Base row) → ARLiteral
@@ -3183,7 +3220,6 @@ pending that confirmation.
       CIdentifier Table 4.45, VerbatimString Table 4.67; the XSD attributeGroup
       SYMBOL-STRING, AUTOSAR_00052.xsd l.118698, holds NAME-PATTERN only). Retracted — the
       class never modeled it; only the note was wrong.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2, corrected 2026-10-14): TestSymbolStringMembers in test_PrimitiveTypes.py
       — init defaults + get/setNamePattern round-trip incl. None no-op, plus
       `test_name_pattern_carries_spec_type` asserting via `typing.get_type_hints` that the
@@ -3193,7 +3229,6 @@ pending that confirmation.
       genuine Red on the type assertion (`Optional[str]` vs `Optional[String]`) — note that a
       value-only test does NOT go Red here, since Python does not enforce annotations at
       runtime; the drift is only observable through `get_type_hints` or the writer.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3, corrected 2026-10-14): `namePattern` is a single PEP 526 member under its
       Note comment with the matched get/set pair and chaining, mirroring the stamped
       CIdentifier/Identifier shape. The original note recorded the member as `Optional[str]`
@@ -3201,12 +3236,10 @@ pending that confirmation.
       to `Optional[String]` in field, getter return and setter parameter; the setter also
       gained the `-> "SymbolString"` return annotation its Identifier/CIdentifier siblings
       carry (it previously had none).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4, re-verified 2026-10-14): class docstring = Table 4.65 Note verbatim +
       Tags block; member inline comments + getter/setter docstrings = the namePattern row
       Note verbatim incl. the `Tags: xml.attribute=true` tail at every level; __init__ has no
       docstring. Verified by mechanical diff (0 deltas) — no wipe/rewrite needed.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5, corrected 2026-10-14): NOT N/A — the original note claimed no reader/writer
       coverage. NAME-PATTERN is an XSD **attribute** on the SYMBOL-STRING complexType
       (`xml.attribute="true"`), so it rides the matched Rule 0013.2 leaf pair
@@ -3216,7 +3249,6 @@ pending that confirmation.
       and writer TestSymbolStringLeaf (typed write + absent → no attribute emitted + None →
       nothing), both in the tests/test_armodel/{parser,writer}/test_primitive_leaf_helpers.py
       leaf-helper suites. 2026-10-14 re-run seen genuine Red in BOTH directions.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6, corrected 2026-10-14): both sides of the leaf pair fixed. Reader now
       builds `String().setValue(name_pattern)`; writer now emits
       `name_pattern.getValue()`. This also closed a latent XSD-invalid serialization bug —
@@ -3224,14 +3256,12 @@ pending that confirmation.
       would have written a `String` **object** into an XML attribute once the field was
       spec-typed. Matches the existing attribute-form `BLUEPRINT-VALUE` precedent
       (arxml_writer.py writeLLongName / arxml_parser.py readLLongName).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7, corrected 2026-10-14): 6-column block with release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.65, p.114`; marker withheld
       pending 9b. The reader/writer columns were corrected in this pass — the original block
       marked all three rows `[—]` reader AND `[—]` writer, understating real coverage; now
       `setNamePattern` carries `reader [x]` and `getNamePattern` `writer [x]` (Rule 0002:
       reader [x] on the mutator row, writer [x] on the getter row). audit BLOCK/ROWS clean.
-  - [x] Step 8 — Deviations
     - note (Step 8, corrected 2026-10-14): no deviations — tracker gains a "No deviations"
       entry plus the Rule 0026 re-audit note in docs/examples/method_deviation_by_class.md.
       The original note here rationalized keeping `Optional[str]` as "matching stamped
@@ -3259,7 +3289,6 @@ pending that confirmation.
       docs/plan/rule-0003-unquote-annotations.md (which also records a live pre-existing
       `get_type_hints` NameError in transformer/abstract.py found during the survey).
     - note: sync commit recorded on the row header.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-14 (26245 passed / 0 failed:
     full suite incl. integration round-trips; ruff clean; black clean on all 6 touched files;
     mypy at the 13 pre-existing baseline errors in connector_xlsx_parser/excel_parser/os_export,
     verified identical with changes stashed; member-annotation gate 3 passed; audit_class.py
@@ -3269,7 +3298,17 @@ pending that confirmation.
     `Optional[String]`) — a value-only test does NOT go Red here since Python does not enforce
     annotations at runtime; reader/writer Red in both directions (parser returned a raw str,
     writer assigned a `String` object straight into `Element.attrib`).
-- [x] `UriString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.66, p.114 — sync commit 932196e6c
+- [ ] `UriString` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.66, p.114 — sync commit 932196e6c — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 932196e6c) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 932196e6c): Deviations; Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-15 (full battery, below);
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-15): no `# Spec verified:` marker in src, so the 2026-09-30
     "steps 1-8 done" prose is not evidence (Rule 0026). Every claim re-derived from source and
@@ -3285,7 +3324,6 @@ pending that confirmation.
     half-right: right that the class owns no element, wrong as a claim that nothing needed pinning.
     **No product defect** — `git status -- src/` is empty at the end of this pass, i.e. the class
     already matched Table 4.66 on every structural axis.
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.66 (trailing-caption, p.114 via pdf_page.py); Note verbatim
       in docstring + Tags; zero attribute rows.
     - note (Step 1, drift pass 2026-10-15): **the row's claims hold — no defect at this step.**
@@ -3314,7 +3352,6 @@ pending that confirmation.
       the sibling rows). No page-split artifact and no leaked `# noqa` fragment (the defect the
       `DiagRequirementIdString` / `Ip4AddressString` rows found) — the file's single `noqa` is a
       legitimate code comment at l.199.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): init + value round-trip tests pre-existed (parametrized entry
       UriString "https://example.com/resource") and pass — no Red observable, nothing to
       fix.
@@ -3334,7 +3371,6 @@ pending that confirmation.
       **No behavioural Red**: the pre-existing `ARLiteral` base already satisfies both contracts
       (`setValue` guards `None` and returns `self`, `PrimitiveTypes.py` l.137-141), so the new
       asserts passed on first run. The observable Red state for this row is the coverage gap.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
     - note (Step 3, drift pass 2026-10-15): **no implementation change needed** — re-derived
       from source by AST + runtime, not trusted. `PrimitiveTypes.py` lines 359-374: own methods
@@ -3348,7 +3384,6 @@ pending that confirmation.
       Rules 0001.5/0001.6/0011/0008 and the Rule 0022 quota shape are **vacuous** — zero own
       members, so there is nothing to name, shape, order or space (the Rule 0022 gate is still
       run at 9a: 3 passed).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): FABRICATED class docstring ("This represents a URI string value.")
       REPLACED with the Table 4.66 Note verbatim + Tags (Rule 0012.2.3 wipe-first);
       __init__ has no docstring.
@@ -3361,7 +3396,6 @@ pending that confirmation.
       Zero own members ⇒ the per-attribute docstring loop is vacuous; `__init__` still carries
       no docstring; the `Tags:` tail is kept at the class level (Rule 0012.2.5.3), which is the
       only place one exists.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; URI-STRING literal on consumers.
     - note (Step 5, drift pass 2026-10-15): the "N/A — no own XML element" half is right (XSD
       `complexType URI-STRING`, l.145141, is `simpleContent` over `URI-STRING--SIMPLE` with
@@ -3399,7 +3433,6 @@ pending that confirmation.
       exact Rule 0013.2 failure mode; (ii) mutating the writer leaf to drop `writeARType` turned
       the `T` assert Red with `KeyError: 'T'`. Both mutants reverted, `git diff --stat -- src/`
       empty afterwards.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-15): **no parser/writer change needed** — verified, not
       assumed. Reader and writer checked **separately** (Rule 0025 — the writer's presence was
@@ -3418,7 +3451,6 @@ pending that confirmation.
       chained `set`/`create`/`add` on a receiver in the UriString path (0 hits); 0
       `AUTOSAR.getInstance()` hits in either helper. The **base**-helper requirement is vacuous
       (an `ARLiteral` primitive owns no element); `audit_class.py BASE`/`MEMBER` agree.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): XSD-style `# Spec:` line replaced with the markdown-table citation
       and the block rewritten to the 6-column format with release column; marker
       withheld (batch mode).
@@ -3432,7 +3464,6 @@ pending that confirmation.
       `# type:` in the file, exactly **0** provenance markers in the block (correctly withheld
       pre-9b). `reader [—] writer [—]` on the `__init__` row is **correct** and was re-justified
       **independently of the writer** in Step 5.
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
     - note (Step 8, drift pass 2026-10-15): **no deviation rows remain**, so nothing withholds
       the stamp (Rule 0014). Field-to-spec cross-check passes in **both** directions (zero
@@ -3450,7 +3481,6 @@ pending that confirmation.
       `StrongRevisionLabelString`. Same finding as the `StrongRevisionLabelString` row.
       **Non-deviation findings were fixed rather than recorded here**: the Step 2 house-bar test
       gap and the Step 5 leaf-coverage gap.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a RE-RUN 2026-10-15 (full battery, below);
     9b confirmed 2026-10-15 (all 14 pre-stamp items re-derived from source per Rule 0026 —
     the row's 2026-09-30 "steps 1-8 done" prose was audited, **not** trusted; marker
     `# Spec verified: R23-11 (2026-10-15, user 9b confirmation)` written immediately after
@@ -3511,7 +3541,17 @@ pending that confirmation.
       prior figure is not a claim about `UriString` and was not re-derived here (Rule 0017.1, one
       class per session); recorded so a future reader does not read either number as this row's
       evidence.
-- [x] `VerbatimStringPlain` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.68, p.115 — sync commit afa307b28
+- [ ] `VerbatimStringPlain` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.68, p.115 — sync commit afa307b28 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit afa307b28) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit afa307b28): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-17): **no `# Spec verified:` marker in src**, so the
     2026-09-30 "steps 1-8 done" prose is not evidence (Rule 0026). Every claim re-derived
@@ -3529,7 +3569,6 @@ pending that confirmation.
     every existing test. Both closed in this pass. **No product defect** — `git status --
     porcelain src/` is empty at the end of this pass, i.e. the class already matched Table
     4.68 on every structural axis; only tests changed.
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1, 2026-09-30, retained): Table 4.68 (leading-caption page-split, p.115 via
       pdf_page.py); Note verbatim in docstring; zero attribute rows (sibling VerbatimString
       carries blueprintValue/xmlSpace — NOT part of this class's table).
@@ -3587,7 +3626,6 @@ pending that confirmation.
       **The container shape, by contrast, DID change between releases** — see the Step 8
       R4.3.1 cross-check note, which carries that finding and **corrects** the accepted
       leaf-pair deviation's supporting rationale to be release-scoped.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2, 2026-09-30, retained): TestVerbatimStringPlain pre-existed (init +
       setValue round-trip) and passes — no Red observable, nothing to fix.
     - note (Step 2, drift pass 2026-10-17): the row's "nothing to fix" was accurate about
@@ -3610,7 +3648,6 @@ pending that confirmation.
       `self`), so the new asserts passed on first run — **10 passed** for `-k VerbatimStringPlain`
       (was 2). The observable Red state for this row is the coverage gap itself, the same
       shape the `DateTime` / `RevisionLabelString` / `UriString` drift passes each found.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3, 2026-09-30, retained): field-to-spec cross-check PASSES (zero attrs; no
       fabricated members).
     - note (Step 3, drift pass 2026-10-17): **no implementation change needed** — re-derived
@@ -3626,7 +3663,6 @@ pending that confirmation.
       (attribute spacing) and the Rule 0022 quota shape are **vacuous** — zero own members, so
       there is nothing to name, shape, order or space (the Rule 0022 gate is still run at 9a:
       **3 passed**).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4, 2026-09-30, retained): class docstring = Table 4.68 Note verbatim
       (byte-identical); __init__ has no docstring.
     - note (Step 4, drift pass 2026-10-17): **no change needed** — the replacement really is
@@ -3639,7 +3675,6 @@ pending that confirmation.
       **not** a fabricated docstring (the defect the same file still records on the
       `RegularExpression` and `UriString` rows). Zero own members ⇒ the per-attribute loop is
       vacuous; `__init__` still carries no docstring (Rule 0012.2.4 / 0012.2.5.2).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6, 2026-09-30, retained): N/A — no own XML element; VERBATIM-STRING-PLAIN
       literal on consumers.
     - note (Step 5, drift pass 2026-10-17): the "no own XML element" half is **correct** and
@@ -3688,7 +3723,6 @@ pending that confirmation.
       cases that assert only `.getValue()`, which is the point — the value-only asserts would
       **not** have caught the degradation. Mutant reverted; `git diff --stat --
       src/armodel/parser/arxml_parser.py` is empty afterwards.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6, 2026-09-30, retained): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-17): **no parser/writer change needed** — verified,
       not assumed. Reader and writer checked **separately** (Rule 0025 — the writer's presence
@@ -3706,7 +3740,6 @@ pending that confirmation.
       `StrongRevisionLabelString` and `UriString` rows recorded, so this class is not part of
       any asymmetry; it is simply **not** in the pair set (`VerbatimString` is, by contrast).
       Round-trip proven **lossless end-to-end** by the new Step 5 tests.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7, 2026-09-30, retained): 5-column rows gained the release column (Rule
       0012.3 gain-on-pass); marker withheld (batch mode).
     - note (Step 7, drift pass 2026-10-17): **no change needed** — the block is already at the
@@ -3722,7 +3755,6 @@ pending that confirmation.
       the `__init__` row is **correct** (Rule 0002: `[—]` for no-XML members, and this class
       has no accessors at all), re-justified independently in Step 5 — the XSD complexType is
       `simpleContent` with zero child elements.
-  - [x] Step 8 — Deviations
     - note (Step 8, 2026-09-30, retained): none; no missing referenced classes.
     - note (Step 8, drift pass 2026-10-17): **no `naming` / `type` / `missing` deviation row
       and no Rule 0010 placeholder** ⇒ nothing withholds the stamp (Rule 0014). The field↔spec
@@ -3831,7 +3863,6 @@ pending that confirmation.
       full suite passes, so nothing is currently broken — it is **forward-looking debt** for
       whoever syncs `Sd` (GenericStructureTemplate Table 4.21). Recorded, **not** touched here
       (Rule 0017.1, one class per session).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, RE-RUN 2026-10-17, full battery): full suite **26,322 passed / 0 failed**
       (integration round-trip included, XSD validation gates ON per Rule 0027). The prior
       baseline in this file is **26,307** (the `UriString` row's post-sync total), so the delta
@@ -3936,7 +3967,17 @@ pending that confirmation.
       full suite is green, so nothing is broken today, but it is real cross-release debt.
       The class's own spec contract is unaffected: `VerbatimStringPlain` is structurally
       **identical** in both corpora. Recorded in the Step 1 and Step 8 notes; no code changed.
-- [x] `CseCodeType` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.75, p.165; also CP_TPS_SoftwareComponentTemplate Table 4.15, p.110 — sync commit 33e3524e3
+- [ ] `CseCodeType` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 4.75, p.165; also CP_TPS_SoftwareComponentTemplate Table 4.15, p.110 — sync commit 33e3524e3 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 33e3524e3) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 33e3524e3): Deviations; Verify (9a) + confirm (9b) — 9a re-run 2026-10-17 (**26,339 passed / 0 failed**
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note (drift re-sync, 2026-10-17): **no `# Spec verified:` marker in src**, so the
     2026-09-30 "steps 1-8 done" prose is not evidence (Rule 0026). Every claim re-derived
@@ -3951,7 +3992,6 @@ pending that confirmation.
     pair is **live on both sides with a real typed consumer**, yet **no `TestCseCodeTypeLeaf`
     existed** on either side. **No product defect** — `git status --porcelain src/` is empty at
     the end of this pass, i.e. the class already matched Table 4.75 on every structural axis.
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 4.75 FO_TPS primary (p.165 via pdf_page.py); Note verbatim in
       docstring + Tags (CSE-CODE-TYPE-STRING, xsd type unsignedInt); zero attribute rows.
     - note (Step 1, drift pass 2026-10-17): **the row's claims hold — no defect at this
@@ -4003,7 +4043,6 @@ pending that confirmation.
       for this class — the only cross-release difference nearby is the *consumer's*
       multiplicity (`MultidimensionalTime.cseCode` is `0..1` in R23-11 Table 4.74 but `1` in
       R4.3.1 Table 4.98), which is that class's row, not this one.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestCseCodeType pre-existed (init + setValue round-trip) and passes —
       no Red observable, nothing to fix.
     - note (Step 2, drift pass 2026-10-17): the row's "nothing to fix" was accurate about
@@ -4038,7 +4077,6 @@ pending that confirmation.
       **No behavioural Red**: the pre-existing `ARLiteral` base already satisfies both
       contracts (`setValue` guards `None` and returns `self`), so the new asserts passed on
       first run. The observable Red state for this row is the coverage gap itself.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check PASSES (zero attrs; no fabricated members).
     - note (Step 3, drift pass 2026-10-17): **no implementation change needed** — re-derived
       from source by AST + runtime, not trusted. `PrimitiveTypes.py` L430-447: own methods
@@ -4061,7 +4099,6 @@ pending that confirmation.
       and the Rule 0022 quota shape are **vacuous** — zero own members, so there is nothing to
       name, shape, order or space (the Rule 0022 gate is still run at 9a: 3 passed). Green:
       `-k CseCodeType` **9 passed / 0 failed** after the Step 2 additions (was 2).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 4.75 Note verbatim (byte-identical);
       __init__ has no docstring.
     - note (Step 4, drift pass 2026-10-17): **no change needed** — the replacement really is
@@ -4076,7 +4113,6 @@ pending that confirmation.
       the `RegularExpression` and `UriString` rows). Zero own members ⇒ the per-attribute
       docstring loop is vacuous; `__init__` carries no docstring (Rule 0012.2.4 / 0012.2.5.2);
       the `Tags:` tail is kept at the class level (Rule 0012.2.5.3), the only place one exists.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; CSE-CODE-TYPE-STRING literal on
       consumers.
     - note (Step 5, drift pass 2026-10-17): the "no own XML element" half is right (XSD
@@ -4148,7 +4184,6 @@ pending that confirmation.
       scaffolding behaviour, not a writer defect) — the docstring records this so a future
       reader does not mistake the scaffolding for a round-trip. This is the Rule 0027 gate
       honoured at the level the model currently allows, with **no** `validate=False` opt-out.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
     - note (Step 6, drift pass 2026-10-17): **no parser/writer change needed** — verified,
       not assumed. Reader and writer checked **separately** (Rule 0025 — the writer's presence
@@ -4172,11 +4207,9 @@ pending that confirmation.
       path's own base-helper balance (`writeIdentifiable` in `writeEcuTiming` /
       `writeAgeConstraint` vs their readers) is those classes' rows; `audit_class.py BASE` and
       `MEMBER` agree independently ("value-carried type").
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 4.75, p.165`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; no missing referenced classes.
     - note (Step 8, drift pass 2026-10-17): **no `naming` / `type` / `missing` deviation row
       and no Rule 0010 placeholder** ⇒ nothing withholds the stamp (Rule 0014). The field↔spec
@@ -4287,7 +4320,6 @@ pending that confirmation.
       is float-valued) remain recorded here, **not fixed and no new row opened** — whichever
       later session owns the `Float` / `Integer` / `Numerical` rows should pick them up
       (Rule 0017.1: one class per session).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a re-run 2026-10-17 (**26,339 passed / 0 failed**
     full battery); 9b **confirmed by user 2026-10-17** — decision *"let us keep current
     implementation"* ⇒ base stays `ARLiteral` (no `PositiveInteger` switch, no relocation);
     marker written in src: `# Spec verified: R23-11 (2026-10-17, user 9b confirmation)`
@@ -4324,7 +4356,17 @@ pending that confirmation.
       **Two mutants applied and reverted during the pass**, each proven to turn new tests Red
       (details in the Step 5 note); after the reverts `git diff --stat -- src/` is empty, which
       is the same evidence stated above.
-- [x] `EvaluatedVariantSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 7.23, p.257 — commit 2497bb0d7
+- [ ] `EvaluatedVariantSet` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 7.23, p.257 — commit 2497bb0d7 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 2497bb0d7) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 2497bb0d7): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26349 passed;
   - module: M2/AUTOSARTemplates/GenericStructure/VariantHandling/__init__.py
   - note (9b re-sync delta, 2026-10-17): no `# Spec verified:` marker existed, so per Rules 0012.1/0026 the
     class was re-derived from source rather than trusted. Found and fixed: (a) setApprovalStatus /
@@ -4334,100 +4376,95 @@ pending that confirmation.
     sentence → wipe-and-rewrite to the markdown Note verbatim (Rule 0012); (c) the model test lacked
     None-no-op coverage and spec-contract pins → added (Rule 0006). Marker now `# Spec verified: R23-11
     (2026-10-17, user 9b confirmation)`.
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 7.23 (header-cell lookup; p.257 via pdf_page.py); Package
       M2::...::GenericStructure::VariantHandling — REHOUSED from the ARPackage.py stub
       to join its stamped sibling PredefinedVariant; Base ARElement (most-derived);
       attrs in displayed order approvalStatus (NameToken, 1, attr), evaluatedElement
       (CollectableElement, *, ref → evaluatedElementRefs), evaluatedVariant
       (PredefinedVariant, *, ref → evaluatedVariantRefs).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestEvaluatedVariantSet added to test_VariantHandling.py (factory
       creation via ARPackage.createEvaluatedVariantSet + init defaults + setApprovalStatus
       + addRef chaining) — seen Red before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): ARElement subclass with (parent, short_name) ctor (PredefinedVariant
       house shape); Optional[NameToken] + two List[RefType] members PEP 526 under their
       Notes; ARPackage.createEvaluatedVariantSet factory added (IsElementExists guard);
       ARPackage.py stub removed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 7.23 Note verbatim (multi-sentence incl.
       the atp.recommendedPackage tag); member comments + accessor docstrings = table
       attr Notes verbatim; __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): parser test (temp-file load, ARPackage dispatch) + writer test
       (save → re-parse → field-value compare round-trip) — Red before wiring.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): readEvaluatedVariantSet (readIdentifiable + APPROVAL-STATUS via
       the NameToken pair + EVALUATED-ELEMENT-REFS/EVALUATED-VARIANT-REFS via
       getChildElementRefTypeList) with the EVALUATED-VARIANT-SET tag dispatch;
       writeEvaluatedVariantSet (writeIdentifiable + setChildElementOptionalNameToken +
       wrapper SubElements + setChildElementOptionalRefType) with the isinstance
       dispatch; XML order per XSD group EVALUATED-VARIANT-SET.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column; `# Spec:
       AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 7.23, p.257`; marker withheld
       (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; referenced classes CollectableElement/PredefinedVariant/
       NameToken pre-exist (PredefinedVariant stamped).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26349 passed;
     audit PASS; ruff / flake8 / black-check clean); 9b confirmed by user 2026-10-17; marker written
-- [x] `PredefinedVariant` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 7.24, p.258 — commit f3c6350ab
+- [ ] `PredefinedVariant` — ARElement — R23-11 FO_TPS_GenericStructureTemplate Table 7.24, p.258 — commit f3c6350ab — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit f3c6350ab) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit f3c6350ab): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26349 passed; audit PASS; ruff / flake8 / black-check / mypy clean; round-trip lossless with validation ON); 9b confirmed by user 2026-10-17; marker written
   - module: M2/AUTOSARTemplates/GenericStructure/VariantHandling/__init__.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26349 passed; audit PASS; ruff / flake8 / black-check / mypy clean; round-trip lossless with validation ON); 9b confirmed by user 2026-10-17; marker written
   - note (9b re-sync delta, 2026-10-17): the prior "already verified (short-circuit 2026-09-30)" note was STALE/FALSE — it claimed `# Spec verified: R23-11` was present in src, but the checklist block (L115-124) carried NO marker, so per Rules 0012.1/0026 the class was re-derived from source rather than trusted. Table 7.24 (p.258; header part page-split to L6824-6830): Package M2::...::GenericStructure::VariantHandling; Base ARElement (most-derived of ARElement, ARObject, CollectableElement, Identifiable, MultilanguageReferrable, PackageableElement, Referrable); attrs in displayed order includedVariant (PredefinedVariant, *, ref), postBuildVariantCriterionValueSet (PostBuildVariantCriterionValueSet, *, ref), swSystemconstantValueSet (SwSystemconstantValueSet, *, ref). Implementation found sound — 3× `List[RefType]` PEP 526 members, None-no-op adds with `Optional[RefType]` + `-> "PredefinedVariant"`, class/attr Notes verbatim incl. the `Tags: atp.recommendedPackage=PredefinedVariants` tail, XSD-order I/O (INCLUDED-VARIANT-REFS → POST-BUILD-…-REFS → SW-SYSTEMCONSTANT-…-REFS), readIdentifiable/writeIdentifiable base coverage — so NO code change was needed. Only the missing marker was added: `# Spec verified: R23-11 (2026-10-17, user 9b confirmation)` (sync commit f3c6350ab).
-- [x] `DocumentationBlock` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.1, p.285; also CP_TPS_DiagnosticExtractTemplate Table 4.12, p.53 — commit 7edaa72c7
+- [ ] `DocumentationBlock` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.1, p.285; also CP_TPS_DiagnosticExtractTemplate Table 4.12, p.53 — commit 7edaa72c7 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 7edaa72c7) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 7edaa72c7): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26349 passed; audit PASS; ruff / flake8 / black-check / mypy clean; round-trip lossless with validation ON); 9b confirmed by user 2026-10-17; marker written
   - module: M2/MSR/Documentation/BlockElements/__init__.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26349 passed; audit PASS; ruff / flake8 / black-check / mypy clean; round-trip lossless with validation ON); 9b confirmed by user 2026-10-17; marker written
   - note (9b re-sync delta, 2026-10-17): the prior "already verified (short-circuit 2026-09-30)" note was STALE/FALSE — it claimed a `# Spec verified: R23-11` marker was present in src, but the checklist block carried NO marker (this row is Done\* — deferred batch 9b), so per Rules 0012.1/0026 the class was re-derived from source rather than trusted. Table 9.1 (p.285 — the `<<atpMixed>> DocumentationBlock` header + Package row render on p.285 and the `Table 9.1` caption on p.287; table is page-split): Package M2::MSR::Documentation::BlockElements; Base ARObject; 11 attrs in displayed order defList/figure/formula/labeledList/list/msrQueryP2/note/p/structuredReq/trace/verbatim (all aggr). Two genuine drifts fixed test-first: (1) Rule 0012.2.5.3 — the `Tags:`/`Stereotypes:` tails had been stripped from all 10 attribute notes at every level (inline comment + getter + setter); restored verbatim (audit `DOCTAIL` cannot see a tail dropped at *every* level). (2) Rule 0001.6 — `trace`/`structuredReq` are `Referrable` children (TraceableText/StructuredReq derive `Traceable(Identifiable, ABC)`), so the `setTrace`/`setStructuredReq` shape was wrong → migrated to `createTrace`/`createStructuredReq` + parser `readTraceableText`/`readStructuredReq`. Rule 0007 deviation FIXED in the same pass (it was the open 9b blocker): the class was relocated from `…/Documentation/TextModel/BlockElements/__init__.py` to `…/Documentation/BlockElements/__init__.py` to match the spec Package; 78 import sites rewritten, the `TextModel/BlockElements` package deleted, the referenced-type imports joined the `ARList`/`DefList`/`LabeledList` cycle-breakers at the module bottom, and the test module moved to `tests/…/Documentation/BlockElements/test___init__.py`. Quota note: `figure`/`list`/`p` are `List[…]` although the markdown shows `0..1` — the XSD `DOCUMENTATION-BLOCK` group is `maxOccurs="unbounded"` (atpVariation inflation, `pureMM.maxOccurs="-1"`), accepted at 9b. No open deviations. Marker written: `# Spec verified: R23-11 (2026-10-17, user 9b confirmation)` (sync commit 7edaa72c7).
-- [x] `MultiLanguageVerbatim` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.5, p.291 — commit e3087c471
+- [ ] `MultiLanguageVerbatim` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.5, p.291 — commit e3087c471 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit e3087c471) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit e3087c471): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26350 passed; audit PASS; ruff / flake8 / black-check / mypy clean; round-trip lossless with XSD validation ON); 9b confirmed by user 2026-10-17; marker written
   - module: M2/MSR/Documentation/TextModel/MultilanguageData.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-10-17 (full suite 26350 passed; audit PASS; ruff / flake8 / black-check / mypy clean; round-trip lossless with XSD validation ON); 9b confirmed by user 2026-10-17; marker written
   - note (9b re-sync delta, 2026-10-17): the prior "already verified (short-circuit 2026-09-30)" note was STALE/FALSE — it claimed a `# Spec verified: R23-11` marker was present in src, but the checklist block carried NO marker (this row is Done\* — deferred batch 9b), so per Rules 0012.1/0026 the class was re-derived from source rather than trusted. Table 9.5 (p.291): Package M2::MSR::Documentation::TextModel::MultilanguageData (already matches the file — NO Rule 0007 relocation); Base row ARObject/DocumentViewSelectable/Paginateable → most-derived Paginateable; VP-capable per Rule 0020 (XSD group `MULTI-LANGUAGE-VERBATIM` carries VARIATION-POINT at `xml.sequenceOffset=10000`); attrs in displayed order allowBreak/float/helpEntry/l5/pgwide. Model verified correct (fields/accessors/quota/order/None-no-op) — no model change. Three genuine drifts fixed test-first: (1) Rule 0012.2.5.3 — the `Tags:` tails had been stripped from all five notes at every level (inline comment + getter + setter); restored verbatim. (2) Rule 0001.7 — VARIATION-POINT never dispatched (audit MEMBER FAIL both sides) → added `readVariationPointCapable`/`writeVariationPointCapable`. (3) Rule 0013.1/0025 — both sides called `readARObject`/`writeARObject` (bare ARObject state) instead of `readPaginateable`/`writePaginateable`, silently dropping inherited SI/VIEW/BREAK/KEEP-WITH-PREVIOUS → switched to the Paginateable helpers. A fourth drift surfaced via the XSD gate: reader/writer emitted `ALLOWBREAK`/`HELPENTRY` but R23-11 XSD declares `ALLOW-BREAK` (L83715) / `HELP-ENTRY` (L83727) → renamed both sides (the save was validator-rejected before). New round-trip test `tests/test_armodel/writer/test_multi_language_verbatim.py` pins SI/VIEW/BREAK/KEEP-WITH-PREVIOUS + VARIATION-POINT + the five own attrs through save→reload with XSD validation ON. No open deviations. Marker written: `# Spec verified: R23-11 (2026-10-17, user 9b confirmation)` (sync commit e3087c471). Out of scope (flagged for their own rows): `DefItem`/`LabeledItem` reader/writer carry the same `HELPENTRY` vs `HELP-ENTRY` defect.
-- [x] `List` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.8, p.295 — re-synced 2026-10-17, merged from Group9 2026-10-18 (· src: ARList) — sync commit dbf3446b0
+- [ ] `List` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.8, p.295 — re-synced 2026-10-17, merged from Group9 2026-10-18 (· src: ARList) — sync commit dbf3446b0 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit dbf3446b0) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit dbf3446b0): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/ListElements.py (· src: ARList)
-  - [x] Step 1 — Sync members & description from spec
   - note: Step 1 (2026-09-24) — NOT XSD-only: spec class name is `List` (Python class ARList = rename for the Python builtin clash, documented in the intake docstring line 2 — must relocate to the checklist note per Rule 0012 verbatim-by-diff); table = R23-11 AUTOSAR_FO_TPS_GenericStructureTemplate.md Table 9.8 (section "9.2.3.1 Class tables for List" L7652, body L7654-7662, caption L7664 — title-after-content rendering), p.295 via pdf_page.py --table 9.8 (FO GST line); reproduction verified: R4.3.1 AUTOSAR_TPS_GenericStructureTemplate.md Table 8.9 (caption L6259, section 8.2.3.1 L6246) — Class/Package/Note/Base/attr Note text identical, cosmetic diffs only ("Mul." vs "Mult." header, semicolon separators, hyphenation artifacts "xml.roleWrapper Element=false", R4.3.1 lacks the Aggregated-by row and the item Note's atp.Splitkey tag); R23-11 authoritative (Rule 0015); Package M2::MSR::Documentation::BlockElements::ListElements matches current file; class Note "This meta-class represents the ability to express a list. The kind of list is specified in the attribute."; Base ARObject, DocumentViewSelectable, Paginateable → most-derived base Paginateable (current base correct — Paginateable(DocumentViewSelectable(ARObject, ABC)) covers the closure; stamped Table 9.75 R23-11); Aggregated by DocumentationBlock.list consumer-side, not modeled; 2 attribute rows in displayed order: item (Item, 1..*, aggr, Note "this represents a particular list item. Note that this is again a documentation block.Therefore lists can be arbitrarily nested. It is discouraged to have a very deep nesting. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=item, item.variationPoint.shortLabel vh.latestBindingTime=postBuild xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false" — note lowercase "this" and the missing space in "block.Therefore" per markdown) then type (ListEnum, 0..1, attr, Note "The type of the list. Default is \"UNNUMBER\" Tags: xml.attribute=true"); XSD 00052 ground truth: element LIST L49715 in the DOCUMENTATION-BLOCK group (sequenceOffset=30, atpSplitable), group LIST L78451 (ITEM minOccurs 0 maxOccurs unbounded type AR:ITEM xml.sequenceOffset=20 + VARIATION-POINT minOccurs 0 sequenceOffset=10000 — mmt.qualifiedName="List.variationPoint", "Applicable for: DocumentationBlock.list"), attributeGroup LIST L78476 (TYPE attribute type AR:LIST-ENUM--SIMPLE), complexType LIST L78485 (group sequence AR-OBJECT, DOCUMENT-VIEW-SELECTABLE, PAGINATEABLE, LIST); WIRE-VS-MODEL CASE MAPPING: LIST-ENUM--SIMPLE L139836 wire values are UPPERCASE "NUMBER"/"UNNUMBER" while the stamped ListEnum model values are lowercase "number"/"unnumber" (mmt.qualifiedName="ListEnum.number"/"unnumber" ↔ wire) — consumer case-mapping is THIS row's scope per the ListEnum row's Step 5/6 delegation; VARIATION-POINT on the LIST group: modeled via the VariationPointCapable mixin per the stamped sibling convention (Item — same module/prior row — carries the mixin for the identical XSD situation; LabeledItem/LabeledList/DefItem/DefList all carry it with no variationPoint table row), consume-path serialization NOT added (none of the 4 stamped siblings serialize variationPoint — getLabeledItem/getLabeledList/setLabeledList/setDefList touch no variation point); consume path (ARList-owned): parser getListElements arxml_parser.py L5728 + writer setListElement arxml_writer.py L2468 flatten ITEM↔DocumentationBlock and never instantiate Item (reader getDocumentationBlockList(child_element, "ITEM") → addItem(block), writer writeDocumentationBlock(child_element, "ITEM", item); reader stores TYPE as the RAW wire string), imports carry no Item on either side (parser L1117, writer L1000); back-compat surface mapped: test_writer_common_structure.py setListElement test_with_type does setType("number") raw string → verbatim write (writer MUST keep a raw-string passthrough branch), test_arxml_parser_internals.py 3 LIST tests assert len-only/base accessors (rewiring-safe), test_writer_item.py (Item row's round-trip) asserts DocumentationBlock API on RE-PARSED items (items[0].getPs()[0]...) — must be updated to the spec shape when Item's consume path completes; model layer is old-style: `self.items = []  # type: List[Item]` / `self.type = None  # type: ListEnum` trailing type comments (Rule 0003), unannotated accessors, no None-guards, no chaining return types, checklist without `# Spec:` line, docstring Note + rename line → Steps 2–7 align
-  - [x] Step 2 — Write model class unit test (Red)
   - note: Step 2 honest note (2026-09-24) — extended the existing TestARList class in tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_ListElements.py (3 pre-existing tests kept as regression guards) with 7 spec-based tests: test_ar_list_inheritance (Paginateable + DocumentViewSelectable + VariationPointCapable mixin per the XSD LIST group VARIATION-POINT / Item-row precedent), test_ar_list_has_spec_note (cleandoc(__doc__) == Table 9.8 Note verbatim), test_ar_list_add_item_none_noop + test_ar_list_set_type_none_noop (stamped-sibling None-guard convention), test_ar_list_items_annotation_is_typed_list (get_type_hints: getItems -> List[Item], addItem value Optional[Item]) + test_ar_list_type_annotation_is_optional_list_enum (getType -> Optional[ListEnum], setType value Optional[ListEnum]) — Item/ListEnum are real runtime names in the ListElements module namespace so no globalns patching needed (contrast the Item tests' TYPE_CHECKING DocumentationBlock), test_ar_list_member_order (field-to-spec cross-check Rule 0001.3: vars() keys beyond a bare concrete-Paginateable reference instance == exactly ["items", "type"] in displayed row order — Paginateable is abstract-guarded so the reference is a local `_ConcretePaginateable` subclass). Red state verified: 6 failed / 4 passed — genuine Reds: mixin missing, docstring carries the extra rename line (not Note-verbatim), both None-guards missing, accessors unannotated (get_type_hints KeyError); pass-immediately (honest note): initialization/items_methods/type_methods/member_order — the orphan intake already has the correct member set and order, so those 4 are regression guards
-  - [x] Step 3 — Implement model class (Green)
   - note: Step 3 (2026-09-24) — member set per Table 9.8 already complete (2 attrs item/type, modeled as-is; no fabrication, no missing member, dedicated typed-list field not a registry filter); base disposition: Paginateable kept as the most-derived base (Table 9.8 Base row; stamped R23-11) + VariationPointCapable mixin ADDED (XSD 00052 group LIST L78451 carries VARIATION-POINT mmt.qualifiedName="List.variationPoint" — same justification the Item row recorded for its identical XSD situation, same convention as stamped siblings LabeledItem/LabeledList/DefItem/DefList which all carry the mixin with no variationPoint table row); Green edits: class header `ARList(Paginateable)` → `ARList(Paginateable, VariationPointCapable)`; `self.items = []  # type: List[Item]` → `self.items: List[Item] = []` and `self.type = None  # type: ListEnum` → `self.type: Optional[ListEnum] = None` (PEP 526, Rule 0003, trailing `# type:` comments wiped); getItems -> List[Item], addItem(value: Optional[Item]) -> ARList + None no-op guard, getType -> Optional[ListEnum], setType(value: Optional[ListEnum]) -> ARList + None no-op guard (stamped-sibling convention); mirror test 38/38 (TestARList 10/10) — Step-3 referenced classes: none missing (Item and ListEnum are same-module, both aligned by their own rows; Paginateable/VariationPointCapable stamped/existing)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note: Step 4 (2026-09-24) — the Step-3 class-body replacement WAS the wipe: removed ALL stale wording (old class docstring carried the spec Note PLUS the project rename line "In AUTOSAR standard class name shall be List, but it is conflict with Python List and renamed to ARList" — not spec text, relocated to the checklist `(spec class name: List — renamed ARList ...)` note per Rule 0012 verbatim-by-diff; trailing `# type:` member comments; accessors had no docstrings) then rewrote verbatim from the Table 9.8 markdown: class docstring = class Note "This meta-class represents the ability to express a list. The kind of list is specified in the attribute."; `__init__` no docstring (Rule 0012.2.5.2) with inline member comments = the 2 attribute Notes verbatim in displayed order (item Note incl. the lowercase "this" and the markdown's missing space in "block.Therefore"; type Note "The type of the list. Default is \"UNNUMBER\" Tags: xml.attribute=true"); getter docstrings = attribute Note verbatim; guarded setter docstrings = attribute Note verbatim + "A None value is a no-op ..." sentence (addItem "is not appended" for the List aggr, setType "does not overwrite an existing type"); blank line between the two __init__ attribute blocks (Rule 0008); PEP 526 annotated members directly under their note comments; mirror test 38/38 after rewrite
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
   - note: Step 5 (2026-09-24) — new tests/test_armodel/parser/test_ar_list.py (6 tests) + tests/test_armodel/writer/test_ar_list.py (6 tests), house style of the sibling test_l_plain_text.py pair / test_writer_common_structure.py setListElement tests (inline ET strings carrying the Autosar xmlns, direct getListElements/setListElement invocation, field-value asserts). READER: test_read_list_reads_items_as_item_objects (ITEM children → Item instances, itemContents payload field values), test_read_list_type_wire_to_model (wire "UNNUMBER" → ListEnum "unnumber" — the ListEnum row's delegated wire handling), test_read_list_without_type / test_read_list_paginateable_attributes / test_read_nested_list_inside_item (Table 9.8 item Note "lists can be arbitrarily nested" — nested LIST through itemContents) / test_read_empty_list (empty-wrapper). WRITER: test_write_list_writes_type_wire_form (ListEnum → wire "UNNUMBER"), test_write_list_raw_string_type_back_compat (raw str passthrough — pins the test_writer_common_structure.py test_with_type contract), test_write_list_writes_item_wrapper_with_inline_content (<ITEM> + inline P content), test_write_list_documentation_block_back_compat (flattened DocumentationBlock still written), test_write_empty_list, test_write_read_round_trip (write → serialize → parse → Item instances + field values). Red state: 6 failed / 6 passed — genuine Reds: reader builds raw DocumentationBlocks (not Item) and stores the RAW wire string in type; writer writes the ListEnum OBJECT into attrib["TYPE"] (not the wire string) and crashes the Item path with AttributeError "'Item' object has no attribute 'getMsrQueryP2'" (the exact probe the Item row recorded); pass-immediately (honest note): the 3 writer back-compat/empty tests pin contracts the flattened path already honors. One harness fix during authoring: _parent() constructs a fresh element per call — assertions must hold the parent reference (test bug, not code)
-  - [x] Step 6 — Update parser & writer (Green)
   - note: Step 6 (2026-09-24) — THE LIST DISPATCH REWIRING (this row's owned consumer work): READER arxml_parser.py getListElements (L5728) now instantiates the spec shape — per <ITEM> child: Item() + readPaginateable + readDocumentationBlock(inline) → setItemContents → addItem (replacing getDocumentationBlockList(child_element, "ITEM") → addItem(block) flattening); TYPE wire→model case-mapping `ListEnum().setValue(child_element.attrib["TYPE"].lower())` (XSD LIST-ENUM--SIMPLE wire UPPERCASE ↔ Table 9.10 model literals lowercase, mmt.qualifiedName ListEnum.number/unnumber ↔ wire — the handling the ListEnum row delegated to this row). WRITER arxml_writer.py setListElement (L2468) now: ListEnum type → wire form `type.getValue().upper()`, with a raw-string passthrough else-branch (back-compat, pins the pre-existing test_writer_common_structure.py::test_with_type contract); per item — isinstance(item, Item) branch writes <ITEM> + writePaginateable + writeDocumentationBlockContent(item_element, item.getItemContents()) when contents is not None (empty-<ITEM/> legal per XSD group ITEM choice minOccurs=0), else-branch keeps writeDocumentationBlock(child_element, "ITEM", item) for legacy flattened DocumentationBlock callers (additive back-compat per batch brief). New writer helper writeDocumentationBlockContent(element, block) split out of writeDocumentationBlock (which now delegates; signature/behavior unchanged for all other callers — DEF, ITEM flattened branch etc.); it is the true inverse of the existing inline reader readDocumentationBlock(element, block). Imports: Item + ListEnum added to the EXISTING import lines (parser L1117, writer L1000; member order preserved — no import re-sort per AGENTS.md). ITEM'S CONSUME PATH COMPLETED (consumer-guideline, same commit): Item checklist rows getItemContents writer [ ]→[x] / setItemContents reader [ ]→[x] with the Pending comment replaced by a completion note (grep evidence: reader calls setItemContents at arxml_parser.py L5743, writer calls getItemContents at arxml_writer.py L2482-2483); test_writer_item.py (Item row's file) updated to the spec shape — its re-parse assertions moved to the getItemContents() indirection + isinstance Item pins (its flattened addItem(nested_contents) construction became Item/setItemContents; header docstring updated); no fixture .arxml touched. Round-trip safety verified before rewiring: the 3 LIST-carrying integration fixtures carry <ITEM> with inline P content only (0 VARIATION-POINT hits in any fixture), so the rewrite drops nothing and the TYPE case-mapping is wire-stable (UNNUMBER → unnumber → UNNUMBER). Rule 0013 matched-name pairs: getListElements↔setListElement (element pair), readPaginateable↔writePaginateable (base pair), readDocumentationBlock↔writeDocumentationBlockContent (content pair), setItemContents↔getItemContents, addItem↔getItems, setType↔getType; no cross pairs, no chained mutators. Target tests 50/50 (12 new + 38 mirror) + consumer files 197 green + FULL SUITE 11490/0 (incl. 29-file integration round-trip)
-  - [x] Step 7 — Update checklist comment
   - note: Step 7 (2026-09-24) — class-body checklist rewritten to the 6-column Rule 0002 format inside the Step-3 class-body replacement, then rows RE-ORDERED to source order at Step 7 review: `# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.8, p.295` + Columns legend with release column + parenthetical rename note `(spec class name: List — renamed ARList for the Python builtin clash; consumer: DocumentationBlock.list)` (relocated out of the class docstring at Step 4) + 5 rows in source order (__init__ [—]/[—]; getItems writer [x] — setListElement iterates getItems; addItem reader [x] — getListElements calls addItem; getType writer [x] — setListElement reads getType for the TYPE attribute; setType reader [x] — getListElements calls setType), every row release R23-11; `# Spec verified:` marker written at 9b confirmation (2026-09-27) directly after the `# Spec:` line (commit 2151ca030)
-  - [x] Step 8 — Deviations
   - note: Step 8 (2026-09-24) — NO spec deviations ON THIS CLASS: no placeholders, no fabrication, no missing members (table = 2 attrs item/type, both modeled verbatim — field-to-spec cross-check both directions: spec 2 rows → class 2 own fields via the Step-2 member_order reference-instance check, class 0 unaccounted fields); no naming deviations (items/addItem/getItems for the `item` aggr — singular spec name with `*`-free 1..* aggr keeps the established items plural, matching the synced DocumentationBlock.addList/getLists consumer typing and the stamped LabeledList.addLabeledItem/getLabeledItems convention; type/setType/getType for the `type` attr — both plain spec names; no ref/tref Kind so no Kind-suffix rules); no type deviations (Item and ListEnum exactly as the Type column, both same-module and aligned by their own rows); member order = displayed row order (item, type — Step-2 test pins it); reader+writer coverage complete for both attrs (addItem/setType reader [x], getItems/getType writer [x]); base closure faithful (Paginateable most-derived + VariationPointCapable mixin per XSD group LIST VARIATION-POINT — the Item-row precedent, not a flattening: no Paginateable/DocumentViewSelectable member was copied down); DISPOSITIONS RECORDED (observations, not open deviations): (1) VARIATION-POINT (List.variationPoint and Item.variationPoint) deliberately NOT serialized on the consume path — consistent with the 4 stamped siblings LabeledItem/LabeledList/DefItem/DefList whose readers/writers touch no variation point, and no repo fixture carries VARIATION-POINT inside LIST/ITEM (grep: 0 hits in all 29 integration files) so nothing round-trips lossy today — standing inter-class gap for a future VariationPoint serialization pass, same shape as the LPlainText row's xml:space record; (2) the raw-string TYPE back-compat branch in setListElement (else-branch passthrough) is a deliberate additive back-compat per batch brief — legacy callers (test_writer_common_structure.py::test_with_type) keep working, spec-faithful ListEnum callers get the XSD wire form; tracker reconciliation COMPLETE: v2 tracker's single ARList entry was the appendix "classes without a spec attribute table" listing (`method_deviation_by_class_v2.md` L1816) — REMOVED (premise false: Table 9.8 exists WITH attribute rows item/type, and the appendix package path was stale TextModel::BlockElements vs actual M2::MSR::Documentation::BlockElements::ListElements — same false-premise treatment as the LVerbatim row's appendix entry; contrast: the ListEnum row kept its appendix line as an observation, this row removes it because a non-empty attribute table makes the claim factually wrong, not just stale); v1 tracker has no ARList entry (grep-verified); NO `## ARList` deviation section exists in either tracker; `# Spec verified:` stamp written at 9b confirmation (2026-09-27) (commit 2151ca030)
-  - [x] Step 9 — Verify (9a) + confirm (9b)
 - note: Step 9 (2026-09-24) — 9a passed 2026-09-24: target battery 235/235 (mirror test_ListElements.py 38 incl. new 10-test TestARList + new parser test_ar_list.py 6 + new writer test_ar_list.py 6 + Item's test_writer_item.py 2 spec-shape + consumer test_writer_common_structure.py & test_arxml_parser_internals.py), full suite `uv run python scripts/run_tests.py --no-coverage` 11490 passed/0 failed (prior-row baseline 11471 + 19 net-new: 7 model — 10-test TestARList replaced 3 old-style — + 6 parser + 6 writer), re-run green after black reformatted the 2 new/edited test files; integration round-trip (29 ARXML) included in suite green (fixtures untouched — the rewired TYPE case-mapping is wire-stable and the ITEM payload path is byte-compatible); `npm run lint` fully CLEAN (flake8 E9/F63/F7/F82 + `ruff check src tests scripts`: All checks passed — the warned-about foreign `worktrees/` flake did not reproduce); `npm run black` 2 files reformatted (the new parser test + the extended mirror test — implicit string concat joined at the 200-char setting) then `npm run black-check` clean (1182 files unchanged); 9b confirmed 2026-09-27 (user): original AUTOSAR class-name note made explicit in the class body — checklist line now reads `(original AUTOSAR class name: `List` — AUTOSAR_FO_TPS_GenericStructureTemplate.pdf Table 9.8, p.295; Python class renamed ARList because `List` is a Python builtin (shadows the stdlib name); consumer: DocumentationBlock.list)` (80b5254d7), with no comment left above the class declaration and the class docstring kept as the Table 9.8 Note verbatim (Rule / test_ar_list_has_spec_note untouched); members↔spec re-checked both directions (2 Attribute rows items/type in displayed order — `List[Item]` collection, `ListEnum` attribute, sequenceOffset 20 / default UNNUMBER kept verbatim), bases Paginateable + VariationPointCapable as in the class, no fabrication/no flattening, no deviations; reader/writer coverage via the Step-6 getListElements/setListElement LIST dispatch pair (addItem↔getItems, setType↔getType); 9a re-run 2026-09-27: 194 tests across the Documentation BlockElements battery + parser/writer test_ar_list, full suite `uv run python scripts/run_tests.py --no-coverage` 12425 passed / 0 failed, `npm run lint` clean, `black --check src tests` 1256 unchanged; stamp `# Spec verified: R23-11 (2026-09-27, user 9b confirmation)` written directly after the `# Spec:` line (commit 2151ca030)
   - note (9b re-sync delta, 2026-10-17): the prior "already verified (short-circuit
     2026-09-30)" note was STALE — it trusted `ARList`'s 2026-09-27 stamp instead of
@@ -4458,9 +4495,18 @@ pending that confirmation.
     Marker refreshed: `# Spec verified: R23-11 (2026-10-17, user 9b confirmation)` (sync
     commit dbf3446b0). Sole queue row for the class: the duplicate Group9 `ARList` row (superseded commit 2151ca030) was merged into this row 2026-10-18 — a class may appear in only one Group file (`regen_sync_todo.py`).
 - note (merge, 2026-10-18): this is the class's ONLY queue row. The Group9 `ARList` row (the same src class, queued under the spec caption here) was deleted from Group9.md and its Steps 1–9 notes are carried over verbatim above; two Group9-only queue-machinery lines (a `- after `Item`` ordering hint and the `deviation-tracked ... review entries at Step 1` pointer) were dropped, and Group9 keeps a pointer at the row's old position.
-- [x] `LabeledList` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.11, p.296 — sync commit 0a6cf6b09
+- [ ] `LabeledList` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.11, p.296 — sync commit 0a6cf6b09 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 0a6cf6b09) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 0a6cf6b09): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/ListElements.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1, reopen 2026-10-18): the prior "already verified (short-circuit
       2026-09-30)" note was **STALE** — `# Spec verified: R23-11` is **not** present in
       src (`audit_class.py LabeledList` => PASS on every mechanical gate, but `STAMP`
@@ -4500,7 +4546,6 @@ pending that confirmation.
       member types `IndentSample` / `LabeledItem` exist in the same module but are
       themselves **unstamped** (same stale short-circuit) — flagged at 9b, not fixed
       here (Rule 0017.1).
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): `TestLabeledList` pre-existed in
       `tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_ListElements.py`
       but sat **below the stamped house bar** of its sibling `TestARList` (Table 9.8,
@@ -4517,14 +4562,12 @@ pending that confirmation.
       markdown Notes incl. the tails). **Red**: 2 failed / 10 passed — the genuine Reds
       are exactly the two notes-verbatim tests (tails stripped); the 10 passing are the
       regression guards proving fields/accessors/quota/order are already correct.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): **no implementation change needed** — field set, quota shapes
       (`Optional[IndentSample]`, `List[LabeledItem]`), accessor names and order
       (single-valued pair getter-first, list pair mutator-first per Rule 0001.11), base
       `(Paginateable, VariationPointCapable)` all pass their pins (the 10 non-docstring
       tests). Green except the docstring subset that Step 4 owns (the
       MixedContentForLongName row's precedent).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): wiped the class docstring, all 4 accessor docstrings and both
       inline `__init__` member comments, then rewrote from the Table 9.11 `Note` cells
       (Rule 0012.2.3). Class Note re-copied verbatim (was already verbatim — no diff).
@@ -4540,7 +4583,6 @@ pending that confirmation.
       tail (`<Note>. A None value is a no-op ...`). `shortLabel` spelled per the XSD
       appinfo (l.76407), not the markdown cell's page-split artifact `short Label`.
       **48 passed** across the module test file.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): reader/writer tests live in their own folders (Step 5 convention):
       `tests/test_armodel/parser/test_labeled_list.py` (class `TestLabeledListParser`,
       3 tests — full-populate asserting every field value, empty `<LABELED-LIST/>`
@@ -4559,7 +4601,6 @@ pending that confirmation.
       `xml.roleElement=false` (spec Table 9.12). Identical shape to the `ITEM` group
       (l.75021-75040), fixed 2026-10-17 by the List/ARList pass. The 3 parser tests
       passed only because their fixtures carried the same fabricated wrapper.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6): fixed both sides to the inline (wrapper-less) shape per Rule 0027.
       Reader `getLabeledItem` (`arxml_parser.py`): replaced
       `getDocumentationBlock(element, "ITEM-CONTENTS")` with a bare `DocumentationBlock()`
@@ -4574,7 +4615,6 @@ pending that confirmation.
       already dispatched INDENT-SAMPLE → LABELED-ITEM → VARIATION-POINT in XSD order and
       reached a base helper — no change there. **Green**: 11 passed (parser 3, writer 4,
       helpers 4).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): the checklist block was already one contiguous run above `__init__`
       with one row per method in source order, all `[x]`, 6-column format and the
       `# Spec:` line in canonical form — verified against the AST (5 rows = `__init__`,
@@ -4582,7 +4622,6 @@ pending that confirmation.
       change needed. `# Spec verified:` marker withheld until the 9b gate (Rule 0012.1).
       Post-step `audit_class.py LabeledList` => PASS
       (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/SPACING/DOCTAIL/BASE/MEMBER all clean).
-  - [x] Step 8 — Deviations
     - note (Step 8): NO spec deviations on this class — no placeholder, no fabrication,
       no missing/flattened member (Table 9.11 = 2 aggr attrs `indentSample`/`labeledItem`,
       both modeled with the exact types; member/accessor order = displayed row order;
@@ -4592,7 +4631,6 @@ pending that confirmation.
       cross-row `ITEM-CONTENTS` defect was fixed in this pass under the user's explicit
       "fix here" direction — a deliberate, recorded one-class-per-session exception
       (Rule 0017.1); a cross-class note is recorded on the `LabeledItem` row.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (Step 9, 9a): full suite **26,467 passed / 0 failed** (integration round-trip
       included, XSD gates ON); `ruff check src tests scripts` clean;
       `flake8 --select=E9,F63,F7,F82` clean; `mypy` **Success, 287 source files**;
@@ -4612,91 +4650,95 @@ pending that confirmation.
       `# Spec verified: R23-11 (2026-10-18, user 9b confirmation)`. Post-stamp audit
       re-run: `STAMP` clean, `=> PASS`. Sync commit **0a6cf6b09** (branch
       `feature/g21-list-sync`).
-- [x] `LabeledItem` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.12, p.296 — re-sync (stale 2026-09-30 short-circuit claim re-derived 2026-10-19)
+- [ ] `LabeledItem` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.12, p.296 — re-sync (stale 2026-09-30 short-circuit claim re-derived 2026-10-19) — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/ListElements.py
-  - [x] Step 1 — Sync members & description from spec
     - note: re-derived from source per Rules 0012.1/0026. The row's "already verified (short-circuit 2026-09-30)" prose was STALE/FALSE — it claimed a `# Spec verified: R23-11` marker was present in src, but the checklist block carried NO marker (`audit_class.py` STAMP: "checklist fully `[x]` with no marker"), so the class was re-derived rather than trusted. Source: R23-11 `AUTOSAR_FO_TPS_GenericStructureTemplate.md` Table 9.12 (caption L7704, body L7706-7715), p.296; the R4.3.1 reproduction Table 8.13 (L6296) carries the same Class/Package/Note/Base/attr rows (cosmetic diffs only: "must" vs "shall" in helpEntry, page-split artifacts `itemConte nts`/`OverviewParagr aph`, semicolon tag separators); R23-11 authoritative (Rule 0015). Package `M2::MSR::Documentation::BlockElements::ListElements` matches the file (no Rule 0007 relocation); class Note verbatim `this represents an item of a labeled list.`; Base `ARObject, DocumentViewSelectable, Paginateable` → most-derived modeled base `Paginateable`; `Aggregated by LabeledList.labeledItem` is the consumer side already modeled as `LabeledList.labeledItems`; 3 attribute rows in displayed order: `helpEntry` (String, 0..1, attr), `itemContents` (DocumentationBlock, 0..1, aggr), `itemLabel` (MultiLanguageOverviewParagraph, 1, aggr). XSD 00052 ground truth: group `LABELED-ITEM` L76337-76362 (`ITEM-LABEL` sequenceOffset=20, the inline `DOCUMENTATION-BLOCK` choice at L76350 with no wrapper, `VARIATION-POINT` sequenceOffset=10000), attributeGroup L76364-76371 (`HELP-ENTRY` as an attribute), complexType L76373-76389 (AR-OBJECT / DOCUMENT-VIEW-SELECTABLE / PAGINATEABLE / LABELED-ITEM).
-  - [x] Step 2 — Write model class unit test (Red)
     - note: `tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_ListElements.py::TestLabeledItem` expanded to 15 tests — inheritance (Paginateable/DocumentViewSelectable/VariationPointCapable), class Note verbatim, `__init__` no docstring, defaults, getter/setter + None no-op + chaining for all three members, `Optional[...]` annotation checks for all three pairs (Rule 0003/0022), member order and accessor order (Rule 0001.11), and verbatim-Note-by-diff for each member at all three placements incl. the `Tags:` tail (Rule 0012.2.5.3). The docstring/annotation tests were Red against the pre-pass source (Tags tails stripped, `Returns:` paraphrases present).
-  - [x] Step 3 — Implement model class (Green)
     - note: the member set already matched Table 9.12 exactly (3 own rows: helpEntry/itemContents/itemLabel; no fabrication, no missing member); header `LabeledItem(Paginateable, VariationPointCapable)` — Paginateable is the most-derived modeled base and the mixin is justified by the XSD `VARIATION-POINT` element (Rule 0020 / the stamped sibling convention); all three members are PEP 526-annotated `Optional[...]`, accessors typed with chaining returns + None no-op guards. No Green source change was needed beyond the Step-4 docstring rewrite (no field added, removed or retyped this pass). Step-3 referenced classes: none missing (`DocumentationBlock`, `MultiLanguageOverviewParagraph`, `Paginateable`, `VariationPointCapable` all exist/stamped).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note: wiped every paraphrase and rewrote all three member notes verbatim from Table 9.12 — restored the stripped `Tags:` tails (`helpEntry` → `Tags: xml.attribute=true`; `itemContents` → `Tags: xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false`; `itemLabel` → `Tags: xml.sequenceOffset=20`) on the inline `__init__` comment + getter + setter, and removed the `Returns:` blocks; each setter carries the house None-no-op sentence after the verbatim Note. Class docstring = the Table 9.12 Note exactly (lowercase "this"); `__init__` has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note: new `tests/test_armodel/parser/test_labeled_item.py` (class `TestLabeledItemParser`, 3 tests: full populate asserting HELP-ENTRY / SI / ITEM-LABEL / inline content / VARIATION-POINT field values; empty `<LABELED-ITEM/>`; the `getLabeledList` consumer path) and `tests/test_armodel/writer/test_labeled_item.py` (class `TestLabeledItemWriter`, 3 tests: XSD child order `ITEM-LABEL` → inline `P` → `VARIATION-POINT` with HELP-ENTRY as an attribute, bare `<LABELED-ITEM/>` for the empty model, and a full `save`→`clear`→`load` document round-trip with XSD validation ON, Rule 0027).
-  - [x] Step 6 — Update parser & writer (Green)
     - note: no reader/writer change needed this pass — `getLabeledItem` (`arxml_parser.py` L8449) and `setLabeledItem` (`arxml_writer.py` L4910) already carry the R23-11 shape: `readPaginateable`/`writePaginateable`, the `HELP-ENTRY` attribute, `ITEM-LABEL`, the inline `DOCUMENTATION-BLOCK` (`readDocumentationBlockContent` / `writeDocumentationBlockContent(..., write_ar_object=False)`, no `ITEM-CONTENTS` wrapper), then `VARIATION-POINT`. The two defects that had blocked this row (`HELPENTRY` vs `HELP-ENTRY`, the fabricated `ITEM-CONTENTS` wrapper) were fixed test-first by the List/ARList and LabeledList passes on 2026-10-17/18 — see the cross-class notes below. Targeted run: parser 3 + writer 3 + the 59 tests in the ListElements model file = **65 passed**.
-  - [x] Step 7 — Update checklist comment
     - note: the checklist block was already one contiguous run above `__init__`, one row per method in source order, all `[x]`, 6-column format plus the `# Spec:` line in canonical form; AST check: **7 rows = 7 methods** (`__init__` + three getter/setter pairs = 7), no scattered rows. `# Spec verified:` withheld until the 9b gate (Rule 0012.1). `audit_class.py LabeledItem` => **PASS** (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/SPACING/DOCTAIL/BASE/MEMBER all clean; only the informational STAMP note).
-  - [x] Step 8 — Deviations
     - note: NO spec deviations on this class — no placeholder, no fabrication, no flattening, no missing member (Table 9.12 = 3 own rows, all modeled verbatim with the exact types; field↔spec cross-check both directions clean). Dispositions recorded (observations, not open deviations): (1) `itemLabel` multiplicity `1` is modeled as `Optional[MultiLanguageOverviewParagraph]` per the house single-valued rule; (2) an empty `<LABELED-ITEM/>` materializes an empty `DocumentationBlock` for `itemContents` instead of `None` — the existing NOTE/TRACEABLE-TEXT house reader pattern, pinned by `test_read_empty_labeled_item_leaves_optional_members_unset`; the writer still emits a bare element for a `None` member. No tracker entry for `LabeledItem` in either deviation tracker (grep-verified; the only hits are the `HELPENTRY` out-of-scope flag on the MultiLanguageVerbatim row and DocumentationBlock's referenced-class prose).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-19): full suite **26,460 passed / 0 failed** (unit + 13 integration round-trips, XSD gates ON); `ruff check src tests scripts` clean; `flake8 --exclude=.venv,build --select=E9,F63,F7,F82 .` clean; `black --check src tests scripts` clean (one pre-existing untouched file, `tests/test_scripts/test_audit_class_pattern.py`, was reformatted as a formatting-only fix); `mypy` **Success, 287 source files**; member-annotation gate (Rule 0022) **3 passed**; set-based checklist-vs-methods script green (7 rows = 7 methods, no `# type:`); `audit_class.py LabeledItem` => **PASS**; targeted LabeledItem tests **65 passed**; writer end-to-end `save`→reload round-trip with XSD validation ON.
     - note (9b, 2026-10-19): the full pre-stamp rule-compliance checklist (element kind + all 3 rows, most-derived base + VP mixin, no fabrication/flattening, naming + accessor shape, member/accessor/checklist order vs XSD sequenceOffset, Note-verbatim-by-diff including every `Tags:` tail at all three placements, `__init__` blank-line spacing, quota shape vs multiplicity, package/file shape, zero open deviations, stamp decision) was presented and **confirmed by the user 2026-10-19**. Marker written immediately after the `# Spec:` line (Rule 0012.1): `# Spec verified: R23-11 (2026-10-19, user 9b confirmation)`. Post-stamp audit re-run: `STAMP` clean, `=> PASS`. Sync commit **b414c541e** (branch `feature/g21-list-sync`).
   - note (cross-class fix, 2026-10-17): the reader AND writer used the attribute name `HELPENTRY`, but the R23-11 XSD attributeGroup LABELED-ITEM declares `HELP-ENTRY` → renamed on both sides. The library round-tripped with itself, so the integration corpus never caught it (only XSD validation / interop exposes the wrong name); the save was validator-rejected before the fix. Landed by the List/ARList re-sync pass (2026-10-17) with tests in tests/test_armodel/parser/test_documentation_list_item_helpers.py and the writer counterpart. This re-sync pass re-derived the row from source and confirmed the fix.
   - note (cross-class fix, 2026-10-18): the reader `getLabeledItem` (`arxml_parser.py`) looked for an `<ITEM-CONTENTS>` wrapper and the writer `setLabeledItem` (`arxml_writer.py`) emitted one, but the R23-11 XSD group `LABELED-ITEM` (AUTOSAR_00052.xsd l.76337-76391) inlines `DOCUMENTATION-BLOCK` directly via a `choice` (l.76350-76352) with no wrapper element → both sides rewritten to the inline shape (`readDocumentationBlockContent` / `writeDocumentationBlockContent(..., write_ar_object=False)`, Rule 0027). Landed by the `LabeledList` re-sync pass (2026-10-18) with tests in tests/test_armodel/parser/test_labeled_list.py and the writer counterpart. This re-sync pass re-derived the row from source and confirmed the fix.
-- [x] `IndentSample` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.13, p.297 — re-sync (stale 2026-09-30 short-circuit claim re-derived 2026-10-19)
+- [ ] `IndentSample` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.13, p.297 — re-sync (stale 2026-09-30 short-circuit claim re-derived 2026-10-19) — **versions drift re-sync queued per issue #1220** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/ListElements.py
-  - [x] Step 1 — Sync members & description from spec
     - note: re-derived from source per Rules 0012.1/0026. The row's "already-verified short-circuit 2026-09-30" prose was STALE/FALSE — it claimed a `# Spec verified: R23-11` marker was present in src, but the checklist block carried NO marker (`audit_class.py` STAMP: "checklist fully `[x]` with no marker"), so the class was re-derived rather than trusted. Source: R23-11 `AUTOSAR_FO_TPS_GenericStructureTemplate.md` Table 9.13 (caption L7719, body L7721-7729), p.297; the R4.3.1 reproduction Table 8.14 (p.260) is the same class (page-split/cosmetic diffs only); R23-11 authoritative (Rule 0015). Package `M2::MSR::Documentation::BlockElements::ListElements` matches the file (no Rule 0007 relocation); class Note verbatim (L7724) `This represents the ability to specify indentation of a labeled list by providing a sample content. This content can be measured by the rendering system in order to determine the width of indentation.`; Base `ARObject` → most-derived modeled base `ARObject`; `Aggregated by LabeledList.indentSample` is the consumer side already modeled as `LabeledList.indentSample`; 2 attribute rows in displayed order: `itemLabelPos` (ItemLabelPosEnum, 0..1, attr), `l2` (LOverviewParagraph, 1..*, aggr). XSD 00052 ground truth: group `INDENT-SAMPLE` L72162-72176 (`L-2` maxOccurs unbounded/minOccurs 0, sequenceOffset=20), attributeGroup L72178-72185 (`ITEM-LABEL-POS`), complexType L72187-72199 (AR-OBJECT group + attributeGroup).
-  - [x] Step 2 — Write model class unit test (Red)
     - note: `tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_ListElements.py::TestIndentSample` expanded from 3 to 12 tests — inheritance (ARObject), class Note verbatim, `__init__` no docstring, defaults, getter/setter + None no-op + chaining for `itemLabelPos`, add/get for `l2s`, `Optional[...]`/`List[...]` annotation checks (Rule 0003/0022), member order and accessor order (Rule 0001.11), and verbatim-Note-by-diff for each member at all three placements incl. the `Tags:` tail (Rule 0012.2.5.3). Red: 3 failed (the member-order test needed a concrete ARObject subclass, and both verbatim-note tests failed against the pre-pass source — Tags tails stripped, `Returns:` paraphrases present).
-  - [x] Step 3 — Implement model class (Green)
     - note: the member set already matched Table 9.13 exactly (2 own rows: itemLabelPos/l2s; no fabrication, no missing member, no flattening); base `ARObject` is the most-derived modeled base (no mixin — XSD group INDENT-SAMPLE carries no VARIATION-POINT); both members are PEP 526-annotated (`Optional[ItemLabelPosEnum]`, `List[LOverviewParagraph]`), accessors typed with chaining returns + None no-op guards. No Green source change was needed beyond the Step-4 docstring rewrite (no field added, removed or retyped this pass). Step-3 referenced classes: none missing (`ItemLabelPosEnum`, `LOverviewParagraph`, `LabeledList` all exist in the same module).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note: wiped the `Returns:` paraphrases and rewrote both member notes verbatim from Table 9.13 — restored the stripped `Tags:` tails (`itemLabelPos` → `Tags: xml.attribute=true`; `l2` → `Tags: xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false`) on the inline `__init__` comment + getter + setter, and dropped the old `Returns:` blocks; each setter carries the house None-no-op sentence after the verbatim Note (setter: "… does not overwrite an existing itemLabelPos."; adder: "… is not appended."). Class docstring = the Table 9.13 Note exactly; `__init__` has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note: new `tests/test_armodel/parser/test_indent_sample.py` (class `TestIndentSampleParser`, 3 tests: full populate asserting ITEM-LABEL-POS / S / the L-2 list field values; empty `<INDENT-SAMPLE/>`; the `getLabeledList` consumer path) and `tests/test_armodel/writer/test_indent_sample.py` (class `TestIndentSampleWriter`, 3 tests: XSD shape `ITEM-LABEL-POS` attribute + `L-2` sequence, bare `<INDENT-SAMPLE/>` for the empty model, and a full `save`→`clear`→`load` document round-trip with XSD validation ON, Rule 0027).
-  - [x] Step 6 — Update parser & writer (Green)
     - note: no reader/writer change needed this pass — `getIndentSample` (`arxml_parser.py` L8440) and `setIndentSample` (`arxml_writer.py` L4900) already carry the R23-11 shape: `readARObject`/`writeARObject`, the `ITEM-LABEL-POS` attribute, then the `L-2` list via `getLOverviewParagraphs`/`setLOverviewParagraph`. The `ITEMLABELPOS` → `ITEM-LABEL-POS` defect was already fixed by the List/ARList pass on 2026-10-17 (see cross-class note below). Targeted run: parser 3 + writer 3 = 6 passed; no Red observed on the reader/writer layer, confirming the existing wiring is already test-green.
-  - [x] Step 7 — Update checklist comment
     - note: the checklist block was already one contiguous run above `__init__`, one row per method in source order, all `[x]`, 6-column format plus the `# Spec:` line in canonical form; AST check: **5 rows = 5 methods** (`__init__` + `getItemLabelPos`/`setItemLabelPos` + `addL2`/`getL2s`), no scattered rows. `# Spec verified:` withheld until the 9b gate (Rule 0012.1). `audit_class.py IndentSample` => **PASS** (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/SPACING/DOCTAIL/BASE/MEMBER all clean; only the informational STAMP note).
-  - [x] Step 8 — Deviations
     - note: NO spec deviations on this class — no placeholder, no fabrication, no flattening, no missing member (Table 9.13 = 2 own rows, both modeled verbatim with the exact types; field↔spec cross-check both directions clean). Dispositions recorded (observations, not open deviations): (1) `l2` is spec multiplicity `1..*` while XSD `L-2` is `minOccurs=0` — modeled as a `List` (materialize-on-demand), the same shape as the stamped `LabeledList.labeledItem`; the writer omits an empty list; (2) an empty `<INDENT-SAMPLE/>` reads with `itemLabelPos = None` and `l2s == []`, pinned by `test_read_empty_indent_sample_leaves_optional_members_unset`. No tracker entry for `IndentSample` in either deviation tracker (grep-verified; the only hit is DocumentationBlock's referenced-class prose).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-19): full suite **26,499 passed / 0 failed** (unit + integration round-trips, XSD gates ON); `ruff check src tests scripts` clean; `flake8 --exclude=.venv,build --select=E9,F63,F7,F82 .` clean; `black --check src tests scripts` clean (2928 files unchanged); `mypy` **Success, 287 source files**; member-annotation gate (Rule 0022) **3 passed**; set-based checklist-vs-methods script green (5 rows = 5 methods, source order, no `# type:`); `audit_class.py IndentSample` => **PASS**; targeted IndentSample tests **74 passed**; writer end-to-end `save`→reload round-trip with XSD validation ON.
     - note (9b, 2026-10-19): the full pre-stamp rule-compliance checklist (element kind + both rows, most-derived base, no fabrication/flattening, naming + accessor shape, member/accessor/checklist order vs XSD sequenceOffset/attribute, Note-verbatim-by-diff including every `Tags:` tail at all three placements, `__init__` blank-line spacing, quota shape vs multiplicity, package/file shape, zero open deviations, stamp decision) was presented and **confirmed by the user 2026-10-19**. Marker written immediately after the `# Spec:` line (Rule 0012.1): `# Spec verified: R23-11 (2026-10-19, user 9b confirmation)`. Post-stamp audit re-run: `STAMP` clean, `=> PASS`. Sync commit **6d7514db3** (branch `feature/g21-list-sync`).
   - note (cross-class fix, 2026-10-17): the reader AND writer used the attribute name `ITEMLABELPOS`, but the R23-11 XSD attributeGroup INDENT-SAMPLE declares `ITEM-LABEL-POS` (`ITEMLABELPOS` occurs 0 times in the schema) → renamed on both sides. Self-consistent round-trip hid it from the corpus; only XSD validation / interop exposes it. Landed by the List/ARList re-sync pass (2026-10-17) with tests in tests/test_armodel/parser/test_documentation_list_item_helpers.py and the writer counterpart. This re-sync pass re-derived the row from source and confirmed the fix.
-- [x] `ItemLabelPosEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.14, p.297 — re-sync (stale 2026-09-30 short-circuit claim re-derived 2026-10-20) — commit b207c8f91
+- [ ] `ItemLabelPosEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.14, p.297 — re-sync (stale 2026-09-30 short-circuit claim re-derived 2026-10-20) — commit b207c8f91 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit b207c8f91) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit b207c8f91): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/ListElements.py
-  - [x] Step 1 — Sync members & description from spec
     - note: re-derived from source per Rules 0012.1/0026. The row's "already-verified short-circuit 2026-09-30" prose was STALE/FALSE — it claimed a `# Spec verified: R23-11` marker was present in src, but the checklist block carried NO marker (`audit_class.py` STAMP: "checklist fully `[x]` with no marker"), so the class was re-derived rather than trusted. Source: R23-11 `AUTOSAR_FO_TPS_GenericStructureTemplate.md` Table 9.14 (caption L7731, body L7733-7741), p.297; the R4.3.1 reproduction Table 8.15 (p.260) carries the same Enumeration/Package/Note/literals with older presentation only (no `Aggregated by` row, `atp.EnumerationValue` instead of `atp.EnumerationLiteralIndex`, page-split `newlineIf Necessary`); R23-11 authoritative (Rule 0015). Package `M2::MSR::Documentation::BlockElements::ListElements` matches the file (no Rule 0007 relocation); class Note verbatim (L7736) `This enumerator specifies, how the label of a labeled list shall be rendered.`; an Enumeration has no Base row — it derives from `AREnum` (Rule 0010); `Aggregated by IndentSample.itemLabelPos` is the consumer side already modeled (value-carried attribute, no own element). 3 Literal rows in displayed order: `newline` → `NEWLINE` ("NEWLINE"), `newlineIfNecessary` → `NEWLINE_IF_NECESSARY` ("NEWLINE-IF-NECESSARY"), `noNewline` → `NO_NEWLINE` ("NO-NEWLINE"); each literal Description + Tags copied verbatim. XSD 00052 ground truth: simpleType `ITEM-LABEL-POS-ENUM--SIMPLE` L138767-138788 (three active facets, no `atp.Status="removed"` literal), complexType L138755-138766, attribute `ITEM-LABEL-POS` L72179.
-  - [x] Step 2 — Write model class unit test (Red)
     - note: `tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_ListElements.py::TestItemLabelPosEnum` expanded from 2 to 7 tests — AREnum subclass + instantiability, class Note verbatim, `__init__` no docstring, all 3 literal constants + `getEnumValues()` order, literal-descriptions-by-diff via `inspect.getsource`, wire-form-only `validateEnumValue`, and `setValue`/`getValue` through members (Rule 0011). Red: 1 failed — `getEnumValues()` carries the canonical tuple, so the order assertion was corrected to `tuple(...)`; no source defect was found.
-  - [x] Step 3 — Implement model class (Green)
     - note: the literal set already matched Table 9.14 exactly (3 of 3, no extra, no missing; UPPER_SNAKE names from the spec literals; values are the exact XSD facets) and `__init__` passes the tuple in facet order — no Green source change was needed. Step-3 referenced classes: none missing (`AREnum` base and consumer `IndentSample` both exist/stamped).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note: wipe-check found no stale text to remove — the class docstring is the Table 9.14 Note verbatim and each literal's inline comment is its Table 9.14 Description + Tags verbatim (including the spec's "is renders" wording and all three `atp.EnumerationLiteralIndex` tails); `__init__` has no docstring. Re-written byte-identical; no diff.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note: N/A for a standalone enum (Rules 0010/0011) — it has no own XML element; it is serialized as the `ITEM-LABEL-POS` attribute value on `IndentSample`, already covered by the stamped IndentSample reader/writer tests (`tests/test_armodel/parser/test_indent_sample.py`, `tests/test_armodel/writer/test_indent_sample.py`), which parse and write this enum through the consumer.
-  - [x] Step 6 — Update parser & writer (Green)
     - note: N/A for a standalone enum — no own `read<Cls>`/`write<Cls>` pair exists or is required; the consumer path `getIndentSample`/`setIndentSample` serializes the member value verbatim as `ITEM-LABEL-POS`, with no camelCase↔token translation (Rule 0011).
-  - [x] Step 7 — Update checklist comment
     - note: the block is one contiguous run above `__init__`: `# Spec:` canonical (Table 9.14, p.297), 6-column `# Columns:`, the `(no methods) — enum value form serialized on IndentSample.itemLabelPos` line, and the `[x] __init__` row (1 row = 1 method, source order); `# Spec verified:` withheld until the 9b gate (Rule 0012.1). `audit_class.py ItemLabelPosEnum` => **PASS** (BLOCK/ROWS/SPECLINE/CITATION/SPACING/DOCTAIL/BASE/MEMBER clean; only the informational STAMP note).
-  - [x] Step 8 — Deviations
     - note: NO spec deviations — no placeholder, no extra/missing literal, every value matches the XSD facet exactly, and there is no `atp.Status="removed"` legacy literal to carry. No tracker entry for `ItemLabelPosEnum` in either deviation tracker (grep-verified; only `all_classes.md`/sync-report hits).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-20): full suite **26,504 passed / 0 failed** (unit + integration round-trips, XSD gates ON); `ruff check src tests scripts` clean; `flake8 --exclude=.venv,build --select=E9,F63,F7,F82 .` clean; `black --check src tests scripts` clean (2928 files unchanged); `mypy` **Success, 287 source files**; member-annotation gate (Rule 0022) **3 passed**; `audit_class.py ItemLabelPosEnum` => **PASS**; targeted ItemLabelPosEnum + IndentSample model/reader/writer tests **79 passed**.
     - note (9b, 2026-10-20): the full pre-stamp rule-compliance checklist (element kind = Enumeration, all 3 literals 1:1 in displayed order with XSD facet values, AREnum base + instantiable tuple order, no fabrication/missing literal, Note-verbatim class docstring and literal-description-by-diff, `__init__` no docstring, Steps 5/6 N/A with the stamped consumer path, package/file shape, zero open deviations, stamp decision) was presented and **confirmed by the user 2026-10-20**. Marker written immediately after the `# Spec:` line (Rule 0012.1): `# Spec verified: R23-11 (2026-10-20, user 9b confirmation)`. Post-stamp audit re-run: `STAMP` clean, `=> PASS`. Sync commit **b207c8f91** (branch `feature/g21-list-sync`).
-- [x] `DefList` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.15, p.298 — sync commit 2e0c250ab
+- [ ] `DefList` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.15, p.298 — sync commit 2e0c250ab — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 2e0c250ab) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 2e0c250ab): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/ListElements.py
-  - [x] Step 1 — Sync members & description from spec
     - note (2026-10-31, full 9-step re-run): re-derived from source per Rules 0012.1/0026 — the row's prior `[x]` was a **stale completion claim** (its own note recorded "9b remains pending", and the source carried **no** `# Spec verified:` marker, so the class was never actually reviewed). Table 9.15 (section 9.2.3.3, caption L7759, body L7761-7763), p.298 via `pdf_page.py`; kind = **Class**. Package `M2::MSR::Documentation::BlockElements::ListElements` matches the file (no Rule 0007 relocation). Note verbatim: "This meta-class represents the ability to express a list of definitions. Note that a definition list might rendered similar to a labeled list but has a particular semantics to denote definitions." Base row `ARObject , DocumentViewSelectable , Paginateable` → most-derived modeled base **Paginateable** (+ `VariationPointCapable` per Rule 0020 — XSD group DEF-LIST carries VARIATION-POINT at offset 10000, `mmt.qualifiedName="DefList.variationPoint"`). Aggregated by `DocumentationBlock.defList` (consumer side). One attribute row: `defItem` (DefItem, 1..*, aggr, Note "This is one entry in the definition list. Stereotypes: atpSplitable; atpVariation Tags: atp.Splitkey=defItem.shortName, defItem.variation Point.shortLabel vh.latestBindingTime=postBuild xml.roleElement=true xml.roleWrapperElement=false xml.sequenceOffset=20 xml.typeElement=false xml.typeWrapperElement=false"). XSD ground truth `AUTOSAR_00052.xsd`: complexType DEF-LIST L30864 = AR-OBJECT + DOCUMENT-VIEW-SELECTABLE + PAGINATEABLE + DEF-LIST groups; group DEF-LIST L30839 (DEF-ITEM offset 20, VARIATION-POINT offset 10000). R4.3.1 Table 8.16 (p.261) reproduces the same Class/Package/Note/Base/1 attr (cosmetic-only) — R23-11 authoritative, no Rule 0016.3 fallback.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (2026-10-31, test-first): `TestDefList` in `tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_ListElements.py` raised from 2 to 10 tests, to the module's user-confirmed bar (LabeledList 2026-10-18, DefItem 2026-10-21 — 11-12 tests each): inheritance (Paginateable + DocumentViewSelectable + VariationPointCapable), class Note verbatim, `__init__` no docstring, init defaults, `createDefItem` create/reuse **and** distinct-short-name append (Rule 0004), quota shape via `get_type_hints` (`List[DefItem]`), field-to-spec member-order cross-check (`defItems` only, over a concrete `(Paginateable, VariationPointCapable)` base), accessor order (`createDefItem`/`getDefItems`, mutator-first per Rule 0001.11), and per-level Note-verbatim including the `Tags:` tail. **Red**: `test_def_item_member_notes_verbatim` failed — `getDefItems.__doc__` carried a non-spec `Returns:` block, so the getter docstring was not character-for-character the Note.
-  - [x] Step 3 — Implement model class (Green)
     - note (2026-10-31): NO model edit needed — `DefList(Paginateable, VariationPointCapable)` is correct (most-derived base `Paginateable` per the Table 9.15 Base row; `VariationPointCapable` required by the XSD DEF-LIST group's VARIATION-POINT, Rule 0020); the single own field `defItems: List[DefItem]` (PEP 526, blank-line separated, Rule 0008) matches the one `defItem` row in both directions (no fabrication, no flattening of the inherited SI/VIEW/BREAK/KEEP-WITH-PREVIOUS/S/T); the Rule 0001.6 shape is already `createDefItem(short_name)` + `getDefItems()` (DefItem reaches `Referrable` via `MultilanguageReferrable`) and `createDefItem` returns the existing entry on a duplicate short name while scanning the owning field list (Rule 0004). Model tests green.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (2026-10-31): one genuine drift fixed — the `getDefItems` **getter** docstring carried an invented `Returns:` / "The entries in the definition list" block that is neither the spec Note nor a permitted code-behavior note (Rule 0012.2.5.4 gives the Note-only shape to getters; the Rule 0012.2.5.5 exception for appended behaviour notes is stated for **setters**, and DefList has no setter). The getter docstring is now the Table 9.15 `defItem` Note character-for-character (incl. the `Stereotypes:`/`Tags:` tail), matching all six other getters in the module and the exact-equality assertions of the sibling `TestDefItem`/`TestLabeledList`. The `createDefItem` factory keeps its Note + `Args:`/`Returns:` block — the sibling `create*` convention (`DocumentationBlock.createTrace`/`createStructuredReq`, stamped 2026-10-17). Class docstring = Table 9.15 Note verbatim; `__init__` has no docstring; the `__init__` member comment and both accessor docstrings carry the `defItem` Note with its tail.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (2026-10-31, test-first): dedicated per-class reader/writer test files written (the module's per-class convention — `test_labeled_list.py`, `test_indent_sample.py`, `test_ar_list.py` — and the shape the 2026-10-21 WIP pass had drafted): `tests/test_armodel/parser/test_def_list.py` (5 tests) and `tests/test_armodel/writer/test_def_list.py` (5 tests). Reader: full DEF-LIST → S/T/VIEW/SI/BREAK/KEEP-WITH-PREVIOUS + both DEF-ITEMs (short names, HELP-ENTRY, DEF payload) as **field values**; the DEF-LIST-level VARIATION-POINT read onto the DefList (not a DEF-ITEM); empty wrapper leaves every optional member unset; absent wrapper → None; the consumer path `DocumentationBlock.defList`. Writer: DEF-ITEM children in XSD order + inherited attributes on the DEF-LIST element; the DEF-LIST-level VARIATION-POINT emitted **after** the DEF-ITEMs (offset 10000); empty DefList → bare `<DEF-LIST/>`; `None` → nothing emitted; document-level save → reload with **XSD validation ON** preserving the concrete type and every field value. All 10 passed on first run — the reader/writer were already correct, so the tests pin the behaviour rather than exposing a defect.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (2026-10-31): NO parser/writer edit needed — re-derived both helpers from the XSD and re-verified in source: reader `readDefList(element, key)` calls `readPaginateable` (→ `readDocumentViewSelectable` → `readARObject`, i.e. the inherited SI/VIEW/BREAK/KEEP-WITH-PREVIOUS/S/T level exactly once, Rule 0025), creates each entry through `DefList.createDefItem(getShortName(def_item_element))` (Rule 0001.6) and dispatches `readDefItem` on the DEF-ITEM element, then `readVariationPointCapable` for the DEF-LIST-level VARIATION-POINT; writer `writeDefList(element, def_list)` mirrors it (`writePaginateable`, then `writeDefItem` per entry from `getDefItems()`, then `writeVariationPointCapable` last per XSD offset 10000). Matched Rule 0013.2 pair names `readDefList`/`writeDefList` and `readDefItem`/`writeDefItem`; no chained mutator calls (Rule 0013). Green: the 10 new reader/writer tests plus the XSD-validated save→reload.
-  - [x] Step 7 — Update checklist comment
     - note (2026-10-31): the 3-row 6-column block (L393-398) already matched the fresh derivation — 3 rows == 3 methods in source order (`__init__`, `createDefItem`, `getDefItems`), `# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.15, p.298`, per-row release `R23-11`; reader `[x]` on the mutator row (`createDefItem`), writer `[x]` on the getter row (`getDefItems`), `[—]`/`[—]` for `__init__`. The `# Spec verified:` marker is **not** here — deferred to 9b (Rule 0012.1). `audit_class.py DefList` => **PASS** (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/DOC/SPACING/DOCTAIL/BASE/MEMBER clean; STAMP informational "normal state before the 9b gate").
-  - [x] Step 8 — Deviations
     - note (2026-10-31): NO spec deviations on the fresh re-derivation — no placeholder, no fabricated/missing attribute (1 spec row ↔ 1 own field both directions), no naming/type drift (`defItems`/`getDefItems` is the Rule 0001.5 plural mapping of the singular `defItem` `1..*` row, matching `labeledItems`/`getLabeledItems` and `items`/`getItems`), no PDF/L-modeling deviation. No `## DefList` deviation entry exists in either tracker (grep-verified) and none is warranted — the sibling ListElements family (`LabeledList`, `LabeledItem`, `ARList`, `Item`, `IndentSample`, `DefItem`) carries no tracker section either. No Step-3-referenced classes missing: `DefItem` (same file), `Paginateable`/`DocumentViewSelectable` (same package), `VariationPointCapable` (mixin, stamped).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-10-31): full suite **26,537 passed / 0 failed** (unit + integration round-trips, XSD gates ON); `ruff check src tests scripts` clean; `flake8 --exclude=.venv,build --select=E9,F63,F7,F82 .` clean; `mypy` **Success, no issues in 287 source files**; member-annotation gate (Rule 0022) **3 passed**; `audit_class.py DefList` => **PASS** (all gates; STAMP informational); `black --check` clean on every DefList-related file (4 files unchanged) — one unrelated committed file (`tests/test_armodel/.../Fibex4Ethernet/test_ServiceInstances.py`) would be reformatted, another class's committed work, not DefList (flagged, not touched); targeted DefList battery **20 passed** (10 model + 5 parser + 5 writer).
     - note (9b, 2026-10-31): the full pre-stamp rule-compliance checklist (element kind = Class, the 1 attribute row 1:1 in XSD/displayed order, most-derived base `Paginateable` + the Rule 0020 `VariationPointCapable` mixin, no fabrication/flattening, accessor shape `createDefItem`/`getDefItems` + matched `readDefList`/`writeDefList` and `readDefItem`/`writeDefItem` pairs, Note-verbatim-by-diff including every `Tags:` tail at all three placements, `__init__` blank-line spacing, quota shape vs multiplicity, package/file shape, zero open deviations, stamp decision) was presented and **confirmed by the user 2026-10-31**. Marker written immediately after the `# Spec:` line (Rule 0012.1): `# Spec verified: R23-11 (2026-10-31, user 9b confirmation)`. Post-stamp audit re-run: `STAMP` clean, `=> PASS`. Sync commit **2e0c250ab** (branch `feature/g21-list-sync`).
 - [ ] `DefItem` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.16, p.298 — full 9-step re-run from scratch (user-directed, 2026-10-23) — commit 6305ab39b
@@ -4725,164 +4767,174 @@ pending that confirmation.
     - note (9a re-run, 2026-11-05 on the clean committed tree): full suite **26,537 passed / 0 failed** (XSD gates ON); `ruff check src tests scripts` clean; `flake8 --exclude=.venv,build --select=E9,F63,F7,F82 .` clean; `mypy` **Success, 287 source files**; member-annotation gate (Rule 0022) **3 passed**; `black --check` on all 4 DefItem-related files **unchanged**; `audit_class.py DefItem` => **PASS** (STAMP informational pre-gate); targeted DefItem battery **105 passed / 0 failed** (model mirror incl. 12 `TestDefItem` + reader/writer helper suites).
     - note (9b, 2026-11-05): the full pre-stamp rule-compliance checklist was presented and **confirmed by the user 2026-11-05**: element kind = Class (not enumeration); Package `M2::MSR::Documentation::BlockElements::ListElements` matches the file (no Rule 0007 relocation); class Note verbatim; Base row `ARObject , DocumentViewSelectable , MultilanguageReferrable , Paginateable , Referrable` → most-derived modeled base **MultilanguageReferrable** (`DocumentViewSelectable` via `Paginateable`, `Referrable`/`ARObject` via `MultilanguageReferrable`) + Rule 0020 `VariationPointCapable` mixin (XSD group `DEF-ITEM` L30786 `VARIATION-POINT` @ offset 10000); 2 attribute rows **1:1 in displayed order** (`def` DocumentationBlock 1 aggr → `def_doc: Optional[DocumentationBlock]`, `helpEntry` String 0..1 attr → `helpEntry: Optional[String]`) with no fabrication/flattening; accessor shape `getDef`/`setDef`/`getHelpEntry`/`setHelpEntry` (typed, None no-op, chaining); Note-verbatim by diff at every placement incl. the `Tags:` tails, `__init__` has no docstring, blank-line-separated fields; 5-row checklist in source order with `# Spec: … Table 9.16, p.298` and per-row `R23-11`; reader `readDefItem` (L8389) = `readMultilanguageReferrable` + inline SI/VIEW (DocumentViewSelectable own level) + BREAK/KEEP-WITH-PREVIOUS (Paginateable own level) + `setDef(DEF)` + `HELP-ENTRY` + `readVariationPointCapable`, with `readDefList` creating via `DefList.createDefItem`; writer `writeDefItem` (L4866) mirrors it (`writeMultilanguageReferrable`, no `writeIdentifiable` — the DEF-ITEM complexType L30819 carries no IDENTIFIABLE group) and emits `VARIATION-POINT` last per offset 10000; PDF/XSD agreement confirmed — no Rule 0015 conflict; **zero open deviations** (`def_doc` is the accepted Python-keyword workaround for spec `def`, an observation, not an open deviation; no `## DefItem` tracker entry). Two 9b review questions were raised and resolved from source: (1) a single cooperative `super().__init__(parent, short_name)` is sufficient — the MRO threads the args through `MultilanguageReferrable` → `Referrable`, which consumes them and calls `super().__init__()` for `Paginateable`/`DocumentViewSelectable`/`ARObject`; `ARObject` deliberately stops the chain and `VariationPointCapable` owns no `__init__`, so no inherited state is skipped (runtime check: all of `checksum`/`timestamp`/`parent`/`shortName`/`shortNameFragments`/`longName`/`si`/`view`/`chapterBreak`/`keepWithPrevious`/`def_doc`/`helpEntry` initialized); (2) `readDocumentViewSelectable` must not be called directly after `readMultilanguageReferrable` because it re-dispatches `readARObject` (Rule 0013.1) — the inline own-level reads are the sanctioned shape, and they are pinned by `test_reads_def_item_inherited_multilanguage_and_paginateable_state` + both writer round-trips. Marker written immediately after the `# Spec:` line (Rule 0012.1): `# Spec verified: R23-11 (2026-11-05, user 9b confirmation)`. Post-stamp audit re-run: `STAMP` clean, `=> PASS`. Sync commit **6305ab39b** (branch `feature/g21-list-sync`).
   - note (cross-class fix, 2026-10-17): TWO defects fixed by the List/ARList re-sync pass (2026-10-17). (1) The reader AND writer used the attribute name `HELPENTRY` while the R23-11 XSD attributeGroup DEF-ITEM declares `HELP-ENTRY` → renamed on both sides. (2) `getDefList` called `self.getDefItem(child_element, def_item)` — the DEF-ITEM element passed as the *reader source* and the enclosing DEF-LIST as the *parent* — so it read SHORT-NAME/DEF/HELP-ENTRY/VARIATION-POINT off the wrong element and dropped them all; now `self.getDefItem(def_item, def_list)`. Bug (2) was invisible to the integration corpus because a value lost on parse is lost identically on re-parse. Tests: tests/test_armodel/parser/test_documentation_list_item_helpers.py + the writer counterpart. (Call shape superseded 2026-10-21: `DefList.createDefItem` + `readDefItem`, see the Step 6 note.)
-- [x] `MlFormula` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.26, p.310 — commit dfa614ebb
+- [ ] `MlFormula` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.26, p.310 — commit dfa614ebb — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit dfa614ebb) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit dfa614ebb): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/Formula.py
-  - [x] Step 1 — Sync members & description from spec
     - note (2026-11-06, re-derived from scratch): Table 9.26 (section 9.2.5 context), p.310 via `pdf_page.py`; the table splits across a rendered page break — fragment 1 L8064-8073 (Class/Package/Note/Base/Aggregated by/Attribute header + `formulaCaption`, `genericMath`, `lGraphic`), continuation fragment L8083-8086 (`texMath`, `verbatim`), caption `Table 9.26: MlFormula` at L8081. Kind = **Class** (not Enumeration); Package `M2::MSR::Documentation::BlockElements::Formula` matches the file (no Rule 0007 relocation). Note verbatim: "This meta-class represents the ability to express a formula in a documentation. The formula can be expressed by various means. If more than one representation is available, they need to be consistent. The rendering system can use the representation which is most appropriate." Base row `ARObject , DocumentViewSelectable , Paginateable` → most-derived modeled base **Paginateable** (covers `DocumentViewSelectable`/`ARObject`). Aggregated by `DocumentationBlock.formula`, `EcucConditionSpecification.informalFormula`, `EcucDerivationSpecification.informalFormula` (consumer-side only). 5 attribute rows in displayed order: `formulaCaption` (Caption, 0..1, aggr, `xml.sequenceOffset=20`), `genericMath` (MultiLanguagePlainText, 0..1, aggr, offset 80; spec typo "rpresents" kept verbatim), `lGraphic` (LGraphic, `*`, aggr, `xml.roleWrapperElement=false xml.sequenceOffset=30`), `texMath` (MultiLanguagePlainText, 0..1, aggr, offset 60), `verbatim` (MultiLanguageVerbatim, 0..1, aggr, offset 50). XSD ground truth `AUTOSAR_00052.xsd` group `ML-FORMULA` L81660 / complexType L81708 confirms every row, the Base chain and `VARIATION-POINT` @ offset 10000 (`mmt.qualifiedName="MlFormula.variationPoint"`, Rule 0020 mixin). One Rule 0015 conflict: the XSD `VERBATIM` documentation adds "This aggregation contains a variation point although it is not variant…" which the markdown Note lacks — markdown wins, no extra Note text in the model.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (2026-11-06, test-first): `TestMlFormula` rewritten in `tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_Formula.py` from the fresh Step 1 derivation — 22 tests: inheritance (Paginateable + DocumentViewSelectable + `VariationPointCapable` mixin), class Note verbatim, `__init__`-no-docstring, init defaults, `createFormulaCaption` reuse/new-short-name semantics, setter/add None no-op + chaining, type-hint quota checks (`Optional[Caption]` / `Optional[MultiLanguagePlainText]` / `List[LGraphic]` / `Optional[MultiLanguageVerbatim]`), field-to-spec member-order cross-check over a concrete (`Paginateable`, `VariationPointCapable`) base instance, accessor order in row order, and per-member Note-verbatim checks (inline `__init__` comment via `inspect.getsource`, getter, setter/adder) incl. the `Tags:` tails. Red: 5 per-member docstring tests failed on the pre-existing invented `Returns:` blocks (17 passed).
-  - [x] Step 3 — Implement model class (Green)
     - note (2026-11-06): NO model implementation change needed against the fresh Table 9.26 derivation. `MlFormula(Paginateable, VariationPointCapable)` is the correct most-derived base (Base row) plus the Rule 0020 mixin (XSD group `ML-FORMULA` carries `VARIATION-POINT` @ 10000); the 5 own fields already match the 5 attribute rows exactly in displayed order with the multiplicity-correct shapes (`Optional[Caption]`, `Optional[MultiLanguagePlainText]`, `List[LGraphic]`, `Optional[MultiLanguagePlainText]`, `Optional[MultiLanguageVerbatim]`); no fabricated member and no flattening (5 spec rows ↔ 5 own fields both directions); all accessors typed, None no-op and chainable. The only Red in this pass was the docstring shape (Step 4).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (2026-11-06): executed as markdown → rewrite → verbatim-by-diff enforcement in the Step-2 tests. Removed the invented `Returns:` blocks from the 5 getters and the 5 setters/adders so each getter is the Table 9.26 `Note` character-for-character (incl. the `Tags:` tail, Rule 0012.2.5.3) and each setter/adder is the same Note + `. A None value is a no-op and does not overwrite an existing <member>.` (`addLGraphic`: "…and is not appended."), matching the stamped module convention (IndentSample/LabeledItem). `createFormulaCaption` keeps its Note + `Args:`/`Returns:` block (sibling `create*` convention, DefList.createDefItem). Class docstring = class Note byte-for-byte; `__init__` has no docstring; the 5 inline member comments carry the Notes with the spec's own typos ("rpresents", "approprate") preserved. Red → Green: 5 failing docstring tests turned green; 22/22 pass. `# Spec verified:` marker stays absent — 9b pending.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (2026-11-06, test-first): the pre-existing `test_getMlFormula` / `TestSetMlFormula.test_writes_full_formula` already covered the 5 attribute rows but neither file covered `VARIATION-POINT`, the genuine gap from Step 1. Added 2 reader tests in `tests/test_armodel/parser/test_arxml_parser_internals.py` (`TestDocumentationBlockHandlers`): `test_getMlFormula_variation_point` (full FORMULA + VARIATION-POINT last; asserts `getVariationPoint().getShortLabel()` and a sibling payload) and `test_getMlFormula_without_variation_point` (0..1 absent → None); and 2 writer tests in `tests/test_armodel/writer/test_writer_common_structure.py` (`TestSetMlFormula`): `test_writes_variation_point_last` (exact child order `FORMULA-CAPTION, L-GRAPHIC, VERBATIM, TEX-MATH, GENERIC-MATH, VARIATION-POINT`) and `test_no_variation_point_when_unset`. Red confirmed in both directions: reader → `getVariationPoint() is None`; writer → no `VARIATION-POINT` child emitted.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (2026-11-06): genuine defect fixed in both directions. XSD group `ML-FORMULA` L81660 declares `VARIATION-POINT` @ `xml.sequenceOffset=10000` (Rule 0020), but `getMlFormula` (L8521) stopped after `GENERIC-MATH` and `setMlFormula` (L4893) emitted only the 5 attribute children — a value present on the wire was silently dropped on parse and `<FORMULA />` was emitted on write. Added `self.readVariationPointCapable(child_element, formula)` after the GENERIC-MATH read and `self.writeVariationPointCapable(child_element, formula)` after the GENERIC-MATH write (offset 10000 keeps it last, after the 20/30/50/60/80 sequence). Green: the 4 new tests plus all existing MlFormula reader/writer tests pass. Caveat recorded: `audit_class.py` BASE/MEMBER gates false-passed the missing dispatch because `_reaches` resolves helper names transitively (`getMultiLanguageVerbatim` → `readVariationPointCapable`), so the runtime Red tests are the real proof here.
-  - [x] Step 7 — Update checklist comment
     - note (2026-11-06): the 12-row 6-column block (L15-29) already matched the fresh derivation in source order (`__init__`, `getFormulaCaption`/`createFormulaCaption`/`setFormulaCaption`, `getGenericMath`/`setGenericMath`, `addLGraphic`/`getLGraphics`, `getTexMath`/`setTexMath`, `getVerbatim`/`setVerbatim`), `# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.26, p.310`, per-row `R23-11`; reader/writer `[x]` on the owning side of each pair (`[—]` for `__init__`); the inherited `VariationPointCapable` accessors stay off the row list (mixin convention, DefList/ARList precedent). `audit_class.py MlFormula` => **PASS** (BLOCK/ROWS/SPECLINE/CITATION/SPEC-BASE/DOC/SPACING/DOCTAIL/BASE/MEMBER clean; STAMP informational pre-gate).
-  - [x] Step 8 — Deviations
     - note (2026-11-06): NO spec deviations — no placeholder, no fabricated/missing attribute (5 spec rows ↔ 5 own fields both directions), no naming/type drift, no PDF/L-modeling deviation, no XSD-only attribute. The one XSD-vs-markdown wording difference on `VERBATIM` is a Rule 0015 conflict resolved in favour of the markdown (no deviation row, no extra Note text). No `## MlFormula` deviation entry in either tracker (grep-verified). Referenced types `Caption`, `LGraphic`, `MultiLanguagePlainText`, `MultiLanguageVerbatim` and the inherited bases/mixin are all present and stamped.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (9a, 2026-11-06): full suite **26,557 passed / 0 failed**; `ruff check src tests scripts` clean; `flake8 --exclude=.venv,build --select=E9,F63,F7,F82` clean; `black --check` clean on all 6 touched files (200 cols); `mypy` **Success, no issues in 287 source files**; Rule 0022 member-annotation gate **3 passed**; `regen_sync_todo.py --check` → reports up to date; `audit_class.py MlFormula` => **PASS**. Targeted battery: 22 model tests + 4 new reader/writer tests green (209 passed across the 3 touched test files). 9b pending user confirmation.
     - note (9b, 2026-11-06): the full pre-stamp rule-compliance checklist was presented and **confirmed by the user 2026-11-06**: element kind = Class (Table 9.26, not Enumeration); Package `M2::MSR::Documentation::BlockElements::Formula` matches the file (no Rule 0007 relocation); class Note verbatim; Base row `ARObject , DocumentViewSelectable , Paginateable` → most-derived modeled base **Paginateable** (`DocumentViewSelectable`/`ARObject` covered) + Rule 0020 `VariationPointCapable` mixin (XSD group `ML-FORMULA` L81660 `VARIATION-POINT` @ offset 10000); 5 attribute rows **1:1 in displayed order** with no fabrication/flattening (`formulaCaption` Caption 0..1 → `Optional[Caption]`, `genericMath` MultiLanguagePlainText 0..1 → `Optional[MultiLanguagePlainText]`, `lGraphic` LGraphic `*` → `List[LGraphic]`, `texMath` MultiLanguagePlainText 0..1 → `Optional[MultiLanguagePlainText]`, `verbatim` MultiLanguageVerbatim 0..1 → `Optional[MultiLanguageVerbatim]`); accessor shape `get*`/`set*`/`createFormulaCaption`/`addLGraphic` typed, None no-op and chainable; Note-verbatim by diff at every placement (getters = Note, setters/adders = Note + None no-op sentence, `createFormulaCaption` = Note + Args/Returns) incl. the `Tags:` tails and the spec's own typos; `__init__` has no docstring; blank-line-separated fields; 12-row 6-column checklist in source order with `# Spec: … Table 9.26, p.310` and per-row `R23-11`; reader `getMlFormula` (L8521) = `readARObject` + `readDocumentViewSelectable` + `readPaginateable` + 5 member reads + `readVariationPointCapable`; writer `setMlFormula` (L4893) mirrors it in XSD `sequenceOffset` order (20/30/50/60/80/10000) and emits `VARIATION-POINT` last; the XSD `VERBATIM` documentation conflict resolved in favour of the markdown (Rule 0015), no extra Note text; **zero open deviations**. Marker written immediately after the `# Spec:` line (Rule 0012.1): `# Spec verified: R23-11 (2026-11-06, user 9b confirmation)`. Post-stamp audit re-run: `STAMP` clean, `=> PASS` (13 gates green). Sync commit **dfa614ebb**; stamp commit is this 9b commit.
   - note: the 2026-09-30 "already-verified short-circuit" note was **stale** — `Formula.py` carried no `# Spec verified:` marker, so the full 9-step re-run above supersedes it (Rule 0006.1). Sync commit **dfa614ebb**.
-- [x] `Note` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.27, p.310 — commit a97985b77
+- [ ] `Note` — Paginateable — R23-11 FO_TPS_GenericStructureTemplate Table 9.27, p.310 — commit a97985b77 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit a97985b77) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit a97985b77): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/Note.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): `AUTOSAR_FO_TPS_GenericStructureTemplate.md` L8094-8105, **Table 9.27, p.310** (`pdf_page.py`: `R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf | Table 9.27: Note | p.310`). Kind = **Class**; Package `M2::MSR::Documentation::BlockElements::Note`; Base `ARObject , DocumentViewSelectable , Paginateable` → most-derived modeled base **Paginateable**; Aggregated by `DocumentationBlock.note`; 3 attribute rows in displayed order: `label` MultilanguageLongName 0..1 aggr (`xml.sequenceOffset=20`), `noteText` DocumentationBlock 1 aggr (inlined: `xml.roleElement=false` / `sequenceOffset=30`), `noteType` NoteTypeEnum 0..1 attr (`xml.attribute=true` → `NOTE-TYPE`). XSD `AUTOSAR_00052.xsd` NOTE group L85568 adds `VARIATION-POINT` @ offset 10000 → Rule 0020 `VariationPointCapable` mixin.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): `tests/test_armodel/models/M2/MSR/Documentation/BlockElements/test_Note.py` rewritten: inheritance gate (`Paginateable`/`DocumentViewSelectable`/`VariationPointCapable`), class-Note verbatim, `__init__` no-docstring, field defaults, get/set + None-no-op, `Optional[...]` annotations (the `noteText` hint is asserted as the raw string `Optional[DocumentationBlock]` because that type is a `TYPE_CHECKING` import), own-field order, accessor order, and the 3 member Notes verbatim incl. `Tags:` tails. Red run failed on the inheritance/own-field-order gates and on all 3 Tags-tail assertions.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): `Note` re-based from `(ARObject, VariationPointCapable)` to `(Paginateable, VariationPointCapable)` (import swap `ARObject` → `PaginationAndView.Paginateable`); fields/accessors unchanged in shape. Green: 17/17 model tests.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): removed every non-verbatim `Returns:` block from the 6 accessors (Rule 0001.4) and restored the spec `Tags:` tails on the 3 inline `__init__` comments and all getter/setter docstrings (Rule 0012.2.5.3) — `label` (`xml.sequenceOffset=20`), `noteText` (`xml.roleElement=false xml.roleWrapperElement=false xml.sequenceOffset=30 xml.typeElement=false xml.typeWrapperElement=false`), `noteType` (`xml.attribute=true`). Setter suffix = `Note + ". A None value is a no-op and does not overwrite an existing <member>."`; class docstring = class Note verbatim; `__init__` has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): parser `test_getNote` / `test_getNote_missing` / `test_getNote_without_optional_members` in `tests/test_armodel/parser/test_arxml_parser_internals.py`; writer `TestSetNote` + extended `TestDocumentationBlockRoundTrip` in `tests/test_armodel/writer/test_writer_documentation_block.py` (full note: LABEL, inline block, NOTE-TYPE, SI/VIEW/BREAK/KEEP-WITH-PREVIOUS, VARIATION-POINT; asserts element order `LABEL, P, VARIATION-POINT` and the absence of a `NOTE-TEXT` wrapper). Red run: 3 failed (`test_getNote`: `AttributeError` on the dropped `getSi()`; round-trip + `TestSetNote`: missing base attributes in the written XML).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6): parser `getNote` `readARObject` → `readPaginateable` (`arxml_parser.py` L~8304); writer `setNote` `writeARObject` → `writePaginateable` (`arxml_writer.py` L~4942). Both base helpers chain `DocumentViewSelectable` → `ARObject` exactly once (Rule 0013.1/0025). Green: 115/115 across the 3 touched test files; XSD element order preserved (attributes only, no emission-order change).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): block already 6-column, 7 rows in source order, all `[x]`; `# Spec:` canonical `AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.27, p.310`. `audit_class.py Note` ⇒ **PASS** (BLOCK/ROWS/SPEC-BASE/BASE/MEMBER clean).
-  - [x] Step 8 — Deviations
     - note (Step 8): **No deviations** — Kind Class, all 3 attributes modeled, Base Paginateable + `VariationPointCapable` mixin (Rule 0020), multiplicity → `Optional[...]`. `noteType`'s "Default is HINT" is documentation-only: the XSD attribute carries no `default=` and the repo preserves absence (no default injection). Referenced classes: `NoteTypeEnum` (own stamped row), `DocumentationBlock`, `MultilanguageLongName`, `VariationPoint` (all existing).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (Step 9a): `uv run pytest tests/` ⇒ **26,573 passed / 0 failed** (53.32s, includes the integration round-trip suite with schema validation ON); `npm run lint` ⇒ flake8 + ruff clean, mypy `Success: no issues found in 287 source files`; `npm run black-check` ⇒ 2,930 files unchanged; member-annotation gate ⇒ 3 passed; `regen_sync_todo.py --check` ⇒ reports up to date; `audit_class.py Note` ⇒ **PASS**.
     - note (Step 9b): full pre-stamp checklist presented 2026-11-07 (kind/membership, most-derived base, types, accessor shape, reader+writer coverage, member/XSD order, verbatim-Note diff incl. Tags tails, blank-line spacing, quota shape, no deviations); user confirmed ⇒ marker written as `# Spec verified: R23-11 (2026-11-07, user 9b confirmation)`, post-stamp `audit_class.py Note` ⇒ **PASS**.
   - note: row **reopened 2026-11-07** (drift). The prior "already-verified short-circuit 2026-09-30" note was **STALE** — `# Spec verified: R23-11` was absent from `Note.py`, and `audit_class.py Note` FAILed `SPEC-BASE` (class derived `ARObject` although Table 9.27's most-derived modeled base is `Paginateable`, silently dropping SI/VIEW/BREAK/KEEP-WITH-PREVIOUS). Full 9-step sync (Rule 0012.1 / Rule 0026). Further drift found: inline member comments/accessor docstrings dropped the spec `Tags:` tails (Rule 0012.2.5.3) and every accessor carried a non-verbatim `Returns:` block (Rule 0001.4).
-- [x] `NoteTypeEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.28, p.311 — commit 873fa6665
+- [ ] `NoteTypeEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.28, p.311 — commit 873fa6665 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 873fa6665) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 873fa6665): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/Note.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src. Re-derived from Table 9.28: class Note verbatim, 7 literals with `atp.EnumerationLiteralIndex` tails verbatim, enum order 0-6 matches XSD `NOTE-TYPE-ENUM--SIMPLE`, base `AREnum`, value-carried on `Note.noteType` (no own element); no drift found. Full suite 26,553 passed (13 integration); `audit_class.py NoteTypeEnum` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 056015f05
-- [x] `Traceable` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.29, p.313 — commit 536f78ead
+- [ ] `Traceable` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.29, p.313 — commit 536f78ead — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 536f78ead) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 536f78ead): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/BlockElements/RequirementsTracing.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note (9b, 2026-12-01 — one-by-one review): the prior "already-verified short-circuit" note was STALE — no `# Spec verified:` marker in src, and two real drifts were found. (1) Verbatim: the `trace` Note was truncated in the inline comment, `getTraceRefs` and `addTraceRef`, dropping the "bottom up tracing ProjectObjectives … BSW/AI" sentence and `Tags: xml.sequenceOffset=20`; restored at all three levels. (2) Base (Rule 0001.2): model had `Traceable(Identifiable, ABC)` — a 2026-08-24 import-time shortcut. Spec Table 9.29 Base row is `ARObject, MultilanguageReferrable, Referrable` (R4.3.1 Table 8.30 agrees); the Note puts `Identifiable` on the subclasses, and the XSD `TRACEABLE` group carries only `TRACE-REFS` (`IDENTIFIABLE` is on concrete `TRACEABLE-TEXT`/`TRACEABLE-TABLE`). Restructured to `Traceable(MultilanguageReferrable, ABC)` with `Identifiable` added to `TraceableText`, `StructuredReq`, `TraceableTable` and `TimingConstraint` (MRO verified; all concrete subclasses remain `Identifiable`). Split `read/writeIdentifiable` and `read/writeTraceable` into level-only helpers (`*IdentifiableLevel`, `*TraceableLevel`); the four concrete reader/writer paths now call the explicit levels in XSD sequence order with no double base-helper calls. 9a: full suite 26,549 passed (13 integration), targeted 611 passed, mypy 287 files clean, black clean, `audit_class.py Traceable` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 842b84083
-- [x] `EmphasisText` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.34, p.317 — commit d9ae234f0
+- [ ] `EmphasisText` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.34, p.317 — commit d9ae234f0 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit d9ae234f0) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit d9ae234f0): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/InlineTextElements.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note (9b, 2026-12-01 — one-by-one review): the prior "already-verified short-circuit" note was STALE — no `# Spec verified:` marker in src and three real drifts were found. (1) Verbatim: `Tags:` tails dropped on `color`, `font`, `tt`, `type` (inline comment + getter + setter); restored. (2) PDF-typed fields (Rule 0001.3): `font` / `type` were `Optional[ARLiteral]`, spec Table 9.34 names `EEnumFont` / `EEnum` and XSD `EMPHASIS-TEXT` attributeGroup types `FONT` → `E-ENUM-FONT--SIMPLE`, `TYPE` → `E-ENUM--SIMPLE`; retyped fields/accessors. (3) Reader/writer coverage (Rule 0001.7): FONT/TYPE attributes were never read or written — silent round-trip loss; added to `readEmphasisText` / `setEmphasisText` in XSD attribute order (COLOR, FONT, TYPE) and added value-asserting parser/writer/round-trip tests. 9a: full suite 26,553 passed (13 integration), targeted 38 passed, mypy 287 files clean, black clean, `audit_class.py EmphasisText` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 9690fd4ba
-- [x] `ExtIdClassEnum` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 9.35, p.317; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.57, p.92; also Table 8.36, p.282 — commit 3e2f76531
+- [ ] `ExtIdClassEnum` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 9.35, p.317; also AUTOSAR_TPS_GenericStructureTemplate (R4.3.1) Table 4.57, p.92; also Table 8.36, p.282 — commit 3e2f76531 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 3e2f76531) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 3e2f76531): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note: steps 1-8 done 2026-10-12; 9a battery green (audit PASS w/ missing-marker INFO, pytest 483 + 3 gate tests, ruff, black 200, mypy clean; regen --check drift deferred to batch stamp). Rule 0007 placement: spec Package row `M2::MSR::Documentation::TextModel::InlineAttributeEnums` → InlineAttributeEnums.py (not the PrimitiveTypes.py hint; no extId consumer exists in src). Table 9.35 is a Primitive table with zero Literal rows — XSD `EXT-ID-CLASS-ENUM--SIMPLE` restricts xsd:string with no enumeration facets; Steps 5/6 N/A (standalone primitive, no own XML element).
   - note (9b re-derivation, 2026-11-05 — Rule 0026): re-audited against markdown + XSD instead of trusting the prose above; found a **kind defect** (now fixed, not recorded as a deviation). The class was `AREnum` with zero literals (`super().__init__(())`), producing a `validateEnumValue()` that returns False for legal XML names. Table 9.35 is headed **Primitive** (not Enumeration), has zero Literal rows, and `AUTOSAR_00052.xsd` L136581-136599 gives `EXT-ID-CLASS-ENUM--SIMPLE` as `restriction base="xsd:string"` with no enumeration facets (stereotype `primitive`) — so Rule 0001.10 (Primitive ⇒ `ARLiteral`), Rule 0001.1 (kind check) and the stamped sibling `ReferrableSubtypesEnum` (same "values not shown / specified as string" case) all require `ARLiteral`. Rebased to `ARLiteral` (`super().__init__()`), test rewritten to pin `ARLiteral` / not `AREnum` + set/get + None no-op (Red seen before the rebase); checklist note line updated from "custom enum" to "string-typed Primitive table with no Literal rows". Package location, docstring verbatim (script diff against the Table 9.35 Note incl. `Tags:` tail = True), zero attributes, Steps 5/6 N/A all re-confirmed. 9a: full suite **26,537 passed**; TextModel 170 passed; ruff/flake8 clean; mypy Success (287 files); black 2930 files unchanged; Rule 0022 gate 3 passed; `audit_class.py` PASS (1 expected BASE WARN — no consuming element names a leaf pair); `regen_sync_todo.py --check` exit 0. 9b confirmed by the user 2026-11-05; marker `# Spec verified: R23-11 (2026-11-05, user 9b confirmation)` written after the `# Spec:` line. The unrelated pre-existing black drift in `test_ServiceInstances.py` was fixed in its own style commit (`21f0ae33c`) so 9a is genuinely green.
-- [x] `IndexEntry` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.36, p.317 — commit 0687fa4e1
+- [ ] `IndexEntry` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.36, p.317 — commit 0687fa4e1 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 0687fa4e1) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 0687fa4e1): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/InlineTextElements.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and `Tags:` tails were dropped on `sub` / `sup` (inline comment + getter + setter); restored `xml.sequenceOffset=40` / `=30` at all three levels. Verified clean otherwise: class Note verbatim, Table 9.36 member order, XSD `INDEX-ENTRY` SUP(30)/SUB(40) element order, base `ARObject`, reader/writer coverage, quota shapes; no deviation section. Full suite 26,553 passed (13 integration), `audit_class.py IndexEntry` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 5f586df14
-- [x] `Superscript` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 9.38, p.318 — commit 4e608d93b
+- [ ] `Superscript` — ARLiteral — R23-11 FO_TPS_GenericStructureTemplate Table 9.38, p.318 — commit 4e608d93b — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 4e608d93b) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 4e608d93b): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/InlineTextElements.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the class Note had dropped `Tags: xml.xsd.customType=SUPSCRIPT xml.xsd.type=string`; restored verbatim. XSD confirms `SUPSCRIPT` is a string custom type carried as the text of SUP/SUB elements, so no dedicated leaf pair is needed — the `audit_class.py` BASE warning is the documented attribute/text-carried deviation (Group21 header). No members, no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py Superscript` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 150aff5ac
-- [x] `Tt` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.39, p.319 — commit d330197b1
+- [ ] `Tt` — ARObject — R23-11 FO_TPS_GenericStructureTemplate Table 9.39, p.319 — commit d330197b1 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit d330197b1) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit d330197b1): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/InlineTextElements.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src. Three drifts found and fixed. (1) Audit gate false positive: `audit_class.py` attributed the following Xdoc fragment's `Base: ARObject, Referrable, SingleLanguageReferrable` row to Table 9.39 and FAILED Tt as under-derived; fixed the gate to attribute each block to the caption matching its declared class (all 3 script copies). Table 9.39 now resolves to `ARObject`, matching the real Tt fragment and XSD `TT` complexType. (2) Verbatim: `Tags:` tails dropped on `term`, `texRender`, `type` (inline + getter + setter); restored. (3) Naming: spec attribute `term` was modeled as `value`/`getValue`/`setValue`; renamed to `term`/`getTerm`/`setTerm` incl. checklist, `readTt`/`setTt` call sites and 17 test files. 9a: regression audit 58/58 classes 0 failures (`List` has no src class), `audit_class.py Tt` PASS, full suite 26,553 passed (13 integration), lint clean (mypy 287 files), black clean. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 8e22590f3
-- [x] `EEnumFont` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.44, p.322 — commit ef9574146
+- [ ] `EEnumFont` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.44, p.322 — commit ef9574146 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit ef9574146) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit ef9574146): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 9.44 (trailing-caption, p.322 via pdf_page.py); Enumeration
       kind; Package M2::MSR::Documentation::TextModel::InlineAttributeEnums — MODULE
       REHOUSED from the PrimitiveTypes.py stub hint to the spec package (joins the
       stamped ResolutionPolicyEnum/ShowContentEnum family); 2 literals.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestEEnumFont added to test_InlineAttributeEnums.py (init + literal
       pins + getEnumValues order + setValue) — seen Red (class did not exist in this
       module) before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): AREnum subclass, UPPER_SNAKE literal members, literal tuple in
       super().__init__ (house enum shape); PrimitiveTypes.py stub removed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 9.44 Note verbatim; literal inline comments
       = table Descriptions verbatim; __init__ has no docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; values serialize as the FONT attribute
       on EmphasisText.font (XSD E-ENUM-FONT--SIMPLE: DEFAULT/MONO).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column with the "(no methods)" enum-value
       note; `# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.44, p.322`;
       marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; XSD literals match the table (DEFAULT, MONO).
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (Step 9, 2026-11-05 — Rule 0026 re-derivation): re-audited against markdown
       Table 9.44 + XSD `E-ENUM-FONT--SIMPLE` (L135831, exactly DEFAULT/MONO with
       EnumerationLiteralIndex 0/1) instead of trusting the 2026-09-30 prose; no drift
@@ -4894,34 +4946,35 @@ pending that confirmation.
       (mypy 287 files); black-check 2,930 unchanged; Rule 0022 gate 3 passed; set-based
       checklist==methods OK; `audit_class.py EEnumFont` PASS. 9b confirmed by the user
       2026-11-05; marker `# Spec verified: R23-11` written after the `# Spec:` line.
-- [x] `EEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.45, p.322 — commit 98f584275
+- [ ] `EEnum` — AREnum — R23-11 FO_TPS_GenericStructureTemplate Table 9.45, p.322 — commit 98f584275 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 98f584275) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 98f584275): Deviations; Verify (9a) + confirm (9b)
   - module: M2/MSR/Documentation/TextModel/InlineAttributeEnums.py
-  - [x] Step 1 — Sync members & description from spec
     - note (Step 1): Table 9.45 (trailing-caption, p.322 via pdf_page.py); Enumeration
       kind; same InlineAttributeEnums rehouse as EEnumFont; 4 literals
       (bold/bolditalic/italic/plain, EnumerationLiteralIndex 0-3); Aggregated by
       EmphasisText.type.
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): TestEEnum added to test_InlineAttributeEnums.py (init + literal pins
       + getEnumValues order + setValue) — seen Red before implementation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): AREnum subclass, 4 literal members, tuple in super().__init__;
       PrimitiveTypes.py stub removed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring = Table 9.45 Note verbatim (multi-sentence, kept
       whole); literal inline comments = table Descriptions verbatim.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): N/A — no own XML element; values serialize as the TYPE attribute
       on EmphasisText.type (XSD E-ENUM--SIMPLE: BOLD/BOLDITALIC/ITALIC/PLAIN).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): N/A — see Step 5.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block + release column with the "(no methods)" enum-value
       note; `# Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 9.45, p.322`;
       marker withheld (batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): none; XSD literals match the table.
-  - [x] Step 9 — Verify (9a) + confirm (9b)
     - note (Step 9, 2026-12-01 — Rule 0026 audit vs source): re-audited against markdown
       Table 9.45 + XSD `E-ENUM--SIMPLE` (L135791, BOLD/BOLDITALIC/ITALIC/PLAIN,
       EnumerationLiteralIndex 0-3) instead of trusting the 2026-09-30 prose; no drift
@@ -4934,15 +4987,16 @@ pending that confirmation.
       member-annotation gate passed; set-based checklist==methods OK;
       `audit_class.py EEnum` PASS. 9b confirmed by the user 2026-12-01; marker
       `# Spec verified: R23-11` written after the `# Spec:` line.
-- [x] `DocumentationContext` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.56, p.327 — commit 0fc1906e6
+- [ ] `DocumentationContext` — MultilanguageReferrable — R23-11 FO_TPS_GenericStructureTemplate Table 9.56, p.327 — commit 0fc1906e6 — **versions drift re-sync queued per issue #1220** (prior R23-11 sync (commit 0fc1906e6) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 0fc1906e6): Deviations; Verify (9a) + confirm (9b)
   - module: M2/AUTOSARTemplates/GenericStructure/DocumentationOnM1/__init__.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
   - note (9b, 2026-12-01 — one-by-one review): prior "already-verified short-circuit" note was STALE — no marker in src, and the `feature` Note had dropped `InstanceRef implemented by: AnyInstanceRef` (inline comment + getter + setter); restored verbatim at all three levels. Verified clean otherwise: class Note, `identifiableRef` Note, XSD `DOCUMENTATION-CONTEXT` FEATURE-IREF/IDENTIFIABLE-REF order, base chain `AR-OBJECT → REFERRABLE → MULTILANGUAGE-REFERRABLE`, reader/writer coverage incl. `AnyInstanceRef`; no tracker section. Full suite 26,553 passed (13 integration); `audit_class.py DocumentationContext` PASS. 9b confirmed by the user 2026-12-01; marker written. stamp commit: 3fb4aa869
