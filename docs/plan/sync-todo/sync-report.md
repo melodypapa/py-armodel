@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 925 | 46.8% |
-| [x] Deferred | 50 | 2.5% |
+| [x] Done | 926 | 46.8% |
+| [x] Deferred | 49 | 2.5% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 71 | 3.6% |
@@ -1174,7 +1174,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `InterpolationRoutineMapping`                           | R23-11               | [x] Done    | d00d57b42d                               | Group5           |
 | `InterpolationRoutineMappingSet`                        | R23-11               | [x] Done    | f3152abb23                               | Group5           |
 | `IntervalTypeEnum`                                      | R23-11               | [ ] Deferred| 016c698ca5                               | Group28          |
-| `InvalidationPolicy`                                    | R23-11               | [x] Deferred| 1000053d88                               | Group1           |
+| `InvalidationPolicy`                                    | R26-11               | [x] Done    | 389cb1026f                               | Group1           |
 | `InvertCondition`                                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `IoHwAbstractionServerAnnotation`                       | R26-11               | [x] Done    | a6cf07e4fc                               | Group27          |
 | `Ip4AddressString`                                      | R23-11               | [x] Done    | 6262697a38                               | Group21          |
