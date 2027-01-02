@@ -132,7 +132,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | — | `writeAbstractEnumerationValueVariationPoint()` | `AbstractEnumerationValueVariationPoint` | R23-11 | — | correct |
 | `ACTIVATION-REASON-REPRESENTATION-REF` | `writeAbstractEvent()` | `AbstractEvent` | R23-11 | 4.1.1 | correct |
 | — | `writeAbstractGlobalTimeDomainProps()` | `AbstractGlobalTimeDomainProps` | R23-11 | — | correct |
-| — | `writeAbstractImplementationDataTypeElement()` | `AbstractImplementationDataTypeElement` | R23-11 | — | correct |
+| — | `writeAbstractImplementationDataTypeElement()` | `AbstractImplementationDataTypeElement` | R26-11 | — | correct |
 | `PROVIDED-COM-SPECS` | `writeAbstractProvidedPortPrototype()` | `AbstractProvidedPortPrototype` | R23-11 | 2.0 | correct |
 | `REQUIRED-COM-SPECS` | `writeAbstractRequiredPortPrototype()` | `AbstractRequiredPortPrototype` | R23-11 | 2.0 | correct |
 | `CAPABILITY-RECORDS`, `MAJOR-VERSION`, `ROUTING-GROUP-REFS` | `writeAbstractServiceInstance()` | `AbstractServiceInstance` | R23-11 | 4.1.1 | correct |
@@ -536,7 +536,7 @@ the class group. It is independent of the model checklist version: `XcpPdu` is s
 | `DATA-DUMP-ENTRY` | `writeDataDumpEntry()` | `DataDumpEntry` | R23-11 | 4.0.3 | correct |
 | `DATA-EXCHANGE-POINT` | `writeDataExchangePoint()` | `DataExchangePoint` | R23-11 | 4.3.0 | correct |
 | `DATA-FORMAT-TAILORING` | `writeDataFormatTailoring()` | `DataFormatTailoring` | R23-11 | 4.3.0 | correct |
-| `DATA-INTERFACE` (group) | `writeDataInterface()` | `DataInterface` | R23-11 | 4.0.3 | correct |
+| `DATA-INTERFACE` (group) | `writeDataInterface()` | `DataInterface` | R26-11 | 4.0.3 | correct |
 | `DATA-LINK-LAYER-RULE` | `writeDataLinkLayerRule()` | `DataLinkLayerRule` | R26-11 | R22-11 | correct |
 | `COMMUNICATION-DIRECTION`, `EVENT-GROUP-REFS`, `EVENT-HANDLER-REFS`, `INTRODUCTION`, `SERVICE-INSTANCE-REFS` | `writeDataMapping()` | `DataMapping` | R4.3.1, R23-11 | 3.0.1 | correct |
 | `SW-DATA-DEF-PROPS` | `writeDataPrototype()` | `DataPrototype` | R26-11 | 2.0 | correct |
