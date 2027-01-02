@@ -1,6 +1,8 @@
 """Tests for InvalidationPolicy reader (readSenderReceiverInterfaceInvalidationPolicies)."""
 
 from armodel.models import AUTOSAR, SenderReceiverInterface
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import HandleInvalidEnum
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import InvalidationPolicy
 from tests.test_armodel.parser._helpers import _autosar_root, _snip
 
 
@@ -32,3 +34,16 @@ class TestReadInvalidationPolicy:
         policy = sr.getInvalidationPolicies()[0]
         assert policy.getDataElementRef() is None
         assert policy.getHandleInvalid() is None
+
+    def test_read_invalidation_policy_calls_ar_object_base_helper(self, parser):
+        policy = InvalidationPolicy()
+        element = _snip(
+            '<DATA-ELEMENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/de</DATA-ELEMENT-REF>' "<HANDLE-INVALID>DONT-INVALIDATE</HANDLE-INVALID>",
+            root_tag="INVALIDATION-POLICY",
+            attrs=' S="ABCDEF" T="2009-07-23T13:38:00Z"',
+        )
+        parser.readInvalidationPolicy(element, policy)
+        assert policy.getChecksum().getValue() == "ABCDEF"
+        assert policy.getTimestamp().getValue() == "2009-07-23T13:38:00Z"
+        assert policy.getDataElementRef().getValue() == "/de"
+        assert policy.getHandleInvalid().getValue() == HandleInvalidEnum.DONT_INVALIDATE

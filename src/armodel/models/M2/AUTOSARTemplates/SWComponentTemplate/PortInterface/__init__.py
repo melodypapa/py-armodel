@@ -181,47 +181,41 @@ class InvalidationPolicy(ARObject):
     """Specifies whether the component can actively invalidate a particular dataElement. If no invalidationPolicy points to a dataElement this is considered to yield the identical result as if the handleInvalid attribute was set to dontInvalidate."""
 
     # InvalidationPolicy method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.2, p.97 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.5, p.97
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHandleInvalid     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setHandleInvalid     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHandleInvalid     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setHandleInvalid     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # Reference to the dataElement for which the InvalidationPolicy applies.
+        # Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement
         self.dataElementRef: Optional[RefType] = None
 
         # This attribute controls how invalidation is applied to the dataElement.
         self.handleInvalid: Optional[HandleInvalidEnum] = None
 
     def getDataElementRef(self) -> Optional[RefType]:
-        """
-        Reference to the dataElement for which the InvalidationPolicy applies.
-        """
+        """Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement"""
         return self.dataElementRef
 
     def setDataElementRef(self, value: Optional[RefType]) -> InvalidationPolicy:
-        """
-        Reference to the dataElement for which the InvalidationPolicy applies. A None value is a no-op and is not set.
-        """
+        """Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement A None value is a no-op and does not overwrite an existing dataElementRef."""
         if value is not None:
             self.dataElementRef = value
         return self
 
     def getHandleInvalid(self) -> Optional[HandleInvalidEnum]:
-        """
-        This attribute controls how invalidation is applied to the dataElement.
-        """
+        """This attribute controls how invalidation is applied to the dataElement."""
         return self.handleInvalid
 
     def setHandleInvalid(self, value: Optional[HandleInvalidEnum]) -> InvalidationPolicy:
-        """
-        This attribute controls how invalidation is applied to the dataElement. A None value is a no-op and is not set.
-        """
+        """This attribute controls how invalidation is applied to the dataElement. A None value is a no-op and does not overwrite an existing handleInvalid."""
         if value is not None:
             self.handleInvalid = value
         return self

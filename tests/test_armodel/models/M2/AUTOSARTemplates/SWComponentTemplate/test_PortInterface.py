@@ -215,6 +215,36 @@ class TestInvalidationPolicy:
         )
         assert InvalidationPolicy.__doc__ == expected
 
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import HandleInvalidEnum
+
+        data_element_note = "Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement"
+        handle_invalid_note = "This attribute controls how invalidation is applied to the dataElement."
+        src = inspect.getsource(InvalidationPolicy)
+
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.5, p.97" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# " + data_element_note in src
+        assert "# " + handle_invalid_note in src
+        for accessor, note in (
+            (InvalidationPolicy.getDataElementRef, data_element_note),
+            (InvalidationPolicy.setDataElementRef, data_element_note),
+            (InvalidationPolicy.getHandleInvalid, handle_invalid_note),
+            (InvalidationPolicy.setHandleInvalid, handle_invalid_note),
+        ):
+            assert inspect.cleandoc(accessor.__doc__ or "") == note or inspect.cleandoc(accessor.__doc__ or "").startswith(note + " A None value is a no-op")
+
+        policy = InvalidationPolicy()
+        ref = RefType()
+        ref.setValue("/Data/Element/Ref")
+        handle = HandleInvalidEnum()
+        handle.setValue(HandleInvalidEnum.DONT_INVALIDATE)
+        assert policy.setDataElementRef(ref).setHandleInvalid(handle) is policy
+        assert policy.getDataElementRef() is ref
+        assert policy.getHandleInvalid() is handle
+
 
 class TestMetaDataItem:
     """Test class for MetaDataItem class."""

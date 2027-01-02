@@ -581,6 +581,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent imp
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
     ClientServerApplicationErrorMapping,
     ClientServerInterfaceMapping,
+    InvalidationPolicy,
     MetaDataItem,
     MetaDataItemSet,
     ModeDeclarationMapping,
@@ -11840,14 +11841,15 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported Data Element <%s>" % type(data_element))
 
+    def writeInvalidationPolicy(self, element: ET.Element, policy: InvalidationPolicy):
+        self.notImplemented("Unsupported InvalidationPolicy in releases before R4.0.3")
+
     def writeSenderReceiverInterfaceInvalidationPolicies(self, element: ET.Element, sr_interface: SenderReceiverInterface):
         policies = sr_interface.getInvalidationPolicies()
         if len(policies) > 0:
             policies_tag = ET.SubElement(element, "INVALIDATION-POLICYS")
             for policy in policies:
-                child_element = ET.SubElement(policies_tag, "INVALIDATION-POLICY")
-                self.setChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF", policy.getDataElementRef())
-                self.setChildElementOptionalLiteral(child_element, "HANDLE-INVALID", policy.getHandleInvalid())
+                self.writeInvalidationPolicy(policies_tag, policy)
 
     def writeBswModuleDescriptionImplementedEntryRefs(self, element: ET.Element, desc: BswModuleDescription):
         refs = desc.getImplementedEntryRefs()

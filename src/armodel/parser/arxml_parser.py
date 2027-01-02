@@ -9645,11 +9645,15 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported Data Element <%s>" % tag_name)
 
+    def readInvalidationPolicy(self, element: ET.Element, policy: InvalidationPolicy):
+        self.readARObject(element, policy)
+        policy.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
+        policy.setHandleInvalid(cast(Optional[HandleInvalidEnum], self.getChildElementOptionalLiteral(element, "HANDLE-INVALID")))
+
     def readSenderReceiverInterfaceInvalidationPolicies(self, element: ET.Element, sr_interface: SenderReceiverInterface):
         for child_element in self.findall(element, "INVALIDATION-POLICYS/INVALIDATION-POLICY"):
             policy = InvalidationPolicy()
-            policy.setDataElementRef(self.getChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF"))
-            policy.setHandleInvalid(cast(Optional[HandleInvalidEnum], self.getChildElementOptionalLiteral(child_element, "HANDLE-INVALID")))
+            self.readInvalidationPolicy(child_element, policy)
             sr_interface.addInvalidationPolicy(policy)
 
     def readSenderReceiverInterfaceMetaDataItemSets(self, element: ET.Element, sr_interface: SenderReceiverInterface):
