@@ -13,9 +13,9 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | Status | Classes | Percent |
 | --- | --- | --- |
 | [x] Done | 928 | 46.9% |
-| [x] Deferred | 47 | 2.4% |
+| [x] Deferred | 46 | 2.3% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 912 | 46.1% |
+| [ ] Deferred | 913 | 46.2% |
 | [ ] Implemented | 71 | 3.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -1921,7 +1921,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `Trigger`                                               | R26-11               | [x] Done    | 2a98505b87                               | Group1           |
 | `TriggerIPduSendCondition`                              | R23-11               | [x] Done    | d2dbe59bf6                               | Group15          |
 | `TriggerInAtomicSwcInstanceRef`                         | R23-11               | [x] Done    | 839264b3a6                               | Group11          |
-| `TriggerInterface`                                      | R23-11               | [x] Deferred| cf9c6ac4cc                               | Group1           |
+| `TriggerInterface`                                      | R23-11               | [ ] Deferred| 7f8d320752                               | Group1           |
 | `TriggerInterfaceMapping`                               | R23-11               | [x] Deferred| 49f19e8feb                               | Group1           |
 | `TriggerMapping`                                        | R23-11               | [x] Deferred| 905c48d323                               | Group1           |
 | `TriggerMode`                                           | R23-11               | [x] Done    | 2c2e102933                               | Group15          |
