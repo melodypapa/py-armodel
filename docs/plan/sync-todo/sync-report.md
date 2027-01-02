@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 922 | 46.6% |
-| [x] Deferred | 54 | 2.7% |
+| [x] Done | 923 | 46.7% |
+| [x] Deferred | 53 | 2.7% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 70 | 3.5% |
@@ -436,7 +436,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `DataFormatElementScope`                                | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `DataFormatTailoring`                                   | R23-11               | [ ] Deferred| b4ee0768b9                               | Group36          |
 | `DataIdModeEnum`                                        | R23-11               | [ ] Deferred| N/A                                      | Group34          |
-| `DataInterface`                                         | R23-11               | [x] Deferred| d838fd43f4                               | Group1           |
+| `DataInterface`                                         | R26-11               | [x] Done    | 7f2b891c05                               | Group1           |
 | `DataLimitKindEnum`                                     | R26-11               | [x] Done    | 87507e7bed                               | Group27          |
 | `DataLinkLayerRule`                                     | R26-11               | [x] Done    | e65b8c621c                               | Group1           |
 | `DataMapping`                                           | R23-11               | [x] Done    | dc0553786f                               | Group17          |

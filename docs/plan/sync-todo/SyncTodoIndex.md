@@ -55,7 +55,7 @@ Status: **90/90** completed
 | `AutosarDataType`                       | R26-11         | [x] Done  | 13b3f79811 |
 | `AbstractImplementationDataType`        | R26-11         | [x] Done  | 13b3f79811 |
 | `AbstractImplementationDataTypeElement` | R26-11         | [x] Done  | 8310074bc4 |
-| `DataInterface`                         | R23-11         | [x] Done* | d838fd43f4 |
+| `DataInterface`                         | R26-11         | [x] Done  | 7f2b891c05 |
 | `ParameterInterface`                    | R23-11         | [x] Done* | 6bf99879eb |
 | `NvDataInterface`                       | R23-11         | [x] Done* | 1d666bc11b |
 | `HandleInvalidEnum`                     | R23-11         | [x] Done* | 18271ddd84 |
