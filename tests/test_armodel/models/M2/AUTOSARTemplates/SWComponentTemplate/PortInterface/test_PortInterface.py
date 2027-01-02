@@ -46,7 +46,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     VariableAndParameterInterfaceMapping,
 )
 
-SPEC_NOTE_TRIGGER_INTERFACE = "A trigger interface declares a number of triggers that can be sent by an trigger source."
+SPEC_NOTE_TRIGGER_INTERFACE = "A trigger interface declares a number of triggers that can be sent by an trigger source. Tags: atp.recommendedPackage=PortInterfaces"
 
 
 class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:

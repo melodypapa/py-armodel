@@ -2,7 +2,7 @@
 
 import importlib.util
 from pathlib import Path
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional
 
 SCRIPT_PATH = Path(__file__).resolve().parents[1] / "audit_class.py"
 SPEC = importlib.util.spec_from_file_location("audit_class_ap_only", SCRIPT_PATH)

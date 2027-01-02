@@ -19,7 +19,7 @@ class TestSenderReceiverInterface:
         self.sr = self.pkg.createSenderReceiverInterface("SR")
 
     def test_class_docstring_matches_spec_note(self):
-        assert SenderReceiverInterface.__doc__ == "A sender/receiver interface declares a number of data elements to be sent and received."
+        assert SenderReceiverInterface.__doc__ == "A sender/receiver interface declares a number of data elements to be sent and received. Tags: atp.recommendedPackage=PortInterfaces"
 
     def test_heritage(self):
         from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import (
