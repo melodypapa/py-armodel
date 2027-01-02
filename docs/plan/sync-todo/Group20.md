@@ -15,7 +15,17 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
 
 ## Queue (dependency-first)
 
-- [x] `DoIpLogicAddress` — Identifiable — source TBC (locate table at Step 1)
+- [ ] `DoIpLogicAddress` — Identifiable — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 20e0dbf1d. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/SystemTemplate/TransportProtocols.py
   - note: deviation-tracked in method_deviation_by_class_v2.md — review entries at Step 1
   - note (Step 1): Table 6.207 p.555 (body after caption, md L14524-14532): Class =
@@ -35,27 +45,28 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     abstract child needs create factories). Tracker review: no
     method_deviation_by_class_v2.md section exists for this class (nothing to
     reconcile).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): read/writeDoIpLogicAddress + readDoIpLogicAddressProps
     pre-existed (writer unchanged); reader migrated from direct props
     construction + setDoIpLogicAddressProps to createDoIpLogicTargetAddressProps /
     createDoIpLogicTesterAddressProps factories (no chained mutators); parser
     DoIP import trimmed (F401); new test_arxml_parser_doip_logic_address.py (3
     tests) + test_writer_doip_logic_address.py (3 tests) pass.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no open deviations — setter removal is Rule 0001.6
     conformance, not a deviation; verbatim docstrings restored; Optional[T]
     annotations + typed accessors; 6-col checklist written (no stamp markers
     per batch mode).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 20e0dbf1d. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `DoIpTpConnection` — TpConnection — source TBC (locate table at Step 1)
+- [ ] `DoIpTpConnection` — TpConnection — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: b71da200f. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/SystemTemplate/TransportProtocols.py
   - note (Step 1): Table 6.206 p.555 (caption-above render, body md L14511-14520):
     Class = DoIpTpConnection (concrete); Package =
@@ -74,12 +85,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     TpConnectionIdent (inherited TpConnection machinery). Drift: fabricated class
     docstring, bare field annotations (no Optional), untyped accessors, stale
     3-col checklist. read/writeDoIpTpConnection pre-existed and are unchanged.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): readDoIpTpConnection (IDENT via readTpConnection/
     createTpConnectionIdent + 3 refs) and writeDoIpTpConnection (IDENT if set +
     3 refs, XSD order) pre-existed — no parser/writer changes needed; new
@@ -87,15 +92,22 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     test_writer_doip_tp_connection.py (3 tests: XSD order w/ IDENT, empty omits
     refs, round-trip) pass; short name lives in IDENT (TpConnection is not
     Referrable), not on the connection itself.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no open deviations — verbatim docstrings restored;
     Optional[RefType] annotations + typed accessors; 6-col checklist written (no
     stamp markers per batch mode); no method_deviation_by_class_v2.md section
     exists for this class.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: b71da200f. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `CryptoKeySlotTypeEnum` — AREnum — source TBC (locate table at Step 1)
+- [ ] `CryptoKeySlotTypeEnum` — AREnum — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: cda30aac6. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/CryptoDeployment/__init__.py
   - note (Step 1): XSD-only — no `Enumeration` table in R23-11 markdown (only the
     CryptoKeySlot Table B.5 attribute row references the type), none in R4.3.1
@@ -108,27 +120,28 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     Upstream doc: AUTOSAR_AP_TPS_PlatformModuleDeployment (AdaptivePlatform).
     Impl pre-exists from an unstamped prior pass and matches the XSD verbatim —
     no drift; location kept beside consumer CryptoKeySlot (Rule 0007).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red) (N/A: standalone enum — round-trips as an attribute value on consumer CryptoKeySlot.slotType, covered by test_crypto_key_slot.py parser/writer suites)
-  - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum)
   - note (Steps 2–6): impl + reader/writer coverage pre-exist from an unstamped
     prior pass; new tests written first this pass (literal order via
     getEnumValues, instantiability via Enum().setValue(Enum.MEMBER), class
     docstring verbatim vs XSD Note) — 16 passed with no source change
     (Red→Green collapsed against the pre-existing unstamped implementation);
     docstrings verified verbatim against XSD 00052 documentation/appinfo.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no deviation, no tracker section for this enum — member
     values are the XSD wire strings by design for XSD-only enums (no PDF
     Literal column); nothing to record in method_deviation_by_class.md.
   - note (batch-9b fix pass 2026-10-07): audit ROWS — the `# (no methods)` line but the class declares `__init__`; added the `[x] __init__ ... R23-11` row (majority convention, 158 enums carry it; EcucScopeEnum precedent). Commit d6358fb5b.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: cda30aac6. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `CryptoObjectTypeEnum` — AREnum — source TBC (locate table at Step 1)
+- [ ] `CryptoObjectTypeEnum` — AREnum — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 4ee3d9b33. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/CryptoDeployment/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Enumeration` table in R23-11 markdown (only the
@@ -147,27 +160,28 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     appears only inside the `CryptoKeySlot` entry's `missing` rows, which are
     stale (all four members implemented with reader/writer coverage) — removed
     in this commit per Rule 0014.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red) (N/A: standalone enum — round-trips as an attribute value on consumer CryptoKeySlot.cryptoObjectType, covered by test_crypto_key_slot.py parser/writer suites)
-  - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum)
   - note (Steps 2–6): impl + coverage pre-exist from the unstamped prior pass;
     new tests written first this pass (literal order via getEnumValues,
     instantiability via Enum().setValue(Enum.MEMBER), class docstring verbatim
     vs XSD Note) — pass with no source change (Red→Green collapsed);
     docstrings verified verbatim against XSD 00052 documentation/appinfo.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no deviation for the enum itself — member values are the XSD
     wire strings by design for XSD-only enums; the stale `CryptoKeySlot`
     tracker `missing` rows referencing this enum were removed instead (Rule
     0014).
   - note (batch-9b fix pass 2026-10-07): audit ROWS — the `# (no methods)` line but the class declares `__init__`; added the `[x] __init__ ... R23-11` row (majority convention, 158 enums carry it; EcucScopeEnum precedent). Commit d6358fb5b.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 4ee3d9b33. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `CryptoKeySlotAllowedModification` — ARObject — source TBC (locate table at Step 1)
+- [ ] `CryptoKeySlotAllowedModification` — ARObject — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 1b9c5d5f9. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/CryptoDeployment/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown, none in
@@ -189,12 +203,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     own section; the stale `CryptoKeySlot` `missing` row for
     keySlotAllowedModification was already removed with the CryptoObjectTypeEnum
     commit.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 2–6): impl + reader/writer helpers pre-exist from the unstamped
     prior pass (reader populates via guarded setters, writer reads via getters,
     no chained mutators); new model tests written first this pass (class Note
@@ -204,15 +212,22 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     to inspect.cleandoc — genuine Red→Green within this pass; round-trip
     coverage asserted through consumer CryptoKeySlot in test_crypto_key_slot.py
     parser/writer suites (field values + empty case + write→parse round-trip).
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no deviation — 4 spec rows → 4 PEP 526 fields + accessor
     pairs in displayed order, matched read/write helper names; the stale
     `CryptoKeySlot` tracker row referencing this class was removed with the
     CryptoObjectTypeEnum commit (Rule 0014).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 1b9c5d5f9. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `CryptoKeySlotContentAllowedUsage` — ARObject — source TBC (locate table at Step 1)
+- [ ] `CryptoKeySlotContentAllowedUsage` — ARObject — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 0b871a8e8. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/AdaptivePlatform/PlatformModuleDeployment/CryptoDeployment/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): XSD-only — no `Class` table in R23-11 markdown, none in
@@ -235,12 +250,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     own section; the stale `CryptoKeySlot` `missing` row for
     keySlotContentAllowedUsage was already removed with the CryptoObjectTypeEnum
     commit.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 2–6): impl + reader/writer helpers pre-exist from the unstamped
     prior pass; new model tests written first this pass (class Note + getter/
     setter docstrings verbatim vs XSD via inspect.cleandoc, get_type_hints
@@ -248,13 +257,10 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     coverage asserted through consumer CryptoKeySlot in test_crypto_key_slot.py
     parser/writer suites (two-item wrapper list with per-item values + empty
     case + write→parse round-trip).
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no deviation — 1 spec row → 1 PEP 526 field + accessor pair,
     singular-spec/plural-py list shape per Rule 0001.4, matched read/write
     helper names; the stale `CryptoKeySlot` tracker row referencing this class
     was removed with the CryptoObjectTypeEnum commit (Rule 0014).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: 0b871a8e8. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
 ### Superseded — `DataLinkLayerRule` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
 
@@ -558,10 +564,19 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     (S/T checksum/timestamp attributes round-trip).
   - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# XSD verified: AUTOSAR_00052.xsd` written; stamp commit: e1ebf1c4c. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `MemorySection` — Identifiable — source TBC (locate table at Step 1)
+- [ ] `MemorySection` — Identifiable — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 6d92ecd97. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/MemorySectionUsage.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
-  - [x] Step 1 — Sync members & description from spec
   - note (Step 1): Table 8.2, p.144 (R23-11; old checklist said p.143 — corrected via
     pdf_page.py), Base = ARObject, Identifiable, MultilanguageReferrable, Referrable
     (most-derived Identifiable per Rule 0001.2); 7 members in markdown order: alignment
@@ -582,16 +597,11 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     short read window ending at the image (the other 11 Group20 markdown tables
     are split-free; Tables 6.206/6.207 render caption-above, F.115 and the 8.x
     tables caption-below).
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): test_MemorySectionUsage.py extended — verbatim Note constants, base
     chain, initialization defaults, get_type_hints annotations, get/set + None-no-op
     round-trips, full-docstring assertions for both classes of the module; initial run
     5 failed / 13 passed (genuine Red on the old paraphrased docstrings), 18 passed after
     the verbatim rewrite.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): new parser suite tests/test_armodel/parser/test_memory_section_usage.py
     (TestReadMemorySections, 4 tests) + writer suite tests/test_armodel/writer/
     test_memory_section_usage.py (TestWriteMemorySections, 4 tests); reader retyped to
@@ -602,8 +612,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     helpers in abstract_arxml_writer.py); VARIATION-POINT emission moved after SYMBOL
     (writeIdentifiable with write_variation_point=False + trailing writeVariationPoint)
     per XSD seqOffset=10000; round-trip run 8 failed / 8 passed Red → all Green.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): method_deviation_by_class.md MemorySection section rewritten — full
     6-column member table, page corrected 143→144, memClassSymbol recorded as accepted
     legacy (R4.3.1 Table 9.2, p.145) Rule 0019 deviation; swAddrMethodRef naming kept for
@@ -618,26 +626,29 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     PREFIX-REF/EXECUTABLE-ENTITY-REFS read after SYMBOL); functionally neutral
     (tag-based lookup), pinned by a reader-order test; writer was already in XSD
     order.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 6d92ecd97. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `SectionNamePrefix` — ImplementationProps — source TBC (locate table at Step 1)
+- [ ] `SectionNamePrefix` — ImplementationProps — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: bc26545b9. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/MemorySectionUsage.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
-  - [x] Step 1 — Sync members & description from spec
   - note (Step 1): Table 8.8, p.147 (R23-11), Base = ARObject, ImplementationProps,
     Referrable (most-derived ImplementationProps per Rule 0001.2); single member
     implementedIn (Ref DependencyOnArtifact 0..1) → implementedInRef (Rule 0001.5);
     inherited symbol covered by the IMPLEMENTATION-PROPS group (AUTOSAR_00052.xsd
     L102807 group SECTION-NAME-PREFIX / L102840 complexType); class Note cross-checked
     vs SWComponentTemplate Table 5.90 (same row set).
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): shared test_MemorySectionUsage.py — verbatim Note constants, base
     chain (ImplementationProps), initialization defaults, get/set + None-no-op round-trip,
     full-docstring assertions.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): parser suite TestReadSectionNamePrefixes (3 tests) + writer suite
     TestWriteSectionNamePrefixes (5 tests) in the new tests/test_armodel/{parser,writer}/
     test_memory_section_usage.py files; reader switched readReferrable →
@@ -647,14 +658,21 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     writeVariationPoint (XSD group order REFERRABLE → IMPLEMENTATION-PROPS →
     SECTION-NAME-PREFIX → VARIATION-POINT); Red (SYMBOL/VARIATION-POINT dropped) → all
     Green.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): method_deviation_by_class.md SectionNamePrefix section rewritten —
     6-column member table (implementedInRef ok per Rule 0001.5); no open deviations.
   - note (batch-9b fix pass 2026-10-07): Rule 0002 — normalized the single-corpus `# Spec:` line (dropped the Rule-0019 corpus prefix + bare `(R23-11)` suffix). Commit 41c970a87.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: bc26545b9. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `HardwareConfiguration` — ARObject — source TBC (locate table at Step 1)
+- [ ] `HardwareConfiguration` — ARObject — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 3f0dca505. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): Table 8.18, p.161 (R23-11, AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate;
@@ -671,17 +689,11 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     table and XSD agree 1:1, no XSD-only attrs. Drift: __init__ docstring present,
     paraphrase accessor docstrings, member comments carried constraint texts
     (constr_10315..10317) beyond the Note, stale 4-col checklist.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): test_ResourceConsumption.py::TestHardwareConfiguration rewritten —
     verbatim Note constants, base chain, defaults, get_type_hints annotations, get/set +
     None-no-op round-trip, __init__-has-no-docstring, full verbatim docstring assertions;
     initial run 3 failed / 5 passed (genuine Red: wrapped class docstring, __init__
     docstring, paraphrase accessors), 8 passed after the verbatim rewrite.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): readHardwareConfiguration / setHardwareConfiguration pre-existed
     (setters/getters, matched-name pairs, XSD group order) — no parser/writer change; new
     tests/test_armodel/parser/test_hardware_configuration.py (TestReadHardwareConfiguration,
@@ -689,8 +701,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     test_hardware_configuration.py (TestWriteHardwareConfiguration, 4 tests: field values,
     XSD element order, None-config omission, write→parse round-trip) pass; round-trip
     serializes with the AUTOSAR default namespace for the namespace-aware find.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): method_deviation_by_class.md HardwareConfiguration section rewritten —
     6-column member table (all ok), source path corrected from the nonexistent
     HardwareConfiguration.py to the package __init__.py; no open deviations.
@@ -701,9 +711,18 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     line-wrap artifact "Hardware Configuration") in the __init__ comment, getter and
     setter docstrings + the test Note constant.
   - note (batch-9b fix pass 2026-10-07): Rule 0013.2 — writer helper `setHardwareConfiguration` -> `writeHardwareConfiguration` (was a read/set cross pair); Rule 0002 — normalized the `# Spec:` line. Commits e21a366e2 + 41c970a87.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 3f0dca505. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `SoftwareContext` — ARObject — source TBC (locate table at Step 1)
+- [ ] `SoftwareContext` — ARObject — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 45cf952f3. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/__init__.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): Table 8.20, p.163 (R23-11, AUTOSAR_CP_TPS_BSWModuleDescriptionTemplate;
@@ -718,25 +737,17 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     INPUT, STATE (both 0..1 STRING); no VARIATION-POINT → table and XSD agree 1:1, no
     XSD-only attrs. Drift: __init__ docstring present, paraphrase accessor docstrings,
     stale 4-col checklist.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): test_ResourceConsumption.py::TestSoftwareContext rewritten —
     verbatim Note constants, base chain, defaults, get_type_hints annotations, get/set +
     None-no-op round-trip, __init__-has-no-docstring, full verbatim docstring assertions;
     initial run 2 failed / 6 passed (genuine Red: __init__ docstring, paraphrase
     accessors), all passed after the verbatim rewrite.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): readSoftwareContext / setSoftwareContext pre-existed (setters/
     getters, matched-name pairs, XSD group order) — no parser/writer change; new
     tests/test_armodel/parser/test_software_context.py (TestReadSoftwareContext, 3 tests:
     field values, absent + partial children) and tests/test_armodel/writer/
     test_software_context.py (TestWriteSoftwareContext, 4 tests: field values, XSD
     element order, None-context omission, write→parse round-trip) pass.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): method_deviation_by_class.md SoftwareContext section rewritten —
     6-column member table (all ok), source path corrected from the nonexistent
     SoftwareContext.py to the package __init__.py; no open deviations.
@@ -746,9 +757,18 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     "ExecutionTime" (was the markdown line-wrap artifact "Execution Time") in the
     __init__ comment, getter and setter docstrings + the test Note constant.
   - note (batch-9b fix pass 2026-10-07): Rule 0013.2 — writer helper `setSoftwareContext` -> `writeSoftwareContext` (was a read/set cross pair); Rule 0002 — normalized the `# Spec:` line. Commits e21a366e2 + 41c970a87.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 45cf952f3. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `SoAdRoutingGroup` — FibexElement — source TBC (locate table at Step 1)
+- [ ] `SoAdRoutingGroup` — FibexElement — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 24f9dd86b. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/SystemTemplate/Fibex/Fibex4Ethernet/ObsoleteModel.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - note (Step 1): Table F.115 p.2057 (appendix, md L75702-75710 of
@@ -775,12 +795,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     `from ...ServiceInstances import EventGroupControlTypeEnum` added to
     ObsoleteModel.py — safe (no model module runtime-imports ObsoleteModel;
     ARPackage fully loads before models/__init__ L102).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): readSoAdRoutingGroup (readIdentifiable +
     getChildElementOptionalLiteral EVENT-GROUP-CONTROL-TYPE →
     EventGroupControlTypeEnum.setValue → setEventGroupControlType) and
@@ -790,8 +804,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     test_so_ad_routing_group.py (5 tests: write all fields, empty omits
     optional tag, ET round-trip, reader empty, full-document round-trip via
     ARPackage) and typed-literal parser test pass immediately.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no own method_deviation_by_class.md section exists for this
     class; referenced-type mentions in MethodActivationRoutingGroup /
     EventHandler deviation rows remain valid; no new deviations — verbatim
@@ -800,9 +812,18 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     `from __future__ import annotations` (would break sibling
     SocketConnection's top-level quoted annotations); setter self-return stays
     quoted per module convention.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 24f9dd86b. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `StackUsage` — Identifiable — source TBC (locate table at Step 1)
+- [ ] `StackUsage` — Identifiable — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 85a243308. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/StackUsage.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - after `HardwareConfiguration`
@@ -828,10 +849,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     NameError → Rule 0001.8), writer VP emitted inside the identifiable block, reader
     order EXEC → HW-ELEM → HW-CONFIG → SOFT-CTX vs XSD. Tracker review: the StackUsage
     section held ("No deviations") — refreshed with the member table.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): TestStackUsage added (abstract-instantiation TypeError, base chain
     incl. the Subclasses row, verbatim Note constants, defaults via a concrete subclass,
     get_type_hints pins, get/set + None-no-op round-trips, __init__-has-no-docstring,
@@ -839,8 +856,6 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     the verbatim rewrite. HC/SC moved from TYPE_CHECKING-only to a bottom-of-module
     runtime cycle-breaker import (Rule 0005) with the parent __init__'s StackUsage import
     moved after the HC/SC class definitions so both import directions resolve.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): new tests/test_armodel/parser/test_stack_usage.py (5 tests:
     polymorphic dispatch MEASURED/ROUGH/WORST-STACK-USAGE → subclass, inherited + own
     field values incl. VP shortLabel, empty + absent wrapper) + tests/test_armodel/
@@ -850,14 +865,21 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     writeIdentifiable(write_variation_point=False) + trailing writeVariationPoint after
     SOFTWARE-CONTEXT (MemorySection precedent, XSD seqOffset=10000); readStackUsage
     reordered to the XSD group order. 25 passed.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no open deviations — the Rule 0005 import fix and the VP position fix
     are conformance, not deviations; tracker section refreshed (member table, all ok).
   - note (batch-9b fix pass 2026-10-07): Rule 0013.2 — base writer helper `setStackUsage` -> `writeStackUsage`; Rule 0002 — normalized the `# Spec:` line. Commits e21a366e2 + 41c970a87.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 85a243308. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `MeasuredStackUsage` — StackUsage — source TBC (locate table at Step 1)
+- [ ] `MeasuredStackUsage` — StackUsage — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 05f494e75. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/StackUsage.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - after `StackUsage`
@@ -879,32 +901,33 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     ("The test pattern used to acquire..." vs spec "Description of the test pattern used
     to acquire..."), stale 4-col checklist. Tracker review: the MeasuredStackUsage section
     held ("No deviations") — refreshed with the member table.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): TestMeasuredStackUsage extended (base chain, verbatim class Note,
     defaults, get_type_hints pins Optional[PositiveInteger]x3/Optional[String], 4 get/set +
     None-no-op round-trips, __init__-has-no-docstring, verbatim accessor docstrings with
     setter tails); initial run 3 failed / 20 passed (genuine Red: fabricated class-docstring
     second sentence, __init__ docstring, paraphrase accessor docstrings), 23 passed after
     the verbatim rewrite (Rule 0012.2 wipe + rewrite).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): existing coverage from the Table 8.9 step already asserts all four
     fields end-to-end — parser test_read_measured_field_values (AVERAGE/MAXIMUM/MINIMUM/
     TEST-PATTERN values) and writer tests (field values, XSD element order incl. the
     AVERAGE→MAXIMUM→MINIMUM→TEST-PATTERN tail, empty-usage omits optionals, write→parse
     round-trip with value assertions); extended rather than duplicated — no new tests
     needed, reader/writer unchanged, 34 passed across the three test files.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no open deviations — the docstring/Note drift fixes are conformance;
     tracker section refreshed (member table, all ok).
   - note (batch-9b fix pass 2026-10-07): Rule 0013.2 — `setMeasuredStackUsage` -> `writeMeasuredStackUsage`, so the audit BASE reader/writer pair is symmetric and green again; Rule 0002 — normalized the `# Spec:` line. Commits e21a366e2 + 41c970a87.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 05f494e75. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `RoughEstimateStackUsage` — StackUsage — source TBC (locate table at Step 1)
+- [ ] `RoughEstimateStackUsage` — StackUsage — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 575bb536f. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/StackUsage.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - after `StackUsage`
@@ -920,31 +943,32 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     class-docstring second sentence, __init__ docstring, paraphrase accessor docstrings,
     stale 4-col checklist. Tracker review: the RoughEstimateStackUsage section held
     ("No deviations") — refreshed with the member table.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): TestRoughEstimateStackUsage extended (base chain, verbatim class
     Note, defaults, get_type_hints pin Optional[PositiveInteger], get/set + None-no-op
     round-trip, __init__-has-no-docstring, verbatim accessor docstrings with setter
     tails); initial run 3 failed / 26 passed (genuine Red: fabricated class-docstring
     second sentence, __init__ docstring, paraphrase accessor docstrings), 29 passed after
     the verbatim rewrite (Rule 0012.2 wipe + rewrite).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): existing coverage from the Table 8.9 step already asserts the field
     end-to-end — parser test_read_rough_and_worst_field_values (MEMORY-CONSUMPTION value +
     inherited-optional absence) and writer tests (field value, write→parse round-trip with
     value assertion); extended rather than duplicated — no new tests needed, reader/writer
     unchanged, 40 passed across the three test files.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no open deviations — the docstring drift fixes are conformance; tracker
     section refreshed (member table, all ok).
   - note (batch-9b fix pass 2026-10-07): Rule 0013.2 — `setRoughEstimateStackUsage` -> `writeRoughEstimateStackUsage`, so the audit BASE reader/writer pair is symmetric and green again; Rule 0002 — normalized the `# Spec:` line. Commits e21a366e2 + 41c970a87.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 575bb536f. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
-- [x] `WorstCaseStackUsage` — StackUsage — source TBC (locate table at Step 1)
+- [ ] `WorstCaseStackUsage` — StackUsage — source TBC (locate table at Step 1) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 5692e873a. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/CommonStructure/ResourceConsumption/StackUsage.py
   - note: deviation-tracked in method_deviation_by_class.md — review entries at Step 1
   - after `StackUsage`
@@ -961,30 +985,21 @@ Input: full-repo orphan audit 2026-09-23 (unstamped ∧ untracked, M2 only) · Q
     second sentence, __init__ docstring, paraphrase accessor docstrings, stale 4-col
     checklist. Tracker review: the WorstCaseStackUsage section held ("No deviations") —
     refreshed with the member table.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): TestWorstCaseStackUsage extended (base chain, verbatim class Note,
     defaults, get_type_hints pin Optional[PositiveInteger], get/set + None-no-op
     round-trip, __init__-has-no-docstring, verbatim accessor docstrings with setter
     tails); initial run 3 failed / 32 passed (genuine Red: fabricated class-docstring
     second sentence, __init__ docstring, paraphrase accessor docstrings), 35 passed after
     the verbatim rewrite (Rule 0012.2 wipe + rewrite).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): existing coverage from the Table 8.9 step already asserts the fields
     end-to-end — parser test_read_rough_and_worst_field_values (MEMORY-CONSUMPTION value +
     EXECUTABLE-ENTITY-REF inheritance + optional absence) and writer tests (field values,
     empty-usage omits optionals, write→parse round-trip with value assertions); extended
     rather than duplicated — no new tests needed, reader/writer unchanged, 46 passed across
     the three test files.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no open deviations — the docstring drift fixes are conformance; tracker
     section refreshed (member table, all ok).
   - note (batch-9b fix pass 2026-10-07): Rule 0013.2 — `setWorstCaseStackUsage` -> `writeWorstCaseStackUsage`, so the audit BASE reader/writer pair is symmetric and green again; Rule 0002 — normalized the `# Spec:` line. Commits e21a366e2 + 41c970a87.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 5692e873a. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
 ## Queue addendum — missing referenced classes (queued 2026-09-27, post-batch)
 
@@ -1004,7 +1019,17 @@ is XSD-defined as ICMP-RULE, 00052 complexType L67721) and synced. The `... | mi
 tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
 `transportLayerRule | TcpRule | missing`) are resolved — the classes landed.
 
-- [x] `MacAddressString` — ARLiteral — R23-11 markdown · Table 4.53 (FO_TPS_GenericStructureTemplate)
+- [ ] `MacAddressString` — ARLiteral — R23-11 markdown · Table 4.53 (FO_TPS_GenericStructureTemplate) — **versions drift re-sync queued per issue #1219** (prior R23-11 sync kept as audit trail; prior commit hash not recorded; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (prior commit hash not recorded): Deviations; Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 8b633b6dd. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
   - module: M2/AUTOSARTemplates/GenericStructure/GeneralTemplateClasses/PrimitiveTypes.py
   - note: member type of DataLinkLayerRule (destinationMacAddress/-Mask, sourceMacAddress/-Mask
     re-typed from Optional[str] this batch); exists unstamped — queued per Rule 0016.4
@@ -1014,30 +1039,21 @@ tracker rows they motivated (`networkLayerRule | Ipv4Rule | missing`,
     ([0-9a-fA-F]{2}:){5}[0-9a-fA-F]{2}, customType MAC-ADDRESS-STRING, xsd type string) but
     stale 4-col checklist and no stamp — Step 1 cross-checks docstring/Tags verbatim against
     the table (Rule 0002).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
   - note (Steps 2-4): TestMacAddressString added to test_PrimitiveTypes.py (initialization,
     setValue round-trip + chaining, verbatim hex-pair storage, class-docstring verbatim check);
     initial run 1 failed / 3 passed (genuine Red: the Table 4.53 Note was line-wrapped, not
     verbatim), 4 passed after the single-line verbatim rewrite. Implementation was already
     complete per spec (bare ARLiteral subclass; the Primitive table has no Attribute rows) —
     Step 3 confirmed no drift; Step 4 rewrote the docstring.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
   - note (Steps 5/6): the MAC reader/writer path was already implemented by the
     DataLinkLayerRule re-type (parser readDataLinkLayerRule instantiates MacAddressString for
     the four MAC elements; writer writes via setChildElementOptionalLiteral) — existing
     parser/writer DataLinkLayerRule tests extended with MacAddressString isinstance assertions
     on all four MAC fields rather than duplicated (8 passed across both files); no parser/writer
     source change needed.
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
   - note (Step 8): no open deviations — the Table 4.53 Note line-wrap fix is conformance;
     checklist replaced with the 6-column format (no stamp line — batch 9b pending).
   - note (Steps 5/6 re-run 2026-10-07, batch-9b fix pass): Rule 0025 reader gap — the nine MacAddressString reader sites copied only the literal value (`getChildElementOptionalLiteral` -> `setValue`) and never called `readARType`, so an element's `T` attribute was dropped while the writer kept emitting it (asymmetric round-trip). Added the typed leaf helpers `getChildElementOptionalMacAddressString` / `setChildElementOptionalMacAddressString` and routed every reader/writer MAC site through them; parser `test_read_mac_address_timestamp` + writer `test_write_and_reparse_preserves_mac_address_timestamp` pin the round-trip. Also patched `audit_class.py` BASE to accept the ARType typed leaf-helper pattern (it false-FAILed every ARLiteral) — commit 29d3b0be5. Class fix commit 6a001e1ab.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — **9b CONFIRMED 2026-10-07** (batch review, user-approved); marker `# Spec verified: R23-11` written; stamp commit: 8b633b6dd. 9a: 20337 passed / 0 failed, ruff + black clean, member-annotation gate 3 passed, audit_class.py 29/29 PASS (Rules 0024-0026), lossless integration round-trip; Rule 0025 reader/writer base-helper symmetry, Rule 0013.2 read/write name pairs, verbatim Notes, member order and quota shape re-verified against source
 
 ### Superseded — `PayloadBytePatternRulePart` (moved to Group1.md for R26-11 re-sync, 2026-12-25)
 
