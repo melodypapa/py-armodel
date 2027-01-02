@@ -61,7 +61,7 @@ Status: **90/90** completed
 | `HandleInvalidEnum`                     | R26-11         | [x] Done  | 232468e017 |
 | `InvalidationPolicy`                    | R26-11         | [x] Done  | 389cb1026f |
 | `SenderReceiverInterface`               | R26-11         | [x] Done  | fd82412a2a |
-| `Trigger`                               | R23-11         | [x] Done* | 131473204c |
+| `Trigger`                               | R26-11         | [x] Done  | 2a98505b87 |
 | `TriggerInterface`                      | R23-11         | [x] Done* | cf9c6ac4cc |
 | `TriggerMapping`                        | R23-11         | [x] Done* | 905c48d323 |
 | `TriggerInterfaceMapping`               | R23-11         | [x] Done* | 49f19e8feb |

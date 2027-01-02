@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 927 | 46.9% |
-| [x] Deferred | 48 | 2.4% |
+| [x] Done | 928 | 46.9% |
+| [x] Deferred | 47 | 2.4% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 71 | 3.6% |
@@ -1918,7 +1918,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TransmissionModeTiming`                                | R23-11               | [x] Done    | f4ffa771cf                               | Group15          |
 | `TransportLayerRule`                                    | R26-11               | [x] Done    | 39d8f23c1d                               | Group1           |
 | `TransportProtocolConfiguration`                        | R23-11               | [x] Done    | 0014960828                               | Group6           |
-| `Trigger`                                               | R23-11               | [x] Deferred| 131473204c                               | Group1           |
+| `Trigger`                                               | R26-11               | [x] Done    | 2a98505b87                               | Group1           |
 | `TriggerIPduSendCondition`                              | R23-11               | [x] Done    | d2dbe59bf6                               | Group15          |
 | `TriggerInAtomicSwcInstanceRef`                         | R23-11               | [x] Done    | 839264b3a6                               | Group11          |
 | `TriggerInterface`                                      | R23-11               | [x] Deferred| cf9c6ac4cc                               | Group1           |
