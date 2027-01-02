@@ -210,6 +210,15 @@ you back to are in the Rule 0006.1 table in rules.md. An INFO/WARN line that say
            are part of the required set too and are additionally listed by
            XSD-REMOVED for the 9b status review (Rule 0044).
 
+  AP-ONLY a group element whose tags appinfo restricts it to exactly one
+           platform (`mmt.RestrictToStandards="AP"`) may be absent from the
+           defining CP table while documented in that platform's template
+           document. The check lists the modeling state of every such element
+           (Rule 0015 AP-only carve-out): modeled → ok, with a hand-off note
+           when no `# Spec:` line cites an AUTOSAR_AP_TPS_* document; not
+           modeled → INFO hand-off for the 9b confirmation (an unmodeled
+           AP-only element is not drift — backfilling is a separate ruling).
+
   PREFIX  the class's reader/writer entry points carry the prefix their shape
           requires: `write<Cls>(element, obj)` and `set<Cls>(element, key, value)`
           on the writer, `read<Cls>(element, obj)` and `get<Cls>(element, key)` on
@@ -1117,6 +1126,7 @@ _DECLARED_NAME_RE = re.compile(r"<(?:[a-z0-9_]+:)?(?:group|complexType|element|s
 _REMOVED_MARK = 'atp.Status="removed"'
 _OBSOLETE_MARK = 'atp.Status="obsolete"'
 _QUALIFIED_NAME_RE = re.compile(r'mmt\.qualifiedName="[^"]*\.([A-Za-z0-9_]+)"')
+_RESTRICT_TO_STANDARDS_RE = re.compile(r'mmt\.RestrictToStandards="([^"]*)"')
 
 
 def _xsd_index_in(text: str) -> Dict[str, object]:
@@ -1149,6 +1159,7 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
         active: List[str] = []
         removed: List[List[object]] = []
         obsolete: List[List[object]] = []
+        restrict: Dict[str, str] = {}
         order: List[str] = []
         seq = group.find("x:sequence", ns)
         if seq is not None:
@@ -1158,6 +1169,11 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
                     continue
                 order.append(tag)
                 infos = [appinfo.text or "" for appinfo in element.findall("x:annotation/x:appinfo", ns)]
+                for info in infos:
+                    match = _RESTRICT_TO_STANDARDS_RE.search(info)
+                    if match:
+                        restrict[tag] = match.group(1)
+                        break
                 status = "removed" if any(_REMOVED_MARK in info for info in infos) else "obsolete" if any(_OBSOLETE_MARK in info for info in infos) else None
                 if status:
                     member = ""
@@ -1172,7 +1188,7 @@ def _xsd_index_in(text: str) -> Dict[str, object]:
         group_infos = [appinfo.text or "" for appinfo in group.findall("x:annotation/x:appinfo", ns)]
         group_status = "removed" if any(_REMOVED_MARK in info for info in group_infos) else "obsolete" if any(_OBSOLETE_MARK in info for info in group_infos) else ""
         has_element = bool(order) or bool(group.findall(".//x:element", ns))
-        groups[name] = {"active": active, "removed": removed, "obsolete": obsolete, "order": order, "status": group_status, "has_element": has_element}
+        groups[name] = {"active": active, "removed": removed, "obsolete": obsolete, "order": order, "status": group_status, "has_element": has_element, "restrict": restrict}
     types: Dict[str, object] = {}
     for ctype in root.xpath("//x:complexType[@name]", namespaces=ns):
         name = str(ctype.get("name"))
@@ -4098,17 +4114,50 @@ def check_write_order(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str
     rep.info("WRITE-ORDER", "fewer than 2 schema elements emitted by %s — order verified by 9b eye check" % "/".join(entries))
 
 
+@_cached_arg("xsd_group_restricted")
+def _xsd_group_restricted(cls: str) -> Dict[str, Set[str]]:
+    """tag -> platform set from `mmt.RestrictToStandards` on the target release's
+    XSD group elements (empty when the release ships no schema or the group
+    carries no restrict tags)."""
+    entry = (_xsd_schema(_resolved_xsd_release())["groups"] or {}).get(_upper_group_name(cls))
+    if not isinstance(entry, dict):
+        return {}
+    out: Dict[str, Set[str]] = {}
+    for tag, raw in (entry.get("restrict") or {}).items():
+        out[tag] = {part.strip() for part in str(raw).split(",") if part.strip()}
+    return out
+
+
+def _xsd_member_coverage(cls: str) -> Tuple[List[str], List[str], List[str], Set[str], bool, Set[str], bool]:
+    """The XSD group sequence plus the static writer/reader tag traces:
+    `(seq, w_entries, r_entries, emitted, dynamic_w, looked_up, dynamic_r)`."""
+    seq = _xsd_group_sequence(cls, include_removed=True)
+    w_entries = [name for name in ("write" + cls, "set" + cls) if _writer_method_body(name)]
+    r_entries = [name for name in ("read" + cls, "get" + cls) if _parser_method_body(name)]
+    emitted: Set[str] = set()
+    dynamic_w = False
+    for entry in w_entries:
+        tags, dynamic = _xsd_member_trace("writer", entry)
+        emitted |= tags
+        dynamic_w = dynamic_w or dynamic
+    looked_up: Set[str] = set()
+    dynamic_r = False
+    for entry in r_entries:
+        tags, dynamic = _xsd_member_trace("parser", entry)
+        looked_up |= tags
+        dynamic_r = dynamic_r or dynamic
+    return seq, w_entries, r_entries, emitted, dynamic_w, looked_up, dynamic_r
+
+
 def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
     """Rule 0032 / 0044: every XSD group element is emitted by the writer and looked up by the reader."""
     if enum:
         rep.ok("XSD-MEMBERS", "enum — serialized as an attribute value, no group members")
         return
-    seq = _xsd_group_sequence(cls, include_removed=True)
+    seq, w_entries, r_entries, emitted, dynamic_w, looked_up, dynamic_r = _xsd_member_coverage(cls)
     if not seq:
         rep.info("XSD-MEMBERS", "no XSD group sequence for %s — member coverage verified by 9b eye check" % cls)
         return
-    w_entries = [name for name in ("write" + cls, "set" + cls) if _writer_method_body(name)]
-    r_entries = [name for name in ("read" + cls, "get" + cls) if _parser_method_body(name)]
     if not w_entries and not r_entries:
         rep.info("XSD-MEMBERS", "no reader/writer entry point for %s — member coverage verified by 9b eye check" % cls)
         return
@@ -4122,18 +4171,6 @@ def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str
             % (missing_side, cls, present_side, missing_side, missing_prefix, cls),
         )
         return
-    emitted: Set[str] = set()
-    dynamic_w = False
-    for entry in w_entries:
-        tags, dynamic = _xsd_member_trace("writer", entry)
-        emitted |= tags
-        dynamic_w = dynamic_w or dynamic
-    looked_up: Set[str] = set()
-    dynamic_r = False
-    for entry in r_entries:
-        tags, dynamic = _xsd_member_trace("parser", entry)
-        looked_up |= tags
-        dynamic_r = dynamic_r or dynamic
     missing_w = [tag for tag in seq if tag not in emitted]
     missing_r = [tag for tag in seq if tag not in looked_up]
     if not missing_w and not missing_r:
@@ -4152,7 +4189,51 @@ def check_xsd_members(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str
         rep.warn("XSD-MEMBERS", "%s — dynamic tag construction hides the literal, verify by hand" % text)
     else:
         hidden = "dynamic tag construction hides the literal" if (dynamic_w or dynamic_r) else "no literal trace on either side"
-        rep.warn("XSD-MEMBERS", "%s — %s, verify by hand against the PDF table (an XSD-only element stays unmodeled, Rule 0015; obsolete/removed status is governed by Rule 0044)" % (text, hidden))
+        rep.warn("XSD-MEMBERS", "%s — %s, verify by hand against the PDF table (an XSD-only element stays unmodeled, Rule 0015; an AP-only element may be modeled under the Rule 0015 AP-only carve-out — see AP-ONLY; obsolete/removed status is governed by Rule 0044)" % (text, hidden))
+
+
+def check_ap_only(rep: Report, cls: str, enum: bool, blk_lines: Sequence[str] = ()) -> None:
+    """Rule 0015 AP-only carve-out: a group element whose tags appinfo restricts it
+    to exactly one platform (`mmt.RestrictToStandards="AP"`) may be absent from the
+    defining CP table while documented in that platform's template document. List
+    the modeling state of every such element for the 9b review."""
+    if enum:
+        rep.ok("AP-ONLY", "enum — no group members")
+        return
+    restricted = _xsd_group_restricted(cls)
+    if not restricted:
+        rep.ok("AP-ONLY", 'no mmt.RestrictToStandards="AP" group element(s)')
+        return
+    seq = _xsd_group_sequence(cls, include_removed=True)
+    ap_only = [tag for tag in seq if restricted.get(tag) == {"AP"}]
+    if not ap_only:
+        rep.ok("AP-ONLY", 'no mmt.RestrictToStandards="AP" group element(s)')
+        return
+    _seq, w_entries, r_entries, emitted, _dynamic_w, looked_up, _dynamic_r = _xsd_member_coverage(cls)
+    if not w_entries and not r_entries:
+        rep.info("AP-ONLY", "no reader/writer entry point for %s — AP-only member(s) %s cannot be traced; verify the Rule 0015 carve-out by hand" % (cls, ", ".join(ap_only)))
+        return
+    modeled = [tag for tag in ap_only if tag in emitted or tag in looked_up]
+    unmodeled = [tag for tag in ap_only if tag not in modeled]
+    if modeled:
+        cited = False
+        for line in blk_lines:
+            if not line.startswith("# Spec:"):
+                continue
+            m = _CITATION_RE.search(line)
+            if m and m.group(1) == "AP":
+                cited = True
+                break
+        rep.ok(
+            "AP-ONLY",
+            "AP-only element(s) modeled under the Rule 0015 carve-out: %s%s"
+            % (", ".join(modeled), "" if cited else " — no `# Spec:` line cites an AUTOSAR_AP_TPS_* document; verify the AP table backing by hand"),
+        )
+    for tag in unmodeled:
+        rep.info(
+            "AP-ONLY",
+            "%s is not modeled — an AP-only element stays unmodeled until its class re-syncs; confirm (or record the `not modeled (AP-only)` deviation) by hand at 9b (Rule 0015 AP-only carve-out)" % tag,
+        )
 
 
 def check_xsd_removed(rep: Report, cls: str, node: ast.ClassDef, enum: bool, blk_lines: Sequence[str] = ()) -> None:
@@ -5717,6 +5798,7 @@ def audit_one(cls: str, path: Path) -> Report:
     check_write_order(rep, cls, enum, blk_lines)
     check_xsd_members(rep, cls, enum, blk_lines)
     check_xsd_removed(rep, cls, node, enum, blk_lines)
+    check_ap_only(rep, cls, enum, blk_lines)
     check_version_override(rep, cls, enum, blk_lines)
     check_release_writer_groups(rep, cls, enum, blk_lines)
     check_writer_release_doc(rep, cls, enum, blk_lines)

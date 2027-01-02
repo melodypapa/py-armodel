@@ -1031,6 +1031,7 @@ exactly these rows, and the ask reports each one with what was compared.
 | 47 | The target class's uncommitted model-source diff touches only the target class block — no unrelated class's checklist, citation or body line is rewritten in the same pass; a file-wide mechanical fix is reverted and redone per class | 0045 | SCOPE | 7 |
 | 48 | Every concrete `write<Cls>` whose callers create its canonical class-named `ET.SubElement(parent, "<TAG>")` owns that creation itself (callers pass the parent): no hoisted tag, no double creation | 0046 | ELEMENT-OWNER | 6 |
 | 49 | A `write<Cls>` emitting a `<KEY>S` wrapper whose only content is `<KEY>` ref or `AnyInstanceRef` children calls `self.setChildElementOptionalRefTypeList(parent, "<KEY>", getter())` or `self.setAnyInstanceRefList(parent, "<KEY>", getter())` directly, and the matching `read<Cls>` calls `self.getChildElementOptionalRefTypeList(element, "<KEY>")` or `self.getAnyInstanceRefList(element, "<KEY>")` — no hand-rolled `ET.SubElement(parent, "<KEY>S")` + `for` loop or `self.findall(element, "<KEY>S/<KEY>")` + `for` loop (Rule 0013.3) | 0013.3 | SET-LIST | 6 |
+| 50 | Every `mmt.RestrictToStandards="AP"` group element is either modeled under the Rule 0015 AP-only carve-out (field + accessors + reader/writer coverage, a second `# Spec:` line citing the AP document) or its absence is explicitly confirmed at 9b as a `not modeled (<platform>-only)` deviation | 0015 | AP-ONLY | 1 |
 
 **Reading the table:**
 
@@ -1680,6 +1681,33 @@ rendering gap" guidance in Rule 0001.3.
   agrees to change the fixture — never to make a removal pass. An attribute that is
   also documented in an older verified corpus is the Rule 0019 combine case instead.
 
+- **AP-only carve-out — `mmt.RestrictToStandards` is evidence, not an obstacle.** An XSD
+  group element whose tags appinfo restricts it to exactly one platform
+  (`mmt.RestrictToStandards="AP"`) is often absent from the class's defining CP table
+  while being documented in that platform's template document (typically
+  `AUTOSAR_AP_TPS_ManifestSpecification`). When that platform's clean markdown table
+  lists the attribute for this class, the element **is a legitimate member source**:
+  model it — field, accessors, reader and writer coverage gated by the releases whose
+  XSD declares it — exactly as if the defining table had listed it. Back it with a
+  **second `# Spec:` line** citing the platform document and table (a same-release
+  cross-document citation; `SPECLINE`/`CITATION` accept multi-citation blocks), and set
+  that member's checklist row `release` to the corpus that supplied its verbatim `Note`.
+  The restrict value itself is preserved nowhere — it is provenance evidence, never a
+  field. An element restricted to a platform whose corpora document **no** table for the
+  class stays unmodeled under the first bullet; record it as an accepted
+  `not modeled (<platform>-only)` deviation. `audit_class.py`'s `AP-ONLY` check lists
+  the modeling state of every AP-only element: modeled → ok (with a hand-off note when
+  no `# Spec:` line cites an `AUTOSAR_AP_TPS_*` document); not modeled → INFO hand-off
+  for the 9b confirmation — an unmodeled AP-only element is not drift, backfilling the
+  existing classes is a separate ruling.
+- **Worked example (PortInterface, R26-11).** The `NAMESPACES` group element carries
+  `mmt.RestrictToStandards="AP"` and is absent from the defining CP SWCT Table 4.1, but
+  AP ManifestSpecification Table 4.7 documents `namespace | SymbolProps | *`. It is
+  modeled as `namespaces: List[SymbolProps]` + `createNamespace(short_name)` /
+  `getNamespace(short_name)` / `getNamespaces()` (a Referrable child → `createXxx`, Rule
+  0001.6), with `# Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 4.7, p.164` as
+  the second citation line and the writer emitting `NAMESPACES` only on the releases
+  whose XSD declares it (`R4.3.1 - R26-11`).
 - Treat an XSD-only attribute as an upstream XSD artifact, **not** a rendering gap to
   preserve. The Stale-XSD caveat in Rule 0001.3 reaches the same conclusion: no field.
 - **`atp.Status="obsolete"` / `"removed"` members follow Rule 0044.** A `removed` group
