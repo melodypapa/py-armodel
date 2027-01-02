@@ -8471,6 +8471,7 @@ class ARXMLParser(AbstractARXMLParser):
         iref = None
         if child_element is not None:
             iref = ApplicationCompositeElementInPortInterfaceInstanceRef()
+            self.readARObject(child_element, iref)
             iref.setRootDataPrototypeRef(self.getChildElementOptionalRefType(child_element, "ROOT-DATA-PROTOTYPE-REF"))
             for ref in self.getChildElementRefTypeList(child_element, "CONTEXT-DATA-PROTOTYPE-REF"):
                 iref.addContextDataPrototypeRef(ref)
@@ -9663,7 +9664,8 @@ class ARXMLParser(AbstractARXMLParser):
             sr_interface.addMetaDataItemSet(mapping_set)
 
     def readMetaDataItemSet(self, element: ET.Element, mapping_set: MetaDataItemSet):
-        for ref in self.getChildElementOptionalRefTypeList(element, "DATA-ELEMENT-REF"):
+        self.readARObject(element, mapping_set)
+        for ref in self.getChildElementRefTypeList(element, "DATA-ELEMENT-REFS/DATA-ELEMENT-REF"):
             mapping_set.addDataElementRef(ref)
         for child_element in self.findall(element, "META-DATA-ITEMS/META-DATA-ITEM"):
             item = MetaDataItem()
@@ -9671,6 +9673,7 @@ class ARXMLParser(AbstractARXMLParser):
             mapping_set.addMetaDataItem(item)
 
     def readMetaDataItem(self, element: ET.Element, item: MetaDataItem):
+        self.readARObject(element, item)
         item.setLength(self.getChildElementOptionalPositiveInteger(element, "LENGTH"))
         type_element = self.find(element, "META-DATA-ITEM-TYPE")
         if type_element is not None:

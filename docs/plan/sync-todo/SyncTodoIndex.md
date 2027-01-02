@@ -106,7 +106,7 @@ Status: **90/90** completed
 
 ## Group2
 
-Status: **43/44** completed
+Status: **4/44** completed
 
 | Class Name                                              | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------------------- | -------------- | --------------- | ---------- |
@@ -114,432 +114,432 @@ Status: **43/44** completed
 | `MetaDataItem`                                          | R23-11         | [x] Done        | e69a025254 |
 | `MetaDataItemSet`                                       | R23-11         | [x] Done        | e69a025254 |
 | `ApplicationCompositeElementInPortInterfaceInstanceRef` | R23-11         | [x] Done        | 399b647757 |
-| `SymbolProps`                                           | R23-11         | [x] Done        | 2d21a9108b |
-| `PPortPrototype`                                        | R23-11         | [x] Done        | 0927333086 |
-| `RPortPrototype`                                        | R23-11         | [x] Done        | 2cd6f3c46e |
-| `PRPortPrototype`                                       | R23-11         | [x] Done        | 043de7436d |
-| `PortGroup`                                             | R23-11         | [x] Done        | d6512dbbec |
-| `InnerPortGroupInCompositionInstanceRef`                | R23-11         | [x] Done        | 919fbc0d11 |
-| `RTEEvent`                                              | R23-11         | [x] Done        | f0483d5732 |
-| `ServerCallPoint`                                       | R23-11         | [x] Done        | 774620a3b1 |
-| `VariableDataPrototype`                                 | R23-11         | [x] Done        | d3b5d680e2 |
-| `PerInstanceMemory`                                     | R23-11         | [x] Done        | f35aa0cd0a |
-| `PortInCompositionTypeInstanceRef`                      | R23-11         | [x] Done        | a6d84b2601 |
-| `AssemblySwConnector`                                   | R23-11         | [x] Done        | 2a104a061c |
-| `DataTypeMappingSet`                                    | R23-11         | [x] Done        | 21ab486b53 |
-| `ApplicationDataType`                                   | R23-11         | [x] Done        | b8d0878d98 |
-| `ApplicationCompositeElementDataPrototype`              | R23-11         | [x] Done        | 031d5c7848 |
-| `InitEvent`                                             | R23-11         | [x] Done        | 64ab725d50 |
-| `BackgroundEvent`                                       | R23-11         | [x] Done        | 27b88a942c |
-| `SynchronousServerCallPoint`                            | R23-11         | [x] Done        | 9182987d97 |
-| `AsynchronousServerCallPoint`                           | R23-11         | [x] Done        | 3223dde420 |
-| `AsynchronousServerCallResultPoint`                     | R23-11         | [x] Done        | 724f490c7a |
-| `VariableInAtomicSwcInstanceRef`                        | R23-11         | [x] Done        | 0369005450 |
-| `VariableInAtomicSWCTypeInstanceRef`                    | R23-11         | [x] Done        | c8ac9ef7de |
-| `ArVariableInImplementationDataInstanceRef`             | R23-11         | [x] Done        | 910009eecc |
-| `DelegationSwConnector`                                 | R23-11         | [x] Done        | 503344170e |
-| `ApplicationPrimitiveDataType`                          | R23-11         | [x] Done        | 4a9ccae9b8 |
-| `ApplicationCompositeDataType`                          | R23-11         | [x] Done        | de9d3fe0a4 |
-| `ApplicationRecordElement`                              | R23-11         | [x] Done        | ae4ed75065 |
-| `RunnableEntityArgument`                                | R23-11         | [x] Done        | 3857c2a435 |
-| `ExternalTriggeringPointIdent`                          | R23-11         | [x] Done        | c04ca0f5b3 |
-| `PortDefinedArgumentValue`                              | R23-11         | [x] Done        | 7fc79e4b73 |
-| `CompositionSwComponentType`                            | R23-11         | [x] Done        | 6b46fb26a9 |
-| `ApplicationRecordDataType`                             | R23-11         | [x] Done        | 0a06e0fae3 |
-| `DataTransformationErrorHandlingEnum`                   | R23-11         | [x] Done        | 7fc79e4b73 |
-| `DataTransformationStatusForwardingEnum`                | R23-11         | [x] Done        | 7c67628122 |
-| `SwcSupportedFeature`                                   | R23-11         | [x] Done        | 7c67628122 |
-| `CommunicationBufferLocking`                            | R23-11         | [x] Done        | 7c67628122 |
-| `SupportBufferLockingEnum`                              | R23-11         | [x] Done        | 7c67628122 |
-| `PortAPIOption`                                         | R23-11         | [x] Done        | 7c67628122 |
-| `IncludedModeDeclarationGroupSet`                       | R23-11         | [x] Done        | b9ac782d1e |
+| `SymbolProps`                                           | R23-11         | [ ] Implemented | 2d21a9108b |
+| `PPortPrototype`                                        | R23-11         | [ ] Implemented | 0927333086 |
+| `RPortPrototype`                                        | R23-11         | [ ] Implemented | 2cd6f3c46e |
+| `PRPortPrototype`                                       | R23-11         | [ ] Implemented | 043de7436d |
+| `PortGroup`                                             | R23-11         | [ ] Implemented | d6512dbbec |
+| `InnerPortGroupInCompositionInstanceRef`                | R23-11         | [ ] Implemented | 919fbc0d11 |
+| `RTEEvent`                                              | R23-11         | [ ] Implemented | f0483d5732 |
+| `ServerCallPoint`                                       | R23-11         | [ ] Implemented | 774620a3b1 |
+| `VariableDataPrototype`                                 | R23-11         | [ ] Implemented | d3b5d680e2 |
+| `PerInstanceMemory`                                     | R23-11         | [ ] Implemented | f35aa0cd0a |
+| `PortInCompositionTypeInstanceRef`                      | R23-11         | [ ] Implemented | a6d84b2601 |
+| `AssemblySwConnector`                                   | R23-11         | [ ] Implemented | 2a104a061c |
+| `DataTypeMappingSet`                                    | R23-11         | [ ] Implemented | 21ab486b53 |
+| `ApplicationDataType`                                   | R23-11         | [ ] Implemented | b8d0878d98 |
+| `ApplicationCompositeElementDataPrototype`              | R23-11         | [ ] Implemented | 031d5c7848 |
+| `InitEvent`                                             | R23-11         | [ ] Implemented | 64ab725d50 |
+| `BackgroundEvent`                                       | R23-11         | [ ] Implemented | 27b88a942c |
+| `SynchronousServerCallPoint`                            | R23-11         | [ ] Implemented | 9182987d97 |
+| `AsynchronousServerCallPoint`                           | R23-11         | [ ] Implemented | 3223dde420 |
+| `AsynchronousServerCallResultPoint`                     | R23-11         | [ ] Implemented | 724f490c7a |
+| `VariableInAtomicSwcInstanceRef`                        | R23-11         | [ ] Implemented | 0369005450 |
+| `VariableInAtomicSWCTypeInstanceRef`                    | R23-11         | [ ] Implemented | c8ac9ef7de |
+| `ArVariableInImplementationDataInstanceRef`             | R23-11         | [ ] Implemented | 910009eecc |
+| `DelegationSwConnector`                                 | R23-11         | [ ] Implemented | 503344170e |
+| `ApplicationPrimitiveDataType`                          | R23-11         | [ ] Implemented | 4a9ccae9b8 |
+| `ApplicationCompositeDataType`                          | R23-11         | [ ] Implemented | de9d3fe0a4 |
+| `ApplicationRecordElement`                              | R23-11         | [ ] Implemented | ae4ed75065 |
+| `RunnableEntityArgument`                                | R23-11         | [ ] Implemented | 3857c2a435 |
+| `ExternalTriggeringPointIdent`                          | R23-11         | [ ] Implemented | c04ca0f5b3 |
+| `PortDefinedArgumentValue`                              | R23-11         | [ ] Implemented | 7fc79e4b73 |
+| `CompositionSwComponentType`                            | R23-11         | [ ] Implemented | 6b46fb26a9 |
+| `ApplicationRecordDataType`                             | R23-11         | [ ] Implemented | 0a06e0fae3 |
+| `DataTransformationErrorHandlingEnum`                   | R23-11         | [ ] Implemented | 7fc79e4b73 |
+| `DataTransformationStatusForwardingEnum`                | R23-11         | [ ] Implemented | 7c67628122 |
+| `SwcSupportedFeature`                                   | R23-11         | [ ] Implemented | 7c67628122 |
+| `CommunicationBufferLocking`                            | R23-11         | [ ] Implemented | 7c67628122 |
+| `SupportBufferLockingEnum`                              | R23-11         | [ ] Implemented | 7c67628122 |
+| `PortAPIOption`                                         | R23-11         | [ ] Implemented | 7c67628122 |
+| `IncludedModeDeclarationGroupSet`                       | R23-11         | [ ] Implemented | b9ac782d1e |
 | `SwcInternalBehavior`                                   | R23-11         | [ ] Implemented | 4043dc013a |
 
 ## Group3
 
-Status: **95/95** completed
+Status: **0/95** completed
 
-| Class Name                             | Standard / XSD | Status    | Commit ID  |
-| -------------------------------------- | -------------- | --------- | ---------- |
-| `ChapterEnumBreak`                     | R23-11         | [x] Done  | 20e6ee88d0 |
-| `KeepWithPreviousEnum`                 | R23-11         | [x] Done  | d447cf2a51 |
-| `Paginateable`                         | R23-11         | [x] Done  | 20e6ee88d0 |
-| `MultilanguageLongName`                | R23-11         | [x] Done  | 87855dea47 |
-| `GraphicFitEnum`                       | R23-11         | [x] Done  | 5b543a21d4 |
-| `GraphicNotationEnum`                  | R23-11         | [x] Done  | f25e765d8b |
-| `Graphic`                              | R23-11         | [x] Done  | 06b46f32ba |
-| `SingleLanguageLongName`               | R23-11         | [x] Done  | 8aaa2657f3 |
-| `SingleLanguageReferrable`             | R23-11         | [x] Done  | a5910c1bf5 |
-| `MimeTypeString`                       | R23-11         | [x] Done  | 01cc23df4e |
-| `Url`                                  | R26-11         | [x] Done  | 2c9ac2f8de |
-| `Br`                                   | R23-11         | [x] Done  | c2a85e6f8f |
-| `Std`                                  | R23-11         | [x] Done* | 701ec32dc1 |
-| `Xdoc`                                 | R23-11         | [x] Done  | 701ec32dc1 |
-| `Xfile`                                | R23-11         | [x] Done  | 7038ce5574 |
-| `XrefTarget`                           | R23-11         | [x] Done  | 8c9df6638a |
-| `ResolutionPolicyEnum`                 | R23-11         | [x] Done  | f0a7460898 |
-| `ShowContentEnum`                      | R23-11         | [x] Done  | e89003bb5b |
-| `ShowResourceAliasNameEnum`            | R23-11         | [x] Done  | 3a68e97234 |
-| `ShowResourceCategoryEnum`             | R23-11         | [x] Done  | d7cd8c5881 |
-| `ShowResourceLongNameEnum`             | R23-11         | [x] Done  | 835b8aa103 |
-| `ShowResourceNumberEnum`               | R23-11         | [x] Done  | 6f56251392 |
-| `ShowResourcePageEnum`                 | R23-11         | [x] Done  | 54f4f3e5d6 |
-| `ShowResourceShortNameEnum`            | R23-11         | [x] Done  | e2e2c300e5 |
-| `ShowResourceTypeEnum`                 | R23-11         | [x] Done  | 447709b7f1 |
-| `ShowSeeEnum`                          | R23-11         | [x] Done  | 5d48c2a6f3 |
-| `Xref`                                 | R23-11         | [x] Done  | db2b4fe059 |
-| `MixedContentForParagraph`             | R23-11         | [x] Done  | bf9114cb01 |
-| `SlParagraph`                          | R23-11         | [x] Done  | b7748b3e50 |
-| `LParagraph`                           | R23-11         | [x] Done  | 7fa4a01f74 |
-| `FrameEnum`                            | R23-11         | [x] Done  | 531991e029 |
-| `AlignEnum`                            | R23-11         | [x] Done  | fa74a474a5 |
-| `ValignEnum`                           | R23-11         | [x] Done  | 52d3272bbb |
-| `OrientEnum`                           | R26-11         | [x] Done  | 9223f504b5 |
-| `TableSeparatorString`                 | R23-11         | [x] Done  | 211031ea0f |
-| `NameTokens`                           | R23-11         | [x] Done  | c8a3ff507d |
-| `ViewTokens`                           | R23-11         | [x] Done  | 82c86af789 |
-| `DocumentViewSelectable`               | R23-11         | [x] Done  | ba2c324b39 |
-| `Colspec`                              | R23-11         | [x] Done  | 2bd0d07503 |
-| `Entry`                                | R23-11         | [x] Done  | 9005f6228e |
-| `Row`                                  | R23-11         | [x] Done  | b43b860105 |
-| `Tbody`                                | R23-11         | [x] Done  | 004d3f1259 |
-| `Tgroup`                               | R23-11         | [x] Done  | 278d4674f3 |
-| `Table`                                | R23-11         | [x] Done  | e347fbbfa2 |
-| `TraceableTable`                       | R26-11         | [x] Done  | fa79c73df5 |
-| `TopicContent`                         | R23-11         | [x] Done  | 6d7e325736 |
-| `MultiLanguageParagraph`               | R23-11         | [x] Done  | 77074563dc |
-| `AreaEnumNohref`                       | R23-11         | [x] Done  | 1d6f8c0aa9 |
-| `AreaEnumShape`                        | R23-11         | [x] Done  | 966320f6a7 |
-| `Area`                                 | R23-11         | [x] Done  | c9f2464902 |
-| `Map`                                  | R23-11         | [x] Done  | 43ec8ade8c |
-| `LGraphic`                             | R23-11         | [x] Done  | e4b1acf6c9 |
-| `MlFigure`                             | R23-11         | [x] Done  | 9225ed1572 |
-| `MsrQueryResultChapter`                | R23-11         | [x] Done  | fb505d3551 |
-| `MsrQueryChapter`                      | R23-11         | [x] Done  | 50103018c3 |
-| `MsrQueryResultTopic1`                 | R23-11         | [x] Done  | 09314bd3ad |
-| `MsrQueryTopic1`                       | R23-11         | [x] Done  | a09f0cdfbf |
-| `MsrQueryP1`                           | R23-11         | [x] Done  | 8da723c461 |
-| `CompuContent`                         | R23-11         | [x] Done  | 9f67b3e297 |
-| `CompuConstContent`                    | R23-11         | [x] Done  | b473f52422 |
-| `CompuConstTextContent`                | R23-11         | [x] Done  | 4cb828510e |
-| `CompuConstNumericContent`             | R23-11         | [x] Done  | 4b82220e02 |
-| `CompuConstFormulaContent`             | R23-11         | [x] Done  | 045d6fb522 |
-| `CompuConst`                           | R23-11         | [x] Done  | eddddc9982 |
-| `CompuScaleContents`                   | R23-11         | [x] Done  | 88acf483f8 |
-| `CompuNominatorDenominator`            | R23-11         | [x] Done  | ff6ef18624 |
-| `CompuRationalCoeffs`                  | R23-11         | [x] Done  | 26100b4c69 |
-| `CompuScaleRationalFormula`            | R23-11         | [x] Done  | 5a21470cd7 |
-| `CompuScaleConstantContents`           | R23-11         | [x] Done  | 3d859c8074 |
-| `Compu`                                | R23-11         | [x] Done  | dac94a9ffe |
-| `CompuMethod`                          | R23-11         | [x] Done  | 135f42e555 |
-| `CompuScale`                           | R23-11         | [x] Done  | 057a103913 |
-| `CompuScales`                          | R23-11         | [x] Done  | 64d125ffae |
-| `DataConstrRule`                       | R23-11         | [x] Done  | fa640a0d86 |
-| `DataConstr`                           | R23-11         | [x] Done  | 9927cc9e89 |
-| `CompositeValueSpecification`          | R23-11         | [x] Done  | cc842d74c1 |
-| `ArrayValueSpecification`              | R23-11         | [x] Done  | 043de7436d |
-| `RecordValueSpecification`             | R23-11         | [x] Done  | b1c7030b10 |
-| `CompositeRuleBasedValueArgument`      | R23-11         | [x] Done  | 0c916371eb |
-| `CompositeRuleBasedValueSpecification` | R23-11         | [x] Done  | 13a010bf81 |
-| `SwValueCont`                          | R23-11         | [x] Done  | 6db47de6aa |
-| `SwCalprmAxisSet`                      | R23-11         | [x] Done  | 9209b83ea0 |
-| `SwAxisIndividual`                     | R23-11         | [x] Done  | 842e1e4227 |
-| `SwAxisGrouped`                        | R23-11         | [x] Done  | 12a2e0170b |
-| `SwRecordLayoutGroupContent`           | R23-11         | [x] Done  | 0f19d490d3 |
-| `SwGenericAxisParamType`               | R23-11         | [x] Done  | 1eacd1a7a7 |
-| `SwRecordLayoutV`                      | R23-11         | [x] Done  | ab363c687a |
-| `SwRecordLayout`                       | R23-11         | [x] Done  | f8149880de |
-| `AsamRecordLayoutSemantics`            | R23-11         | [x] Done  | d434df8d4f |
-| `RecordLayoutIteratorPoint`            | R23-11         | [x] Done  | 2acaf7a45f |
-| `SwRecordLayoutGroup`                  | R23-11         | [x] Done  | 2acaf7a45f |
-| `GeneralAnnotation`                    | R23-11         | [x] Done  | ab2daa7785 |
-| `FirewallActionEnum`                   | R26-11         | [x] Done  | ab2daa7785 |
-| `CompuGenericMath`                     | R23-11         | [x] Done  | 1de6c0ef23 |
-| `Ref`                                  | R23-11         | [x] Done  | 0518a7bca2 |
+| Class Name                             | Standard / XSD | Status          | Commit ID  |
+| -------------------------------------- | -------------- | --------------- | ---------- |
+| `ChapterEnumBreak`                     | R23-11         | [ ] Implemented | 20e6ee88d0 |
+| `KeepWithPreviousEnum`                 | R23-11         | [ ] Implemented | d447cf2a51 |
+| `Paginateable`                         | R23-11         | [ ] Implemented | 20e6ee88d0 |
+| `MultilanguageLongName`                | R23-11         | [ ] Implemented | 87855dea47 |
+| `GraphicFitEnum`                       | R23-11         | [ ] Implemented | 5b543a21d4 |
+| `GraphicNotationEnum`                  | R23-11         | [ ] Implemented | f25e765d8b |
+| `Graphic`                              | R23-11         | [ ] Implemented | 06b46f32ba |
+| `SingleLanguageLongName`               | R23-11         | [ ] Created     | 8aaa2657f3 |
+| `SingleLanguageReferrable`             | R23-11         | [ ] Implemented | a5910c1bf5 |
+| `MimeTypeString`                       | R23-11         | [ ] Implemented | 01cc23df4e |
+| `Url`                                  | R26-11         | [ ] Implemented | 2c9ac2f8de |
+| `Br`                                   | R23-11         | [ ] Implemented | c2a85e6f8f |
+| `Std`                                  | R23-11         | [ ] Implemented | 701ec32dc1 |
+| `Xdoc`                                 | R23-11         | [ ] Implemented | 701ec32dc1 |
+| `Xfile`                                | R23-11         | [ ] Implemented | 7038ce5574 |
+| `XrefTarget`                           | R23-11         | [ ] Implemented | 8c9df6638a |
+| `ResolutionPolicyEnum`                 | R23-11         | [ ] Implemented | f0a7460898 |
+| `ShowContentEnum`                      | R23-11         | [ ] Implemented | e89003bb5b |
+| `ShowResourceAliasNameEnum`            | R23-11         | [ ] Implemented | 3a68e97234 |
+| `ShowResourceCategoryEnum`             | R23-11         | [ ] Implemented | d7cd8c5881 |
+| `ShowResourceLongNameEnum`             | R23-11         | [ ] Implemented | 835b8aa103 |
+| `ShowResourceNumberEnum`               | R23-11         | [ ] Implemented | 6f56251392 |
+| `ShowResourcePageEnum`                 | R23-11         | [ ] Implemented | 54f4f3e5d6 |
+| `ShowResourceShortNameEnum`            | R23-11         | [ ] Implemented | e2e2c300e5 |
+| `ShowResourceTypeEnum`                 | R23-11         | [ ] Implemented | 447709b7f1 |
+| `ShowSeeEnum`                          | R23-11         | [ ] Implemented | 5d48c2a6f3 |
+| `Xref`                                 | R23-11         | [ ] Implemented | db2b4fe059 |
+| `MixedContentForParagraph`             | R23-11         | [ ] Implemented | bf9114cb01 |
+| `SlParagraph`                          | R23-11         | [ ] Implemented | b7748b3e50 |
+| `LParagraph`                           | R23-11         | [ ] Implemented | 7fa4a01f74 |
+| `FrameEnum`                            | R23-11         | [ ] Implemented | 531991e029 |
+| `AlignEnum`                            | R23-11         | [ ] Implemented | fa74a474a5 |
+| `ValignEnum`                           | R23-11         | [ ] Implemented | 52d3272bbb |
+| `OrientEnum`                           | R26-11         | [ ] Implemented | 9223f504b5 |
+| `TableSeparatorString`                 | R23-11         | [ ] Implemented | 211031ea0f |
+| `NameTokens`                           | R23-11         | [ ] Implemented | c8a3ff507d |
+| `ViewTokens`                           | R23-11         | [ ] Implemented | 82c86af789 |
+| `DocumentViewSelectable`               | R23-11         | [ ] Implemented | ba2c324b39 |
+| `Colspec`                              | R23-11         | [ ] Implemented | 2bd0d07503 |
+| `Entry`                                | R23-11         | [ ] Implemented | 9005f6228e |
+| `Row`                                  | R23-11         | [ ] Implemented | b43b860105 |
+| `Tbody`                                | R23-11         | [ ] Implemented | 004d3f1259 |
+| `Tgroup`                               | R23-11         | [ ] Implemented | 278d4674f3 |
+| `Table`                                | R23-11         | [ ] Implemented | e347fbbfa2 |
+| `TraceableTable`                       | R26-11         | [ ] Implemented | fa79c73df5 |
+| `TopicContent`                         | R23-11         | [ ] Implemented | 6d7e325736 |
+| `MultiLanguageParagraph`               | R23-11         | [ ] Implemented | 77074563dc |
+| `AreaEnumNohref`                       | R23-11         | [ ] Implemented | 1d6f8c0aa9 |
+| `AreaEnumShape`                        | R23-11         | [ ] Implemented | 966320f6a7 |
+| `Area`                                 | R23-11         | [ ] Implemented | c9f2464902 |
+| `Map`                                  | R23-11         | [ ] Implemented | 43ec8ade8c |
+| `LGraphic`                             | R23-11         | [ ] Implemented | e4b1acf6c9 |
+| `MlFigure`                             | R23-11         | [ ] Implemented | 9225ed1572 |
+| `MsrQueryResultChapter`                | R23-11         | [ ] Implemented | fb505d3551 |
+| `MsrQueryChapter`                      | R23-11         | [ ] Implemented | 50103018c3 |
+| `MsrQueryResultTopic1`                 | R23-11         | [ ] Implemented | 09314bd3ad |
+| `MsrQueryTopic1`                       | R23-11         | [ ] Implemented | a09f0cdfbf |
+| `MsrQueryP1`                           | R23-11         | [ ] Implemented | 8da723c461 |
+| `CompuContent`                         | R23-11         | [ ] Implemented | 9f67b3e297 |
+| `CompuConstContent`                    | R23-11         | [ ] Implemented | b473f52422 |
+| `CompuConstTextContent`                | R23-11         | [ ] Implemented | 4cb828510e |
+| `CompuConstNumericContent`             | R23-11         | [ ] Implemented | 4b82220e02 |
+| `CompuConstFormulaContent`             | R23-11         | [ ] Implemented | 045d6fb522 |
+| `CompuConst`                           | R23-11         | [ ] Implemented | eddddc9982 |
+| `CompuScaleContents`                   | R23-11         | [ ] Implemented | 88acf483f8 |
+| `CompuNominatorDenominator`            | R23-11         | [ ] Implemented | ff6ef18624 |
+| `CompuRationalCoeffs`                  | R23-11         | [ ] Implemented | 26100b4c69 |
+| `CompuScaleRationalFormula`            | R23-11         | [ ] Implemented | 5a21470cd7 |
+| `CompuScaleConstantContents`           | R23-11         | [ ] Implemented | 3d859c8074 |
+| `Compu`                                | R23-11         | [ ] Implemented | dac94a9ffe |
+| `CompuMethod`                          | R23-11         | [ ] Implemented | 135f42e555 |
+| `CompuScale`                           | R23-11         | [ ] Implemented | 057a103913 |
+| `CompuScales`                          | R23-11         | [ ] Implemented | 64d125ffae |
+| `DataConstrRule`                       | R23-11         | [ ] Implemented | fa640a0d86 |
+| `DataConstr`                           | R23-11         | [ ] Implemented | 9927cc9e89 |
+| `CompositeValueSpecification`          | R23-11         | [ ] Implemented | cc842d74c1 |
+| `ArrayValueSpecification`              | R23-11         | [ ] Implemented | 043de7436d |
+| `RecordValueSpecification`             | R23-11         | [ ] Implemented | b1c7030b10 |
+| `CompositeRuleBasedValueArgument`      | R23-11         | [ ] Implemented | 0c916371eb |
+| `CompositeRuleBasedValueSpecification` | R23-11         | [ ] Implemented | 13a010bf81 |
+| `SwValueCont`                          | R23-11         | [ ] Implemented | 6db47de6aa |
+| `SwCalprmAxisSet`                      | R23-11         | [ ] Implemented | 9209b83ea0 |
+| `SwAxisIndividual`                     | R23-11         | [ ] Implemented | 842e1e4227 |
+| `SwAxisGrouped`                        | R23-11         | [ ] Implemented | 12a2e0170b |
+| `SwRecordLayoutGroupContent`           | R23-11         | [ ] Implemented | 0f19d490d3 |
+| `SwGenericAxisParamType`               | R23-11         | [ ] Implemented | 1eacd1a7a7 |
+| `SwRecordLayoutV`                      | R23-11         | [ ] Implemented | ab363c687a |
+| `SwRecordLayout`                       | R23-11         | [ ] Implemented | f8149880de |
+| `AsamRecordLayoutSemantics`            | R23-11         | [ ] Created     | d434df8d4f |
+| `RecordLayoutIteratorPoint`            | R23-11         | [ ] Created     | 2acaf7a45f |
+| `SwRecordLayoutGroup`                  | R23-11         | [ ] Implemented | 2acaf7a45f |
+| `GeneralAnnotation`                    | R23-11         | [ ] Implemented | ab2daa7785 |
+| `FirewallActionEnum`                   | R26-11         | [ ] Implemented | ab2daa7785 |
+| `CompuGenericMath`                     | R23-11         | [ ] Implemented | 1de6c0ef23 |
+| `Ref`                                  | R23-11         | [ ] Implemented | 0518a7bca2 |
 
 ## Group4
 
-Status: **29/29** completed
+Status: **0/29** completed
 
-| Class Name                              | Standard / XSD | Status   | Commit ID  |
-| --------------------------------------- | -------------- | -------- | ---------- |
-| `BswPerInstanceMemoryPolicy`            | R26-11         | [x] Done | b89ad783a3 |
-| `BswClientPolicy`                       | R26-11         | [x] Done | 3141824107 |
-| `BswInternalTriggeringPointPolicy`      | R26-11         | [x] Done | 2bb8413910 |
-| `BswParameterPolicy`                    | R26-11         | [x] Done | eceaef9296 |
-| `BswReleasedTriggerPolicy`              | R26-11         | [x] Done | 04498e5b27 |
-| `BswDataSendPolicy`                     | R26-11         | [x] Done | ccacff4a64 |
-| `BswInternalBehavior`                   | R23-11         | [x] Done | 89a7231799 |
-| `ServiceNeeds`                          | R23-11         | [x] Done | 5fd6271d70 |
-| `DiagEventDebounceAlgorithm`            | R23-11         | [x] Done | 4f246ae62d |
-| `DiagEventDebounceMonitorInternal`      | R23-11         | [x] Done | 103cfd4316 |
-| `EcuStateMgrUserNeeds`                  | R23-11         | [x] Done | 6b31696dff |
-| `DltUserNeeds`                          | R23-11         | [x] Done | cc86c1002b |
-| `DiagnosticComponentNeeds`              | R23-11         | [x] Done | 5c4c0963af |
-| `DiagnosticUploadDownloadNeeds`         | R23-11         | [x] Done | fe8a0a1a6d |
-| `DiagnosticsCommunicationSecurityNeeds` | R23-11         | [x] Done | d24a66632e |
-| `FunctionInhibitionNeeds`               | R23-11         | [x] Done | 5c4c0963af |
-| `GlobalSupervisionNeeds`                | R23-11         | [x] Done | 5c4c0963af |
-| `HardwareTestNeeds`                     | R23-11         | [x] Done | 5c4c0963af |
-| `SupervisedEntityCheckpointNeeds`       | R23-11         | [x] Done | 67640c8035 |
-| `SyncTimeBaseMgrUserNeeds`              | R23-11         | [x] Done | 609f148a93 |
-| `BswMgrNeeds`                           | R23-11         | [x] Done | 628464ed64 |
-| `CryptoKeyManagementNeeds`              | R23-11         | [x] Done | dc49a71665 |
-| `CryptoServiceJobNeeds`                 | R23-11         | [x] Done | 2ec474677a |
-| `DiagnosticControlNeeds`                | R23-11         | [x] Done | d0a1134e3b |
-| `DiagnosticEventManagerNeeds`           | R23-11         | [x] Done | dc34774429 |
-| `DiagnosticRequestFileTransferNeeds`    | R23-11         | [x] Done | f084c4328c |
-| `DoIpActivationLineNeeds`               | R23-11         | [x] Done | bf846cce70 |
-| `DoIpGidNeeds`                          | R23-11         | [x] Done | 6c31e0057f |
-| `DoIpGidSynchronizationNeeds`           | R23-11         | [x] Done | c64cb6318c |
+| Class Name                              | Standard / XSD | Status          | Commit ID  |
+| --------------------------------------- | -------------- | --------------- | ---------- |
+| `BswPerInstanceMemoryPolicy`            | R26-11         | [ ] Implemented | b89ad783a3 |
+| `BswClientPolicy`                       | R26-11         | [ ] Implemented | 3141824107 |
+| `BswInternalTriggeringPointPolicy`      | R26-11         | [ ] Implemented | 2bb8413910 |
+| `BswParameterPolicy`                    | R26-11         | [ ] Implemented | eceaef9296 |
+| `BswReleasedTriggerPolicy`              | R26-11         | [ ] Implemented | 04498e5b27 |
+| `BswDataSendPolicy`                     | R26-11         | [ ] Implemented | ccacff4a64 |
+| `BswInternalBehavior`                   | R23-11         | [ ] Implemented | 89a7231799 |
+| `ServiceNeeds`                          | R23-11         | [ ] Implemented | 5fd6271d70 |
+| `DiagEventDebounceAlgorithm`            | R23-11         | [ ] Implemented | 4f246ae62d |
+| `DiagEventDebounceMonitorInternal`      | R23-11         | [ ] Implemented | 103cfd4316 |
+| `EcuStateMgrUserNeeds`                  | R23-11         | [ ] Implemented | 6b31696dff |
+| `DltUserNeeds`                          | R23-11         | [ ] Implemented | cc86c1002b |
+| `DiagnosticComponentNeeds`              | R23-11         | [ ] Implemented | 5c4c0963af |
+| `DiagnosticUploadDownloadNeeds`         | R23-11         | [ ] Implemented | fe8a0a1a6d |
+| `DiagnosticsCommunicationSecurityNeeds` | R23-11         | [ ] Implemented | d24a66632e |
+| `FunctionInhibitionNeeds`               | R23-11         | [ ] Implemented | 5c4c0963af |
+| `GlobalSupervisionNeeds`                | R23-11         | [ ] Implemented | 5c4c0963af |
+| `HardwareTestNeeds`                     | R23-11         | [ ] Implemented | 5c4c0963af |
+| `SupervisedEntityCheckpointNeeds`       | R23-11         | [ ] Implemented | 67640c8035 |
+| `SyncTimeBaseMgrUserNeeds`              | R23-11         | [ ] Implemented | 609f148a93 |
+| `BswMgrNeeds`                           | R23-11         | [ ] Implemented | 628464ed64 |
+| `CryptoKeyManagementNeeds`              | R23-11         | [ ] Implemented | dc49a71665 |
+| `CryptoServiceJobNeeds`                 | R23-11         | [ ] Implemented | 2ec474677a |
+| `DiagnosticControlNeeds`                | R23-11         | [ ] Implemented | d0a1134e3b |
+| `DiagnosticEventManagerNeeds`           | R23-11         | [ ] Implemented | dc34774429 |
+| `DiagnosticRequestFileTransferNeeds`    | R23-11         | [ ] Implemented | f084c4328c |
+| `DoIpActivationLineNeeds`               | R23-11         | [ ] Implemented | bf846cce70 |
+| `DoIpGidNeeds`                          | R23-11         | [ ] Implemented | 6c31e0057f |
+| `DoIpGidSynchronizationNeeds`           | R23-11         | [ ] Implemented | c64cb6318c |
 
 ## Group5
 
-Status: **67/70** completed
+Status: **0/70** completed
 
 | Class Name                              | Standard / XSD | Status          | Commit ID  |
 | --------------------------------------- | -------------- | --------------- | ---------- |
-| `DoIpPowerModeStatusNeeds`              | R23-11         | [x] Done        | 4350642e77 |
-| `FurtherActionByteNeeds`                | R23-11         | [x] Done        | 30e266fd91 |
-| `IdsMgrCustomTimestampNeeds`            | R23-11         | [x] Done        | b65fe94222 |
-| `J1939DcmDm19Support`                   | R23-11         | [x] Done        | 839c29d67e |
-| `J1939RmIncomingRequestServiceNeeds`    | R23-11         | [x] Done        | 9784766a6d |
-| `J1939RmOutgoingRequestServiceNeeds`    | R23-11         | [x] Done        | 2b39e92976 |
-| `V2xDataManagerNeeds`                   | R23-11         | [x] Done        | e02dc71234 |
-| `V2xFacUserNeeds`                       | R23-11         | [x] Done        | 029aa70113 |
-| `V2xMUserNeeds`                         | R23-11         | [x] Done        | d45912e177 |
-| `VendorSpecificServiceNeeds`            | R23-11         | [x] Done        | a25f9a7718 |
-| `WarningIndicatorRequestedBitNeeds`     | R23-11         | [x] Done        | 7f0be1718c |
-| `OperationInSystemInstanceRef`          | R23-11         | [x] Done        | 4e0c3cbe68 |
-| `ClientIdDefinition`                    | R23-11         | [x] Done        | 8618ec8872 |
-| `ClientIdDefinitionSet`                 | R23-11         | [x] Done        | 01759771dd |
-| `InterpolationRoutine`                  | R23-11         | [x] Done        | 992a894be3 |
-| `InterpolationRoutineMapping`           | R23-11         | [x] Done        | d00d57b42d |
-| `InterpolationRoutineMappingSet`        | R23-11         | [x] Done        | f3152abb23 |
-| `SwComponentPrototypeAssignment`        | R23-11         | [x] Done        | 88070878ea |
-| `CpSoftwareCluster`                     | R23-11         | [x] Done        | 1194e00ca2 |
-| `System`                                | R23-11         | [x] Done        | ccfb528daf |
-| `J1939Cluster`                          | R23-11         | [x] Done        | 44a70c3256 |
-| `J1939SharedAddressCluster`             | R23-11         | [x] Done        | d3dc82098e |
-| `PortGroupInSystemInstanceRef`          | R23-11         | [x] Done        | 19c327cca6 |
-| `ComManagementMapping`                  | R23-11         | [x] Done        | 19c327cca6 |
-| `TcpProps`                              | R23-11         | [x] Done        | d2d5c40a16 |
-| `UdpProps`                              | R23-11         | [x] Done        | ecb15e901f |
-| `EthTcpIpProps`                         | R23-11         | [x] Done        | db98d8ff29 |
-| `TcpIpIcmpv4Props`                      | R23-11         | [x] Done        | 2cf38be61d |
-| `TcpIpIcmpv6Props`                      | R23-11         | [x] Done        | c53a7febdc |
-| `EthTcpIpIcmpProps`                     | R23-11         | [x] Done        | c53a7febdc |
-| `EcuPartition`                          | R23-11         | [x] Done        | c53a7febdc |
-| `OsTaskPreemptabilityEnum`              | R23-11         | [x] Done        | c53a7febdc |
-| `OsTaskProxy`                           | R23-11         | [x] Done        | 61ccaa68eb |
-| `PdurIPduGroup`                         | R23-11         | [x] Done        | c53a7febdc |
-| `DoIpRoutingActivation`                 | R23-11         | [x] Done        | c53a7febdc |
-| `DoIpInterface`                         | R23-11         | [x] Done        | c53a7febdc |
-| `DoIpConfig`                            | R23-11         | [x] Done        | fce66955f5 |
-| `ConsumedProvidedServiceInstanceGroup`  | R23-11         | [x] Done        | fce66955f5 |
-| `ClientIdRange`                         | R23-11         | [x] Done        | fce66955f5 |
-| `PrivacyLevel`                          | R23-11         | [x] Done        | fb222ae5b2 |
-| `DltArgument`                           | R23-11         | [x] Done        | 64d125ffae |
-| `DltMessage`                            | R23-11         | [x] Done        | c42f8ae9a2 |
-| `DltContext`                            | R23-11         | [x] Done        | c42f8ae9a2 |
-| `DltApplication`                        | R23-11         | [x] Done        | c42f8ae9a2 |
-| `DltEcu`                                | R23-11         | [x] Done        | c42f8ae9a2 |
-| `DltDefaultTraceStateEnum`              | R23-11         | [x] Done        | f1eb819e47 |
-| `LogTraceDefaultLogLevelEnum`           | R23-11         | [x] Done        | f1eb819e47 |
+| `DoIpPowerModeStatusNeeds`              | R23-11         | [ ] Implemented | 4350642e77 |
+| `FurtherActionByteNeeds`                | R23-11         | [ ] Implemented | 30e266fd91 |
+| `IdsMgrCustomTimestampNeeds`            | R23-11         | [ ] Implemented | b65fe94222 |
+| `J1939DcmDm19Support`                   | R23-11         | [ ] Implemented | 839c29d67e |
+| `J1939RmIncomingRequestServiceNeeds`    | R23-11         | [ ] Implemented | 9784766a6d |
+| `J1939RmOutgoingRequestServiceNeeds`    | R23-11         | [ ] Implemented | 2b39e92976 |
+| `V2xDataManagerNeeds`                   | R23-11         | [ ] Implemented | e02dc71234 |
+| `V2xFacUserNeeds`                       | R23-11         | [ ] Implemented | 029aa70113 |
+| `V2xMUserNeeds`                         | R23-11         | [ ] Implemented | d45912e177 |
+| `VendorSpecificServiceNeeds`            | R23-11         | [ ] Implemented | a25f9a7718 |
+| `WarningIndicatorRequestedBitNeeds`     | R23-11         | [ ] Implemented | 7f0be1718c |
+| `OperationInSystemInstanceRef`          | R23-11         | [ ] Implemented | 4e0c3cbe68 |
+| `ClientIdDefinition`                    | R23-11         | [ ] Implemented | 8618ec8872 |
+| `ClientIdDefinitionSet`                 | R23-11         | [ ] Implemented | 01759771dd |
+| `InterpolationRoutine`                  | R23-11         | [ ] Implemented | 992a894be3 |
+| `InterpolationRoutineMapping`           | R23-11         | [ ] Implemented | d00d57b42d |
+| `InterpolationRoutineMappingSet`        | R23-11         | [ ] Implemented | f3152abb23 |
+| `SwComponentPrototypeAssignment`        | R23-11         | [ ] Implemented | 88070878ea |
+| `CpSoftwareCluster`                     | R23-11         | [ ] Implemented | 1194e00ca2 |
+| `System`                                | R23-11         | [ ] Implemented | ccfb528daf |
+| `J1939Cluster`                          | R23-11         | [ ] Implemented | 44a70c3256 |
+| `J1939SharedAddressCluster`             | R23-11         | [ ] Implemented | d3dc82098e |
+| `PortGroupInSystemInstanceRef`          | R23-11         | [ ] Implemented | 19c327cca6 |
+| `ComManagementMapping`                  | R23-11         | [ ] Implemented | 19c327cca6 |
+| `TcpProps`                              | R23-11         | [ ] Implemented | d2d5c40a16 |
+| `UdpProps`                              | R23-11         | [ ] Implemented | ecb15e901f |
+| `EthTcpIpProps`                         | R23-11         | [ ] Implemented | db98d8ff29 |
+| `TcpIpIcmpv4Props`                      | R23-11         | [ ] Implemented | 2cf38be61d |
+| `TcpIpIcmpv6Props`                      | R23-11         | [ ] Implemented | c53a7febdc |
+| `EthTcpIpIcmpProps`                     | R23-11         | [ ] Implemented | c53a7febdc |
+| `EcuPartition`                          | R23-11         | [ ] Implemented | c53a7febdc |
+| `OsTaskPreemptabilityEnum`              | R23-11         | [ ] Implemented | c53a7febdc |
+| `OsTaskProxy`                           | R23-11         | [ ] Implemented | 61ccaa68eb |
+| `PdurIPduGroup`                         | R23-11         | [ ] Implemented | c53a7febdc |
+| `DoIpRoutingActivation`                 | R23-11         | [ ] Implemented | c53a7febdc |
+| `DoIpInterface`                         | R23-11         | [ ] Implemented | c53a7febdc |
+| `DoIpConfig`                            | R23-11         | [ ] Implemented | fce66955f5 |
+| `ConsumedProvidedServiceInstanceGroup`  | R23-11         | [ ] Implemented | fce66955f5 |
+| `ClientIdRange`                         | R23-11         | [ ] Implemented | fce66955f5 |
+| `PrivacyLevel`                          | R23-11         | [ ] Implemented | fb222ae5b2 |
+| `DltArgument`                           | R23-11         | [ ] Implemented | 64d125ffae |
+| `DltMessage`                            | R23-11         | [ ] Implemented | c42f8ae9a2 |
+| `DltContext`                            | R23-11         | [ ] Implemented | c42f8ae9a2 |
+| `DltApplication`                        | R23-11         | [ ] Implemented | c42f8ae9a2 |
+| `DltEcu`                                | R23-11         | [ ] Implemented | c42f8ae9a2 |
+| `DltDefaultTraceStateEnum`              | R23-11         | [ ] Implemented | f1eb819e47 |
+| `LogTraceDefaultLogLevelEnum`           | R23-11         | [ ] Implemented | f1eb819e47 |
 | `DltLogChannel`                         | R23-11         | [ ] Implemented | f1eb819e47 |
 | `DltConfig`                             | R23-11         | [ ] Implemented | f1eb819e47 |
 | `EcuInstance`                           | R23-11         | [ ] Implemented | 206e89be41 |
-| `DiagnosticConnection`                  | R23-11         | [x] Done        | e96086c12f |
-| `EthernetPhysicalChannel`               | R23-11         | [x] Done        | 206cf29517 |
-| `FrameTriggering`                       | R23-11         | [x] Done        | 206cf29517 |
-| `ContainedIPduCollectionSemanticsEnum`  | R23-11         | [x] Done        | 64d125ffae |
-| `PduCollectionTriggerEnum`              | R23-11         | [x] Done        | 64d125ffae |
-| `ContainedIPduProps`                    | R23-11         | [x] Done        | 206cf29517 |
-| `ModeDrivenTransmissionModeCondition`   | R23-11         | [x] Done        | 206cf29517 |
-| `StaticPart`                            | R23-11         | [x] Done        | 206cf29517 |
-| `DynamicPartAlternative`                | R23-11         | [x] Done        | 206cf29517 |
-| `GeneralPurposePdu`                     | R23-11         | [x] Done        | 75683a2ede |
-| `GeneralPurposeIPdu`                    | R23-11         | [x] Done        | 75683a2ede |
-| `CycleCounter`                          | R23-11         | [x] Done        | 75683a2ede |
-| `CycleRepetitionType`                   | R23-11         | [x] Done        | bf6cb0f022 |
-| `CycleRepetition`                       | R23-11         | [x] Done        | 75683a2ede |
-| `CommunicationCycle`                    | R23-11         | [x] Done        | 75683a2ede |
-| `FramePort`                             | R23-11         | [x] Done        | 75683a2ede |
-| `QueuedSenderComSpec`                   | R23-11         | [x] Done        | 4a7d82ffc7 |
-| `UserDefinedTransformationComSpecProps` | R23-11         | [x] Done        | 4a7d82ffc7 |
-| `EndToEndProtectionVariablePrototype`   | R23-11         | [x] Done        | 4a7d82ffc7 |
-| `EndToEndProtectionSet`                 | R23-11         | [x] Done        | 4a7d82ffc7 |
+| `DiagnosticConnection`                  | R23-11         | [ ] Implemented | e96086c12f |
+| `EthernetPhysicalChannel`               | R23-11         | [ ] Implemented | 206cf29517 |
+| `FrameTriggering`                       | R23-11         | [ ] Implemented | 206cf29517 |
+| `ContainedIPduCollectionSemanticsEnum`  | R23-11         | [ ] Implemented | 64d125ffae |
+| `PduCollectionTriggerEnum`              | R23-11         | [ ] Implemented | 64d125ffae |
+| `ContainedIPduProps`                    | R23-11         | [ ] Implemented | 206cf29517 |
+| `ModeDrivenTransmissionModeCondition`   | R23-11         | [ ] Implemented | 206cf29517 |
+| `StaticPart`                            | R23-11         | [ ] Implemented | 206cf29517 |
+| `DynamicPartAlternative`                | R23-11         | [ ] Implemented | 206cf29517 |
+| `GeneralPurposePdu`                     | R23-11         | [ ] Implemented | 75683a2ede |
+| `GeneralPurposeIPdu`                    | R23-11         | [ ] Implemented | 75683a2ede |
+| `CycleCounter`                          | R23-11         | [ ] Implemented | 75683a2ede |
+| `CycleRepetitionType`                   | R23-11         | [ ] Implemented | bf6cb0f022 |
+| `CycleRepetition`                       | R23-11         | [ ] Implemented | 75683a2ede |
+| `CommunicationCycle`                    | R23-11         | [ ] Implemented | 75683a2ede |
+| `FramePort`                             | R23-11         | [ ] Implemented | 75683a2ede |
+| `QueuedSenderComSpec`                   | R23-11         | [ ] Implemented | 4a7d82ffc7 |
+| `UserDefinedTransformationComSpecProps` | R23-11         | [ ] Implemented | 4a7d82ffc7 |
+| `EndToEndProtectionVariablePrototype`   | R23-11         | [ ] Implemented | 4a7d82ffc7 |
+| `EndToEndProtectionSet`                 | R23-11         | [ ] Implemented | 4a7d82ffc7 |
 
 ## Group6
 
-Status: **38/45** completed
+Status: **0/45** completed
 
 | Class Name                              | Standard / XSD | Status          | Commit ID  |
 | --------------------------------------- | -------------- | --------------- | ---------- |
-| `AbstractEthernetFrame`                 | R23-11         | [x] Done        | cba67817b3 |
-| `GenericEthernetFrame`                  | R23-11         | [x] Done        | 675a97e967 |
-| `CouplingPortStructuralElement`         | R23-11         | [x] Done        | 8404bbb94a |
-| `CouplingPortScheduler`                 | R23-11         | [x] Done        | 0f61040c0c |
-| `VlanMembership`                        | R23-11         | [x] Done        | ed6ed2a65f |
-| `NetworkEndpointAddress`                | R23-11         | [x] Done        | c052de0226 |
-| `OrderedMaster`                         | R23-11         | [x] Done        | 5d62450236 |
-| `TimeSyncClientConfiguration`           | R23-11         | [x] Done        | a032fa05dc |
-| `TransportProtocolConfiguration`        | R23-11         | [x] Done        | 0014960828 |
-| `TcpUdpConfig`                          | R23-11         | [x] Done        | 757aea1d17 |
-| `FlexrayFrame`                          | R23-11         | [x] Done        | 757aea1d17 |
-| `CryptoServiceMapping`                  | R23-11         | [x] Done        | 757aea1d17 |
-| `TlsVersionEnum`                        | R23-11         | [x] Done        | d969a0ddc1 |
-| `TlsPskIdentity`                        | R23-11         | [x] Done        | 16c2791a2b |
-| `CryptoServicePrimitive`                | R23-11         | [x] Done        | b609d72d59 |
-| `TlsCryptoCipherSuiteProps`             | R23-11         | [x] Done        | 648b40acaf |
-| `CryptoEllipticCurveProps`              | R23-11         | [x] Done        | d31256a6bc |
-| `CryptoSignatureScheme`                 | R23-11         | [x] Done        | 1eaeb5800b |
-| `CryptoCertificateAlgorithmFamilyEnum`  | R23-11         | [x] Done        | 4c65329125 |
-| `CryptoCertificateFormatEnum`           | R23-11         | [x] Done        | 7fc9ab7674 |
-| `CryptoServiceCertificate`              | R23-11         | [x] Done        | 757aea1d17 |
+| `AbstractEthernetFrame`                 | R23-11         | [ ] Implemented | cba67817b3 |
+| `GenericEthernetFrame`                  | R23-11         | [ ] Implemented | 675a97e967 |
+| `CouplingPortStructuralElement`         | R23-11         | [ ] Implemented | 8404bbb94a |
+| `CouplingPortScheduler`                 | R23-11         | [ ] Implemented | 0f61040c0c |
+| `VlanMembership`                        | R23-11         | [ ] Implemented | ed6ed2a65f |
+| `NetworkEndpointAddress`                | R23-11         | [ ] Implemented | c052de0226 |
+| `OrderedMaster`                         | R23-11         | [ ] Implemented | 5d62450236 |
+| `TimeSyncClientConfiguration`           | R23-11         | [ ] Implemented | a032fa05dc |
+| `TransportProtocolConfiguration`        | R23-11         | [ ] Implemented | 0014960828 |
+| `TcpUdpConfig`                          | R23-11         | [ ] Implemented | 757aea1d17 |
+| `FlexrayFrame`                          | R23-11         | [ ] Implemented | 757aea1d17 |
+| `CryptoServiceMapping`                  | R23-11         | [ ] Implemented | 757aea1d17 |
+| `TlsVersionEnum`                        | R23-11         | [ ] Implemented | d969a0ddc1 |
+| `TlsPskIdentity`                        | R23-11         | [ ] Implemented | 16c2791a2b |
+| `CryptoServicePrimitive`                | R23-11         | [ ] Implemented | b609d72d59 |
+| `TlsCryptoCipherSuiteProps`             | R23-11         | [ ] Implemented | 648b40acaf |
+| `CryptoEllipticCurveProps`              | R23-11         | [ ] Implemented | d31256a6bc |
+| `CryptoSignatureScheme`                 | R23-11         | [ ] Implemented | 1eaeb5800b |
+| `CryptoCertificateAlgorithmFamilyEnum`  | R23-11         | [ ] Implemented | 4c65329125 |
+| `CryptoCertificateFormatEnum`           | R23-11         | [ ] Implemented | 7fc9ab7674 |
+| `CryptoServiceCertificate`              | R23-11         | [ ] Implemented | 757aea1d17 |
 | `TlsCryptoCipherSuite`                  | R23-11         | [ ] Implemented | 67315ec0a9 |
-| `TlsCryptoServiceMapping`               | R23-11         | [x] Done        | 67315ec0a9 |
-| `DataTransformationSet`                 | R23-11         | [x] Done        | 757aea1d17 |
+| `TlsCryptoServiceMapping`               | R23-11         | [ ] Implemented | 67315ec0a9 |
+| `DataTransformationSet`                 | R23-11         | [ ] Implemented | 757aea1d17 |
 | `DataPrototypeTransformationProps`      | R23-11         | [ ] Implemented | ba255a82cc |
-| `TransformationISignalProps`            | R23-11         | [x] Done        | 757aea1d17 |
-| `SOMEIPMessageTypeEnum`                 | R23-11         | [x] Done        | b163080753 |
-| `TlvDataIdDefinition`                   | R23-11         | [x] Done        | 27ea0743dc |
-| `TlvDataIdDefinitionSet`                | R23-11         | [x] Done        | f0c9473162 |
+| `TransformationISignalProps`            | R23-11         | [ ] Implemented | 757aea1d17 |
+| `SOMEIPMessageTypeEnum`                 | R23-11         | [ ] Implemented | b163080753 |
+| `TlvDataIdDefinition`                   | R23-11         | [ ] Implemented | 27ea0743dc |
+| `TlvDataIdDefinitionSet`                | R23-11         | [ ] Implemented | f0c9473162 |
 | `SOMEIPTransformationISignalProps`      | R23-11         | [ ] Implemented | 55ff2098b4 |
-| `UserDefinedTransformationISignalProps` | R23-11         | [x] Done        | 301182769c |
-| `SenderRecCompositeTypeMapping`         | R23-11         | [x] Done        | 757aea1d17 |
-| `SenderRecArrayTypeMapping`             | R23-11         | [x] Done        | 757aea1d17 |
-| `NmClusterCoupling`                     | R23-11         | [x] Done        | 9c8e10b37f |
-| `NmCluster`                             | R23-11         | [x] Done        | ae48471063 |
+| `UserDefinedTransformationISignalProps` | R23-11         | [ ] Implemented | 301182769c |
+| `SenderRecCompositeTypeMapping`         | R23-11         | [ ] Implemented | 757aea1d17 |
+| `SenderRecArrayTypeMapping`             | R23-11         | [ ] Implemented | 757aea1d17 |
+| `NmClusterCoupling`                     | R23-11         | [ ] Implemented | 9c8e10b37f |
+| `NmCluster`                             | R23-11         | [ ] Implemented | ae48471063 |
 | `FlexrayNmCluster`                      | R23-11         | [ ] Implemented | 9c8e10b37f |
 | `FlexrayNmEcu`                          | R23-11         | [ ] Implemented | 9c8e10b37f |
 | `FlexrayNmNode`                         | R23-11         | [ ] Implemented | 9c8e10b37f |
 | `UdpNmEcu`                              | R23-11         | [ ] Implemented | 9c8e10b37f |
-| `J1939NmCluster`                        | R23-11         | [x] Done        | 9c8e10b37f |
-| `J1939NmEcu`                            | R23-11         | [x] Done        | 9c8e10b37f |
-| `NmConfig`                              | R23-11         | [x] Done        | 757aea1d17 |
-| `IPduMapping`                           | R23-11         | [x] Done        | 9c8e10b37f |
-| `PduMappingDefaultValue`                | R23-11         | [x] Done        | 9c8e10b37f |
-| `RtePluginProps`                        | R23-11         | [x] Done        | ec7fa0b5df |
+| `J1939NmCluster`                        | R23-11         | [ ] Implemented | 9c8e10b37f |
+| `J1939NmEcu`                            | R23-11         | [ ] Implemented | 9c8e10b37f |
+| `NmConfig`                              | R23-11         | [ ] Implemented | 757aea1d17 |
+| `IPduMapping`                           | R23-11         | [ ] Implemented | 9c8e10b37f |
+| `PduMappingDefaultValue`                | R23-11         | [ ] Implemented | 9c8e10b37f |
+| `RtePluginProps`                        | R23-11         | [ ] Implemented | ec7fa0b5df |
 
 ## Group7
 
-Status: **29/32** completed
+Status: **0/32** completed
 
 | Class Name                                    | Standard / XSD | Status          | Commit ID  |
 | --------------------------------------------- | -------------- | --------------- | ---------- |
-| `ComponentInCompositionInstanceRef`           | R23-11         | [x] Done        | 02e863a567 |
-| `SdClientConfig`                              | R4.3.1         | [x] Done        | 8e0c8857ad |
-| `HwAttributeDef`                              | R23-11         | [x] Done        | 3912963bfd |
+| `ComponentInCompositionInstanceRef`           | R23-11         | [ ] Implemented | 02e863a567 |
+| `SdClientConfig`                              | R4.3.1         | [ ] Implemented | 8e0c8857ad |
+| `HwAttributeDef`                              | R23-11         | [ ] Implemented | 3912963bfd |
 | `HwCategory`                                  | R23-11         | [ ] Pending*    | b7e2199ac8 |
-| `HwAttributeValue`                            | R23-11         | [x] Done        | 269d34d90f |
-| `HwAttributeLiteralDef`                       | R23-11         | [x] Done        | 5d767ace9e |
-| `CryptoKeySlot`                               | R23-11         | [x] Done        | a02f617547 |
-| `AbstractDoIpLogicAddressProps`               | R23-11         | [x] Done        | 64d125ffae |
-| `DoIpLogicTargetAddressProps`                 | R23-11         | [x] Done        | 64d125ffae |
-| `DoIpLogicTesterAddressProps`                 | R23-11         | [x] Done        | 64d125ffae |
-| `DoIpTpConfig`                                | R23-11         | [x] Done        | ac63e581b9 |
+| `HwAttributeValue`                            | R23-11         | [ ] Implemented | 269d34d90f |
+| `HwAttributeLiteralDef`                       | R23-11         | [ ] Implemented | 5d767ace9e |
+| `CryptoKeySlot`                               | R23-11         | [ ] Implemented | a02f617547 |
+| `AbstractDoIpLogicAddressProps`               | R23-11         | [ ] Implemented | 64d125ffae |
+| `DoIpLogicTargetAddressProps`                 | R23-11         | [ ] Implemented | 64d125ffae |
+| `DoIpLogicTesterAddressProps`                 | R23-11         | [ ] Implemented | 64d125ffae |
+| `DoIpTpConfig`                                | R23-11         | [ ] Implemented | ac63e581b9 |
 | `FirewallRuleProps`                           | R23-11         | [ ] Implemented | 89039bf2bb |
-| `IdsPlatformInstantiation`                    | R23-11         | [x] Done        | 5d4cc1c454 |
-| `IdsmModuleInstantiation`                     | R23-11         | [x] Done        | 5d4cc1c454 |
-| `PlatformModuleEthernetEndpointConfiguration` | R23-11         | [x] Done        | 5d4cc1c454 |
-| `CommunicationControllerMapping`              | R23-11         | [x] Done        | 2613747d22 |
-| `HwPortMapping`                               | R23-11         | [x] Done        | 7d94510497 |
-| `ECUMapping`                                  | R23-11         | [x] Done        | 34bb50d75e |
-| `VariableDataPrototypeInSystemInstanceRef`    | R23-11         | [x] Done        | 1b3d673dac |
-| `ComponentInSystemInstanceRef`                | R23-11         | [x] Done        | b511fb85b0 |
-| `PortPrototypeBlueprintInitValue`             | R23-11         | [x] Done        | 57509a2e7d |
-| `PortPrototypeBlueprint`                      | R23-11         | [x] Done        | 8782a8ffe8 |
-| `Keyword`                                     | R4.3.1         | [x] Done        | 4ed5a2fe2d |
-| `KeywordSet`                                  | R4.3.1         | [x] Done        | a6a1d31ccc |
-| `DiagnosticServiceInstance`                   | R23-11         | [x] Done        | 6b514727f9 |
-| `DiagnosticServiceTable`                      | R23-11         | [x] Done        | 9bd6fadae5 |
-| `DiagnosticCommonElement`                     | R23-11         | [x] Done        | e0d022b1aa |
-| `DiagnosticAuthRoleProxy`                     | R23-11         | [x] Done        | 4579b43f0d |
-| `DiagnosticSession`                           | R23-11         | [x] Done        | 06d4e49a26 |
-| `DiagnosticSecurityLevel`                     | R23-11         | [x] Done        | f2da1338fc |
-| `DiagnosticEnvironmentalCondition`            | R23-11         | [x] Done        | 5bbca5f217 |
+| `IdsPlatformInstantiation`                    | R23-11         | [ ] Implemented | 5d4cc1c454 |
+| `IdsmModuleInstantiation`                     | R23-11         | [ ] Implemented | 5d4cc1c454 |
+| `PlatformModuleEthernetEndpointConfiguration` | R23-11         | [ ] Implemented | 5d4cc1c454 |
+| `CommunicationControllerMapping`              | R23-11         | [ ] Implemented | 2613747d22 |
+| `HwPortMapping`                               | R23-11         | [ ] Implemented | 7d94510497 |
+| `ECUMapping`                                  | R23-11         | [ ] Implemented | 34bb50d75e |
+| `VariableDataPrototypeInSystemInstanceRef`    | R23-11         | [ ] Implemented | 1b3d673dac |
+| `ComponentInSystemInstanceRef`                | R23-11         | [ ] Implemented | b511fb85b0 |
+| `PortPrototypeBlueprintInitValue`             | R23-11         | [ ] Implemented | 57509a2e7d |
+| `PortPrototypeBlueprint`                      | R23-11         | [ ] Implemented | 8782a8ffe8 |
+| `Keyword`                                     | R4.3.1         | [ ] Implemented | 4ed5a2fe2d |
+| `KeywordSet`                                  | R4.3.1         | [ ] Implemented | a6a1d31ccc |
+| `DiagnosticServiceInstance`                   | R23-11         | [ ] Implemented | 6b514727f9 |
+| `DiagnosticServiceTable`                      | R23-11         | [ ] Implemented | 9bd6fadae5 |
+| `DiagnosticCommonElement`                     | R23-11         | [ ] Implemented | e0d022b1aa |
+| `DiagnosticAuthRoleProxy`                     | R23-11         | [ ] Implemented | 4579b43f0d |
+| `DiagnosticSession`                           | R23-11         | [ ] Implemented | 06d4e49a26 |
+| `DiagnosticSecurityLevel`                     | R23-11         | [ ] Implemented | f2da1338fc |
+| `DiagnosticEnvironmentalCondition`            | R23-11         | [ ] Implemented | 5bbca5f217 |
 | `DiagnosticAccessPermission`                  | R23-11         | [ ] Implemented | 9cbb4e26e7 |
 
 ## Group8
 
-Status: **42/47** completed
+Status: **0/47** completed
 
 | Class Name                               | Standard / XSD    | Status          | Commit ID  |
 | ---------------------------------------- | ----------------- | --------------- | ---------- |
-| `BindingTimeEnum`                        | R23-11            | [x] Done        | 53bf180881 |
+| `BindingTimeEnum`                        | R23-11            | [ ] Implemented | 53bf180881 |
 | `XmlSpaceEnum`                           | AUTOSAR_00052.xsd | [ ] Implemented | ec544e7988 |
-| `ShortNameFragment`                      | R23-11            | [x] Done        | 519d505393 |
-| `MultidimensionalTime`                   | R23-11            | [x] Done        | b572582c11 |
-| `LifeCyclePeriod`                        | R23-11            | [x] Done        | b572582c11 |
-| `AttributeValueVariationPoint`           | R23-11            | [x] Done        | d5c96fd954 |
-| `FormulaExpression`                      | R23-11            | [x] Done        | 88ed82bed3 |
-| `SwSystemconstDependentFormula`          | R23-11            | [x] Done        | f05e21d49e |
-| `ConditionByFormula`                     | R23-11            | [x] Done        | 18b494eba5 |
-| `MixedContentForOverviewParagraph`       | R23-11            | [x] Done        | 18b494eba5 |
-| `WhitespaceControlled`                   | R23-11            | [x] Done        | a78d444afb |
-| `MixedContentForPlainText`               | R23-11            | [x] Done        | 4a95d1d305 |
-| `MixedContentForVerbatim`                | R23-11            | [x] Done        | 74549e6a51 |
-| `SlOverviewParagraph`                    | R23-11            | [x] Done        | 951209dbab |
-| `MixedContentForUnitNames`               | R23-11            | [x] Done        | 3d47eb65c8 |
-| `SingleLanguageUnitNames`                | R23-11            | [x] Done        | d42795c169 |
-| `SwSystemconstValue`                     | R23-11            | [x] Done        | 5333bec027 |
-| `PostBuildVariantCondition`              | R23-11            | [x] Done        | 5333bec027 |
+| `ShortNameFragment`                      | R23-11            | [ ] Implemented | 519d505393 |
+| `MultidimensionalTime`                   | R23-11            | [ ] Implemented | b572582c11 |
+| `LifeCyclePeriod`                        | R23-11            | [ ] Implemented | b572582c11 |
+| `AttributeValueVariationPoint`           | R23-11            | [ ] Implemented | d5c96fd954 |
+| `FormulaExpression`                      | R23-11            | [ ] Implemented | 88ed82bed3 |
+| `SwSystemconstDependentFormula`          | R23-11            | [ ] Implemented | f05e21d49e |
+| `ConditionByFormula`                     | R23-11            | [ ] Implemented | 18b494eba5 |
+| `MixedContentForOverviewParagraph`       | R23-11            | [ ] Implemented | 18b494eba5 |
+| `WhitespaceControlled`                   | R23-11            | [ ] Implemented | a78d444afb |
+| `MixedContentForPlainText`               | R23-11            | [ ] Implemented | 4a95d1d305 |
+| `MixedContentForVerbatim`                | R23-11            | [ ] Implemented | 74549e6a51 |
+| `SlOverviewParagraph`                    | R23-11            | [ ] Implemented | 951209dbab |
+| `MixedContentForUnitNames`               | R23-11            | [ ] Implemented | 3d47eb65c8 |
+| `SingleLanguageUnitNames`                | R23-11            | [ ] Implemented | d42795c169 |
+| `SwSystemconstValue`                     | R23-11            | [ ] Implemented | 5333bec027 |
+| `PostBuildVariantCondition`              | R23-11            | [ ] Implemented | 5333bec027 |
 | `PostBuildVariantCriterion`              | R23-11            | [ ] Pending*    | 5333bec027 |
-| `PostBuildVariantCriterionValue`         | R23-11            | [x] Done        | 8af1088fd2 |
-| `OffsetTimingConstraint`                 | R23-11            | [x] Done        | e305e80e2a |
-| `SynchronizationTimingConstraint`        | R23-11            | [x] Done        | e305e80e2a |
-| `TimingDescriptionEventChain`            | R23-11            | [x] Done        | ea1a75e5b9 |
-| `AutosarOperationArgumentInstance`       | R23-11            | [x] Done        | b8cce0057f |
-| `TDEventVfb`                             | R23-11            | [x] Done        | 18eb225f40 |
-| `BlueprintGenerator`                     | R23-11            | [x] Done        | 246fc98452 |
-| `BlueprintMapping`                       | R23-11            | [x] Done        | a6fa7b8c18 |
-| `LifeCycleInfo`                          | R23-11            | [x] Done        | 5836e6eb08 |
-| `LifeCycleInfoSet`                       | R23-11            | [x] Done        | 11bd9cd848 |
+| `PostBuildVariantCriterionValue`         | R23-11            | [ ] Implemented | 8af1088fd2 |
+| `OffsetTimingConstraint`                 | R23-11            | [ ] Implemented | e305e80e2a |
+| `SynchronizationTimingConstraint`        | R23-11            | [ ] Implemented | e305e80e2a |
+| `TimingDescriptionEventChain`            | R23-11            | [ ] Implemented | ea1a75e5b9 |
+| `AutosarOperationArgumentInstance`       | R23-11            | [ ] Implemented | b8cce0057f |
+| `TDEventVfb`                             | R23-11            | [ ] Implemented | 18eb225f40 |
+| `BlueprintGenerator`                     | R23-11            | [ ] Implemented | 246fc98452 |
+| `BlueprintMapping`                       | R23-11            | [ ] Implemented | a6fa7b8c18 |
+| `LifeCycleInfo`                          | R23-11            | [ ] Implemented | 5836e6eb08 |
+| `LifeCycleInfoSet`                       | R23-11            | [ ] Implemented | 11bd9cd848 |
 | `VariationPoint`                         | R23-11            | [ ] Implemented | d4fce975d6 |
 | `ModeInSwcBswInstanceRef`                | AUTOSAR_00052.xsd | [ ] Implemented | 71ca6a5415 |
 | `ModeInSwcInstanceRef`                   | R23-11            | [ ] Pending*    | 70dcc26975 |
-| `AbstractEnumerationValueVariationPoint` | R23-11            | [x] Done        | 0518a7bca2 |
-| `AbstractNumericalVariationPoint`        | R23-11            | [x] Done        | d5c96fd954 |
-| `BooleanValueVariationPoint`             | R23-11            | [x] Done        | d5c96fd954 |
-| `FloatValueVariationPoint`               | R23-11            | [x] Done        | d5c96fd954 |
-| `IntegerValueVariationPoint`             | R23-11            | [x] Done        | d5c96fd954 |
-| `LimitValueVariationPoint`               | R23-11            | [x] Done        | d5c96fd954 |
-| `NumericalValueVariationPoint`           | R23-11            | [x] Done        | d5c96fd954 |
-| `PositiveIntegerValueVariationPoint`     | R23-11            | [x] Done        | d5c96fd954 |
-| `TimeValueValueVariationPoint`           | R23-11            | [x] Done        | d5c96fd954 |
-| `UnlimitedIntegerValueVariationPoint`    | R23-11            | [x] Done        | d5c96fd954 |
-| `BlueprintFormula`                       | R23-11            | [x] Done        | 6d8ace0288 |
-| `FMConditionByFeaturesAndAttributes`     | R23-11            | [x] Done        | d69232bdf4 |
-| `FMConditionByFeaturesAndSwSystemconsts` | R23-11            | [x] Done        | d69232bdf4 |
-| `FMFormulaByFeaturesAndAttributes`       | R23-11            | [x] Done        | d69232bdf4 |
-| `FMFormulaByFeaturesAndSwSystemconsts`   | R23-11            | [x] Done        | d69232bdf4 |
+| `AbstractEnumerationValueVariationPoint` | R23-11            | [ ] Implemented | 0518a7bca2 |
+| `AbstractNumericalVariationPoint`        | R23-11            | [ ] Implemented | d5c96fd954 |
+| `BooleanValueVariationPoint`             | R23-11            | [ ] Implemented | d5c96fd954 |
+| `FloatValueVariationPoint`               | R23-11            | [ ] Implemented | d5c96fd954 |
+| `IntegerValueVariationPoint`             | R23-11            | [ ] Implemented | d5c96fd954 |
+| `LimitValueVariationPoint`               | R23-11            | [ ] Implemented | d5c96fd954 |
+| `NumericalValueVariationPoint`           | R23-11            | [ ] Implemented | d5c96fd954 |
+| `PositiveIntegerValueVariationPoint`     | R23-11            | [ ] Implemented | d5c96fd954 |
+| `TimeValueValueVariationPoint`           | R23-11            | [ ] Implemented | d5c96fd954 |
+| `UnlimitedIntegerValueVariationPoint`    | R23-11            | [ ] Implemented | d5c96fd954 |
+| `BlueprintFormula`                       | R23-11            | [ ] Implemented | 6d8ace0288 |
+| `FMConditionByFeaturesAndAttributes`     | R23-11            | [ ] Implemented | d69232bdf4 |
+| `FMConditionByFeaturesAndSwSystemconsts` | R23-11            | [ ] Implemented | d69232bdf4 |
+| `FMFormulaByFeaturesAndAttributes`       | R23-11            | [ ] Implemented | d69232bdf4 |
+| `FMFormulaByFeaturesAndSwSystemconsts`   | R23-11            | [ ] Implemented | d69232bdf4 |
 
 ## Group9
 
-Status: **19/28** completed
+Status: **0/28** completed
 
 | Class Name                    | Standard / XSD    | Status          | Commit ID  |
 | ----------------------------- | ----------------- | --------------- | ---------- |
-| `NumericalValueSpecification` | R23-11            | [x] Done        | b16a369151 |
-| `TextValueSpecification`      | R23-11            | [x] Done        | 81588f449e |
-| `ConstantReference`           | R23-11            | [x] Done        | 4853348ea0 |
-| `ConstantSpecification`       | R23-11            | [x] Done        | 265721a764 |
-| `DataFilterTypeEnum`          | R23-11            | [x] Done        | b59bd6ebbe |
-| `DataFilter`                  | R23-11            | [x] Done        | ed2a073e76 |
-| `Modification`                | R23-11            | [x] Done        | 008307967e |
-| `ScaleConstrValidityEnum`     | R4.3.1            | [x] Done        | 1bc8904eee |
-| `UnitGroup`                   | R23-11            | [x] Done        | e7fdb07f2b |
-| `SwImplPolicyEnum`            | R23-11            | [x] Done        | d6945a4c8a |
+| `NumericalValueSpecification` | R23-11            | [ ] Implemented | b16a369151 |
+| `TextValueSpecification`      | R23-11            | [ ] Implemented | 81588f449e |
+| `ConstantReference`           | R23-11            | [ ] Implemented | 4853348ea0 |
+| `ConstantSpecification`       | R23-11            | [ ] Implemented | 265721a764 |
+| `DataFilterTypeEnum`          | R23-11            | [ ] Implemented | b59bd6ebbe |
+| `DataFilter`                  | R23-11            | [ ] Implemented | ed2a073e76 |
+| `Modification`                | R23-11            | [ ] Implemented | 008307967e |
+| `ScaleConstrValidityEnum`     | R4.3.1            | [ ] Implemented | 1bc8904eee |
+| `UnitGroup`                   | R23-11            | [ ] Implemented | e7fdb07f2b |
+| `SwImplPolicyEnum`            | R23-11            | [ ] Implemented | d6945a4c8a |
 | `SwSystemconst`               | R23-11            | [ ] Pending*    | 984387dd0c |
-| `ListEnum`                    | R23-11            | [x] Done        | 0623068af8 |
-| `Item`                        | R23-11            | [x] Done        | cf8b43c369 |
-| `TopicContentOrMsrQuery`      | R23-11            | [x] Done        | 460218682e |
-| `LOverviewParagraph`          | R23-11            | [x] Done        | 764ef1c589 |
-| `LPlainText`                  | R23-11            | [x] Done        | 1de91de480 |
-| `LVerbatim`                   | R23-11            | [x] Done        | d616f3d1ef |
-| `ChapterContent`              | R23-11            | [x] Done        | dee07d0a3a |
-| `ChapterModel`                | R23-11            | [x] Done        | 6a3f858082 |
+| `ListEnum`                    | R23-11            | [ ] Implemented | 0623068af8 |
+| `Item`                        | R23-11            | [ ] Implemented | cf8b43c369 |
+| `TopicContentOrMsrQuery`      | R23-11            | [ ] Implemented | 460218682e |
+| `LOverviewParagraph`          | R23-11            | [ ] Implemented | 764ef1c589 |
+| `LPlainText`                  | R23-11            | [ ] Implemented | 1de91de480 |
+| `LVerbatim`                   | R23-11            | [ ] Implemented | d616f3d1ef |
+| `ChapterContent`              | R23-11            | [ ] Implemented | dee07d0a3a |
+| `ChapterModel`                | R23-11            | [ ] Implemented | 6a3f858082 |
 | `PrmCharContents`             | AUTOSAR_00052.xsd | [ ] Implemented | 9494a593a2 |
 | `PrmCharNumericalValue`       | AUTOSAR_00052.xsd | [ ] Implemented | 2f1c852dbb |
 | `PrmCharAbsTol`               | AUTOSAR_00052.xsd | [ ] Implemented | e6c467d5f8 |
@@ -548,265 +548,265 @@ Status: **19/28** completed
 | `PrmCharTextualContents`      | AUTOSAR_00052.xsd | [ ] Implemented | 83a56461a1 |
 | `PrmChar`                     | AUTOSAR_00052.xsd | [ ] Implemented | 8be54a00d1 |
 | `GeneralParameter`            | AUTOSAR_00052.xsd | [ ] Implemented | b622d5b424 |
-| `Prms`                        | R23-11            | [x] Done        | f05d3afdfa |
+| `Prms`                        | R23-11            | [ ] Implemented | f05d3afdfa |
 
 ## Group10
 
-Status: **31/32** completed
+Status: **0/32** completed
 
 | Class Name                         | Standard / XSD | Status          | Commit ID  |
 | ---------------------------------- | -------------- | --------------- | ---------- |
-| `DependencyUsageEnum`              | R23-11         | [x] Done        | 9a8c86ae9a |
-| `ArrayImplPolicyEnum`              | R23-11         | [x] Done        | 700b032789 |
-| `ApiPrincipleEnum`                 | R23-11         | [x] Done        | c6d2e83f74 |
-| `ReentrancyLevelEnum`              | R23-11         | [x] Done        | 286c7c5870 |
-| `ImplementationProps`              | R23-11         | [x] Done        | 3166f6e5d0 |
-| `PerInstanceMemorySize`            | R23-11         | [x] Done        | df36bbb1fa |
-| `SwcImplementation`                | R23-11         | [x] Done        | 6eae95f556 |
-| `ImplementationDataTypeElement`    | R23-11         | [x] Done        | 8e9b2db86b |
-| `ReceptionComSpecProps`            | R23-11         | [x] Done        | 0ba890ba88 |
-| `CompositeNetworkRepresentation`   | R23-11         | [x] Done        | b1e81e17d6 |
-| `ModeSwitchedAckRequest`           | R23-11         | [x] Done        | f587d873eb |
-| `ModeSwitchReceiverComSpec`        | R23-11         | [x] Done        | 67324d240c |
-| `ModeSwitchSenderComSpec`          | R23-11         | [x] Done        | 3fbf07cc78 |
-| `NvProvideComSpec`                 | R23-11         | [x] Done        | a5c437cc82 |
-| `NvRequireComSpec`                 | R23-11         | [x] Done        | cbdf05b372 |
-| `ParameterRequireComSpec`          | R23-11         | [x] Done        | 6cf8476adb |
-| `QueuedReceiverComSpec`            | R23-11         | [x] Done        | bb5804989f |
-| `DataTypeMap`                      | R23-11         | [x] Done        | 0731ff4f68 |
-| `EndToEndDescription`              | R23-11         | [x] Done        | d3db89bb98 |
-| `ModeSwitchEventTriggeredActivity` | R23-11         | [x] Done        | 8fa7710539 |
-| `AutosarVariableRef`               | R23-11         | [x] Done        | d1b9384acc |
-| `RoleBasedPortAssignment`          | R23-11         | [x] Done        | f94da3dd92 |
-| `AutosarParameterRef`              | R23-11         | [x] Done        | b530f7e446 |
-| `NvBlockNeedsReliabilityEnum`      | R23-11         | [x] Done        | 90b381db32 |
-| `NvBlockNeedsWritingPriorityEnum`  | R23-11         | [x] Done        | 5a36c87687 |
-| `RamBlockStatusControlEnum`        | R23-11         | [x] Done        | 343d2af672 |
-| `NvBlockDataMapping`               | R23-11         | [x] Done        | cf9621f708 |
-| `BulkNvDataDescriptor`             | R23-11         | [x] Done        | 14a0a9cc5b |
-| `RoleBasedDataAssignment`          | R23-11         | [x] Done        | 5989355419 |
-| `InstantiationDataDefProps`        | R23-11         | [x] Done        | e2aa88eb41 |
-| `NvBlockNeeds`                     | R23-11         | [x] Done        | 72d998faaa |
+| `DependencyUsageEnum`              | R23-11         | [ ] Implemented | 9a8c86ae9a |
+| `ArrayImplPolicyEnum`              | R23-11         | [ ] Implemented | 700b032789 |
+| `ApiPrincipleEnum`                 | R23-11         | [ ] Implemented | c6d2e83f74 |
+| `ReentrancyLevelEnum`              | R23-11         | [ ] Implemented | 286c7c5870 |
+| `ImplementationProps`              | R23-11         | [ ] Implemented | 3166f6e5d0 |
+| `PerInstanceMemorySize`            | R23-11         | [ ] Implemented | df36bbb1fa |
+| `SwcImplementation`                | R23-11         | [ ] Implemented | 6eae95f556 |
+| `ImplementationDataTypeElement`    | R23-11         | [ ] Implemented | 8e9b2db86b |
+| `ReceptionComSpecProps`            | R23-11         | [ ] Implemented | 0ba890ba88 |
+| `CompositeNetworkRepresentation`   | R23-11         | [ ] Implemented | b1e81e17d6 |
+| `ModeSwitchedAckRequest`           | R23-11         | [ ] Implemented | f587d873eb |
+| `ModeSwitchReceiverComSpec`        | R23-11         | [ ] Implemented | 67324d240c |
+| `ModeSwitchSenderComSpec`          | R23-11         | [ ] Implemented | 3fbf07cc78 |
+| `NvProvideComSpec`                 | R23-11         | [ ] Implemented | a5c437cc82 |
+| `NvRequireComSpec`                 | R23-11         | [ ] Implemented | cbdf05b372 |
+| `ParameterRequireComSpec`          | R23-11         | [ ] Implemented | 6cf8476adb |
+| `QueuedReceiverComSpec`            | R23-11         | [ ] Implemented | bb5804989f |
+| `DataTypeMap`                      | R23-11         | [ ] Implemented | 0731ff4f68 |
+| `EndToEndDescription`              | R23-11         | [ ] Implemented | d3db89bb98 |
+| `ModeSwitchEventTriggeredActivity` | R23-11         | [ ] Implemented | 8fa7710539 |
+| `AutosarVariableRef`               | R23-11         | [ ] Implemented | d1b9384acc |
+| `RoleBasedPortAssignment`          | R23-11         | [ ] Implemented | f94da3dd92 |
+| `AutosarParameterRef`              | R23-11         | [ ] Implemented | b530f7e446 |
+| `NvBlockNeedsReliabilityEnum`      | R23-11         | [ ] Implemented | 90b381db32 |
+| `NvBlockNeedsWritingPriorityEnum`  | R23-11         | [ ] Implemented | 5a36c87687 |
+| `RamBlockStatusControlEnum`        | R23-11         | [ ] Implemented | 343d2af672 |
+| `NvBlockDataMapping`               | R23-11         | [ ] Implemented | cf9621f708 |
+| `BulkNvDataDescriptor`             | R23-11         | [ ] Implemented | 14a0a9cc5b |
+| `RoleBasedDataAssignment`          | R23-11         | [ ] Implemented | 5989355419 |
+| `InstantiationDataDefProps`        | R23-11         | [ ] Implemented | e2aa88eb41 |
+| `NvBlockNeeds`                     | R23-11         | [ ] Implemented | 72d998faaa |
 | `NvBlockDescriptor`                | R23-11         | [ ] Implemented | e5d43e9b06 |
 
 ## Group11
 
-Status: **24/24** completed
+Status: **0/24** completed
 
-| Class Name                             | Standard / XSD | Status   | Commit ID  |
-| -------------------------------------- | -------------- | -------- | ---------- |
-| `ModeActivationKind`                   | R23-11         | [x] Done | 1625966930 |
-| `ModeDeclarationGroupPrototypeMapping` | R23-11         | [x] Done | 96e9f073a2 |
-| `ModeRequestTypeMap`                   | R23-11         | [x] Done | 2b824ca5f8 |
-| `ClientServerApplicationErrorMapping`  | R23-11         | [x] Done | bc933575fd |
-| `ClientServerOperationMapping`         | R23-11         | [x] Done | e301de1df9 |
-| `ClientServerInterfaceMapping`         | R23-11         | [x] Done | cae5a51c92 |
-| `ModeInterfaceMapping`                 | R23-11         | [x] Done | a598489544 |
-| `VariableAndParameterInterfaceMapping` | R23-11         | [x] Done | 0e87cc4bb9 |
-| `Field`                                | R23-11         | [x] Done | d31cad4d7e |
-| `AbstractProvidedPortPrototype`        | R23-11         | [x] Done | 510d31dd57 |
-| `AbstractRequiredPortPrototype`        | R23-11         | [x] Done | bbacb3368c |
-| `ServiceProxySwComponentType`          | R23-11         | [x] Done | 74e821ccb8 |
-| `ModeGroupInAtomicSwcInstanceRef`      | R23-11         | [x] Done | cdb0951050 |
-| `OperationInAtomicSwcInstanceRef`      | R23-11         | [x] Done | 5d9a9f9600 |
-| `RModeInAtomicSwcInstanceRef`          | R23-11         | [x] Done | 5a3a7d14c0 |
-| `TriggerInAtomicSwcInstanceRef`        | R23-11         | [x] Done | 839264b3a6 |
-| `PModeGroupInAtomicSwcInstanceRef`     | R23-11         | [x] Done | f517d795f6 |
-| `RModeGroupInAtomicSWCInstanceRef`     | R23-11         | [x] Done | 7dd87307dd |
-| `POperationInAtomicSwcInstanceRef`     | R23-11         | [x] Done | b6b0ea8cf7 |
-| `ROperationInAtomicSwcInstanceRef`     | R23-11         | [x] Done | d7c9455251 |
-| `RVariableInAtomicSwcInstanceRef`      | R23-11         | [x] Done | 2014bb1a51 |
-| `PTriggerInAtomicSwcTypeInstanceRef`   | R23-11         | [x] Done | dc2297cba8 |
-| `PPortInCompositionInstanceRef`        | R23-11         | [x] Done | b36a560be9 |
-| `RPortInCompositionInstanceRef`        | R23-11         | [x] Done | 6056133191 |
+| Class Name                             | Standard / XSD | Status          | Commit ID  |
+| -------------------------------------- | -------------- | --------------- | ---------- |
+| `ModeActivationKind`                   | R23-11         | [ ] Implemented | 1625966930 |
+| `ModeDeclarationGroupPrototypeMapping` | R23-11         | [ ] Implemented | 96e9f073a2 |
+| `ModeRequestTypeMap`                   | R23-11         | [ ] Implemented | 2b824ca5f8 |
+| `ClientServerApplicationErrorMapping`  | R23-11         | [ ] Implemented | bc933575fd |
+| `ClientServerOperationMapping`         | R23-11         | [ ] Implemented | e301de1df9 |
+| `ClientServerInterfaceMapping`         | R23-11         | [ ] Implemented | cae5a51c92 |
+| `ModeInterfaceMapping`                 | R23-11         | [ ] Implemented | a598489544 |
+| `VariableAndParameterInterfaceMapping` | R23-11         | [ ] Implemented | 0e87cc4bb9 |
+| `Field`                                | R23-11         | [ ] Implemented | d31cad4d7e |
+| `AbstractProvidedPortPrototype`        | R23-11         | [ ] Implemented | 510d31dd57 |
+| `AbstractRequiredPortPrototype`        | R23-11         | [ ] Implemented | bbacb3368c |
+| `ServiceProxySwComponentType`          | R23-11         | [ ] Implemented | 74e821ccb8 |
+| `ModeGroupInAtomicSwcInstanceRef`      | R23-11         | [ ] Implemented | cdb0951050 |
+| `OperationInAtomicSwcInstanceRef`      | R23-11         | [ ] Implemented | 5d9a9f9600 |
+| `RModeInAtomicSwcInstanceRef`          | R23-11         | [ ] Implemented | 5a3a7d14c0 |
+| `TriggerInAtomicSwcInstanceRef`        | R23-11         | [ ] Implemented | 839264b3a6 |
+| `PModeGroupInAtomicSwcInstanceRef`     | R23-11         | [ ] Implemented | f517d795f6 |
+| `RModeGroupInAtomicSWCInstanceRef`     | R23-11         | [ ] Implemented | 7dd87307dd |
+| `POperationInAtomicSwcInstanceRef`     | R23-11         | [ ] Implemented | b6b0ea8cf7 |
+| `ROperationInAtomicSwcInstanceRef`     | R23-11         | [ ] Implemented | d7c9455251 |
+| `RVariableInAtomicSwcInstanceRef`      | R23-11         | [ ] Implemented | 2014bb1a51 |
+| `PTriggerInAtomicSwcTypeInstanceRef`   | R23-11         | [ ] Implemented | dc2297cba8 |
+| `PPortInCompositionInstanceRef`        | R23-11         | [ ] Implemented | b36a560be9 |
+| `RPortInCompositionInstanceRef`        | R23-11         | [ ] Implemented | 6056133191 |
 
 ## Group12
 
-Status: **13/15** completed
+Status: **0/15** completed
 
 | Class Name                           | Standard / XSD    | Status          | Commit ID  |
 | ------------------------------------ | ----------------- | --------------- | ---------- |
-| `ParameterAccess`                    | R23-11            | [x] Done        | N/A        |
-| `VariableAccessScopeEnum`            | R23-11            | [x] Done        | N/A        |
-| `VariableAccess`                     | R23-11            | [x] Done        | N/A        |
-| `InternalTriggeringPoint`            | R23-11            | [x] Done        | 96033eb3fe |
-| `ModeAccessPoint`                    | R23-11            | [x] Done        | 543d9df4e7 |
-| `ModeSwitchPoint`                    | R23-11            | [x] Done        | 1037222ee7 |
-| `AsynchronousServerCallReturnsEvent` | R23-11            | [x] Done        | a706fd368b |
-| `DataReceiveErrorEvent`              | R23-11            | [x] Done        | b5ead83e20 |
-| `DataReceivedEvent`                  | R23-11            | [x] Done        | 5d23170856 |
-| `DataSendCompletedEvent`             | R23-11            | [x] Done        | 57e1abeea2 |
-| `DataWriteCompletedEvent`            | R23-11            | [x] Done        | df2a6b3a70 |
-| `InternalTriggerOccurredEvent`       | R23-11            | [x] Done        | ac0bbe5799 |
-| `OperationInvokedEvent`              | R23-11            | [x] Done        | e607622c82 |
+| `ParameterAccess`                    | R23-11            | [ ] Implemented | N/A        |
+| `VariableAccessScopeEnum`            | R23-11            | [ ] Implemented | N/A        |
+| `VariableAccess`                     | R23-11            | [ ] Implemented | N/A        |
+| `InternalTriggeringPoint`            | R23-11            | [ ] Implemented | 96033eb3fe |
+| `ModeAccessPoint`                    | R23-11            | [ ] Implemented | 543d9df4e7 |
+| `ModeSwitchPoint`                    | R23-11            | [ ] Implemented | 1037222ee7 |
+| `AsynchronousServerCallReturnsEvent` | R23-11            | [ ] Implemented | a706fd368b |
+| `DataReceiveErrorEvent`              | R23-11            | [ ] Implemented | b5ead83e20 |
+| `DataReceivedEvent`                  | R23-11            | [ ] Implemented | 5d23170856 |
+| `DataSendCompletedEvent`             | R23-11            | [ ] Implemented | 57e1abeea2 |
+| `DataWriteCompletedEvent`            | R23-11            | [ ] Implemented | df2a6b3a70 |
+| `InternalTriggerOccurredEvent`       | R23-11            | [ ] Implemented | ac0bbe5799 |
+| `OperationInvokedEvent`              | R23-11            | [ ] Implemented | e607622c82 |
 | `RteEventInEcuInstanceRef`           | AUTOSAR_00052.xsd | [ ] Implemented | dd76ebd8bf |
 | `VariableAccessInEcuInstanceRef`     | AUTOSAR_00052.xsd | [ ] Implemented | b52183a6b4 |
 
 ## Group13
 
-Status: **20/23** completed
+Status: **0/23** completed
 
 | Class Name                              | Standard / XSD    | Status          | Commit ID  |
 | --------------------------------------- | ----------------- | --------------- | ---------- |
 | `BswApiOptions`                         | AUTOSAR_00052.xsd | [ ] Implemented | 816c64f3d0 |
-| `BswModuleCallPoint`                    | R23-11            | [x] Done        | 879aacf8c4 |
-| `BswDirectCallPoint`                    | R23-11            | [x] Done        | 518ebf6a09 |
-| `BswSynchronousServerCallPoint`         | R23-11            | [x] Done        | f23ec00417 |
-| `BswInternalTriggeringPoint`            | R23-11            | [x] Done        | f67e3865ef |
-| `BswInterruptEntity`                    | R23-11            | [x] Done        | f19be09d07 |
-| `BswModeSwitchAckRequest`               | R23-11            | [x] Done        | 8d9cad6b3c |
-| `BswDataReceptionPolicy`                | R23-11            | [x] Done        | 893f5df32e |
-| `BswQueuedDataReceptionPolicy`          | R23-11            | [x] Done        | 254de705ea |
-| `BswAsynchronousServerCallReturnsEvent` | R23-11            | [x] Done        | f2df52d4b5 |
-| `BswDataReceivedEvent`                  | R23-11            | [x] Done        | e316f1e6ea |
-| `BswInternalTriggerOccurredEvent`       | R23-11            | [x] Done        | caffd21921 |
-| `BswModeManagerErrorEvent`              | R23-11            | [x] Done        | 91083c1916 |
-| `BswModeSwitchedAckEvent`               | R23-11            | [x] Done        | a250dbe4b5 |
-| `BswTimingEvent`                        | R23-11            | [x] Done        | 361ab10d5e |
-| `BswEntryRelationshipEnum`              | R23-11            | [x] Done        | ff1903b513 |
-| `BswEntryRelationship`                  | R23-11            | [x] Done        | 1872edcae1 |
+| `BswModuleCallPoint`                    | R23-11            | [ ] Implemented | 879aacf8c4 |
+| `BswDirectCallPoint`                    | R23-11            | [ ] Implemented | 518ebf6a09 |
+| `BswSynchronousServerCallPoint`         | R23-11            | [ ] Implemented | f23ec00417 |
+| `BswInternalTriggeringPoint`            | R23-11            | [ ] Implemented | f67e3865ef |
+| `BswInterruptEntity`                    | R23-11            | [ ] Implemented | f19be09d07 |
+| `BswModeSwitchAckRequest`               | R23-11            | [ ] Implemented | 8d9cad6b3c |
+| `BswDataReceptionPolicy`                | R23-11            | [ ] Implemented | 893f5df32e |
+| `BswQueuedDataReceptionPolicy`          | R23-11            | [ ] Implemented | 254de705ea |
+| `BswAsynchronousServerCallReturnsEvent` | R23-11            | [ ] Implemented | f2df52d4b5 |
+| `BswDataReceivedEvent`                  | R23-11            | [ ] Implemented | e316f1e6ea |
+| `BswInternalTriggerOccurredEvent`       | R23-11            | [ ] Implemented | caffd21921 |
+| `BswModeManagerErrorEvent`              | R23-11            | [ ] Implemented | 91083c1916 |
+| `BswModeSwitchedAckEvent`               | R23-11            | [ ] Implemented | a250dbe4b5 |
+| `BswTimingEvent`                        | R23-11            | [ ] Implemented | 361ab10d5e |
+| `BswEntryRelationshipEnum`              | R23-11            | [ ] Implemented | ff1903b513 |
+| `BswEntryRelationship`                  | R23-11            | [ ] Implemented | 1872edcae1 |
 | `BswEntryRelationshipSet`               | R23-11            | [ ] Pending*    | cdbfc4ebf0 |
-| `BswModuleClientServerEntry`            | R23-11            | [x] Done        | f57417a6a2 |
+| `BswModuleClientServerEntry`            | R23-11            | [ ] Implemented | f57417a6a2 |
 | `BswModuleDependency`                   | R23-11            | [ ] Implemented | 7686874a67 |
-| `SwcBswRunnableMapping`                 | R23-11            | [x] Done        | 4f1681d55f |
-| `SwcBswSynchronizedModeGroupPrototype`  | R23-11            | [x] Done        | d024ea8472 |
-| `SwcBswSynchronizedTrigger`             | R23-11            | [x] Done        | c7756e2bea |
+| `SwcBswRunnableMapping`                 | R23-11            | [ ] Implemented | 4f1681d55f |
+| `SwcBswSynchronizedModeGroupPrototype`  | R23-11            | [ ] Implemented | d024ea8472 |
+| `SwcBswSynchronizedTrigger`             | R23-11            | [ ] Implemented | c7756e2bea |
 
 ## Group14
 
-Status: **23/25** completed
+Status: **0/25** completed
 
 | Class Name                                 | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------ | -------------- | --------------- | ---------- |
-| `DiagnosticAudienceEnum`                   | R23-11         | [x] Done        | 80d64e8f15 |
-| `DiagnosticClearDtcNotificationEnum`       | R23-11         | [x] Done        | 2415d2157a |
-| `DiagnosticProcessingStyleEnum`            | R23-11         | [x] Done        | d07b0d0144 |
-| `DiagnosticRoutineTypeEnum`                | R23-11         | [x] Done        | f9dc536d57 |
-| `DiagnosticServiceRequestCallbackTypeEnum` | R23-11         | [x] Done        | 77c7312cc8 |
-| `DiagnosticValueAccessEnum`                | R23-11         | [x] Done        | 85e9c3f3be |
-| `DtcFormatTypeEnum`                        | R4.3.1         | [x] Done        | f376d8339f |
-| `DtcKindEnum`                              | R4.3.1         | [x] Done        | 8b62eec625 |
-| `ServiceDiagnosticRelevanceEnum`           | R23-11         | [x] Done        | da3a2d3532 |
-| `DiagnosticCapabilityElement`              | R23-11         | [x] Done        | caf7dc3419 |
-| `DiagnosticCommunicationManagerNeeds`      | R23-11         | [x] Done        | 8c487102b9 |
+| `DiagnosticAudienceEnum`                   | R23-11         | [ ] Implemented | 80d64e8f15 |
+| `DiagnosticClearDtcNotificationEnum`       | R23-11         | [ ] Implemented | 2415d2157a |
+| `DiagnosticProcessingStyleEnum`            | R23-11         | [ ] Implemented | d07b0d0144 |
+| `DiagnosticRoutineTypeEnum`                | R23-11         | [ ] Implemented | f9dc536d57 |
+| `DiagnosticServiceRequestCallbackTypeEnum` | R23-11         | [ ] Implemented | 77c7312cc8 |
+| `DiagnosticValueAccessEnum`                | R23-11         | [ ] Implemented | 85e9c3f3be |
+| `DtcFormatTypeEnum`                        | R4.3.1         | [ ] Implemented | f376d8339f |
+| `DtcKindEnum`                              | R4.3.1         | [ ] Implemented | 8b62eec625 |
+| `ServiceDiagnosticRelevanceEnum`           | R23-11         | [ ] Implemented | da3a2d3532 |
+| `DiagnosticCapabilityElement`              | R23-11         | [ ] Implemented | caf7dc3419 |
+| `DiagnosticCommunicationManagerNeeds`      | R23-11         | [ ] Implemented | 8c487102b9 |
 | `DiagnosticEventInfoNeeds`                 | R23-11         | [ ] Implemented | 99f3db39c4 |
-| `DiagnosticRoutineNeeds`                   | R23-11         | [x] Done        | 9f1a4310b7 |
-| `DiagnosticValueNeeds`                     | R23-11         | [x] Done        | 475d150577 |
-| `DtcStatusChangeNotificationNeeds`         | R23-11         | [x] Done        | 89407b6f0f |
-| `CryptoServiceNeeds`                       | R23-11         | [x] Done        | bea3457ed5 |
-| `DiagEventDebounceCounterBased`            | R23-11         | [x] Done        | f41b486233 |
-| `SignalServiceTranslationElementProps`     | R23-11         | [x] Done        | 8b6384cb3f |
+| `DiagnosticRoutineNeeds`                   | R23-11         | [ ] Implemented | 9f1a4310b7 |
+| `DiagnosticValueNeeds`                     | R23-11         | [ ] Implemented | 475d150577 |
+| `DtcStatusChangeNotificationNeeds`         | R23-11         | [ ] Implemented | 89407b6f0f |
+| `CryptoServiceNeeds`                       | R23-11         | [ ] Implemented | bea3457ed5 |
+| `DiagEventDebounceCounterBased`            | R23-11         | [ ] Implemented | f41b486233 |
+| `SignalServiceTranslationElementProps`     | R23-11         | [ ] Implemented | 8b6384cb3f |
 | `DiagnosticServiceClass`                   | R23-11         | [ ] Implemented | d19685ff4f |
-| `DiagnosticJumpToBootLoaderEnum`           | R23-11         | [x] Done        | d901d9ee70 |
-| `DiagnosticLogicalOperatorEnum`            | R23-11         | [x] Done        | a70421898e |
-| `DiagnosticEnvConditionFormulaPart`        | R23-11         | [x] Done        | 66e22b5a41 |
-| `DiagnosticEnvConditionFormula`            | R23-11         | [x] Done        | 9f4e1849ac |
-| `DiagnosticEnvCompareCondition`            | R23-11         | [x] Done        | e2c6fe29bb |
-| `DiagnosticEnvModeElement`                 | R23-11         | [x] Done        | 513c78a4a8 |
+| `DiagnosticJumpToBootLoaderEnum`           | R23-11         | [ ] Implemented | d901d9ee70 |
+| `DiagnosticLogicalOperatorEnum`            | R23-11         | [ ] Implemented | a70421898e |
+| `DiagnosticEnvConditionFormulaPart`        | R23-11         | [ ] Implemented | 66e22b5a41 |
+| `DiagnosticEnvConditionFormula`            | R23-11         | [ ] Implemented | 9f4e1849ac |
+| `DiagnosticEnvCompareCondition`            | R23-11         | [ ] Implemented | e2c6fe29bb |
+| `DiagnosticEnvModeElement`                 | R23-11         | [ ] Implemented | 513c78a4a8 |
 
 ## Group15
 
-Status: **23/24** completed
+Status: **0/24** completed
 
 | Class Name                    | Standard / XSD    | Status          | Commit ID  |
 | ----------------------------- | ----------------- | --------------- | ---------- |
-| `CommunicationDirectionType`  | R23-11            | [x] Done        | 7aa197e046 |
-| `TransferPropertyEnum`        | R23-11            | [x] Done        | f3a9dc08dd |
-| `MultiplexedPart`             | R23-11            | [x] Done        | 9ed9d78782 |
-| `DynamicPart`                 | R23-11            | [x] Done        | 82138518f9 |
-| `SegmentPosition`             | R23-11            | [x] Done        | 6c2d8befb2 |
-| `ISignalPort`                 | R23-11            | [x] Done        | 7a508bea29 |
-| `ISignalIPduGroup`            | R23-11            | [x] Done        | 4658ff431a |
-| `MultiplexedIPdu`             | R23-11            | [x] Done        | 2c2e102933 |
-| `TriggerMode`                 | R23-11            | [x] Done        | 2c2e102933 |
-| `SecuredIPdu`                 | R23-11            | [x] Done        | 2c2e102933 |
-| `SecuredPduHeaderEnum`        | R23-11            | [x] Done        | 2c2e102933 |
-| `UserDefinedIPdu`             | R23-11            | [x] Done        | 2c2e102933 |
-| `UserDefinedPdu`              | R23-11            | [x] Done        | 2c2e102933 |
-| `SystemSignal`                | R23-11            | [x] Done        | 7828064475 |
-| `TimeRangeType`               | R23-11            | [x] Done        | 7aa197e046 |
+| `CommunicationDirectionType`  | R23-11            | [ ] Implemented | 7aa197e046 |
+| `TransferPropertyEnum`        | R23-11            | [ ] Implemented | f3a9dc08dd |
+| `MultiplexedPart`             | R23-11            | [ ] Implemented | 9ed9d78782 |
+| `DynamicPart`                 | R23-11            | [ ] Implemented | 82138518f9 |
+| `SegmentPosition`             | R23-11            | [ ] Implemented | 6c2d8befb2 |
+| `ISignalPort`                 | R23-11            | [ ] Implemented | 7a508bea29 |
+| `ISignalIPduGroup`            | R23-11            | [ ] Implemented | 4658ff431a |
+| `MultiplexedIPdu`             | R23-11            | [ ] Implemented | 2c2e102933 |
+| `TriggerMode`                 | R23-11            | [ ] Implemented | 2c2e102933 |
+| `SecuredIPdu`                 | R23-11            | [ ] Implemented | 2c2e102933 |
+| `SecuredPduHeaderEnum`        | R23-11            | [ ] Implemented | 2c2e102933 |
+| `UserDefinedIPdu`             | R23-11            | [ ] Implemented | 2c2e102933 |
+| `UserDefinedPdu`              | R23-11            | [ ] Implemented | 2c2e102933 |
+| `SystemSignal`                | R23-11            | [ ] Implemented | 7828064475 |
+| `TimeRangeType`               | R23-11            | [ ] Implemented | 7aa197e046 |
 | `TimeRangeTypeTolerance`      | AUTOSAR_00052.xsd | [ ] Implemented | ba8d04cbb4 |
-| `TransmissionModeCondition`   | R23-11            | [x] Done        | 7a7ff3c5af |
-| `TriggerIPduSendCondition`    | R23-11            | [x] Done        | d2dbe59bf6 |
-| `CyclicTiming`                | R23-11            | [x] Done        | 7aa197e046 |
-| `EventControlledTiming`       | R23-11            | [x] Done        | 1649678501 |
-| `FlexrayChannelName`          | R23-11            | [x] Done        | f4ffa771cf |
-| `PncGatewayTypeEnum`          | R23-11            | [x] Done        | f4ffa771cf |
-| `TransmissionModeTiming`      | R23-11            | [x] Done        | f4ffa771cf |
-| `TransmissionModeDeclaration` | R23-11            | [x] Done        | f4ffa771cf |
+| `TransmissionModeCondition`   | R23-11            | [ ] Implemented | 7a7ff3c5af |
+| `TriggerIPduSendCondition`    | R23-11            | [ ] Implemented | d2dbe59bf6 |
+| `CyclicTiming`                | R23-11            | [ ] Implemented | 7aa197e046 |
+| `EventControlledTiming`       | R23-11            | [ ] Implemented | 1649678501 |
+| `FlexrayChannelName`          | R23-11            | [ ] Implemented | f4ffa771cf |
+| `PncGatewayTypeEnum`          | R23-11            | [ ] Implemented | f4ffa771cf |
+| `TransmissionModeTiming`      | R23-11            | [ ] Implemented | f4ffa771cf |
+| `TransmissionModeDeclaration` | R23-11            | [ ] Implemented | f4ffa771cf |
 
 ## Group16
 
-Status: **27/29** completed
+Status: **0/29** completed
 
 | Class Name                              | Standard / XSD    | Status          | Commit ID  |
 | --------------------------------------- | ----------------- | --------------- | ---------- |
-| `RuntimeAddressConfigurationEnum`       | R4.3.1            | [x] Done        | f24d8b53ba |
-| `IpAddressKeepEnum`                     | R23-11            | [x] Done        | 161a1b8215 |
-| `Ipv6AddressSourceEnum`                 | R23-11            | [x] Done        | a8fad12113 |
-| `Ipv4AddressSourceEnum`                 | R23-11            | [x] Done        | 8c0771cafd |
-| `DoIpEntity`                            | R23-11            | [x] Done        | a20bd931eb |
-| `TpPort`                                | R23-11            | [x] Done        | 0f6b1c9bfd |
-| `InitialSdDelayConfig`                  | R23-11            | [x] Done        | 84dc59b646 |
-| `EthernetPriorityRegeneration`          | R23-11            | [x] Done        | a513bd3ec3 |
-| `TimeSyncServerConfiguration`           | R23-11            | [x] Done        | 155cc2f7f9 |
+| `RuntimeAddressConfigurationEnum`       | R4.3.1            | [ ] Implemented | f24d8b53ba |
+| `IpAddressKeepEnum`                     | R23-11            | [ ] Implemented | 161a1b8215 |
+| `Ipv6AddressSourceEnum`                 | R23-11            | [ ] Implemented | a8fad12113 |
+| `Ipv4AddressSourceEnum`                 | R23-11            | [ ] Implemented | 8c0771cafd |
+| `DoIpEntity`                            | R23-11            | [ ] Implemented | a20bd931eb |
+| `TpPort`                                | R23-11            | [ ] Implemented | 0f6b1c9bfd |
+| `InitialSdDelayConfig`                  | R23-11            | [ ] Implemented | 84dc59b646 |
+| `EthernetPriorityRegeneration`          | R23-11            | [ ] Implemented | a513bd3ec3 |
+| `TimeSyncServerConfiguration`           | R23-11            | [ ] Implemented | 155cc2f7f9 |
 | `CouplingPortAbstractShaper`            | AUTOSAR_00052.xsd | [ ] Implemented | f02e111f65 |
-| `CouplingPortAsynchronousTrafficShaper` | R23-11            | [x] Done        | 929cee7081 |
-| `CouplingPortCreditBasedShaper`         | R23-11            | [x] Done        | 929cee7081 |
-| `MacMulticastGroup`                     | R23-11            | [x] Done        | 9ee3f1b66a |
-| `IPSecConfig`                           | R23-11            | [x] Done        | d75eb10bff |
-| `NetworkEndpoint`                       | R23-11            | [x] Done        | 84587c11f6 |
-| `VlanConfig`                            | R23-11            | [x] Done        | eb32bcdeea |
-| `Ipv4Configuration`                     | R23-11            | [x] Done        | dcebacccb1 |
-| `GenericTp`                             | R23-11            | [x] Done        | 627b5c3a94 |
-| `TcpTp`                                 | R23-11            | [x] Done        | c59e3404da |
-| `UdpTp`                                 | R23-11            | [x] Done        | 5336dd0eae |
-| `PduCollectionSemanticsEnum`            | R23-11            | [x] Done        | 5d4adec228 |
+| `CouplingPortAsynchronousTrafficShaper` | R23-11            | [ ] Implemented | 929cee7081 |
+| `CouplingPortCreditBasedShaper`         | R23-11            | [ ] Implemented | 929cee7081 |
+| `MacMulticastGroup`                     | R23-11            | [ ] Implemented | 9ee3f1b66a |
+| `IPSecConfig`                           | R23-11            | [ ] Implemented | d75eb10bff |
+| `NetworkEndpoint`                       | R23-11            | [ ] Implemented | 84587c11f6 |
+| `VlanConfig`                            | R23-11            | [ ] Implemented | eb32bcdeea |
+| `Ipv4Configuration`                     | R23-11            | [ ] Implemented | dcebacccb1 |
+| `GenericTp`                             | R23-11            | [ ] Implemented | 627b5c3a94 |
+| `TcpTp`                                 | R23-11            | [ ] Implemented | c59e3404da |
+| `UdpTp`                                 | R23-11            | [ ] Implemented | 5336dd0eae |
+| `PduCollectionSemanticsEnum`            | R23-11            | [ ] Implemented | 5d4adec228 |
 | `SocketConnectionIpduIdentifier`        | R4.3.1            | [ ] Implemented | c02cad3bb9 |
-| `SocketConnectionBundle`                | R4.3.1            | [x] Done        | 01f37f105c |
-| `RequestResponseDelay`                  | R23-11            | [x] Done        | 1c556f35b4 |
-| `SdServerConfig`                        | R4.3.1            | [x] Done        | f509df9d94 |
-| `TcpOptionFilterList`                   | R23-11            | [x] Done        | fd11862858 |
-| `TcpOptionFilterSet`                    | R23-11            | [x] Done        | 4b1494b6d2 |
-| `IPv6ExtHeaderFilterList`               | R23-11            | [x] Done        | d8127416ac |
-| `TimeSynchronization`                   | R23-11            | [x] Done        | f4a1df5bcb |
+| `SocketConnectionBundle`                | R4.3.1            | [ ] Implemented | 01f37f105c |
+| `RequestResponseDelay`                  | R23-11            | [ ] Implemented | 1c556f35b4 |
+| `SdServerConfig`                        | R4.3.1            | [ ] Implemented | f509df9d94 |
+| `TcpOptionFilterList`                   | R23-11            | [ ] Implemented | fd11862858 |
+| `TcpOptionFilterSet`                    | R23-11            | [ ] Implemented | 4b1494b6d2 |
+| `IPv6ExtHeaderFilterList`               | R23-11            | [ ] Implemented | d8127416ac |
+| `TimeSynchronization`                   | R23-11            | [ ] Implemented | f4a1df5bcb |
 
 ## Group17
 
-Status: **25/26** completed
+Status: **0/26** completed
 
 | Class Name                                 | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------ | -------------- | --------------- | ---------- |
-| `CanClusterBusOffRecovery`                 | R23-11         | [x] Done        | 9c4a146ff0 |
-| `CanCommunicationConnector`                | R23-11         | [x] Done        | 6e9794500d |
-| `CanControllerConfiguration`               | R23-11         | [x] Done        | 5de9869ed6 |
-| `CanControllerConfigurationRequirements`   | R23-11         | [x] Done        | cd843bee26 |
-| `CanControllerFdConfigurationRequirements` | R23-11         | [x] Done        | a115435650 |
-| `ResumePosition`                           | R23-11         | [x] Done        | 40c0abb9b1 |
-| `ApplicationEntry`                         | R23-11         | [x] Done        | 8a6c27cb1c |
-| `LinScheduleTable`                         | R23-11         | [x] Done        | 0215ceb16a |
-| `RunMode`                                  | R23-11         | [x] Done        | 0215ceb16a |
-| `LinCommunicationConnector`                | R23-11         | [x] Done        | da0534323b |
-| `FlexrayFrameTriggering`                   | R23-11         | [x] Done        | 3ab64d2b03 |
-| `FlexrayAbsolutelyScheduledTiming`         | R23-11         | [x] Done        | 3ab64d2b03 |
+| `CanClusterBusOffRecovery`                 | R23-11         | [ ] Implemented | 9c4a146ff0 |
+| `CanCommunicationConnector`                | R23-11         | [ ] Implemented | 6e9794500d |
+| `CanControllerConfiguration`               | R23-11         | [ ] Implemented | 5de9869ed6 |
+| `CanControllerConfigurationRequirements`   | R23-11         | [ ] Implemented | cd843bee26 |
+| `CanControllerFdConfigurationRequirements` | R23-11         | [ ] Implemented | a115435650 |
+| `ResumePosition`                           | R23-11         | [ ] Implemented | 40c0abb9b1 |
+| `ApplicationEntry`                         | R23-11         | [ ] Implemented | 8a6c27cb1c |
+| `LinScheduleTable`                         | R23-11         | [ ] Implemented | 0215ceb16a |
+| `RunMode`                                  | R23-11         | [ ] Implemented | 0215ceb16a |
+| `LinCommunicationConnector`                | R23-11         | [ ] Implemented | da0534323b |
+| `FlexrayFrameTriggering`                   | R23-11         | [ ] Implemented | 3ab64d2b03 |
+| `FlexrayAbsolutelyScheduledTiming`         | R23-11         | [ ] Implemented | 3ab64d2b03 |
 | `FlexrayCommunicationConnector`            | R23-11         | [ ] Implemented | 73bba1d58a |
-| `FlexrayCommunicationController`           | R23-11         | [x] Done        | 0c1ff9a927 |
-| `FlexrayPhysicalChannel`                   | R23-11         | [x] Done        | 7774a8ec9b |
-| `DataMapping`                              | R23-11         | [x] Done        | dc0553786f |
-| `IndexedArrayElement`                      | R23-11         | [x] Done        | 9eb93f743f |
-| `SenderRecRecordElementMapping`            | R23-11         | [x] Done        | dc019f9575 |
-| `SenderRecRecordTypeMapping`               | R23-11         | [x] Done        | abbfc40109 |
-| `SenderReceiverToSignalMapping`            | R23-11         | [x] Done        | 44442b8b6a |
-| `SenderReceiverToSignalGroupMapping`       | R23-11         | [x] Done        | f921dd6fb4 |
-| `DefaultValueElement`                      | R23-11         | [x] Done        | 721cca6400 |
-| `FrameMapping`                             | R23-11         | [x] Done        | a5f62ee06d |
-| `ISignalMapping`                           | R23-11         | [x] Done        | ba0f1a12a8 |
-| `TargetIPduRef`                            | R23-11         | [x] Done        | 4d2c155383 |
-| `Gateway`                                  | R23-11         | [x] Done        | a00d99f993 |
+| `FlexrayCommunicationController`           | R23-11         | [ ] Implemented | 0c1ff9a927 |
+| `FlexrayPhysicalChannel`                   | R23-11         | [ ] Implemented | 7774a8ec9b |
+| `DataMapping`                              | R23-11         | [ ] Implemented | dc0553786f |
+| `IndexedArrayElement`                      | R23-11         | [ ] Implemented | 9eb93f743f |
+| `SenderRecRecordElementMapping`            | R23-11         | [ ] Implemented | dc019f9575 |
+| `SenderRecRecordTypeMapping`               | R23-11         | [ ] Implemented | abbfc40109 |
+| `SenderReceiverToSignalMapping`            | R23-11         | [ ] Implemented | 44442b8b6a |
+| `SenderReceiverToSignalGroupMapping`       | R23-11         | [ ] Implemented | f921dd6fb4 |
+| `DefaultValueElement`                      | R23-11         | [ ] Implemented | 721cca6400 |
+| `FrameMapping`                             | R23-11         | [ ] Implemented | a5f62ee06d |
+| `ISignalMapping`                           | R23-11         | [ ] Implemented | ba0f1a12a8 |
+| `TargetIPduRef`                            | R23-11         | [ ] Implemented | 4d2c155383 |
+| `Gateway`                                  | R23-11         | [ ] Implemented | a00d99f993 |
 
 ## Group18
 
-Status: **9/17** completed
+Status: **0/17** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -814,295 +814,295 @@ Status: **9/17** completed
 | `CanNmCluster`                              | R23-11         | [ ] Implemented | 97b3ffb12e |
 | `UdpNmCluster`                              | R23-11         | [ ] Implemented | c32d27a505 |
 | `CanNmNode`                                 | R23-11         | [ ] Implemented | 3d406b5e98 |
-| `UdpNmNode`                                 | R23-11         | [x] Done        | f933ce83ac |
-| `CanNmClusterCoupling`                      | R23-11         | [x] Done        | 8561fbb806 |
+| `UdpNmNode`                                 | R23-11         | [ ] Implemented | f933ce83ac |
+| `CanNmClusterCoupling`                      | R23-11         | [ ] Implemented | 8561fbb806 |
 | `UdpNmClusterCoupling`                      | R23-11         | [ ] Implemented | a1ffa0b85a |
 | `FlexrayNmClusterCoupling`                  | R23-11         | [ ] Implemented | 50b09ee73b |
-| `SecOcCryptoServiceMapping`                 | R23-11         | [x] Done        | eec98574a9 |
-| `EndToEndTransformationISignalProps`        | R23-11         | [x] Done        | 4c91e36810 |
-| `TpAddress`                                 | R23-11         | [x] Done        | cedb8f8498 |
+| `SecOcCryptoServiceMapping`                 | R23-11         | [ ] Implemented | eec98574a9 |
+| `EndToEndTransformationISignalProps`        | R23-11         | [ ] Implemented | 4c91e36810 |
+| `TpAddress`                                 | R23-11         | [ ] Implemented | cedb8f8498 |
 | `LinTpConnection`                           | R23-11         | [ ] Implemented | fa26bba13a |
-| `EndToEndProtectionISignalIPdu`             | R23-11         | [x] Done        | 7426eaaa52 |
+| `EndToEndProtectionISignalIPdu`             | R23-11         | [ ] Implemented | 7426eaaa52 |
 | `SwcToEcuMapping`                           | R23-11         | [ ] Implemented | fc5c1e2c39 |
-| `ApplicationPartitionToEcuPartitionMapping` | R23-11         | [x] Done        | baccb40d25 |
-| `SwcToImplMapping`                          | R23-11         | [x] Done        | 7fbdba572b |
-| `AppOsTaskProxyToEcuTaskProxyMapping`       | R23-11         | [x] Done        | 860f23a95c |
+| `ApplicationPartitionToEcuPartitionMapping` | R23-11         | [ ] Implemented | baccb40d25 |
+| `SwcToImplMapping`                          | R23-11         | [ ] Implemented | 7fbdba572b |
+| `AppOsTaskProxyToEcuTaskProxyMapping`       | R23-11         | [ ] Implemented | 860f23a95c |
 
 ## Group19
 
-Status: **16/17** completed
+Status: **0/17** completed
 
 | Class Name                       | Standard / XSD    | Status          | Commit ID  |
 | -------------------------------- | ----------------- | --------------- | ---------- |
-| `ConfigReferenceValue`           | R3.2.3            | [x] Done        | 7ed4c9a4a4 |
-| `EcucValueCollection`            | R23-11            | [x] Done        | b65b2313a2 |
-| `ConfigurationVariant`           | R3.2.3            | [x] Done        | 0d9b523a22 |
-| `ModuleConfiguration`            | R3.2.3            | [x] Done        | 5cedb145b9 |
-| `EcucConfigurationClassEnum`     | R23-11            | [x] Done        | eb890b899c |
-| `EcucScopeEnum`                  | R23-11            | [x] Done        | 096c9544fc |
+| `ConfigReferenceValue`           | R3.2.3            | [ ] Implemented | 7ed4c9a4a4 |
+| `EcucValueCollection`            | R23-11            | [ ] Implemented | b65b2313a2 |
+| `ConfigurationVariant`           | R3.2.3            | [ ] Implemented | 0d9b523a22 |
+| `ModuleConfiguration`            | R3.2.3            | [ ] Implemented | 5cedb145b9 |
+| `EcucConfigurationClassEnum`     | R23-11            | [ ] Implemented | eb890b899c |
+| `EcucScopeEnum`                  | R23-11            | [ ] Implemented | 096c9544fc |
 | `EcucDestinationUriDefRefType`   | AUTOSAR_00052.xsd | [ ] Implemented | 7047c575f7 |
-| `EcucBooleanParamDef`            | R23-11            | [x] Done        | b40b99238a |
-| `EcucFloatParamDef`              | R23-11            | [x] Done        | 454e47206b |
-| `EcucForeignReferenceDef`        | R23-11            | [x] Done        | 958007001d |
-| `EcucLinkerSymbolDef`            | R23-11            | [x] Done        | 776f61b1df |
-| `EcucReferenceDef`               | R23-11            | [x] Done        | 0d45067479 |
-| `EcucSymbolicNameReferenceDef`   | R4.3.1            | [x] Done        | 0d45067479 |
-| `EcucUriReferenceDef`            | R23-11            | [x] Done        | 0d45067479 |
-| `EcucConditionFormula`           | R23-11            | [x] Done        | 86096857ad |
-| `EcucParameterDerivationFormula` | R23-11            | [x] Done        | 16bd8cd3d0 |
-| `EcucQueryExpression`            | R23-11            | [x] Done        | a6ca958629 |
+| `EcucBooleanParamDef`            | R23-11            | [ ] Implemented | b40b99238a |
+| `EcucFloatParamDef`              | R23-11            | [ ] Implemented | 454e47206b |
+| `EcucForeignReferenceDef`        | R23-11            | [ ] Implemented | 958007001d |
+| `EcucLinkerSymbolDef`            | R23-11            | [ ] Implemented | 776f61b1df |
+| `EcucReferenceDef`               | R23-11            | [ ] Implemented | 0d45067479 |
+| `EcucSymbolicNameReferenceDef`   | R4.3.1            | [ ] Implemented | 0d45067479 |
+| `EcucUriReferenceDef`            | R23-11            | [ ] Implemented | 0d45067479 |
+| `EcucConditionFormula`           | R23-11            | [ ] Implemented | 86096857ad |
+| `EcucParameterDerivationFormula` | R23-11            | [ ] Implemented | 16bd8cd3d0 |
+| `EcucQueryExpression`            | R23-11            | [ ] Implemented | a6ca958629 |
 
 ## Group20
 
-Status: **12/16** completed
+Status: **0/16** completed
 
 | Class Name                         | Standard / XSD    | Status          | Commit ID  |
 | ---------------------------------- | ----------------- | --------------- | ---------- |
-| `DoIpLogicAddress`                 | R23-11            | [x] Done        | 20e0dbf1db |
-| `DoIpTpConnection`                 | R23-11            | [x] Done        | b71da200f5 |
+| `DoIpLogicAddress`                 | R23-11            | [ ] Implemented | 20e0dbf1db |
+| `DoIpTpConnection`                 | R23-11            | [ ] Implemented | b71da200f5 |
 | `CryptoKeySlotTypeEnum`            | AUTOSAR_00052.xsd | [ ] Implemented | cda30aac65 |
 | `CryptoObjectTypeEnum`             | AUTOSAR_00052.xsd | [ ] Implemented | 4ee3d9b33c |
 | `CryptoKeySlotAllowedModification` | AUTOSAR_00052.xsd | [ ] Implemented | 1b9c5d5f92 |
 | `CryptoKeySlotContentAllowedUsage` | AUTOSAR_00052.xsd | [ ] Implemented | 0b871a8e8c |
-| `MemorySection`                    | R23-11            | [x] Done        | 6d92ecd979 |
-| `SectionNamePrefix`                | R23-11            | [x] Done        | bc26545b98 |
-| `HardwareConfiguration`            | R23-11            | [x] Done        | 3f0dca5050 |
-| `SoftwareContext`                  | R23-11            | [x] Done        | 45cf952f36 |
-| `SoAdRoutingGroup`                 | R23-11            | [x] Done        | 24f9dd86bd |
-| `StackUsage`                       | R23-11            | [x] Done        | 85a243308b |
-| `MeasuredStackUsage`               | R23-11            | [x] Done        | 05f494e759 |
-| `RoughEstimateStackUsage`          | R23-11            | [x] Done        | 575bb536fe |
-| `WorstCaseStackUsage`              | R23-11            | [x] Done        | 5692e873a3 |
-| `MacAddressString`                 | R23-11            | [x] Done        | 8b633b6dd3 |
+| `MemorySection`                    | R23-11            | [ ] Implemented | 6d92ecd979 |
+| `SectionNamePrefix`                | R23-11            | [ ] Implemented | bc26545b98 |
+| `HardwareConfiguration`            | R23-11            | [ ] Implemented | 3f0dca5050 |
+| `SoftwareContext`                  | R23-11            | [ ] Implemented | 45cf952f36 |
+| `SoAdRoutingGroup`                 | R23-11            | [ ] Implemented | 24f9dd86bd |
+| `StackUsage`                       | R23-11            | [ ] Implemented | 85a243308b |
+| `MeasuredStackUsage`               | R23-11            | [ ] Implemented | 05f494e759 |
+| `RoughEstimateStackUsage`          | R23-11            | [ ] Implemented | 575bb536fe |
+| `WorstCaseStackUsage`              | R23-11            | [ ] Implemented | 5692e873a3 |
+| `MacAddressString`                 | R23-11            | [ ] Implemented | 8b633b6dd3 |
 
 ## Group21
 
-Status: **54/59** completed
+Status: **0/59** completed
 
-| Class Name                           | Standard / XSD | Status       | Commit ID  |
-| ------------------------------------ | -------------- | ------------ | ---------- |
-| `Identifier`                         | R23-11         | [x] Done     | 6336d00e15 |
-| `LLongName`                          | R23-11         | [x] Done     | c09bc8067d |
-| `MixedContentForLongName`            | R23-11         | [x] Done     | fdc7811f86 |
-| `Referrable`                         | R23-11         | [x] Done     | 4e60d3a344 |
-| `ReferrableSubtypesEnum`             | R23-11         | [x] Done     | a097cb3d4f |
-| `SdgDef`                             | R23-11         | [x] Done     | c7d3958065 |
-| `SdgElementWithGid`                  | R23-11         | [x] Done     | f7d552948b |
-| `SdgClass`                           | R23-11         | [ ] Pending* | cfa7402dec |
-| `SdgAttribute`                       | R23-11         | [x] Done     | 41952ae2fd |
-| `SdgAbstractPrimitiveAttribute`      | R23-11         | [x] Done     | 1b8f818050 |
-| `SdgPrimitiveAttribute`              | R23-11         | [x] Done     | 1297ebe97b |
-| `SdgPrimitiveAttributeWithVariation` | R23-11         | [ ] Pending* | e8e6234b2d |
-| `SdgAggregationWithVariation`        | R23-11         | [ ] Pending* | 207e9e3241 |
-| `SdgReference`                       | R23-11         | [x] Done     | e9ff581c2c |
-| `SdgAbstractForeignReference`        | R23-11         | [x] Done     | 47b29adc7d |
-| `SdgForeignReference`                | R23-11         | [x] Done     | 13929a0060 |
-| `SdgForeignReferenceWithVariation`   | R23-11         | [ ] Pending* | b9f42c0d6e |
-| `MetaClassName`                      | R23-11         | [x] Done     | a8f36cd56b |
-| `AbstractValueRestriction`           | R23-11         | [x] Done     | 638ddf100c |
-| `AbstractVariationRestriction`       | R23-11         | [x] Done     | 731dacd640 |
-| `FullBindingTimeEnum`                | R23-11         | [x] Done     | fdd8e3841d |
-| `CIdentifier`                        | R23-11         | [x] Done     | 8467b508ba |
-| `CIdentifierWithIndex`               | R23-11         | [x] Done     | a81628868d |
-| `CategoryString`                     | R23-11         | [x] Done     | 0608c23528 |
-| `DateTime`                           | R23-11         | [x] Done     | ca33022d0b |
-| `DiagRequirementIdString`            | R23-11         | [x] Done     | 14d04253a4 |
-| `Ip4AddressString`                   | R23-11         | [x] Done     | 6262697a38 |
-| `Ip6AddressString`                   | R23-11         | [x] Done     | 9abf35e87e |
-| `McdIdentifier`                      | R23-11         | [x] Done     | 44ba9b8654 |
-| `RegularExpression`                  | R23-11         | [x] Done     | 50da7d5e2a |
-| `RevisionLabelString`                | R23-11         | [x] Done     | 2b739f4066 |
-| `StrongRevisionLabelString`          | R23-11         | [x] Done     | 953a92b70d |
-| `SymbolString`                       | R23-11         | [x] Done     | cd5f8c7ace |
-| `UriString`                          | R23-11         | [x] Done     | 932196e6c6 |
-| `VerbatimStringPlain`                | R23-11         | [x] Done     | afa307b282 |
-| `CseCodeType`                        | R23-11         | [x] Done     | 33e3524e31 |
-| `EvaluatedVariantSet`                | R23-11         | [x] Done     | 2497bb0d7f |
-| `PredefinedVariant`                  | R23-11         | [x] Done     | f3c6350ab5 |
-| `DocumentationBlock`                 | R23-11         | [x] Done     | 7edaa72c74 |
-| `MultiLanguageVerbatim`              | R23-11         | [x] Done     | e3087c471e |
-| `List`                               | R23-11         | [x] Done     | dbf3446b07 |
-| `LabeledList`                        | R23-11         | [x] Done     | 0a6cf6b09d |
-| `LabeledItem`                        | R23-11         | [x] Done     | b414c541ec |
-| `IndentSample`                       | R23-11         | [x] Done     | 6d7514db32 |
-| `ItemLabelPosEnum`                   | R23-11         | [x] Done     | b207c8f910 |
-| `DefList`                            | R23-11         | [x] Done     | 2e0c250abe |
-| `DefItem`                            | R23-11         | [ ] Pending* | 6305ab39b4 |
-| `MlFormula`                          | R23-11         | [x] Done     | dfa614ebb7 |
-| `Note`                               | R23-11         | [x] Done     | a97985b777 |
-| `NoteTypeEnum`                       | R23-11         | [x] Done     | 056015f057 |
-| `Traceable`                          | R23-11         | [x] Done     | 842b840835 |
-| `EmphasisText`                       | R23-11         | [x] Done     | 9690fd4ba9 |
-| `ExtIdClassEnum`                     | R23-11         | [x] Done     | 3e2f765316 |
-| `IndexEntry`                         | R23-11         | [x] Done     | 5f586df14c |
-| `Superscript`                        | R23-11         | [x] Done     | 150aff5acf |
-| `Tt`                                 | R23-11         | [x] Done     | 8e22590f3d |
-| `EEnumFont`                          | R23-11         | [x] Done     | ef95741467 |
-| `EEnum`                              | R23-11         | [x] Done     | 98f5842753 |
-| `DocumentationContext`               | R23-11         | [x] Done     | 3fb4aa869c |
+| Class Name                           | Standard / XSD | Status          | Commit ID  |
+| ------------------------------------ | -------------- | --------------- | ---------- |
+| `Identifier`                         | R23-11         | [ ] Implemented | 6336d00e15 |
+| `LLongName`                          | R23-11         | [ ] Implemented | c09bc8067d |
+| `MixedContentForLongName`            | R23-11         | [ ] Implemented | fdc7811f86 |
+| `Referrable`                         | R23-11         | [ ] Implemented | 4e60d3a344 |
+| `ReferrableSubtypesEnum`             | R23-11         | [ ] Implemented | a097cb3d4f |
+| `SdgDef`                             | R23-11         | [ ] Implemented | c7d3958065 |
+| `SdgElementWithGid`                  | R23-11         | [ ] Implemented | f7d552948b |
+| `SdgClass`                           | R23-11         | [ ] Pending*    | cfa7402dec |
+| `SdgAttribute`                       | R23-11         | [ ] Implemented | 41952ae2fd |
+| `SdgAbstractPrimitiveAttribute`      | R23-11         | [ ] Implemented | 1b8f818050 |
+| `SdgPrimitiveAttribute`              | R23-11         | [ ] Implemented | 1297ebe97b |
+| `SdgPrimitiveAttributeWithVariation` | R23-11         | [ ] Pending*    | e8e6234b2d |
+| `SdgAggregationWithVariation`        | R23-11         | [ ] Pending*    | 207e9e3241 |
+| `SdgReference`                       | R23-11         | [ ] Implemented | e9ff581c2c |
+| `SdgAbstractForeignReference`        | R23-11         | [ ] Implemented | 47b29adc7d |
+| `SdgForeignReference`                | R23-11         | [ ] Implemented | 13929a0060 |
+| `SdgForeignReferenceWithVariation`   | R23-11         | [ ] Pending*    | b9f42c0d6e |
+| `MetaClassName`                      | R23-11         | [ ] Implemented | a8f36cd56b |
+| `AbstractValueRestriction`           | R23-11         | [ ] Implemented | 638ddf100c |
+| `AbstractVariationRestriction`       | R23-11         | [ ] Implemented | 731dacd640 |
+| `FullBindingTimeEnum`                | R23-11         | [ ] Implemented | fdd8e3841d |
+| `CIdentifier`                        | R23-11         | [ ] Implemented | 8467b508ba |
+| `CIdentifierWithIndex`               | R23-11         | [ ] Implemented | a81628868d |
+| `CategoryString`                     | R23-11         | [ ] Implemented | 0608c23528 |
+| `DateTime`                           | R23-11         | [ ] Implemented | ca33022d0b |
+| `DiagRequirementIdString`            | R23-11         | [ ] Implemented | 14d04253a4 |
+| `Ip4AddressString`                   | R23-11         | [ ] Implemented | 6262697a38 |
+| `Ip6AddressString`                   | R23-11         | [ ] Implemented | 9abf35e87e |
+| `McdIdentifier`                      | R23-11         | [ ] Implemented | 44ba9b8654 |
+| `RegularExpression`                  | R23-11         | [ ] Implemented | 50da7d5e2a |
+| `RevisionLabelString`                | R23-11         | [ ] Implemented | 2b739f4066 |
+| `StrongRevisionLabelString`          | R23-11         | [ ] Implemented | 953a92b70d |
+| `SymbolString`                       | R23-11         | [ ] Implemented | cd5f8c7ace |
+| `UriString`                          | R23-11         | [ ] Implemented | 932196e6c6 |
+| `VerbatimStringPlain`                | R23-11         | [ ] Implemented | afa307b282 |
+| `CseCodeType`                        | R23-11         | [ ] Implemented | 33e3524e31 |
+| `EvaluatedVariantSet`                | R23-11         | [ ] Implemented | 2497bb0d7f |
+| `PredefinedVariant`                  | R23-11         | [ ] Implemented | f3c6350ab5 |
+| `DocumentationBlock`                 | R23-11         | [ ] Implemented | 7edaa72c74 |
+| `MultiLanguageVerbatim`              | R23-11         | [ ] Implemented | e3087c471e |
+| `List`                               | R23-11         | [ ] Implemented | dbf3446b07 |
+| `LabeledList`                        | R23-11         | [ ] Implemented | 0a6cf6b09d |
+| `LabeledItem`                        | R23-11         | [ ] Implemented | b414c541ec |
+| `IndentSample`                       | R23-11         | [ ] Implemented | 6d7514db32 |
+| `ItemLabelPosEnum`                   | R23-11         | [ ] Implemented | b207c8f910 |
+| `DefList`                            | R23-11         | [ ] Implemented | 2e0c250abe |
+| `DefItem`                            | R23-11         | [ ] Pending*    | 6305ab39b4 |
+| `MlFormula`                          | R23-11         | [ ] Implemented | dfa614ebb7 |
+| `Note`                               | R23-11         | [ ] Implemented | a97985b777 |
+| `NoteTypeEnum`                       | R23-11         | [ ] Implemented | 056015f057 |
+| `Traceable`                          | R23-11         | [ ] Implemented | 842b840835 |
+| `EmphasisText`                       | R23-11         | [ ] Implemented | 9690fd4ba9 |
+| `ExtIdClassEnum`                     | R23-11         | [ ] Implemented | 3e2f765316 |
+| `IndexEntry`                         | R23-11         | [ ] Implemented | 5f586df14c |
+| `Superscript`                        | R23-11         | [ ] Implemented | 150aff5acf |
+| `Tt`                                 | R23-11         | [ ] Implemented | 8e22590f3d |
+| `EEnumFont`                          | R23-11         | [ ] Implemented | ef95741467 |
+| `EEnum`                              | R23-11         | [ ] Implemented | 98f5842753 |
+| `DocumentationContext`               | R23-11         | [ ] Implemented | 3fb4aa869c |
 
 ## Group22
 
-Status: **63/74** completed
+Status: **0/74** completed
 
 | Class Name                             | Standard / XSD | Status          | Commit ID  |
 | -------------------------------------- | -------------- | --------------- | ---------- |
-| `AnyInstanceRef`                       | R23-11         | [x] Done        | c7880fd7ac |
+| `AnyInstanceRef`                       | R23-11         | [ ] Implemented | c7880fd7ac |
 | `Chapter`                              | R23-11         | [ ] Pending*    | bfaef7d30e |
-| `PredefinedChapter`                    | R23-11         | [x] Done        | 0af25ab2e5 |
-| `FloatEnum`                            | R23-11         | [x] Done        | 1649678501 |
-| `Topic1`                               | R23-11         | [x] Done        | 948fa1096b |
-| `TopicOrMsrQuery`                      | R23-11         | [x] Done        | 75eaee6e46 |
-| `ChapterOrMsrQuery`                    | R23-11         | [x] Done        | 53f6d29561 |
-| `MsrQueryProps`                        | R23-11         | [x] Done        | 7f2d943237 |
-| `MsrQueryArg`                          | R23-11         | [x] Done        | 4566d4d4f7 |
-| `MultiLanguageOverviewParagraph`       | R23-11         | [x] Done        | 8294e5eeab |
-| `PgwideEnum`                           | R23-11         | [x] Done        | 1649678501 |
-| `MultiLanguagePlainText`               | R23-11         | [x] Done        | 53af1b9a63 |
-| `LanguageSpecific`                     | R23-11         | [x] Done        | 4566d4d4f7 |
-| `LEnum`                                | R23-11         | [x] Done        | 4566d4d4f7 |
+| `PredefinedChapter`                    | R23-11         | [ ] Implemented | 0af25ab2e5 |
+| `FloatEnum`                            | R23-11         | [ ] Implemented | 1649678501 |
+| `Topic1`                               | R23-11         | [ ] Implemented | 948fa1096b |
+| `TopicOrMsrQuery`                      | R23-11         | [ ] Implemented | 75eaee6e46 |
+| `ChapterOrMsrQuery`                    | R23-11         | [ ] Implemented | 53f6d29561 |
+| `MsrQueryProps`                        | R23-11         | [ ] Implemented | 7f2d943237 |
+| `MsrQueryArg`                          | R23-11         | [ ] Implemented | 4566d4d4f7 |
+| `MultiLanguageOverviewParagraph`       | R23-11         | [ ] Implemented | 8294e5eeab |
+| `PgwideEnum`                           | R23-11         | [ ] Implemented | 1649678501 |
+| `MultiLanguagePlainText`               | R23-11         | [ ] Implemented | 53af1b9a63 |
+| `LanguageSpecific`                     | R23-11         | [ ] Implemented | 4566d4d4f7 |
+| `LEnum`                                | R23-11         | [ ] Implemented | 4566d4d4f7 |
 | `AclPermission`                        | R23-11         | [ ] Pending*    | 98b8e859a6 |
 | `AclObjectSet`                         | R23-11         | [ ] Implemented | dfa3b7fe4c |
 | `AclOperation`                         | R23-11         | [ ] Pending*    | f92ac0b7e1 |
 | `AclRole`                              | R23-11         | [ ] Pending*    | 8d5c387889 |
-| `AclScopeEnum`                         | R23-11         | [x] Done        | dfa53c4352 |
+| `AclScopeEnum`                         | R23-11         | [ ] Implemented | dfa53c4352 |
 | `LifeCycleStateDefinitionGroup`        | R23-11         | [ ] Pending*    | 0c87fdbee4 |
 | `LifeCycleState`                       | R23-11         | [ ] Pending*    | 8f363946f9 |
-| `ViewMapSet`                           | R23-11         | [x] Done        | e1545de7b3 |
-| `ViewMap`                              | R26-11         | [x] Done        | 8f21aeb1cf |
+| `ViewMapSet`                           | R23-11         | [ ] Implemented | e1545de7b3 |
+| `ViewMap`                              | R26-11         | [ ] Implemented | 8f21aeb1cf |
 | `BswModuleDescription`                 | R23-11         | [ ] Implemented | 813d532890 |
-| `BswModuleEntry`                       | R23-11         | [x] Done        | f2031b304f |
-| `BswEntryKindEnum`                     | R23-11         | [x] Done        | 037ebab46a |
-| `BswExecutionContext`                  | R23-11         | [x] Done        | 743569b7f6 |
-| `BswCallType`                          | R23-11         | [x] Done        | 260a149c35 |
-| `SwServiceArg`                         | R23-11         | [x] Done        | 545a9b0622 |
-| `SwPointerTargetProps`                 | R23-11         | [x] Done        | c746333e24 |
-| `ArgumentDirectionEnum`                | R23-11         | [x] Done        | 8b7ab62280 |
-| `ModeDeclarationGroup`                 | R23-11         | [x] Done        | e3d79f89ca |
-| `ModeDeclaration`                      | R23-11         | [x] Done        | e3d79f89ca |
-| `ModeTransition`                       | R23-11         | [x] Done        | e3d79f89ca |
-| `ModeErrorBehavior`                    | R23-11         | [x] Done        | e3d79f89ca |
-| `ModeErrorReactionPolicyEnum`          | R23-11         | [x] Done        | e3d79f89ca |
-| `AccessCountSet`                       | R23-11         | [x] Done        | e3d1262da1 |
-| `AccessCount`                          | R23-11         | [x] Done        | e3d1262da1 |
-| `AbstractAccessPoint`                  | R23-11         | [x] Done        | e3d1262da1 |
-| `InternalBehavior`                     | R23-11         | [x] Done        | 68e390b39e |
+| `BswModuleEntry`                       | R23-11         | [ ] Implemented | f2031b304f |
+| `BswEntryKindEnum`                     | R23-11         | [ ] Implemented | 037ebab46a |
+| `BswExecutionContext`                  | R23-11         | [ ] Implemented | 743569b7f6 |
+| `BswCallType`                          | R23-11         | [ ] Implemented | 260a149c35 |
+| `SwServiceArg`                         | R23-11         | [ ] Implemented | 545a9b0622 |
+| `SwPointerTargetProps`                 | R23-11         | [ ] Implemented | c746333e24 |
+| `ArgumentDirectionEnum`                | R23-11         | [ ] Implemented | 8b7ab62280 |
+| `ModeDeclarationGroup`                 | R23-11         | [ ] Implemented | e3d79f89ca |
+| `ModeDeclaration`                      | R23-11         | [ ] Implemented | e3d79f89ca |
+| `ModeTransition`                       | R23-11         | [ ] Implemented | e3d79f89ca |
+| `ModeErrorBehavior`                    | R23-11         | [ ] Implemented | e3d79f89ca |
+| `ModeErrorReactionPolicyEnum`          | R23-11         | [ ] Implemented | e3d79f89ca |
+| `AccessCountSet`                       | R23-11         | [ ] Implemented | e3d1262da1 |
+| `AccessCount`                          | R23-11         | [ ] Implemented | e3d1262da1 |
+| `AbstractAccessPoint`                  | R23-11         | [ ] Implemented | e3d1262da1 |
+| `InternalBehavior`                     | R23-11         | [ ] Implemented | 68e390b39e |
 | `ExecutableEntity`                     | R23-11         | [ ] Implemented | 88b336bfe9 |
 | `BswModuleEntity`                      | R23-11         | [ ] Implemented | 88b336bfe9 |
-| `BswCalledEntity`                      | R23-11         | [x] Done        | bd96645681 |
-| `BswSchedulableEntity`                 | R23-11         | [x] Done        | d2e2d7903d |
-| `BswInterruptCategory`                 | R23-11         | [x] Done        | 87a572d24b |
-| `BswAsynchronousServerCallPoint`       | R23-11         | [x] Done        | 80c7276bff |
-| `BswAsynchronousServerCallResultPoint` | R23-11         | [x] Done        | e1150436c3 |
-| `BswVariableAccess`                    | R23-11         | [x] Done        | d4d386b5c4 |
-| `ExclusiveArea`                        | R23-11         | [x] Done        | aae3890b67 |
-| `BswExclusiveAreaPolicy`               | R23-11         | [x] Done        | eb307c9898 |
-| `ExclusiveAreaNestingOrder`            | R23-11         | [x] Done        | af5498712f |
-| `BswSchedulerNamePrefix`               | R23-11         | [x] Done        | 2a4f60c8c4 |
-| `BswEvent`                             | R23-11         | [x] Done        | af5498712f |
-| `BswScheduleEvent`                     | R23-11         | [x] Done        | 46ce237162 |
-| `BswInterruptEvent`                    | R23-11         | [x] Done        | acf1e772ac |
-| `BswBackgroundEvent`                   | R23-11         | [x] Done        | 584344d2e4 |
-| `BswOsTaskExecutionEvent`              | R23-11         | [x] Done        | 2b4b89810a |
-| `BswExternalTriggerOccurredEvent`      | R23-11         | [x] Done        | a52b41da2c |
-| `BswModeSwitchEvent`                   | R23-11         | [x] Done        | af5498712f |
-| `BswOperationInvokedEvent`             | R23-11         | [x] Done        | dc465f6b33 |
-| `BswTriggerDirectImplementation`       | R23-11         | [x] Done        | 0626aec9ca |
-| `BswModeSenderPolicy`                  | R23-11         | [x] Done        | af6d69bbfa |
-| `BswModeReceiverPolicy`                | R23-11         | [x] Done        | 2b15f92b16 |
-| `ParameterDataPrototype`               | R23-11         | [x] Done        | 70ce06f500 |
-| `BswDistinguishedPartition`            | R23-11         | [x] Done        | 80d341994f |
+| `BswCalledEntity`                      | R23-11         | [ ] Implemented | bd96645681 |
+| `BswSchedulableEntity`                 | R23-11         | [ ] Implemented | d2e2d7903d |
+| `BswInterruptCategory`                 | R23-11         | [ ] Implemented | 87a572d24b |
+| `BswAsynchronousServerCallPoint`       | R23-11         | [ ] Implemented | 80c7276bff |
+| `BswAsynchronousServerCallResultPoint` | R23-11         | [ ] Implemented | e1150436c3 |
+| `BswVariableAccess`                    | R23-11         | [ ] Implemented | d4d386b5c4 |
+| `ExclusiveArea`                        | R23-11         | [ ] Implemented | aae3890b67 |
+| `BswExclusiveAreaPolicy`               | R23-11         | [ ] Implemented | eb307c9898 |
+| `ExclusiveAreaNestingOrder`            | R23-11         | [ ] Implemented | af5498712f |
+| `BswSchedulerNamePrefix`               | R23-11         | [ ] Implemented | 2a4f60c8c4 |
+| `BswEvent`                             | R23-11         | [ ] Implemented | af5498712f |
+| `BswScheduleEvent`                     | R23-11         | [ ] Implemented | 46ce237162 |
+| `BswInterruptEvent`                    | R23-11         | [ ] Implemented | acf1e772ac |
+| `BswBackgroundEvent`                   | R23-11         | [ ] Implemented | 584344d2e4 |
+| `BswOsTaskExecutionEvent`              | R23-11         | [ ] Implemented | 2b4b89810a |
+| `BswExternalTriggerOccurredEvent`      | R23-11         | [ ] Implemented | a52b41da2c |
+| `BswModeSwitchEvent`                   | R23-11         | [ ] Implemented | af5498712f |
+| `BswOperationInvokedEvent`             | R23-11         | [ ] Implemented | dc465f6b33 |
+| `BswTriggerDirectImplementation`       | R23-11         | [ ] Implemented | 0626aec9ca |
+| `BswModeSenderPolicy`                  | R23-11         | [ ] Implemented | af6d69bbfa |
+| `BswModeReceiverPolicy`                | R23-11         | [ ] Implemented | 2b15f92b16 |
+| `ParameterDataPrototype`               | R23-11         | [ ] Implemented | 70ce06f500 |
+| `BswDistinguishedPartition`            | R23-11         | [ ] Implemented | 80d341994f |
 | `BswImplementation`                    | R23-11         | [ ] Implemented | 46ce237162 |
-| `AutosarEngineeringObject`             | R23-11         | [x] Done        | e485a5bcb2 |
-| `AlignmentType`                        | R23-11         | [x] Done        | 6133a30b31 |
-| `SwAddrMethod`                         | R23-11         | [x] Done        | 70ce06f500 |
-| `MemoryAllocationKeywordPolicyType`    | R23-11         | [x] Done        | 70ce06f500 |
-| `SectionInitializationPolicyType`      | R23-11         | [x] Done        | 70ce06f500 |
-| `MemorySectionType`                    | R23-11         | [x] Done        | 70ce06f500 |
-| `HeapUsage`                            | R23-11         | [x] Done        | a55d2092d0 |
-| `WorstCaseHeapUsage`                   | R23-11         | [x] Done        | a55d2092d0 |
+| `AutosarEngineeringObject`             | R23-11         | [ ] Implemented | e485a5bcb2 |
+| `AlignmentType`                        | R23-11         | [ ] Implemented | 6133a30b31 |
+| `SwAddrMethod`                         | R23-11         | [ ] Implemented | 70ce06f500 |
+| `MemoryAllocationKeywordPolicyType`    | R23-11         | [ ] Implemented | 70ce06f500 |
+| `SectionInitializationPolicyType`      | R23-11         | [ ] Implemented | 70ce06f500 |
+| `MemorySectionType`                    | R23-11         | [ ] Implemented | 70ce06f500 |
+| `HeapUsage`                            | R23-11         | [ ] Implemented | a55d2092d0 |
+| `WorstCaseHeapUsage`                   | R23-11         | [ ] Implemented | a55d2092d0 |
 
 ## Group23
 
-Status: **66/75** completed
+Status: **0/75** completed
 
 | Class Name                                        | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------------- | -------------- | --------------- | ---------- |
-| `MeasuredHeapUsage`                               | R23-11         | [x] Done        | dc01a58a50 |
-| `RoughEstimateHeapUsage`                          | R23-11         | [x] Done        | dc01a58a50 |
-| `ExecutionTime`                                   | R23-11         | [x] Done        | dc01a58a50 |
-| `MemorySectionLocation`                           | R23-11         | [x] Done        | dc01a58a50 |
-| `AnalyzedExecutionTime`                           | R23-11         | [x] Done        | dc01a58a50 |
-| `MeasuredExecutionTime`                           | R23-11         | [x] Done        | dc01a58a50 |
-| `SimulatedExecutionTime`                          | R23-11         | [x] Done        | dc01a58a50 |
-| `RoughEstimateOfExecutionTime`                    | R23-11         | [x] Done        | dc01a58a50 |
-| `McSupportData`                                   | R23-11         | [x] Done        | 4e4c0b8ca6 |
+| `MeasuredHeapUsage`                               | R23-11         | [ ] Implemented | dc01a58a50 |
+| `RoughEstimateHeapUsage`                          | R23-11         | [ ] Implemented | dc01a58a50 |
+| `ExecutionTime`                                   | R23-11         | [ ] Implemented | dc01a58a50 |
+| `MemorySectionLocation`                           | R23-11         | [ ] Implemented | dc01a58a50 |
+| `AnalyzedExecutionTime`                           | R23-11         | [ ] Implemented | dc01a58a50 |
+| `MeasuredExecutionTime`                           | R23-11         | [ ] Implemented | dc01a58a50 |
+| `SimulatedExecutionTime`                          | R23-11         | [ ] Implemented | dc01a58a50 |
+| `RoughEstimateOfExecutionTime`                    | R23-11         | [ ] Implemented | dc01a58a50 |
+| `McSupportData`                                   | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
 | `AliasNameSet`                                    | R23-11         | [ ] Implemented | fdcd87110f |
-| `AliasNameAssignment`                             | R23-11         | [x] Done        | fdcd87110f |
-| `McDataInstance`                                  | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `McSwEmulationMethodSupport`                      | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `McParameterElementGroup`                         | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `ImplementationElementInParameterInstanceRef`     | R23-11         | [x] Done        | 4e4c0b8ca6 |
+| `AliasNameAssignment`                             | R23-11         | [ ] Implemented | fdcd87110f |
+| `McDataInstance`                                  | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `McSwEmulationMethodSupport`                      | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `McParameterElementGroup`                         | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `ImplementationElementInParameterInstanceRef`     | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
 | `McFunction`                                      | R23-11         | [ ] Implemented | e3b602904a |
-| `McFunctionDataRefSet`                            | R23-11         | [x] Done        | e3b602904a |
-| `McGroup`                                         | R23-11         | [x] Done        | fe2e714841 |
-| `McGroupDataRefSet`                               | R23-11         | [x] Done        | fe2e714841 |
-| `McDataAccessDetails`                             | R23-11         | [x] Done        | 12970d1222 |
-| `RptSupportData`                                  | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptSwPrototypingAccess`                          | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptComponent`                                    | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptExecutableEntity`                             | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptExecutableEntityEvent`                        | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptImplPolicy`                                   | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptEnablerImplTypeEnum`                          | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptPreparationEnum`                              | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptExecutableEntityProperties`                   | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptExecutionControlEnum`                         | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptServicePointEnum`                             | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptExecutionContext`                             | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptAccessEnum`                                   | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `RptServicePoint`                                 | R23-11         | [x] Done        | 4e4c0b8ca6 |
-| `ServiceDependency`                               | R23-11         | [x] Done        | 3f39ed1e47 |
-| `BswServiceDependency`                            | R23-11         | [x] Done        | 16ed72ebe2 |
-| `RoleBasedBswModuleEntryAssignment`               | R23-11         | [x] Done        | 16ed72ebe2 |
-| `RoleBasedDataTypeAssignment`                     | R23-11         | [x] Done        | 98ada7cb9e |
-| `MaxCommModeEnum`                                 | R23-11         | [x] Done        | 97bc6fa076 |
-| `SupervisedEntityNeeds`                           | R23-11         | [x] Done        | 97bc6fa076 |
-| `ComMgrUserNeeds`                                 | R23-11         | [x] Done        | 97bc6fa076 |
-| `DoIpServiceNeeds`                                | R23-11         | [x] Done        | ed19e28c58 |
+| `McFunctionDataRefSet`                            | R23-11         | [ ] Implemented | e3b602904a |
+| `McGroup`                                         | R23-11         | [ ] Implemented | fe2e714841 |
+| `McGroupDataRefSet`                               | R23-11         | [ ] Implemented | fe2e714841 |
+| `McDataAccessDetails`                             | R23-11         | [ ] Implemented | 12970d1222 |
+| `RptSupportData`                                  | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptSwPrototypingAccess`                          | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptComponent`                                    | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptExecutableEntity`                             | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptExecutableEntityEvent`                        | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptImplPolicy`                                   | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptEnablerImplTypeEnum`                          | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptPreparationEnum`                              | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptExecutableEntityProperties`                   | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptExecutionControlEnum`                         | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptServicePointEnum`                             | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptExecutionContext`                             | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptAccessEnum`                                   | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `RptServicePoint`                                 | R23-11         | [ ] Implemented | 4e4c0b8ca6 |
+| `ServiceDependency`                               | R23-11         | [ ] Implemented | 3f39ed1e47 |
+| `BswServiceDependency`                            | R23-11         | [ ] Implemented | 16ed72ebe2 |
+| `RoleBasedBswModuleEntryAssignment`               | R23-11         | [ ] Implemented | 16ed72ebe2 |
+| `RoleBasedDataTypeAssignment`                     | R23-11         | [ ] Implemented | 98ada7cb9e |
+| `MaxCommModeEnum`                                 | R23-11         | [ ] Implemented | 97bc6fa076 |
+| `SupervisedEntityNeeds`                           | R23-11         | [ ] Implemented | 97bc6fa076 |
+| `ComMgrUserNeeds`                                 | R23-11         | [ ] Implemented | 97bc6fa076 |
+| `DoIpServiceNeeds`                                | R23-11         | [ ] Implemented | ed19e28c58 |
 | `DiagnosticIoControlNeeds`                        | R23-11         | [ ] Implemented | 21bb1840e1 |
 | `DiagnosticEventNeeds`                            | R23-11         | [ ] Implemented | 30ed84fd9e |
-| `DiagEventDebounceTimeBased`                      | R23-11         | [x] Done        | eb9e198676 |
-| `ErrorTracerNeeds`                                | R23-11         | [x] Done        | 8d3c14f9ce |
-| `TracedFailure`                                   | R23-11         | [x] Done        | 8d3c14f9ce |
-| `DevelopmentError`                                | R23-11         | [x] Done        | 8d3c14f9ce |
-| `RuntimeError`                                    | R23-11         | [x] Done        | 8d3c14f9ce |
-| `DiagnosticDataIdentifier`                        | R23-11         | [x] Done        | c2b240c786 |
-| `DiagnosticDynamicDataIdentifier`                 | R23-11         | [x] Done        | 0c273e83f6 |
-| `DiagnosticAbstractDataIdentifier`                | R23-11         | [x] Done        | 41b6041330 |
-| `DiagnosticParameter`                             | R23-11         | [x] Done        | d3d99786e6 |
+| `DiagEventDebounceTimeBased`                      | R23-11         | [ ] Implemented | eb9e198676 |
+| `ErrorTracerNeeds`                                | R23-11         | [ ] Implemented | 8d3c14f9ce |
+| `TracedFailure`                                   | R23-11         | [ ] Implemented | 8d3c14f9ce |
+| `DevelopmentError`                                | R23-11         | [ ] Implemented | 8d3c14f9ce |
+| `RuntimeError`                                    | R23-11         | [ ] Implemented | 8d3c14f9ce |
+| `DiagnosticDataIdentifier`                        | R23-11         | [ ] Implemented | c2b240c786 |
+| `DiagnosticDynamicDataIdentifier`                 | R23-11         | [ ] Implemented | 0c273e83f6 |
+| `DiagnosticAbstractDataIdentifier`                | R23-11         | [ ] Implemented | 41b6041330 |
+| `DiagnosticParameter`                             | R23-11         | [ ] Implemented | d3d99786e6 |
 | `DiagnosticParameterElement`                      | R23-11         | [ ] Pending*    | ce1d504e34 |
 | `DiagnosticParameterIdent`                        | R23-11         | [ ] Pending*    | 097301c776 |
-| `DiagnosticAbstractParameter`                     | R23-11         | [x] Done        | 59a05fadb1 |
+| `DiagnosticAbstractParameter`                     | R23-11         | [ ] Implemented | 59a05fadb1 |
 | `DiagnosticDataElement`                           | R23-11         | [ ] Pending*    | 38af8d9723 |
 | `DiagnosticContributionSet`                       | R23-11         | [ ] Implemented | 2d069e6182 |
-| `DiagnosticProtocol`                              | R23-11         | [x] Done        | 0794b07002 |
-| `TpConnectionIdent`                               | R23-11         | [x] Done        | 99f16acc57 |
+| `DiagnosticProtocol`                              | R23-11         | [ ] Implemented | 0794b07002 |
+| `TpConnectionIdent`                               | R23-11         | [ ] Implemented | 99f16acc57 |
 | `DiagnosticCommonProps`                           | R23-11         | [ ] Implemented | bf46388bdf |
-| `DiagnosticOccurrenceCounterProcessingEnum`       | R23-11         | [x] Done        | fd440f5c79 |
-| `DiagnosticTypeOfDtcSupportedEnum`                | R23-11         | [x] Done        | 4b7d1d2779 |
-| `DiagnosticEventCombinationBehaviorEnum`          | R23-11         | [x] Done        | 6551f74f21 |
-| `DiagnosticEventCombinationReportingBehaviorEnum` | R23-11         | [x] Done        | 6fc691b221 |
-| `DiagnosticCustomServiceInstance`                 | R23-11         | [x] Done        | eaaa35969b |
-| `DiagnosticCustomServiceClass`                    | R23-11         | [x] Done        | 9ec705dd3d |
-| `DiagnosticAuthRole`                              | R23-11         | [x] Done        | 4bbe50304e |
-| `DiagnosticCompareTypeEnum`                       | R23-11         | [x] Done        | 6c2bc4a2ee |
-| `DiagnosticEnvDataCondition`                      | R23-11         | [x] Done        | 27088a4207 |
-| `DiagnosticEnvDataElementCondition`               | R23-11         | [x] Done        | 7530d95780 |
-| `DiagnosticEnvModeCondition`                      | R23-11         | [x] Done        | 8c3d4efc43 |
-| `DiagnosticEnvSwcModeElement`                     | R23-11         | [x] Done        | d778812102 |
-| `DiagnosticEnvBswModeElement`                     | R23-11         | [x] Done        | d3bf11c125 |
-| `DiagnosticSessionControl`                        | R23-11         | [x] Done        | 44743c978a |
+| `DiagnosticOccurrenceCounterProcessingEnum`       | R23-11         | [ ] Implemented | fd440f5c79 |
+| `DiagnosticTypeOfDtcSupportedEnum`                | R23-11         | [ ] Implemented | 4b7d1d2779 |
+| `DiagnosticEventCombinationBehaviorEnum`          | R23-11         | [ ] Implemented | 6551f74f21 |
+| `DiagnosticEventCombinationReportingBehaviorEnum` | R23-11         | [ ] Implemented | 6fc691b221 |
+| `DiagnosticCustomServiceInstance`                 | R23-11         | [ ] Implemented | eaaa35969b |
+| `DiagnosticCustomServiceClass`                    | R23-11         | [ ] Implemented | 9ec705dd3d |
+| `DiagnosticAuthRole`                              | R23-11         | [ ] Implemented | 4bbe50304e |
+| `DiagnosticCompareTypeEnum`                       | R23-11         | [ ] Implemented | 6c2bc4a2ee |
+| `DiagnosticEnvDataCondition`                      | R23-11         | [ ] Implemented | 27088a4207 |
+| `DiagnosticEnvDataElementCondition`               | R23-11         | [ ] Implemented | 7530d95780 |
+| `DiagnosticEnvModeCondition`                      | R23-11         | [ ] Implemented | 8c3d4efc43 |
+| `DiagnosticEnvSwcModeElement`                     | R23-11         | [ ] Implemented | d778812102 |
+| `DiagnosticEnvBswModeElement`                     | R23-11         | [ ] Implemented | d3bf11c125 |
+| `DiagnosticSessionControl`                        | R23-11         | [ ] Implemented | 44743c978a |
 
 ## Group24
 

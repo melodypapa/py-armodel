@@ -16,18 +16,24 @@ from armodel.parser.arxml_parser import ARXMLParser
 NS = "http://autosar.org/schema/r4.0"
 
 
+def _document() -> AUTOSAR:
+    document = AUTOSAR.getInstance()
+    assert document is not None
+    return document
+
+
 @pytest.fixture(autouse=True)
 def reset_autosar():
     """Reset AUTOSAR singleton before each test."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     yield
-    AUTOSAR.getInstance().new()
+    _document().new()
 
 
 @pytest.fixture
 def parser():
     """Create ARXML parser instance."""
-    AUTOSAR.getInstance().new()
+    _document().new()
     return ARXMLParser()
 
 
@@ -41,16 +47,14 @@ class TestGetApplicationCompositeElementInPortInterfaceInstanceRef:
         Test that all ref fields (root, multiple contexts, target) are populated
         in order with DEST attributes.
         """
-        element = ET.fromstring(
-            f"""<PARENT xmlns='{NS}'>
+        element = ET.fromstring(f"""<PARENT xmlns='{NS}'>
                 <LEAF-ELEMENT-IREF>
                     <ROOT-DATA-PROTOTYPE-REF DEST='AUTOSAR-DATA-PROTOTYPE'>/pkg/root</ROOT-DATA-PROTOTYPE-REF>
                     <CONTEXT-DATA-PROTOTYPE-REF DEST='APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE'>/pkg/ctx1</CONTEXT-DATA-PROTOTYPE-REF>
                     <CONTEXT-DATA-PROTOTYPE-REF DEST='APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE'>/pkg/ctx2</CONTEXT-DATA-PROTOTYPE-REF>
                     <TARGET-DATA-PROTOTYPE-REF DEST='APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE'>/pkg/target</TARGET-DATA-PROTOTYPE-REF>
                 </LEAF-ELEMENT-IREF>
-            </PARENT>"""
-        )
+            </PARENT>""")
 
         iref = parser.getApplicationCompositeElementInPortInterfaceInstanceRef(element, "LEAF-ELEMENT-IREF")
 
@@ -66,6 +70,20 @@ class TestGetApplicationCompositeElementInPortInterfaceInstanceRef:
 
         assert iref.getTargetDataPrototypeRef().getValue() == "/pkg/target"
         assert iref.getTargetDataPrototypeRef().getDest() == "APPLICATION-COMPOSITE-ELEMENT-DATA-PROTOTYPE"
+
+    def test_read_checksum_and_timestamp(self, parser):
+        """
+        Test that S/T attributes on LEAF-ELEMENT-IREF are read onto the iref itself.
+        """
+        element = ET.fromstring(f"""<PARENT xmlns='{NS}'>
+                <LEAF-ELEMENT-IREF S='chk-iref' T='2023-11-01T10:00:00Z'/>
+            </PARENT>""")
+
+        iref = parser.getApplicationCompositeElementInPortInterfaceInstanceRef(element, "LEAF-ELEMENT-IREF")
+
+        assert iref is not None
+        assert iref.getChecksum().getValue() == "chk-iref"
+        assert iref.getTimestamp().getValue() == "2023-11-01T10:00:00Z"
 
     def test_read_empty(self, parser):
         """

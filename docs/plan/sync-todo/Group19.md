@@ -54,7 +54,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
 
 ## Queue (dependency-first)
 
-- [x] `ConfigReferenceValue` (input · R3.2.3 markdown · Table 3.40) — commit 7ed4c9a4a (stamped 2026-10-06, # Spec verified: R3.2.3)
+- [ ] `ConfigReferenceValue` (input · R3.2.3 markdown · Table 3.40) — commit 7ed4c9a4a (stamped 2026-10-06, # Spec verified: R3.2.3) — **versions drift re-sync queued per issue #1218** (prior R3.2.3 sync (commit 7ed4c9a4a) kept as audit trail; previous stamp `# Spec verified: R3.2.3` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 7ed4c9a4a): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14951 passed / 0
   - module: M2/AUTOSARTemplates/ECUCDescriptionTemplate.py
   - note (Step 1): R3.2.3-only class — no table in R23-11 or R4.3.1 markdown;
     Table 3.40 AUTOSAR_ECU_Configuration.md l.2284 (pdf_page.py: no caption
@@ -77,14 +87,11 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     `# Spec verified: R3.2.3` marker is in the file; batch mode strips the
     marker (deferred to batch confirmation). Drift found: quoted setter
     return annotation `-> "ConfigReferenceValue"` (Rule 0003).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): tests already existed (abstract rejection / defaults /
       get-set + None no-op — legacy-level test_ECUCDescriptionTemplate.py
       TestConfigReferenceValue) and pass; added test_member_annotations
       pinning Optional[RefType] + bare-name return — seen Red 1 failed
       (`'ConfigReferenceValue' is ConfigReferenceValue`) / 3 passed.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES as-is —
       Base ARObject+ABC (spec abstract) with instantiation guard, single attr
       definition → `definitionRef: Optional[RefType]` PEP 526 under its
@@ -95,7 +102,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       it); quoted self-return is this module's required forward-ref form and
       resolves under get_type_hints (repo Rule 0006 canonical pin). Net code
       change: none; pin test Green 4 passed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): all member docstrings diffed against the corpus — class
       docstring = Table 3.40 Note verbatim + ecuc_sws_3027/3028/3029 class
       requirements (md l.2289/2294/2296/2298; `\_` unescaped, extraction-
@@ -106,7 +112,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       precedent), setter None-no-op sentence appended. Wipe+rewrite would be
       byte-identical — no stale wording, `__init__` has no docstring, blank
       line between attribute blocks (single attr).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): coverage already complete from the R3x-ECUC passes —
       parser test_arxml_parser_ecuc_handlers.py TestConfigReferenceValue
       (DEFINITION-REF value asserted with DEST absent / DEST present /
@@ -116,7 +121,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       "empty case" is the missing/None pair. Ran both + test_os_ecuc_parser.py:
       27 passed; Os_ECUC.arxml full round-trip runs in the 9a suite. No new
       tests needed → no Red observable; nothing to fix.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): none needed — readConfigReferenceValue (parser
       l.13154, setDefinitionRef via getChildElementOptionalRefType) and
       writeConfigReferenceValue (writer l.12736, getDefinitionRef via
@@ -125,7 +129,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       only when present; REFERENCE-VALUE / INSTANCE-REFERENCE-VALUE concrete
       handlers call these base helpers (Rule 0013.1 leveling: ARObject base,
       no readReferrable in the path).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block rewritten — `# Spec:
       R3.2.3/AUTOSAR_ECU_Configuration.md, Table 3.40, l.2284 (R3.2.3)`
       (unverifiable `p.103 (R3.2 Rev 3)` replaced; pdf_page.py has no R3.2.3
@@ -134,7 +137,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       naming note separated (Rule 0001.5 Ref suffix — not a deviation);
       deviation rows now cite the real XSD line + fixture evidence (stale
       "Rule 0019.3" citation removed).
-  - [x] Step 8 — Deviations
     - note (Step 8): two accepted deviations, mirrored inline + tracker:
       (1) definition optional — spec Mul=1 vs XSD minOccurs=0 (group
       CONFIG-REFERENCE-VALUE l.6087); (2) DEST optional — XSD use="required"
@@ -144,7 +146,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       left to its next regen. No missing referenced classes (RefType covers
       the kind-ref target; ConfigReference is the definition-side class, not
       a field type). No placeholder remains.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14951 passed / 0
     failed, lint clean, black clean on touched files); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -156,7 +157,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       __init__.py — outside this class's scope, left for their owning rows); this
       row's files are black-clean and the full suite + npm run lint pass.
 
-- [x] `EcucValueCollection` (input · R23-11 markdown · Table 2.45) — commit b65b2313a (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucValueCollection` (input · R23-11 markdown · Table 2.45) — commit b65b2313a (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit b65b2313a) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit b65b2313a): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14956 passed / 0
   - module: M2/AUTOSARTemplates/ECUCDescriptionTemplate.py
   - note (Step 1): Table 2.45 AUTOSAR_CP_TPS_ECUConfiguration.md l.2949
     (pdf_page.py: no caption hit → direct pypdf caption scan → PDF p.108).
@@ -180,8 +191,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     None-guard, class docstring paraphrased; writer writeARPackageElement
     dispatch has NO EcucValueCollection branch (silent drop on write) —
     the Step 5/6 fix.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): mirrored test_ECUCDescriptionTemplate.py — replaced the
       legacy bare-string test_ecuc_value_collection with the standard set
       (initialization defaults / add chaining + None no-op / set chaining +
@@ -190,7 +199,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       setEcuExtractRef(None) overwrote, class docstring paraphrased +
       member docstrings absent, annotations untyped (KeyError 'value' —
       param named `ref`).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES — Base
       most-derived ARElement (concrete, no instantiation guard), 2 attrs →
       dedicated typed fields `ecucValueRefs: List[RefType]` (addEcucValueRef
@@ -199,7 +207,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       returns self); no fabricated fields; quoted self-return is this
       module's required forward-ref form (no PEP 563; ConfigReferenceValue
       precedent). Green: module suite 112 passed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): old paraphrased class docstring + stale 4-column
       checklist wiped; class docstring = Table 2.45 Note verbatim (Tags
       tail kept, EcucModuleConfigurationValues stamped precedent) +
@@ -212,7 +219,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       appended; `__init__` has no docstring; blank line between attribute
       blocks; members PEP 526 annotated. Diffed against the corpus —
       verbatim.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): coverage mostly pre-existing (parser
       test_arxml_parser_orchestrators test_readEcucValueCollection_full
       asserted field values; dispatch test_ecuc_value_collection;
@@ -224,7 +230,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       NotImplementedError "Unsupported Elements of ARPackage
       <EcucValueCollection>" — save never wrote the file (5 passed,
       1 failed).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6): parser needed nothing (readEcucValueCollection /
       readEcucValueCollectionEcucValues are complete, XSD-ordered,
       matched Rule 0013.2 pairs, single mutator statements). WRITER FIX:
@@ -234,7 +239,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       self.writeEcucValueCollection(...)` next to the ModuleConfiguration
       branch (line ~14450). Green: parser+writer+dispatch suites 484
       passed; round-trip now asserts /System/Extract + both ref values.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block written in source order (mutator-first
       for the `*` attr: addEcucValueRef → getEcucValueRefs; getter-first
       for the 0..1 attr: getEcuExtractRef → setEcuExtractRef) — `# Spec:
@@ -244,7 +248,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       rows; `# Spec verified:` marker NOT written (batch mode — deferred
       to batch confirmation); dispatch note line added (ARPackage.element
       branches both present).
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — both attrs modeled with the Kind-ref
       Ref suffix (naming per Rule 0001.5, not a deviation), RefType is the
       kind-ref target type (EcucModuleConfigurationValues / System are the
@@ -256,7 +259,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       appended to docs/examples/method_deviation_by_class.md; v2 tracker
       is script-generated — left to its next regen (ConfigReferenceValue
       precedent).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14956 passed / 0
     failed, lint + black clean); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -270,7 +272,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       mirrored test file, all 5 touched code files re-checked clean; no
       marker in batch mode.
 
-- [x] `ConfigurationVariant` — AREnum — R3.2.3 markdown · Table 3.11, p.56 — commit 0d9b523a2 (stamped 2026-12-07, # Spec verified: R3.2.3)
+- [ ] `ConfigurationVariant` — AREnum — R3.2.3 markdown · Table 3.11, p.56 — commit 0d9b523a2 (stamped 2026-12-07, # Spec verified: R3.2.3) — **versions drift re-sync queued per issue #1218** (prior R3.2.3 sync (commit 0d9b523a2) kept as audit trail; previous stamp `# Spec verified: R3.2.3` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 0d9b523a2): Deviations; Verify (9a) + confirm (9b) — 9a green (26731 passed / 0 failed,
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 3.11 AUTOSAR_ECU_Configuration.md l.1200; PDF caption
     confirmed on p.56 by direct pypdf scan (pdf_page.py reports no hit because the
@@ -292,8 +304,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     ECUCParameterDefTemplate pkg — same file). Drift: src is an empty stub
     (docstring only, no literals, no `__init__`, no checklist, no marker).
     Not VP-capable (enum); no Rule 0001.10 missing referenced classes.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): added TestConfigurationVariant to both mirrored
       test_ECUCParameterDefTemplate.py copies — instantiation (isinstance AREnum),
       wire-value constant pins, validateEnumValue over all 5 literals + invalid
@@ -302,7 +312,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       failed / 238 deselected — `TypeError: AREnum.__init__() missing 1 required
       positional argument: 'enum_values'` and the literal-comment pin found only
       the docstring stub.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES — Base AREnum
       (Rule 0010), 5 literals 1:1 with Table 3.11 in displayed order, member names
       spec literal → UPPER_SNAKE, values the R3.2.3 XSD `CONFIGURATION-VARIANT`
@@ -311,7 +320,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       (enum has no attributes). Stub had no members to relocate. Green: mirrored
       model suites 19 passed; `armodel.ConfigurationVariant` top-level export
       resolves.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring + all 5 literal comments diffed against the
       R3.2.3 markdown Table 3.11 (l.1205 Note, l.1207-1211 descriptions) and the
       XSD simpleType documentation — verbatim. No `atp.EnumerationLiteralIndex`
@@ -319,7 +327,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       is fabricated (Rule 0001.11/0012 verbatim wins over the generic Rule 0011
       template). `__init__` has no docstring (enum pattern). Wipe+rewrite would
       be byte-identical.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): ADDED TestModuleConfigurationWrite
       .test_round_trip_configuration_variant_wire_tokens in
       test_writer_ecuc_values_variant.py — sets VARIANT-POST-BUILD-LOADABLE (a
@@ -328,7 +335,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       Seen Red: `isinstance(<ARLiteral object>, ConfigurationVariant)` is False —
       readModuleConfiguration used getChildElementOptionalLiteral, so the enum
       type was dropped on parse.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): the enum is consumed by the stamped R3.2.3
       ModuleConfiguration.implementationConfigVariant, whose Rule 0001.10
       placeholder was the R23-11 EcucConfigurationVariantEnum. Since this is the
@@ -344,14 +350,12 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       parser/writer/gate suites 11515 passed, integration 50 passed, gate 3 passed;
       the new round-trip asserts VARIANT-POST-BUILD-LOADABLE — a literal absent
       from the R23-11 placeholder — survives save→reload as ConfigurationVariant.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column enum block written above `__init__` —
       `# Spec: R3.2.3/AUTOSAR_ECU_Configuration.pdf, Table 3.11, p.56` (PDF caption
       verified by direct pypdf scan; pdf_page.py misses it on the U+FB01 ligature),
       `# Columns:` header, `# (no methods)` note naming the consuming class, single
       `[x] __init__` row with release `R3.2.3`; marker deferred to 9b.
       `audit_class.py ConfigurationVariant ModuleConfiguration` → both PASS.
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations for ConfigurationVariant — the 5 literals are
       1:1 with Table 3.11, values are the R3.2.3 XSD wire tokens (Rule 0031), no
       fabricated Tags tail (R3.2.3 XSD/markdown carry no EnumerationLiteralIndex),
@@ -360,7 +364,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       Rule 0001.10 type placeholder (tracker row + checklist deviation #3) was
       RESOLVED in this pass by the real type switch (Steps 5/6). v2 tracker has no
       ConfigurationVariant entry (nothing to reconcile).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a green (26731 passed / 0 failed,
     lint clean, black clean on touched files, audit PASS, validation gate 4 passed);
     9b user-confirmed 2026-12-07, marker `# Spec verified: R3.2.3` written
     - note (Step 9 — PDF page check): `pdf_page.py` originally reported no caption
@@ -378,7 +381,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       empty / lowercase; None no-op), emitted token validates against the bundled
       R3.2.3 XSD (bogus token rejected by the enumeration facet), parser strict
       raises NotImplementedError / warning mode leaves the member unset. 4 passed.
-- [x] `ModuleConfiguration` — ARElement — source TBC (locate table at Step 1) — commit 5cedb145b (stamped 2026-10-06, # Spec verified: R3.2.3)
+- [ ] `ModuleConfiguration` — ARElement — source TBC (locate table at Step 1) — commit 5cedb145b (stamped 2026-10-06, # Spec verified: R3.2.3) — **versions drift re-sync queued per issue #1218** (prior R3.2.3 sync (commit 5cedb145b) kept as audit trail; previous stamp `# Spec verified: R3.2.3` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 5cedb145b): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14964 passed / 0
   - module: M2/AUTOSARTemplates/ECUCDescriptionTemplate.py
   - note (Step 1): R3.2.3-only class — Table 3.30 AUTOSAR_ECU_Configuration.md
     l.1916 (pdf_page.py: no caption hit in the R3.2.3 PDF → markdown line
@@ -416,8 +429,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     has no RECOMMENDED-CONFIGURATION) → recorded in Step 8, switch when the
     class gets its own pass. Container member type is fully synced in the
     same file (Table 3.31) — not a stub.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): mirrored test_ECUCDescriptionTemplate.py had NO
       ModuleConfiguration tests (only the R23-11 sibling
       EcucModuleConfigurationValues) — added the standard set
@@ -426,7 +437,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       get_type_hints member pins). Seen Red 1 failed / 9 passed: container
       docstrings lack the spec "Stereotypes: atpSplitable" tail; the 9
       structural tests pass (R3x-ECUC implementation sound).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES as-is —
       Base most-derived ARElement (concrete), 4 attrs → dedicated typed
       fields (`containers: List[Container]` — Container is an Identifiable
@@ -438,7 +448,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       fabricated fields. Net code change: none (R3x-ECUC implementation
       already spec-shaped); structural tests Green 8 passed (the remaining
       Red is the Step 4 docstring scope).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): all 11 member docstrings + 4 inline `__init__` comments
       re-diffed against the corpus — only the 3 container strings were
       stale (missing "Stereotypes: atpSplitable"); fixed in the inline
@@ -449,7 +458,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       code-behavior notes; `__init__` has no docstring; blank line between
       attribute blocks; PEP 526 annotated members. Wipe+rewrite net diff =
       the 3 container strings; module suite 10 passed.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): coverage mostly pre-existing from the R3x-ECUC passes
       (parser test_arxml_parser_ecuc_handlers.py TestModuleConfiguration —
       full read with all 4 attrs + field-value asserts incl. enum, and the
@@ -462,7 +470,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       first run failed on this test's own expected-string typo
       (expected VARIANT-PRE-COMPLETE vs the XSD's VARIANT-PRE-COMPILE), fixed in
       the test; parser+writer+orchestrator+os-ecuc suites 556 passed.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): none needed — readModuleConfiguration (parser
       l.13230: readIdentifiable + setDefinitionRef /
       setImplementationConfigVariant / setModuleDescriptionRef via optional
@@ -476,7 +483,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       createModuleConfiguration + readModuleConfiguration; writer l.14448
       isinstance ModuleConfiguration → writeModuleConfiguration).
       Rule 0013 chained-mutator greps clean (see Step 9 note).
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column block rewritten in source order (mutator-first
       for the `*` attr: createContainer → getContainers; getter-first for
       the scalar pairs) — `# Spec:
@@ -489,7 +495,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       fixture evidence (stale "Rule 0019.3" citation removed) + the NEW
       Rule 0001.10 placeholder row for the ConfigurationVariant type; test
       column claims now genuinely [x] (model tests added in Step 2).
-  - [x] Step 8 — Deviations
     - note (Step 8): three accepted deviations, mirrored inline + tracker
       (docs/examples/method_deviation_by_class.md, new ModuleConfiguration
       section): (1) definition + implementationConfigVariant optional —
@@ -507,7 +512,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       script-generated — left to its next regen (ConfigReferenceValue
       precedent). Container member type fully synced (Table 3.31, same
       file) — not a stub.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14964 passed / 0
     failed, lint + black clean); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -523,7 +527,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       (Os_ECUC.arxml carries MODULE-CONFIGURATION); black clean on all
       touched files; no marker in batch mode.
 
-- [x] `EcucConfigurationClassEnum` (input · R23-11 markdown/PDF · Table 2.12) — commit eb890b899 (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucConfigurationClassEnum` (input · R23-11 markdown/PDF · Table 2.12) — commit eb890b899 (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit eb890b899) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit eb890b899): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14967 passed / 0
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note: deviation-tracked in method_deviation_by_class_v2.md — review entries at Step 1
   - note (Step 1): Table 2.12 AUTOSAR_CP_TPS_ECUConfiguration.pdf p.52
@@ -547,8 +561,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     column, e.g. "scheduleVariant1"). Class docstring + all 4 literal
     comments already verbatim; no Rule 0001.10 missing types (enum has no
     member types).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): extended TestEcucConfigurationClassEnum in the mirrored
       test_ECUCParameterDefTemplate.py with the enum set — instantiation /
       literal order via getEnumValues (displayed row order) /
@@ -558,7 +570,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       test_configuration_class_literals asserts the Rule 0011 literal values
       ("Link"/"PostBuild"/"PreCompile"/"PublishedInformation") against the
       XSD-uppercase drift.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES after
       the Rule 0011 value fix — 4 literals 1:1 with the Table 2.12 rows, no
       extra/missing member, member names = literal UPPER_CASE (LINK,
@@ -569,7 +580,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       instantiable; Base AREnum (Enumeration header, Rule 0001.1/0010);
       no fabricated members; `armodel.EcucConfigurationClassEnum` top-level
       export resolves. Green: module suite 94 passed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): diffed every string against the PDF Table 2.12 Note +
       literal descriptions (markdown garbled — PDF page text is the
       authority, XSD 00052 docs agree verbatim): class docstring
@@ -579,16 +589,12 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       none (enum pattern). Wipe+rewrite would be byte-identical — no stale
       wording survived (the class was never docstring-synced before this
       pass; nothing pre-wipe remains).
-  - [x] Step 5 — Write reader/writer round-trip test (Red) (N/A: standalone enum — no own XML element; serialized as an attribute value on consuming classes, EcucAbstractConfigurationClass.configClass round-trips there)
-  - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — parser readEcucAbstractConfigurationClass l.11517 / writer writeEcucAbstractConfigurationClass l.10436 already cover CONFIG-CLASS via getChild/setChildElementOptionalLiteral; no parser/writer change)
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): checklist already in the final batch-mode enum shape —
       `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.12, p.52`
       (pdf_page.py caption hit confirms p.52) + `# (no methods)` (the
       skill's AREnum form; reader/writer coverage is the enum value form);
       `# Spec verified:` marker NOT written (batch mode — deferred to batch
       confirmation). No edit needed.
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — the Rule 0011 member-value fix is a
       to-fix completed in this pass (drift, not a deviation row). "No
       deviations" entry + provenance note appended to
@@ -601,7 +607,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       without a spec attribute table") left to the script's next regen
       (batch precedent). No Rule 0001.10 missing referenced classes (enum
       references no model type).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14967 passed / 0
     failed, lint + black clean); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -614,7 +619,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       round-trips incl.); npm run lint clean; black clean on all touched
       files; no marker in batch mode.
 
-- [x] `EcucScopeEnum` (input · R23-11 markdown · Table 2.7) — commit 096c9544f (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucScopeEnum` (input · R23-11 markdown · Table 2.7) — commit 096c9544f (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 096c9544f) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 096c9544f): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14970 passed / 0
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note: deviation-tracked in method_deviation_by_class_v2.md — review entries at Step 1
   - note (Step 1): Table 2.7 AUTOSAR_CP_TPS_ECUConfiguration.md l.1163
@@ -638,8 +653,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     EcucModuleDef/EcucContainerDef subclasses) is consumer-class content,
     not enum content. No Rule 0001.10 missing types; no integration fixture
     carries SCOPE.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): extended TestEcucScopeEnum in the mirrored
       test_ECUCParameterDefTemplate.py with the enum set — instantiation /
       literal order via getEnumValues (displayed row order) /
@@ -648,7 +661,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       cleandoc for the 3.13 dedent trap). Seen Red 1 failed / 3 passed —
       test_scope_literals asserts the Rule 0011 literal values
       ("ECU"/"local") against the XSD-uppercase drift on LOCAL.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES after
       the Rule 0011 value fix — 2 literals 1:1 with the Table 2.7 rows, no
       extra/missing member, member names = literal UPPER_CASE (ECU, LOCAL),
@@ -658,7 +670,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       is instantiable; Base AREnum (Enumeration header, Rule 0001.1/0010);
       no fabricated members; `armodel.EcucScopeEnum` top-level export
       resolves. Green: module suite 97 passed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): diffed every string against the Table 2.7 markdown
       (complete, not garbled; PDF p.46 + XSD 00052 docs agree verbatim):
       class docstring "Possible scope settings for a configuration
@@ -667,16 +678,12 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       enum has no method docstrings and `__init__` has none (enum
       pattern). Wipe+rewrite would be byte-identical — no stale wording
       survived.
-  - [x] Step 5 — Write reader/writer round-trip test (Red) (N/A: standalone enum — no own XML element; serialized as an attribute value on consuming classes, EcucDefinitionElement.scope round-trips there)
-  - [x] Step 6 — Update parser & writer (Green) (N/A: standalone enum — parser readEcucDefinitionElement l.11509 / writer writeEcucDefinitionElement l.10425 already cover SCOPE via getChild/setChildElementOptionalLiteral; no parser/writer change)
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): checklist already in the final batch-mode enum shape —
       `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.7, p.46`
       (pdf_page.py caption hit confirms p.46) + `# (no methods)` (the
       skill's AREnum form; reader/writer coverage is the enum value form);
       `# Spec verified:` marker NOT written (batch mode — deferred to batch
       confirmation). No edit needed.
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — the Rule 0011 member-value fix is a
       to-fix completed in this pass (drift, not a deviation row). "No
       deviations" entry + provenance note appended to
@@ -686,7 +693,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       (batch precedent). No Rule 0001.10 missing referenced classes (enum
       references no model type); no integration fixture carries SCOPE (no
       Rule 0019 case).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14970 passed / 0
     failed, lint + black clean); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -699,7 +705,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       0 failed (integration round-trips incl.); npm run lint clean; black
       clean on all touched files; no marker in batch mode.
 
-- [x] `EcucDestinationUriDefRefType` — RefType — XSD-only (resolved at Step 1; no own table in any corpus) — commit 7047c575f (stamped 2026-10-06, # XSD verified: AUTOSAR_00052.xsd)
+- [ ] `EcucDestinationUriDefRefType` — RefType — XSD-only (resolved at Step 1; no own table in any corpus) — commit 7047c575f (stamped 2026-10-06, # XSD verified: AUTOSAR_00052.xsd) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 7047c575f) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 7047c575f): Deviations; Verify (9a) + confirm (9b) — 9a runs in the batch verification
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note: deviation-tracked in method_deviation_by_class_v2.md — review entries at Step 1
   - note (Step 1): XSD-only class — no PDF/markdown table in R23-11 or R4.3.1 markdown;
@@ -717,8 +733,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     round-trip. Provenance form: `# XSD verified: AUTOSAR_00052.xsd`
     (written at 9b batch confirmation — batch mode). Drift found: fabricated
     pre-sync docstring + legacy 4-column checklist.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): extended TestEcucDestinationUriDefRefType in the mirrored
       test_ECUCParameterDefTemplate.py — added test_inheritance (isinstance
       RefType pin), test_inherited_accessors_roundtrip (setValue/setBase/
@@ -726,14 +740,12 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       nested type's content + attribs), test_class_docstring (XSD-evidence
       pin) + test_init_has_no_docstring. Seen Red 1 failed / 4 passed — the
       docstring pin failed on the fabricated pre-sync docstring.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES as-is —
       the nested complexType contributes no own attribute (DEST maps to the
       inherited RefType.dest; base AR:REF → RefType base, src matches), zero
       own fields declared (no fabrication, no flattening), `__init__` calls
       super() only. Net code change: none; structural tests Green 4 passed
       (the remaining Red is the Step 4 docstring scope).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): wiped the fabricated class docstring, rewrote from the
       XSD evidence (single-line form — the pin compares raw `__doc__`):
       names the DESTINATION-URI-REF nested complexType, its AR:REF extension
@@ -743,7 +755,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       xsd:documentation of its own, so no spec Note exists to copy verbatim).
       `__init__` has no docstring (nothing else to wipe). Green: mirrored
       module 240 passed.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): ADDED parser test_arxml_parser_ecuc_handlers.py
       TestEcucContainerDefDestinationUriRefs (full read of 2 DESTINATION-URI-REF
       via readEcucContainerDef with value/DEST/BASE asserts + absent-wrapper
@@ -754,7 +765,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       observable — getEcucDestinationUriRefs/setEcucDestinationUriRefs
       pre-existed and pass; the tests are the lossless end-to-end proof.
       5 passed.
-  - [x] Step 6 — Update parser & writer (Green) (no change needed — parser
     getEcucDestinationUriRefs l.12948 (BASE/DEST attribs + text into the
     constructed EcucDestinationUriDefRefType, notImplemented guard for foreign
     tags) and writer setEcucDestinationUriRefs l.11283 (DESTINATION-URI-REFS
@@ -762,7 +772,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     present) are matched Rule 0013.2 pairs, single mutator statements, called
     from readEcucContainerDef l.12934 / writeEcucContainerDef in XSD group
     order; no receiver chains added)
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): checklist rebuilt to the final batch-mode 6-column
       XSD-only shape — `# Spec: R23-11/AUTOSAR_00052.xsd, DESTINATION-URI-REF
       nested type (group ECUC-CONTAINER-DEF), line 51614 (XSD-only; no own
@@ -771,7 +780,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       the consuming class EcucContainerDef.destinationUriRefs helpers, note
       line added); `# XSD verified:` marker NOT written (batch mode — deferred
       to batch confirmation).
-  - [x] Step 8 — Deviations
     - note (Step 8): ONE accepted deviation, mirrored inline + tracker
       (docs/examples/method_deviation_by_class.md, new EcucDestinationUriDefRefType
       section): DEST optional in the model (inherited `RefType.dest:
@@ -784,11 +792,20 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       stamped separately). v2 tracker lists the class only in its generated
       "classes without a spec attribute table" appendix — left to the script's
       next regen.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a runs in the batch verification
     pass (2026-10-04); 9b deferred to batch confirmation (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS (single __init__ row), member-annotation gate PASS; 9b still deferred to batch confirmation.
 
-- [x] `EcucBooleanParamDef` — EcucParameterDef — R23-11 markdown · Table 2.15 — commit b40b99238 (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucBooleanParamDef` — EcucParameterDef — R23-11 markdown · Table 2.15 — commit b40b99238 (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit b40b99238) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit b40b99238): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14973 passed /
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 2.15 AUTOSAR_CP_TPS_ECUConfiguration.md l.1495
     (complete, not page-split; pdf_page.py: PDF p.58 caption hit). Concrete
@@ -812,8 +829,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     docstrings missing (Step 4). Not VP-capable (Rule 0020 — Kind=attr
     atpVariation row; no VARIATION-POINT in the XSD complexType). No Rule
     0001.10 missing types (Boolean is a stamped PrimitiveTypes class).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): extended TestEcucBooleanParamDef in the mirrored
       ECUCParameterDefTemplate/test_ECUCParameterDefTemplate.py — added
       test_set_default_value_none_no_op (Rule 0004 None no-op, typed
@@ -822,7 +837,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       EcucBooleanParamDef — quoted self-return, this module's forward-ref
       form, no PEP 563). Seen Red 1 failed / 3 passed — the pin failed on
       the pre-sync bare `Boolean` return annotation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES after
       the Rule 0001.4 annotation fix — 1 attr (defaultValue, Boolean,
       0..1) 1:1 with Table 2.15, field/getter/setter now Optional[Boolean]
@@ -830,7 +844,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       fabricated/ flattened members (inherited derivation/symbolicNameValue/
       withAuto live on the stamped base EcucParameterDef, Table 2.14); no
       Rule 0001.10 missing types. Green: TestEcucBooleanParamDef 4 passed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): pre-sync body carried NO member docstrings/comments
       (nothing stale to wipe — confirmed by diffing the class body against
       the pre-edit state); class docstring already verbatim (Table 2.15
@@ -842,7 +855,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       stamped precedent); setter appended the None-no-op sentence;
       `__init__` has no docstring; blank line between attribute blocks
       (single attr).
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): reader/writer coverage pre-existed complete — parser
       test_arxml_parser_ecuc_handlers.py TestEcucContainerDefParameters
       (DEFAULT-VALUE value asserted via getValue() is True / missing-element
@@ -853,8 +865,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       reload → assert getValue() is True, field values not lengths) — no Red
       observable (both sides pre-existed and pass; the test is the lossless
       end-to-end proof). Ran both files: 226 passed.
-  - [x] Step 6 — Update parser & writer (Green) (no change needed — readEcucBooleanParamDef l.11769 / writeEcucBooleanParamDef l.10554 already form the matched name pair (Rule 0013.2) over the spec-typed getChild/setChildElementOptionalBooleanValue helpers; XML order DEFAULT-VALUE matches the XSD group sequence; no receiver chains added)
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): checklist rewritten to the final batch-mode shape —
       `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.15, p.58`
       (pdf_page.py caption hit confirms p.58) + the `# Columns:` header +
@@ -863,7 +873,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       deferred to batch confirmation). Set-based check passed: checklist ==
       {__init__, getDefaultValue, setDefaultValue}, all covered in the
       mirrored test.
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — the bare-`Boolean` annotations and
       missing chaining return were Rule 0001.4/0003 to-fix drift, completed
       in this pass (not deviation rows). "No deviations" entry + provenance
@@ -871,7 +880,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       EcucBooleanParamDef section). No Rule 0001.10 missing referenced
       classes; no integration fixture carries elements beyond DEFAULT-VALUE
       (no Rule 0019 combine case).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14973 passed /
     0 failed, lint + black clean); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -881,7 +889,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       round-trips incl.); npm run lint clean; black clean on all touched
       files; no marker in batch mode.
 
-- [x] `EcucFloatParamDef` — EcucParameterDef — R23-11 markdown · Table 2.17 — commit 454e47206 (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucFloatParamDef` — EcucParameterDef — R23-11 markdown · Table 2.17 — commit 454e47206 (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 454e47206) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 454e47206): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14977 passed /
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 2.17 AUTOSAR_CP_TPS_ECUConfiguration.md — PAGE-
     SPLIT render: body rows (Class/Package/Note/Base/Aggregated-by/
@@ -910,8 +928,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     docstrings missing (Step 4). Not VP-capable (Rule 0020 — Kind=attr
     atpVariation rows; no VARIATION-POINT in the XSD complexType). No Rule
     0001.10 missing types (Float/Limit are stamped PrimitiveTypes classes).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): extended TestEcucFloatParamDef in the mirrored
       ECUCParameterDefTemplate/test_ECUCParameterDefTemplate.py — added
       test_set_default_value_none_no_op (Rule 0004 None no-op, typed Float
@@ -922,7 +938,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       quoted self-return, this module's forward-ref form, no PEP 563).
       Seen Red 1 failed / 8 passed — the pin failed on the pre-sync bare
       `Float` return annotation.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES after
       the Rule 0001.4 annotation fix — 3 attrs (defaultValue Float, max
       Limit, min Limit; all 0..1) 1:1 with Table 2.17 in displayed order
@@ -932,7 +947,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       (inherited derivation/symbolicNameValue/withAuto live on the stamped
       base EcucParameterDef, Table 2.14); no Rule 0001.10 missing types.
       Green: TestEcucFloatParamDef 9 passed.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): pre-sync body carried NO member docstrings/comments
       (nothing stale to wipe — confirmed by diffing the class body against
       the pre-edit state); class docstring already verbatim (Table 2.17
@@ -946,7 +960,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       verbatim per the stamped module precedent); setters appended the
       None-no-op sentences; `__init__` has no docstring; blank line between
       every attribute block.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Steps 5/6): reader/writer coverage pre-existed complete — parser
       test_arxml_parser_ecuc_handlers.py (DEFAULT-VALUE + MAX/MIN with
       INTERVAL-TYPE read, missing-element None pair) + writer test_writer_
@@ -958,8 +971,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       CLOSED/OPEN interval types, field values not lengths) — no Red
       observable (both sides pre-existed and pass; the test is the lossless
       end-to-end proof). Ran writer+parser+model Float: 236 passed.
-  - [x] Step 6 — Update parser & writer (Green) (no change needed — readEcucFloatParamDef l.11804 / writeEcucFloatParamDef l.10583 already form the matched name pair (Rule 0013.2) over the spec-typed getChild/setChildElementOptionalFloatValue + getChild/setChildLimitElement helpers; XML order DEFAULT-VALUE, MAX, MIN matches the XSD group sequence l.52244; no receiver chains added)
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): checklist rewritten to the final batch-mode shape —
       `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.17, p.62`
       (pdf_page.py caption hit confirms p.62; header-row page cited for the
@@ -970,7 +981,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       mode — deferred to batch confirmation). Set-based check passed:
       checklist == {__init__, get/setDefaultValue, get/setMax, get/setMin},
       all covered in the mirrored test.
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — the bare-`Float`/`Limit` annotations
       and missing chaining returns were Rule 0001.4/0003 to-fix drift,
       completed in this pass (not deviation rows). "No deviations" entry +
@@ -979,7 +989,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       displayed-row-order finding). No Rule 0001.10 missing referenced
       classes; no Rule 0019 combine case (no fixture carries anything
       beyond DEFAULT-VALUE/MAX/MIN).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14977 passed /
     0 failed, lint + black clean); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -989,7 +998,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       (integration round-trips incl.); npm run lint clean; black clean on
       all touched files; no marker in batch mode.
 
-- [x] `EcucForeignReferenceDef` — EcucAbstractExternalReferenceDef — R23-11 markdown · Table 2.31 — commit 958007001 (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucForeignReferenceDef` — EcucAbstractExternalReferenceDef — R23-11 markdown · Table 2.31 — commit 958007001 (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 958007001) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 958007001): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14985 passed /
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 2.31 AUTOSAR_CP_TPS_ECUConfiguration.md l.2009-2016
     (caption l.2007; pdf_page.py: PDF p.75 caption hit). Concrete Class;
@@ -1019,8 +1038,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     0001.10 missing types (String is a stamped PrimitiveTypes class); no
     integration fixture carries ECUC-FOREIGN-REFERENCE-DEF (no Rule 0019
     case).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): extended TestEcucForeignReferenceDef in the mirrored
       ECUCParameterDefTemplate/test_ECUCParameterDefTemplate.py — added
       test_set_destination_type_none_no_op (Rule 0004 None no-op, typed
@@ -1032,7 +1049,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       Seen Red 2 failed / 4 passed — the pin failed on the pre-sync bare
       `String` return annotation; the verbatim test failed on the reflowed
       class docstring (and would fail the paraphrased getter/setter).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES after
       the Rule 0001.4 annotation fix — 1 attr (destinationType, String,
       0..1) 1:1 with Table 2.31, field/getter/setter now Optional[String]
@@ -1041,7 +1057,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       Table 2.28) — no flattening (inherited withAuto lives there); no
       fabricated fields; no Rule 0001.10 missing types. Green: annotations
       Green 5 passed (the remaining Red is the Step 4 docstring scope).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): wiped the class docstring + getter/setter docstrings
       and rewrote fresh — class docstring = Table 2.31 Note verbatim
       (single line, reflow removed) + [TPS_ECUC_02041] / [TPS_ECUC_02042] /
@@ -1054,7 +1069,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       comment already the Note verbatim (kept); `__init__` has no
       docstring; blank line between attribute blocks (single attr).
       Green: TestEcucForeignReferenceDef 6 passed.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): ADDED — parser test_arxml_parser_ecuc_handlers.py
       TestEcucContainerDefReferences.test_readEcucForeignReferenceDef
       (REFERENCES/ECUC-FOREIGN-REFERENCE-DEF via the container dispatch,
@@ -1066,7 +1080,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       <ECUC-FOREIGN-REFERENCE-DEF>"; writer AttributeError (no
       createEcucForeignReferenceDef factory / no writeEcucForeignReferenceDef
       helper) — coverage was entirely absent.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): MODEL: added createEcucForeignReferenceDef factory on
       the stamped aggregator EcucParamConfContainerDef (IsElementExists
       duplicate-check + addElement + references append — sibling factory
@@ -1082,7 +1095,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       writeEcucDestinationUriPolicyReferences. All matched Rule 0013.2 name
       pairs, single mutator statements; imports added alphabetically (no
       re-sort). Green: parser + writer suites 231 passed.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): checklist rewritten to the final batch-mode shape —
       `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.31, p.75`
       (pdf_page.py caption hit confirms p.75) + the `# Columns:` header +
@@ -1095,7 +1107,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       factory). Set-based check passed: checklist == {__init__,
       getDestinationType, setDestinationType}, all covered in the mirrored
       test.
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — the bare-`String` annotations,
       paraphrased/reflowed docstrings were Rule 0001.4/0003 to-fix drift
       completed in this pass (not deviation rows); the absent reader/writer
@@ -1108,7 +1119,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       integration fixture carries ECUC-FOREIGN-REFERENCE-DEF (no Rule 0019
       combine case). v2 tracker has no EcucForeignReferenceDef entry
       (nothing to reconcile there).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14985 passed /
     0 failed, lint + black clean); 9b deferred to batch confirmation
     (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
@@ -1121,7 +1131,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       (integration round-trips incl.); npm run lint clean; black clean on
       all 6 touched code files; no marker in batch mode.
 
-- [x] `EcucLinkerSymbolDef` — EcucAbstractStringParamDef — R23-11 markdown · Table 2.21 — commit 776f61b1d (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucLinkerSymbolDef` — EcucAbstractStringParamDef — R23-11 markdown · Table 2.21 — commit 776f61b1d (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 776f61b1d) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 776f61b1d): Deviations; Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14995 passed / 0
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 2.21 AUTOSAR_CP_TPS_ECUConfiguration.md l.1707-1714
     (caption l.1705; pdf_page.py: PDF p.65 caption hit). Concrete Class
@@ -1158,8 +1178,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     spec attribute table" appendix (nothing to reconcile). No
     integration fixture carries ECUC-LINKER-SYMBOL-DEF (no Rule 0019
     combine case).
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): extended the mirrored
       ECUCParameterDefTemplate/test_ECUCParameterDefTemplate.py —
       TestEcucLinkerSymbolDef.test_inheritance (isinstance pin on the
@@ -1172,7 +1190,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       passed — the docstring pin failed on the missing [TPS_ECUC_02031]
       requirement text; the factory test failed with AttributeError (no
       createEcucLinkerSymbolDef).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES —
       Table 2.21 has an EMPTY attribute column and the class declares
       zero own fields (no fabrication, no flattening; all attrs inherited
@@ -1185,7 +1202,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       module's no-PEP-563 convention, name defined later in the module).
       Green: factory test passes; remaining Red is the Step 4 docstring
       scope only (8 passed / 1 failed at this point).
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): wiped and rewrote the class docstring — Table 2.21
       Note verbatim ("Configuration parameter type for Linker Symbol
       Names like those used to specify memory locations of variables and
@@ -1199,7 +1215,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       factory's docstring is the EcucParamConfContainerDef parameter
       Note verbatim (identical to the stamped sibling factories).
       Green: mirrored file 146 passed.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): new tests/test_armodel/parser/test_arxml_parser_ecuc_handlers.py
       TestEcucLinkerSymbolDefParameters (3 tests: container-site read with
       DEFAULT-VALUE/MAX-LENGTH/MIN-LENGTH inside the CONDITIONAL, minimal read,
@@ -1209,7 +1224,6 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       policy-params dispatch, full save→reload round-trip with value asserts). Seen
       Red 7 failed (3 parser — ECUC-LINKER-SYMBOL-DEF hit notImplemented; 4 writer —
       no helpers/dispatch).
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Step 6): readEcucLinkerSymbolDef/writeEcucLinkerSymbolDef helpers added
       (readEcucParameterDef + CONDITIONAL-wrapper content via the inherited base
       accessors — EcucMultilineStringParamDef pattern; writer mirrors via
@@ -1220,31 +1234,68 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       writeEcucDestinationUriPolicyParameters); createEcucLinkerSymbolDef factory on
       EcucParamConfContainerDef (Step 3); imports added. 7 passed (Green); touched
       suites 384 passed.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): 6-column format, `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf,
       Table 2.21, p.65`, single `__init__` row (Table 2.21 has zero attribute rows —
       Rule 0002 empty-attribute case; reader/writer coverage claimed on the stamped
       base EcucAbstractStringParamDef's rows, EcucMultilineStringParamDef precedent);
       no marker written (unstamped batch).
-  - [x] Step 8 — Deviations
     - note (Step 8): v1 tracker stale `missing` row (ecucLinkerSymbolDefVariant /
       EcucLinkerSymbolDefConditional) resolved to removed (Rule 0015 — XSD-only
       atpVariation split artifact, attribute column empty); missing reader/writer
       coverage fixed in-pass, recorded as no-deviation rows + batch Note in
       method_deviation_by_class.md; v2 tracker appendix needs no reconciliation; no
       open deviation remains.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2026-09-30 (14995 passed / 0
       failed incl. integration round-trips; npm run lint clean; black clean on all
       touched files); 9b deferred to batch confirmation (user instruction)
     - note (Step 9 re-verify 2026-10-04): 9a re-passed on feature/g19-batch-9b (base 42a9a0dc9) — full suite 17607 passed / 0 failed (integration round-trips incl.), ruff + flake8 + mypy (268 files) clean, black clean on touched files, set-based checklist-vs-methods PASS, member-annotation gate PASS; 9b still deferred to batch confirmation.
 
-- [x] `EcucReferenceDef` — EcucAbstractInternalReferenceDef — R23-11 markdown · Table 2.29 (CP_TPS_ECUConfiguration), p.73 — commit 0d4506747 (stamped 2026-10-02, # Spec verified: R23-11)
+- [ ] `EcucReferenceDef` — EcucAbstractInternalReferenceDef — R23-11 markdown · Table 2.29 (CP_TPS_ECUConfiguration), p.73 — commit 0d4506747 (stamped 2026-10-02, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 0d4506747) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 0d4506747): prior 9-step pass completed; per-step evidence retained in git history at commit 0d4506747.
 
-- [x] `EcucSymbolicNameReferenceDef` — EcucAbstractInternalReferenceDef — R4.3.1 markdown · Table 2.34 (AUTOSAR_TPS_ECUConfiguration), p.83 — commit 0d4506747 (stamped 2026-10-02, # Spec verified: R4.3.1)
+- [ ] `EcucSymbolicNameReferenceDef` — EcucAbstractInternalReferenceDef — R4.3.1 markdown · Table 2.34 (AUTOSAR_TPS_ECUConfiguration), p.83 — commit 0d4506747 (stamped 2026-10-02, # Spec verified: R4.3.1) — **versions drift re-sync queued per issue #1218** (prior R4.3.1 sync (commit 0d4506747) kept as audit trail; previous stamp `# Spec verified: R4.3.1` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 0d4506747): prior 9-step pass completed; per-step evidence retained in git history at commit 0d4506747.
 
-- [x] `EcucUriReferenceDef` — EcucAbstractInternalReferenceDef — R23-11 markdown · Table 2.33 (CP_TPS_ECUConfiguration), p.81 — commits 0d4506747 + d495d9ebf (rw completion; stamped 2026-10-02, # Spec verified: R23-11)
+- [ ] `EcucUriReferenceDef` — EcucAbstractInternalReferenceDef — R23-11 markdown · Table 2.33 (CP_TPS_ECUConfiguration), p.81 — commits 0d4506747 + d495d9ebf (rw completion; stamped 2026-10-02, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 0d4506747, d495d9ebf) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 0d4506747): prior 9-step pass completed; per-step evidence retained in git history at commit 0d4506747.
 
-- [x] `EcucConditionFormula` (input · R23-11 PDF · Table 2.43) — REOPENED 2026-10-05 (batch 9b audit, Group B) — commit 86096857a (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucConditionFormula` (input · R23-11 PDF · Table 2.43) — REOPENED 2026-10-05 (batch 9b audit, Group B) — commit 86096857a (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 86096857a) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 86096857a): Deviations; Verify (9a) + confirm (9b) — 9a reruns in the batch verification pass; 9b user-confirmed 2026-10-06 (batch)
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 2.43 AUTOSAR_CP_TPS_ECUConfiguration.pdf p.100. Class
     `<<atpMixedString>>` pure-text formula; Package
@@ -1264,13 +1315,10 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     `writeARObject` absent from the reader/writer entry points (Rule 0025 S/T
     drop) + stale `# Spec verified: R23-11` marker. Not VP-capable (Rule 0020 —
     no VARIATION-POINT in the XSD complexType). No Rule 0001.10 missing types.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): mirror TestEcucConditionFormula already present in both
       test_ECUCParameterDefTemplate.py copies (init defaults / set-get chaining
       on both refs); added the S/T reader + writer coverage in Steps 5/6 (the
       Red is the missing base-helper call, observed by audit_class.py BASE).
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES as-is —
       Base FormulaExpression (most-derived, re-parented 2026-09-25), 2 attrs
       1:1 with Table 2.43 in displayed order, members Optional[RefType] PEP 526
@@ -1278,14 +1326,12 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       flattened fields (the `<<atpMixedString>>` content markings — atpMixedString,
       Stereotypes, Tags — are the class-level stereotype, not attributes). Net
       code change: none.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring + both member Notes + accessor docstrings
       diffed against Table 2.43 — all verbatim (member Notes "The EcucQuery
       serves as a argument for the formula." / "This indicates that the
       referenced query shall return a string.", spec grammar quirk "a argument"
       preserved); setters carry the None-no-op sentence; `__init__` has no
       docstring. Wipe+rewrite would be byte-identical.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): ADDED parser test_arxml_parser_ecuc_handlers.py
       TestEcucConditionSpecification.test_read_condition_formula_checksum_and_timestamp
       (CONDITION-FORMULA with S/T attribs → getChecksum()/getTimestamp()) and
@@ -1293,34 +1339,40 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       .test_writes_checksum_and_timestamp (model S/T → CONDITION-FORMULA S/T
       attribs). Red observable: audit_class.py BASE flagged no base helper call
       (S/T silently dropped) before the fix.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): added `self.readARObject(element, formula)` to
       readEcucConditionFormula (parser l.13588) and
       `self.writeARObject(formula_element, formula)` to writeEcucConditionFormula
       (writer l.11340) — Rule 0025 base-helper symmetry, single call (Rule 0013.1),
       literal accessors dropped; matched Rule 0013.2 name pair, no receiver chains.
       Green: touched suites 420 passed.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): legacy 5-column block converted to the 6-column format in
       source order (getter-first scalar pairs, reader [x] on setter rows / writer
       [x] on getter rows) — `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf,
       Table 2.43, p.100` + `# Columns:` header + per-row `R23-11` release; stale
       `# Spec verified: R23-11` marker STRIPPED (Rule 0023 staleness; batch mode
       — re-stamp deferred to batch confirmation).
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — the legacy checklist shape + missing
       base-helper call were Rule 0023/0025 to-fix drift completed in this pass
       (not deviation rows). The 2026-09-25 re-parent to FormulaExpression is a
       recorded drift fix (docs/plan/atp_mixed_string_hierarchy.md), not a
       deviation. No Rule 0001.10 missing referenced classes (RefType is the
       stamped base; EcucQuery is the destination-side class).
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a reruns in the batch verification pass; 9b user-confirmed 2026-10-06 (batch)
     - note (2026-10-06, batch-9b review): class re-verified PASS (fields/
       docstrings/base/rw coverage all conform); stale tracker `missing` rows
       (ecucQueryRef/ecucQueryStringRef) removed from
       method_deviation_by_class.md (Rule 0014) — no source change.
 
-- [x] `EcucParameterDerivationFormula` (input · R23-11 PDF · Table 2.39) — REOPENED 2026-10-05 (batch 9b audit, Group B) — commit 16bd8cd3d (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucParameterDerivationFormula` (input · R23-11 PDF · Table 2.39) — REOPENED 2026-10-05 (batch 9b audit, Group B) — commit 16bd8cd3d (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit 16bd8cd3d) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit 16bd8cd3d): Deviations; Verify (9a) + confirm (9b) — 9a reruns in the batch verification pass; 9b user-confirmed 2026-10-06 (batch)
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 2.39 AUTOSAR_CP_TPS_ECUConfiguration.pdf p.88. Class
     `<<atpMixedString>>` pure-text formula; Package
@@ -1336,24 +1388,19 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     `readARObject` / `writeARObject` absent from the reader/writer entry points
     (Rule 0025 S/T drop) + stale marker. Not VP-capable (Rule 0020). No Rule
     0001.10 missing types.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): mirror TestEcucParameterDerivationFormula already present
       in both test_ECUCParameterDefTemplate.py copies; added the S/T reader +
       writer coverage in Steps 5/6. Red = audit BASE failure before the fix.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES as-is —
       Base FormulaExpression, 2 attrs 1:1 with Table 2.39 in displayed order,
       members Optional[RefType] PEP 526 under verbatim Notes, None-guarded
       setters returning self; no fabricated/flattened fields. Net code change:
       none.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring + both member Notes ("This is one
       particular EcucQuery used in the calculation formula." / "This indicates
       that the referenced query shall return a string.") + accessor docstrings
       verbatim; setters carry the None-no-op sentence; `__init__` has no
       docstring. Wipe+rewrite would be byte-identical.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): ADDED parser
       TestEcucDerivationSpecification.test_read_calculation_formula_checksum_and_timestamp
       (CALCULATION-FORMULA with S/T attribs) and writer
@@ -1361,18 +1408,15 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       .test_writes_calculation_formula_checksum_and_timestamp (model S/T →
       CALCULATION-FORMULA S/T attribs). Red observable: audit_class.py BASE
       failure before the fix.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): added `self.readARObject(element, formula)` to
       readEcucParameterDerivationFormula (parser l.13581) and
       `self.writeARObject(formula_element, formula)` to
       writeEcucParameterDerivationFormula (writer l.11332) — Rule 0025 symmetry,
       single call, matched Rule 0013.2 pair. Green: touched suites 420 passed.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): legacy 5-column block converted to the 6-column format in
       source order — `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.39,
       p.88` + `# Columns:` header + per-row `R23-11` release; stale marker
       STRIPPED (Rule 0023 staleness; batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — legacy checklist shape + missing
       base-helper call were Rule 0023/0025 to-fix drift. No Rule 0001.10
       missing referenced classes.
@@ -1385,9 +1429,18 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       sentence. Stale tracker `missing` rows (ecucQueryRef/ecucQueryStringRef)
       removed from method_deviation_by_class.md (Rule 0014). Both mirrored
       test classes pin behavior only — no test change needed.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a reruns in the batch verification pass; 9b user-confirmed 2026-10-06 (batch)
 
-- [x] `EcucQueryExpression` (input · R23-11 PDF · Table 2.41) — REOPENED 2026-10-05 (batch 9b audit, Group B) — commit a6ca95862 (stamped 2026-10-06, # Spec verified: R23-11)
+- [ ] `EcucQueryExpression` (input · R23-11 PDF · Table 2.41) — REOPENED 2026-10-05 (batch 9b audit, Group B) — commit a6ca95862 (stamped 2026-10-06, # Spec verified: R23-11) — **versions drift re-sync queued per issue #1218** (prior R23-11 sync (commit a6ca95862) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (commit a6ca95862): Deviations; Verify (9a) + confirm (9b) — 9a reruns in the batch verification pass; 9b user-confirmed 2026-10-06 (batch)
   - module: M2/AUTOSARTemplates/ECUCParameterDefTemplate.py
   - note (Step 1): Table 2.41 AUTOSAR_CP_TPS_ECUConfiguration.pdf p.90. Class
     `<<atpMixedString>>` pure-text formula; Package
@@ -1406,22 +1459,17 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
     `readARObject` / `writeARObject` absent from the inline
     construction sites (Rule 0025 S/T drop) + stale marker. Not VP-capable
     (Rule 0020). No Rule 0001.10 missing types.
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
     - note (Step 2): mirror TestEcucQueryExpression already present in both
       test_ECUCParameterDefTemplate.py copies; added the S/T reader + writer
       coverage in Steps 5/6. Red = audit BASE failure before the fix.
-  - [x] Step 3 — Implement model class (Green)
     - note (Step 3): field-to-spec cross-check both directions PASSES as-is —
       Base ARObject, 2 attrs 1:1 with Table 2.41 in displayed order, members
       Optional[RefType] PEP 526 under verbatim Notes, None-guarded setters
       returning self; no fabricated/flattened fields. Net code change: none.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
     - note (Step 4): class docstring + both member Notes (the long
       "The EcucQueryExpression points to an EcucDefinition Element …" global /
       local wording) + accessor docstrings verbatim; setters carry the None-no-op
       sentence; `__init__` has no docstring. Wipe+rewrite would be byte-identical.
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
     - note (Step 5): ADDED parser
       TestEcucConditionSpecification.test_read_query_expression_checksum_and_timestamp
       (ECUC-QUERY-EXPRESSION with S/T attribs → getChecksum()/getTimestamp()) and
@@ -1429,18 +1477,15 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       .test_writes_query_expression_checksum_and_timestamp (model S/T →
       ECUC-QUERY-EXPRESSION S/T attribs). Red observable: audit_class.py BASE
       failure before the fix.
-  - [x] Step 6 — Update parser & writer (Green)
     - note (Steps 5/6): the class is built inline in the EcucQuery reader/writer,
       so added `self.readARObject(expr_element, expr)` in readEcucQuery (parser
       l.13630) and `self.writeARObject(expr_element, expr)` in writeEcucQuery
       (writer l.11385) — Rule 0025 symmetry, single call. Green: touched suites
       420 passed.
-  - [x] Step 7 — Update checklist comment
     - note (Step 7): legacy 5-column block converted to the 6-column format in
       source order — `# Spec: AUTOSAR_CP_TPS_ECUConfiguration.pdf, Table 2.41,
       p.90` + `# Columns:` header + per-row `R23-11` release; stale marker
       STRIPPED (Rule 0023 staleness; batch mode).
-  - [x] Step 8 — Deviations
     - note (Step 8): No deviations — legacy checklist shape + missing
       base-helper call were Rule 0023/0025 to-fix drift. No Rule 0001.10
       missing referenced classes.
@@ -1452,4 +1497,3 @@ staleness), checklist converted to the 6-column format (Step 7), `readARObject` 
       (configElementDefGlobalRef/LocalRef) removed from
       method_deviation_by_class.md (Rule 0014). Mirrored test class pins
       behavior only — no test change needed.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a reruns in the batch verification pass; 9b user-confirmed 2026-10-06 (batch)

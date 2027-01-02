@@ -950,8 +950,13 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalPositiveInteger(child_element, "QUEUE-LENGTH", com_spec.getQueueLength())
 
     def setApplicationCompositeElementInPortInterfaceInstanceRef(self, element: ET.Element, key: str, iref: Optional[ApplicationCompositeElementInPortInterfaceInstanceRef]):  # noqa E501
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         if iref is not None:
             child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, iref)
             self.setChildElementOptionalRefType(child_element, "ROOT-DATA-PROTOTYPE-REF", iref.getRootDataPrototypeRef())
             for ref in iref.getContextDataPrototypeRefs():
                 self.setChildElementOptionalRefType(child_element, "CONTEXT-DATA-PROTOTYPE-REF", ref)
@@ -3467,6 +3472,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeVariationPointCapable(child_element, mapping)
 
     def writePortInterfaceMappingSet(self, element: ET.Element, mapping_set: PortInterfaceMappingSet):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         self.logger.debug("Set PortInterfaceMappingSet %s", mapping_set.getShortName())
         child_element = ET.SubElement(element, "PORT-INTERFACE-MAPPING-SET")
         self.writeARElement(child_element, mapping_set)

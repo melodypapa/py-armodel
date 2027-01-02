@@ -45,6 +45,7 @@ Input: `Group 2 — PortInterface sets, components, SWC behavior, datatypes` of 
   - [x] Step 7 — Update checklist comment — 6-col, 6 rows (init/get/4×create) with release R23-11; marker deferred to 9b
   - [x] Step 8 — Deviations — none for the class itself (base fixed to ARElement in Step 3; field/accessors/coverage all spec-conformant). Rule 0001.10 reference report (non-blocking): member type PortInterfaceMapping now stamped ✓; concrete subclasses unstamped — TriggerInterfaceMapping queued (Group1.md l.457), VariableAndParameterInterfaceMapping / ClientServerInterfaceMapping / ModeInterfaceMapping NOT queued (future candidates)
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8235 unit + 2 integration round-trip pass, ruff/flake8/black-check clean (black fix for pre-existing test_hw_pin_group_parser.py formatting from commit 69afffcc included, no semantic change); 9b (user-confirmed): Rules 0001.1–0001.7/0011/0012/0013/0014 pass, Rule 0007 package-location check pass (PortInterface/__init__.py non-leaf shape, explicit imports, top-level export True, __mro__[1]=ARElement); base deviation fixed (AtpBlueprintable→ARElement); no remaining deviations; marker written. **XSD-BASE re-sync 2026-12-15**: schema parent group ATP-BLUEPRINTABLE added as first direct base alongside spec most-derived ARElement (`class PortInterfaceMappingSet(AtpBlueprintable, ARElement)`); new heritage test (Red→Green); 9a: 110 model + 39 parser/writer + 3 gate tests, 26850 unit + 50 integration, lint/black clean, `audit_class.py` XSD-BASE now `ok`; 9b user-confirmed; marker re-written
+  - Versions drift pass 2026-12-27 (commit `859e724a9`, `feature/sync-group2`): canonical `# Spec:` citation (dropped bare `(R23-11)` suffix), added `# Releases: R4.0.3 - R26-11` (all 18 schema declarations), added `writePortInterfaceMappingSet` release docstring `R4.0.3 - R26-11` (Rule 0030.6). `# Spec verified: R23-11` unchanged. 9a: `audit_class.py --strict --refresh` PASS (0 failures, 0 warnings), 152 model/parser/writer/0022 + 55 integration tests, lint (flake8/ruff/ty) + black clean; 9b user-confirmed
 - [x] `MetaDataItem` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 4.4 · member type of `MetaDataItemSet.metaDataItem` — **queued 2026-08-31 per user direction "MetaDataItem is dependent class"; Rule 0016.4 stub → same-pass dependency-first sync**) — **finished, stamped `# Spec verified: R23-11`** (commit: e69a0252)
   - [x] Step 1 — Sync members & description from spec — Table 4.4 caption md l.2878, body l.2880–2888; PDF p.98 via pdf_page.py. Class=concrete; Package=...SWComponentTemplate::PortInterface (non-leaf → PortInterface/__init__.py ✓ current location); Base=ARObject → most-derived **ARObject** ✓ current base correct; Aggregated by MetaDataItemSet.metaDataItem ✓; Note verbatim: "This meta-class represents a single meta-data item."; Attribute `length` (PositiveInteger, 0..1, attr) → field `length` ✓, Note verbatim "This attribute determines the length of the MetaDataItem at run-time."; Attribute `metaDataItemType` (md row label "metaDataItem Type" = column-break artifact; XSD mmt.qualifiedName="MetaDataItem.metaDataItemType") (TextValueSpecification, 0..1, aggr) → field `metaDataItemType` ✓, Note verbatim "This aggregation contributes the specification of the concrete meta-data item type." XML (XSD l.81145–81178): group META-DATA-ITEM = LENGTH (POSITIVE-INTEGER) + META-DATA-ITEM-TYPE (TEXT-VALUE-SPECIFICATION); complexType + AR-OBJECT group (no SHORT-NAME). Current code issues: field annotations `PositiveInteger = None` not Optional (Rule 0003); untyped accessor signatures; stale 3-col checklist; no docstrings; setters not None-guarded (ReferenceBase convention)
   - [x] Step 2 — Write model class unit test (Red) — test_PortInterface.py TestMetaDataItem: test_initialization (defaults None + isinstance ARObject + not Referrable), test_length_round_trip + None no-op, test_meta_data_item_type_round_trip + None no-op. RED confirmed: 2 None no-op tests FAILED (setters overwrite with None — no guard)
@@ -55,6 +56,7 @@ Input: `Group 2 — PortInterface sets, components, SWC behavior, datatypes` of 
   - [x] Step 7 — Update checklist comment — 6-col, 5 rows with `# Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.4, p.98 (R23-11)`; reader [x] on set* rows, writer [x] on get* rows, [—] on __init__; marker deferred to 9b
   - [x] Step 8 — Deviations — none (base ARObject ✓; Optional 0..1 fields ✓ Rule 0003; setter shape per Rule 0001.6 ✓; reader/writer coverage via MetaDataItemSet per Rule 0001.7 ✓; member order length→metaDataItemType matches Table 4.4 ✓; docstrings verbatim ✓). No referenced missing classes
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8249 tests passed incl. integration round-trip, ruff/flake8/black-check clean (I001 import-order fix in test_PortInterface.py during gate); 9b (user-confirmed 2026-08-31): Rules 0001.1–0001.7/0011/0012/0013/0014 pass; Rule 0007 package-location check pass (PortInterface/__init__.py non-leaf shape, current location correct); no deviations; marker written
+  - Versions drift pass 2026-12-27 (commit `9a7a7ce22`, `feature/sync-group2`): canonical `# Spec:` citation (dropped bare `(R23-11)` suffix), added `# Releases: R19-11 - R26-11` (all 8 schema declarations); `writeMetaDataItem` converted to additive opt-in (raising stub in `ARXMLWriter`, real body in `ARXMLWriterR19_11` with `R19-11 - R26-11` docstring); `readARObject`/`writeARObject` now called directly on the `MetaDataItem` instance (previously S/T dropped via indirect hit on child `value_spec`); writer test parameterized over active releases + inactive-refusal test. `# Spec verified: R23-11` unchanged. 9a: `audit_class.py --strict --refresh` PASS (0 failures, 0 warnings), 11687 writer/parser + 8 model + 3 0022 gate + 55 integration tests, lint (flake8/ruff/ty) + black clean; 9b user-confirmed
 - [x] `MetaDataItemSet` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 4.5 · after `MetaDataItem` — **dependency synced+stamped 2026-08-31 in-session per user direction**) — **finished, stamped `# Spec verified: R23-11`** (commit: e69a0252)
   - [x] Step 1 — Sync members & description from spec — Table 4.5 caption md l.2892, body l.2894–2902; PDF p.99 via pdf_page.py. Class=concrete; Package=...SWComponentTemplate::PortInterface (non-leaf → PortInterface/__init__.py ✓ current location); Base=ARObject → most-derived **ARObject** ✓ current base correct; Aggregated by SenderReceiverInterface.metaDataItemSet ✓; Note verbatim: "This meta-class represents the ability to define a set of meta-data items to be used in SenderReceiver Interfaces."; Attribute `dataElement` (VariableDataPrototype, *, ref) → field `dataElementRefs` ✓ Rule 0001.5, Note verbatim "This reference identifies the dataElement for which the ordered list of meta-data items is defined."; Attribute `metaDataItem` (ordered) (MetaDataItem, *, aggr) → field `metaDataItems` ✓, Note verbatim "This aggregation represents the ordered definition of meta-data items." (isOrdered=true is a constraint note, not modeled). Method shape: no Referrable children → add*/get* only, no create* ✓ current shape conforms. XML (XSD l.81181–81232): META-DATA-ITEM-SET no SHORT-NAME (AR-OBJECT group); DATA-ELEMENT-REFS wrapper + DATA-ELEMENT-REF (DEST required, VARIABLE-DATA-PROTOTYPE--SUBTYPES-ENUM); META-DATA-ITEMS wrapper + META-DATA-ITEM; nested in SenderReceiverInterface META-DATA-ITEM-SETS (XSD l.104718). Current code issues: no docstrings; untyped accessor signatures; stale 3-col checklist; parser/writer have NO coverage (readSenderReceiverInterface never reads META-DATA-ITEM-SETS). Dependency MetaDataItem (Table 4.4) exists but unstamped stub — reported Step 8 per queue note "(auto-queued, exists)"
   - [x] Step 2 — Write model class unit test (Red) — test_PortInterface.py TestMetaDataItemSet: test_initialization (defaults + isinstance ARObject + not Referrable), test_add_data_element_refs (order + chaining + values), test_add_meta_data_items_ordered (order preservation). RED: no failures — impl already spec-conformant (base/fields/method shape correct); remaining gaps untestable at unit level (docstrings → Step 4, untyped accessor signatures → Step 3)
@@ -65,6 +67,7 @@ Input: `Group 2 — PortInterface sets, components, SWC behavior, datatypes` of 
   - [x] Step 7 — Update checklist comment — 6-col, 5 rows (init/get/add×2 pairs) with `# Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.5, p.99 (R23-11)`; reader [x] on add* rows, writer [x] on get* rows, [—] on __init__; marker deferred to 9b
   - [x] Step 8 — Deviations — none for the class itself (base ARObject ✓; fields dataElementRefs/metaDataItems naming per Rule 0001.5 ✓; add*/get* shape per Rule 0001.6 ✓; reader+writer coverage complete per Rule 0001.7; member order matches Table 4.5 displayed order: dataElement before metaDataItem ✓; docstrings verbatim ✓). Rule 0001.10 reference report (superseded): member type MetaDataItem (Table 4.4) — per user direction "MetaDataItem is dependent class" synced+stamped as dependency before this row; no remaining unstamped references
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8249 tests passed incl. integration round-trip, ruff/flake8/black-check clean; 9b (user-confirmed 2026-08-31): Rules 0001.1–0001.7/0011/0012/0013/0014 pass; Rule 0007 package-location check pass (PortInterface/__init__.py non-leaf shape, current location correct); no deviations; marker written
+  - Versions drift pass 2026-12-27 (commit `9209d4372`, `feature/sync-group2`): canonical `# Spec:` citation (dropped bare `(R23-11)` suffix), added `# Releases: R19-11 - R26-11` (all 8 schema declarations); `writeMetaDataItemSet` converted to additive opt-in (raising stub in `ARXMLWriter`, real body in `ARXMLWriterR19_11` with `R19-11 - R26-11` docstring); `readARObject`/`writeARObject` now called directly on the `MetaDataItemSet` instance (previously S/T dropped via indirect hit on child `MetaDataItem`/`RefType`); `ARXMLWriterR19_11.writeSenderReceiverInterface` adds the META-DATA-ITEM-SETS wiring (R4.3.1 generated override omits R19-11+ tags); writer test fixture parameterized over all 8 active releases (`R19-11`–`R26-11`, incl. `R22-11`) + inactive-refusal test, S/T assertions on set and item, SenderReceiverInterface round-trip fixture paired with `ARXMLWriterR23_11`; regenerated `docs/plan/writer/version-writer-class-table.md`. `# Spec verified: R23-11` unchanged. 9a: `audit_class.py --strict --refresh` PASS (0 failures, 0 warnings), 28068 tests passed + 1 skipped, lint (flake8/ruff/ty) + black clean; 9b user-confirmed
 - [x] `ApplicationCompositeElementInPortInterfaceInstanceRef` (tracker input · **spec CORRECTED 2026-08-31 per-class Phase 0: R23-11 markdown Table D.17 (CP_TPS_SoftwareComponentTemplate.md l.28228–28249, PDF p.953 — appendix letter-numbered table missed by numeric-regex tooling), R4.3.1 Table F.6 fallback exists; NOT XSD-only** — user-confirmed "按 R23-11 Table D.17 同步修正本类并更新队列标注") — **finished, stamped `# Spec verified: R23-11`** (commit: 399b6477) — Package=...PortInterface::InstanceRefs (leaf → InstanceRefs.py ✓); Base=ARObject, AtpInstanceRef → most-derived AtpInstanceRef ✓ current; Note empty → no class docstring; Aggregated by CompositeNetworkRepresentation.leafElement + SubElementMapping.first/secondElement (both wired). Attrs: base (DataInterface, 0..1, ref; XSD skips serialization) / contextDataPrototype (AppCompositeElementDataPrototype, `*`, ref, ordered) / rootDataPrototype (AutosarDataPrototype, 0..1, ref) / targetDataPrototype (AppCompositeElementDataPrototype, 0..1, ref)
   - [x] Step 1 — Sync members & description from spec — Table D.17 caption md l.28249, body l.28228–28247 (split across Figure D.17/D.18 images in md rendering); PDF p.953 (pypdf direct scan — pdf_page.py numeric-table regex misses letter-numbered appendix tables). Class=concrete; Package=...PortInterface::InstanceRefs (leaf → InstanceRefs.py ✓); Base=ARObject, AtpInstanceRef → most-derived **AtpInstanceRef** ✓ current base correct (abstract, no own attr table, not queued); Note row EMPTY → no class docstring (Rule 0012: nothing to copy); Aggregated by ✓ (both consumers wired). Attribute rows (displayed order): `base` (DataInterface, 0..1, ref; Note "This represents the SenderReceiverInterface that acts as the base in this InstanceRef definition" + Stereotypes atpDerived dropped; **XSD l.3174 "Association <<atpDerived>>base skipped" → no XML element, reader/writer [—]**); `contextDataPrototype (ordered)` (ApplicationCompositeElementDataPrototype, `*`, ref, xml.sequenceOffset=20; Note "This represents a context ApplicationCompositeDataPrototype"); `rootDataPrototype` (AutosarDataPrototype, 0..1, ref, offset=15; Note "This refers to the dataPrototype which is typed by the ApplicationDatatype in which which the target can be found." — md wins over XSD's missing-space "theApplicationDatatype"); `targetDataPrototype` (ApplicationCompositeElementDataPrototype, 0..1, ref, offset=30; Note "This represents the referenced ApplicationCompositeDataPrototype."). XML order: ROOT(15) → CONTEXT(20) → TARGET(30); DEST enums per XSD l.3183/3196/3209. Current code issues: contextDataPrototype single field `RefType` vs spec `*` (Rule 0004/0001.5 violation — type/shape deviation, recorded in docs/examples/method_deviation_by_class.md l.1818/2056); untyped signatures; no docstrings; stale 3-col checklist; reader/writer drop CONTEXT-DATA-PROTOTYPE-REF entirely
   - [x] Step 2 — Write model class unit test (Red) — test_InstanceRefs.py TestApplicationCompositeElementInPortInterfaceInstanceRef rewritten to spec shape (9 tests: init defaults + isinstance AtpInstanceRef; base/root/target round-trip + None no-op; contextDataPrototypeRefs add×2 in order + None no-op); test_PortInterface_Comprehensive.py old singular-form assertions updated to add*/get* (only consumers of the old API were these two test files). RED confirmed: 7 FAILED (3× AttributeError getContextDataPrototypeRefs/addContextDataPrototypeRef missing + 4× None no-op overwrite)
@@ -75,398 +78,437 @@ Input: `Group 2 — PortInterface sets, components, SWC behavior, datatypes` of 
   - [x] Step 7 — Update checklist comment — 6-col, 9 rows (init + base get/set [—]/[—] + context get/add + root/target get/set pairs) with `# Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table D.17, p.953 (R23-11)`; marker deferred to 9b
   - [x] Step 8 — Deviations — the recorded `type (spec many vs py single)` deviation for this class (docs/examples/method_deviation_by_class.md, `## ApplicationCompositeElementInPortInterfaceInstanceRef` block) is now RESOLVED: row removed, replaced with "No deviations" note (Rule 0014 to-fix done). NOTE: a STALE identical deviation row exists under a different class block (…DataElements::InstanceRefs / SwcInternalBehavior/InstanceRefsUsage.py, whose field is already a list) — out of scope for this class, flagged for that class's next sync pass. No remaining deviations for this class
   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8263 tests passed incl. integration round-trip, ruff/flake8/black-check clean; 9b (user-confirmed 2026-08-31): Rules 0001.1–0001.7/0011/0012/0013/0014 pass; Rule 0007 package-location check pass (InstanceRefs.py leaf shape, current location correct); deviation resolved & removed; marker written
-- [x] `SymbolProps` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.21) — **already verified (`# Spec verified: R23-11`, SWComponentTemplate/Components/__init__.py l.333; commit 2d21a910)** — sub-checklist flipped 2026-09-04 per already-verified short-circuit: marker present in source + quick deviation check clean (base ImplementationProps most-derived ✓, zero own attributes per Table 5.21 ✓, class Note verbatim ✓, inherited symbol reader/writer coverage ✓, six-column checklist with release column ✓)
-  - [x] Step 1 — Sync members & description from spec — Table 5.21 caption md l.8351, body l.8353–8360; PDF p.288 via pdf_page.py. Class=concrete; Package=...SWComponentTemplate::Components (non-leaf → Components/__init__.py ✓ current location); Base=ARObject, ImplementationProps, Referrable → most-derived **ImplementationProps** ✓ current base correct (abstract Table 5.20 p.287, already carries get/setSymbol + `symbol: Optional[CIdentifier]` + SYMBOL serialization in read/writeImplementationProps); Note verbatim captured (class docstring); Attribute row "-" → **no own fields** (previous class body already minimal-correct); Aggregated by AtomicSwComponentType.symbolProps + ImplementationDataType.symbolProps (+ namespace/eventSymbolName consumers) ✓ both main paths wired
-  - [x] Step 2 — Write model class unit test (Red) — test_Components.py: old inline test_SymbolProps method replaced by dedicated TestSymbolProps class (3 tests: init defaults + isinstance ImplementationProps; inherited symbol round-trip + None no-op; class docstring verbatim). RED confirmed: 1 FAILED (docstring None) + CIdentifier ctor misuse in test fixed (CIdentifier().setValue)
-  - [x] Step 3 — Implement model class (Green) — no field/method changes needed (zero-attribute class); GREEN: 35 passed
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class docstring = Table 5.21 Note verbatim (test-asserted with .strip()); no member docstrings existed (zero own members, nothing stale to wipe); checklist rewritten to 6-col
-  - [x] Step 5 — Write reader/writer round-trip test (Red→N/A) — new parser/ test_symbol_props.py (3 tests: SHORT-NAME + SYMBOL field values via readImplementationDataTypeSymbolProps; no-SYMBOL-PROPS → None; SYMBOL-PROPS without SYMBOL → symbol None) and writer/ test_symbol_props.py (3 tests: field values; no props → no element; props without symbol → no SYMBOL child). Coverage already existed (readSymbolProps↔writeSymbolProps wired to AtomicSwc + ImplementationDataType) → 6 passed immediately, no Red failure possible; zero parser/writer change needed (Rule 0018 N/A-with-evidence)
-  - [x] Step 6 — Update parser & writer (Green) — no change: matched name pairs already present (readSymbolProps→readImplementationProps mutators; writeSymbolProps→writeImplementationProps getters); GREEN: 6 passed
-  - [x] Step 7 — Update checklist comment — 6-col, single __init__ row ([—] reader / [—] writer: no own XML members; symbol rows live on the stamped base ImplementationProps Table 5.20 checklist) with `# Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.21, p.288 (R23-11)`; marker deferred to 9b
-  - [x] Step 8 — Deviations — none; no placeholders; no Step-3 referenced missing classes (member types: CIdentifier primitive only)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — marker already present in source (SWComponentTemplate/Components/__init__.py, commit 2d21a910); 9a automated gates and 9b confirmation satisfied via the already-verified short-circuit (marker + clean deviation check); no re-stamp needed
-- [x] `PPortPrototype` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.6) — commit `09273330`
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
-- [x] `RPortPrototype` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.5) — commit `2cd6f3c4`
-  - [x] Step 1 — Sync members & description from spec — Note: "Component port requiring a certain port interface."; mayBeUnconnected (Boolean 0..1 attr), requiredInterface (PortInterface 0..1 tref); markdown table sits above the title line
-  - [x] Step 2 — Write model class unit test (Red) — TestRPortPrototype: 3 failed (docstring, None guards)
-  - [x] Step 3 — Implement model class (Green) — Optional annotations, None no-op guards, verbatim docstrings
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — REQUIRED-INTERFACE-TREF + REQUIRED-COM-SPECS already green; MAY-BE-UNCONNECTED added
-  - [x] Step 6 — Update parser & writer (Green) — added MAY-BE-UNCONNECTED parse/write (was silently dropped)
-  - [x] Step 7 — Update checklist comment — 6-col, 5 rows
-  - [x] Step 8 — Deviations — requiredInterfaceTRef: TRefType vs PDF PortInterface; mayBeUnconnected deviation resolved by AR*→standard primitive rename
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 8293 tests / ruff / black green; Rule 0007 passed
-- [x] `PRPortPrototype` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.7) — **already verified (`# Spec verified: R23-11`, SWComponentTemplate/Components/__init__.py l.778; commit f6f94aaf; XSD-BASE re-sync 2026-12-15: f752eafee)** — sub-checklist completed 2026-09-04 per already-verified short-circuit: marker present in source + spec/XSD shape clean (AtpPrototype heritage, providedRequiredInterfaceTRef 0..1 tref, matching parser/writer accessors, verbatim notes, six-column checklist); stale type deviation removed from method_deviation_by_class_v2.md; Step 9b user-confirmed 2026-09-04 — **2026-09-26 stamp audit: the claimed l.778 marker was found ABSENT from src (the checklist had only the `# Spec:` line — record-vs-src mismatch) → user 9b re-confirmed; `# Spec verified: R23-11` written after the `# Spec:` line (stamp commit: 043de7436)**
-  - note (2026-12-13, `XSD-BASE`): direct base `AbstractProvidedPortPrototype` but the R23-11 complexType sequences `ABSTRACT-REQUIRED-PORT-PROTOTYPE` (→ `AbstractRequiredPortPrototype`) as the parent group — the re-sync must settle the branch and move the members with it. Proposed source: AUTOSAR_CP_TPS_SoftwareComponentTemplate Table 3.7 (PDF-based, R23-11 corpus).
-  - [x] Step 1 — Sync members & description from spec — Table 3.7 caption md l.2076, body l.2078–2086; PDF p.68 via pdf_page.py. Class=concrete; Package=...SWComponentTemplate::Components (non-leaf → Components/__init__.py ✓ current location); Base=ARObject, AbstractProvidedPortPrototype, AbstractRequiredPortPrototype, AtpBlueprintable, AtpFeature, AtpPrototype, Identifiable, MultilanguageReferrable, PortPrototype, Referrable → most-derived **AtpPrototype** (via PortPrototype) ✓ current inheritance correct; Aggregated by AtpClassifier.atpFeature, SwComponentType.port ✓; Note verbatim: "This kind of PortPrototype can take the role of both a required and a provided PortPrototype."; Attribute `providedRequiredInterface` (PortInterface, 0..1, tref) → field `providedRequiredInterfaceTRef` ✓ Rule 0001.5, Note verbatim "This represents the PortInterface used to type the PRPortPrototype Stereotypes: isOfType". Current code issues: parser/writer method name mismatch (setProvidedRequiredInterface vs setProvidedRequiredInterfaceTRef) causing silent round-trip drop; no docstrings; old 3-col checklist; no # Spec verified marker
-  - [x] Step 2 — Write model class unit test (Red) — test_Components.py TestPRPortPrototype: test_pr_port_prototype_initialization (defaults + isinstance chain incl. both abstract bases), test_provided_required_interface_tref_round_trip (round-trip + None no-op). RED confirmed: tests passed (impl already correct for model)
-  - [x] Step 3 — Implement model class (Green) — field already PEP 526 `providedRequiredInterfaceTRef: Optional[TRefType] = None`; typed signatures get/set with None-guarded setter returning self ✓. GREEN: 2/2 pass
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class docstring = Note verbatim ("This kind of PortPrototype can take the role of both a required and a provided PortPrototype."); inline `__init__` comment + getter/setter docstrings = attribute Note verbatim ("This represents the PortInterface used to type the PRPortPrototype Stereotypes: isOfType"); guarded setter appends None-no-op sentence
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — new parser/test_pr_port_prototype.py (field values + empty-wrapper). RED confirmed: 2/2 FAILED AttributeError (writer called getProvidedRequiredInterface, parser called setProvidedRequiredInterface — both missing TRef suffix)
-  - [x] Step 6 — Update parser & writer (Green) — parser: readPRPortPrototype uses setProvidedRequiredInterfaceTRef; writer: writePRPortPrototype uses getProvidedRequiredInterfaceTRef; fixed existing test_writer_sw_component.py method call. GREEN: 5/5 pass (2 new + 2 writer + 1 annotation round-trip)
-  - [x] Step 7 — Update checklist comment — 6-col, 3 rows (init/get/set) with `# Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.7, p.68 (R23-11)` and `# Spec verified: R23-11`; reader [x] on set row, writer [x] on get row, [—] on __init__
-  - [x] Step 8 — Deviations — none for the class itself (base chain correct via AtpPrototype→AtpBlueprintable; field/accessors spec-conformant; reader/writer coverage complete; member order matches Table 3.7; docstrings verbatim). No referenced missing classes
-   - [x] Step 9 — Verify (9a) + confirm (9b) — already-verified short-circuit: focused model/parser tests 37 passed; ruff, flake8, and Black checks clean; source marker and spec/XSD audit confirmed; stale type deviation removed. **XSD-BASE re-sync 2026-12-15**: base order settled to `class PRPortPrototype(AbstractRequiredPortPrototype, AbstractProvidedPortPrototype)` (schema parent group first, parallel spec branch retained); new heritage test (Red→Green); 9a: 27 model + 135 parser/writer tests, 26851 unit + 50 integration, lint/black clean, `audit_class.py` SPEC-BASE + XSD-BASE both `ok`; 9b user-confirmed; marker re-written
-- [x] `PortGroup` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 4.94) — **already verified (`# Spec verified: R23-11`, SWComponentTemplate/Components/__init__.py l.813; commit d6512dbbe)** — sub-checklist flipped 2026-09-04 per already-verified short-circuit: marker present in source + quick deviation check clean (base AtpStructureElement most-derived ✓, extra VariationPointCapable = standing framework-infra decision; class Note verbatim ✓; innerGroup→innerGroupIRefs / outerPort→outerPortRefs Rule 0001.5 ✓; attr Notes verbatim, Stereotypes/Tags dropped per Rule 0012.2.5.2; member type InnerPortGroupInCompositionInstanceRef stamped; 6-col checklist w/ release col, reader [x] add* / writer [x] get*). Prior session completed the full 9-step pass but never flipped the sub-checklist
-  - [x] Step 1 — Sync members & description from spec — Table 4.94, p.203; most-derived base AtpStructureElement; members `innerGroup` → `innerGroupIRefs`, `outerPort` → `outerPortRefs`
-  - [x] Step 2 — Write model class unit test (Red) — satisfied by the prior full 9-step pass (commit d6512dbbe); marker present per the already-verified short-circuit
-  - [x] Step 3 — Implement model class (Green) — typed ref lists with None-guarded `add*`/`get*` accessors returning self
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note and attribute Notes verbatim; Stereotypes/Tags tails dropped per Rule 0012.2.5.2
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — member type `InnerPortGroupInCompositionInstanceRef` is stamped; coverage exercised through the consumer paths
-  - [x] Step 6 — Update parser & writer (Green) — matched name pairs (reader `add*` ↔ writer `get*`) over `innerGroupIRefs`/`outerPortRefs`
-  - [x] Step 7 — Update checklist comment — six-column R23-11 checklist with release column
-  - [x] Step 8 — Deviations — none for the class; extra base VariationPointCapable = standing framework-infra decision (per the Identifiable standing decision)
-  - [x] Step 9 — Verify (9a) + confirm (9b) — marker already present in source (SWComponentTemplate/Components/__init__.py, commit d6512dbbe); sub-checklist written retroactively 2026-09-11 per the already-verified short-circuit
-- [x] `InnerPortGroupInCompositionInstanceRef` (tracker input · **spec CORRECTED per-class Phase 0: R23-11 markdown Table D.4 (CP_TPS_SoftwareComponentTemplate.md l.27985, PDF p.943 — appendix letter-numbered table missed by numeric-regex tooling, same as D.17 case), NOT XSD-only** · — member type of `PortGroup.innerGroup`) — Package=...Components::InstanceRefs (leaf → InstanceRefs.py ✓); Base=ARObject, AtpInstanceRef → most-derived AtpInstanceRef ✓ current; Note empty → no class docstring; Aggregated by PortGroup.innerGroup ✓. Attrs: base (CompositionSwComponentType, 0..1, ref, atpDerived → no XML) / context (ordered) (SwComponentPrototype, `*`, ref, CONTEXT-REF, DEST SW-COMPONENT-PROTOTYPE--SUBTYPES-ENUM, seqOffset 20) / target (PortGroup, 0..1, ref, TARGET-REF, DEST PORT-GROUP--SUBTYPES-ENUM, seqOffset 30); current code drops CONTEXT-REF in both reader (parser L5655 commented) and writer (writer L1770 commented) — sync commit: 919fbc0d1
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b) (commit fa935d8f)
-- [x] `RTEEvent` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.9 (abstract) · parent of `InitEvent`/`BackgroundEvent` below and member type of `SwcInternalBehavior.event` · direct parent `AbstractEvent` Table 7.8 stamped ✓) — **finished, stamped `# Spec verified: R23-11`** (commit: f0483d57)
-  - [x] Step 1 — Sync members & description from spec — Table 7.9 caption md l.15342, body l.15344–15353; PDF p.541 via pdf_page.py. Class=abstract (TypeError guard ✓ current); Package=...SwcInternalBehavior::RTEEvents (leaf → RTEEvents.py ✓ current location); Base=ARObject, AbstractEvent, AtpClassifier, AtpFeature, AtpStructureElement, Identifiable, MultilanguageReferrable, Referrable → most-derived **AtpStructureElement** (+ separate AbstractEvent branch) ✓ both current bases present; extra base `VariationPointCapable` NOT in spec Base — framework infra per Identifiable standing decision, raise at 9b (inherited open deviation, do not re-litigate); Aggregated by AtpClassifier.atpFeature + SwcInternalBehavior.event ✓; Note verbatim: "Abstract base class for all RTE-related events" (**no trailing period** — current docstring has one); Attribute `disabledMode` (ModeDeclaration, *, iref; InstanceRef implemented by RModeInAtomicSwcInstanceRef; Stereotypes atpSplitable + Tags dropped per Rule 0012.2.5.2) → field `disabledModeIRefs` ✓ Rule 0001.5, Note verbatim "Reference to the Modes that disable the Event."; Attribute `startOnEvent` (RunnableEntity, 0..1, ref) → field `startOnEventRef` ✓, Note verbatim "The referenced RunnableEntity starts when the corresponding RTEEvent is raised."; XML (XSD l.100353–100380): group RTE-EVENT = DISABLED-MODE-IREFS (wrapper, choice unbounded DISABLED-MODE-IREF type R-MODE-IN-ATOMIC-SWC-INSTANCE-REF) → START-ON-EVENT-REF (RefType + DEST). Current code issues: class docstring trailing period (not verbatim); `startOnEventRef: "RefType" = None` missing Optional (Rule 0003); untyped accessor signatures; addDisabledModeIRef no None guard (convention per stamped SwcModeSwitchEvent.addModeIRef); docstrings paraphrases (Rule 0001.4); stale 4-col checklist; parser readRTEEvent direct field writes (`event.startOnEventRef =`, `event.activationReasonRepresentationRef =` — Rule 0013); writer setRTEEvent field read `event.startOnEventRef` (Rule 0013)
-  - [x] Step 2 — Write model class unit test (Red) — test_RTEEvents.py TestRTEEvent rewritten to spec shape: test_abstract_class_cannot_be_instantiated, test_initialization (defaults + isinstance AtpStructureElement/AbstractEvent/Identifiable via concrete InitEvent), test_class_docstring_verbatim (strip), test_add_disabled_mode_irefs (add×2 order + chaining + None no-op), test_start_on_event_ref_round_trip (round-trip + None no-op). RED confirmed: 3 FAILED (docstring trailing period; addDisabledModeIRef appends None; setStartOnEventRef overwrites with None), 2 passed (abstract guard, init)
-  - [x] Step 3 — Implement model class (Green) — `startOnEventRef: Optional[RefType] = None` (Rule 0003 fix); typed signatures: getDisabledModeIRefs -> List[RModeInAtomicSwcInstanceRef], addDisabledModeIRef(value: Optional[RModeInAtomicSwcInstanceRef]) -> "RTEEvent" with None guard, getStartOnEventRef -> Optional[RefType], setStartOnEventRef(value: Optional[RefType]) -> "RTEEvent" with None guard. GREEN: 23/24 pass — the remaining failure is test_class_docstring_verbatim, expected to stay Red until Step 4 (docstring artifact)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — old paraphrase docstrings wiped (class + 4 methods); class docstring = Note verbatim "Abstract base class for all RTE-related events" (no trailing period, single-line form); inline `__init__` comments + getter docstrings + setter/add docstrings = attribute Notes verbatim; guarded setter appends None-no-op sentence; GREEN: 24/24 pass (test_class_docstring_verbatim now green)
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — parser/ test_rte_event.py extended (test_disabled_mode_irefs: 2 DISABLED-MODE-IREF field values incl. DEST attrs + optional-ref absence + START-ON-EVENT-REF; test_no_disabled_mode_irefs: empty case) + new writer/ test_rte_event.py (test_write_field_values: wrapper + 2 irefs + DEST attrs + XSD order DISABLED-MODE-IREFS < START-ON-EVENT-REF; test_write_empty_event). RED→N/A with evidence: 6/6 passed immediately — reader (readRTEEvent DISABLED-MODE-IREFS loop + START-ON-EVENT-REF) and writer (setRTEEvent) coverage already exist; no silent round-trip drop; no Red failure possible
-  - [x] Step 6 — Update parser & writer (Green) — parser readRTEEvent: `event.setActivationReasonRepresentationRef(...)` + `event.setStartOnEventRef(...)` (was direct field writes — Rule 0013); writer setRTEEvent: `event.getStartOnEventRef()` (was direct field read — Rule 0013); DISABLED-MODE-IREFS loop already mutator-shaped (getRModeInAtomicSwcInstanceRef → addDisabledModeIRef ✓). Behavior-preserving refactor. GREEN: 30/30 pass (6 reader/writer + 24 model)
-  - [x] Step 7 — Update checklist comment — 6-col, 5 rows (init + getDisabledModeIRefs/addDisabledModeIRef + getStartOnEventRef/setStartOnEventRef) with `# Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 7.9, p.541 (R23-11)`; reader [x] on add*/set* rows, writer [x] on get* rows, [—] on __init__; marker deferred to 9b
-  - [x] Step 8 — Deviations — none for the class itself (bases AtpStructureElement+AbstractEvent both spec-listed ✓; disabledModeIRefs/startOnEventRef naming per Rule 0001.5 ✓; Optional/guards/typed signatures ✓; reader+writer coverage complete ✓; member order matches Table 7.9 displayed order disabledMode→startOnEvent ✓; docstrings verbatim ✓). Extra base VariationPointCapable not in spec Base — framework infra per Identifiable standing decision, raised at 9b as inherited open deviation (no tracker row). Rule 0001.10 reference report (non-blocking): iref member type RModeInAtomicSwcInstanceRef (Components/InstanceRefs.py l.130) UNSTAMPED and not queued — future candidate; cross-layer mismatch flagged for its pass: writer setRModeInAtomicSwcInstanceRef writes "BASE" (arxml_writer l.2860) vs parser reads "BASE-REF" (arxml_parser l.4446), while XSD l.95089 skips <<atpDerived>>base entirely
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8525 tests passed (unit + integration round-trip), ruff/flake8/black-check clean; 9b (user-approved 2026-09-04): Rules 0001.1–0001.7/0011/0012/0013/0014 pass, Rule 0007 package-location pass (RTEEvents.py leaf shape, current location correct); inherited open deviation raised (VariationPointCapable extra base — framework infra per standing decision); reference report recorded (RModeInAtomicSwcInstanceRef unstamped + writer BASE vs parser BASE-REF mismatch); marker written
-- [x] `ServerCallPoint` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.35 (abstract) · parent of `SynchronousServerCallPoint`/`AsynchronousServerCallPoint` below · attr `timeout` TimeValue · direct parent `AbstractAccessPoint` Table 7.31 stamped ✓ · NOTE: no `ServerCall` meta-class exists in R23-11 — the point classes reference each other) — **finished, stamped `# Spec verified: R23-11`** (commit: 774620a3)
-  - [x] Step 1 — Sync members & description from spec — Table 7.35 caption md l.16444, body l.16446–16455; PDF p.580 via pdf_page.py. Class=abstract (TypeError guard ✓ current); Package=...SwcInternalBehavior::ServerCall (leaf → ServerCall.py ✓ current location); Base=ARObject, AbstractAccessPoint, AtpClassifier, AtpFeature, AtpStructureElement, Identifiable, MultilanguageReferrable, Referrable → most-derived **AbstractAccessPoint** ✓ current base correct (AtpStructureElement branch via AbstractAccessPoint AccessCount.py l.40); extra base `VariationPointCapable` NOT in spec Base — framework infra per Identifiable standing decision, raise at 9b (inherited open deviation, do not re-litigate); Subclasses=AsynchronousServerCallPoint/SynchronousServerCallPoint; Aggregated by AtpClassifier.atpFeature + RunnableEntity.serverCallPoint ✓ both wired; Note verbatim: "If a RunnableEntity owns a ServerCallPoint it is entitled to invoke a particular ClientServerOperation of a specific RPortPrototype of the corresponding AtomicSwComponentType" (**no trailing period** — current docstring has one); Attribute `operation` (ClientServerOperation, 0..1, iref; InstanceRef implemented by ROperationInAtomicSwcInstanceRef; Stereotypes atpObject dropped per Rule 0012.2.5.2) → field `operationIRef` ✓ Rule 0001.5, Note verbatim "The operation that is called by this runnable."; Attribute `timeout` (TimeValue, 0..1, attr) → field `timeout`, Note verbatim "Time in seconds before the server call times out and returns with an error message. It depends on the call type (synchronous or asynchronous) how this is reported."; XML (XSD l.105061–105086): group SERVER-CALL-POINT = OPERATION-IREF (R-OPERATION-IN-ATOMIC-SWC-INSTANCE-REF) → TIMEOUT (TIME-VALUE) → VARIATION-POINT (offset 10000). Current code issues: class docstring trailing period (not verbatim); `self.timeout: float = None` — wrong type (float vs spec TimeValue, WaitPoint RTEEvents.py l.567 precedent `Optional[TimeValue]`) + missing Optional (Rule 0003); `operationIRef` missing Optional; untyped accessor signatures; setters not None-guarded; docstrings paraphrases (Rule 0001.4); stale 3-col checklist; parser TIMEOUT via getChildElementOptionalFloatValue (XSD TIME-VALUE → TimeValue helper, WaitPoint precedent); writer `call_point.timeout` direct field read (Rule 0013) + FloatValue helper
-  - [x] Step 2 — Write model class unit test (Red) — test_ServerCall.py TestServerCallPoint rewritten to spec shape: test_abstract_class_cannot_be_instantiated, test_initialization (via concrete SynchronousServerCallPoint: defaults None + isinstance AbstractAccessPoint/AtpStructureElement), test_class_docstring_verbatim (strip, no trailing period), test_operation_iref_round_trip (round-trip + chaining + None no-op), test_timeout_round_trip (TimeValue().setValue(0.005) round-trip + chaining + None no-op). RED confirmed: 3 FAILED (docstring trailing period; setOperationIRef/setTimeout overwrite with None — no guards), 2 passed (abstract guard, init)
-  - [x] Step 3 — Implement model class (Green) — `operationIRef: Optional[ROperationInAtomicSwcInstanceRef]` (Rule 0003); `timeout: float` → **`timeout: Optional[TimeValue]`** (spec type per Table 7.35/XSD TIME-VALUE; WaitPoint RTEEvents.py l.567 precedent); typed signatures getOperationIRef -> Optional[ROperationInAtomicSwcInstanceRef], setOperationIRef(value: Optional[ROperationInAtomicSwcInstanceRef]) -> "ServerCallPoint", getTimeout -> Optional[TimeValue], setTimeout(value: Optional[TimeValue]) -> "ServerCallPoint"; None-guarded setters returning self. GREEN: 4/5 pass — remaining failure is test_class_docstring_verbatim, expected to stay Red until Step 4 (docstring artifact)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — all old paraphrase docstrings wiped (class + 4 methods); class docstring = Note verbatim "If a RunnableEntity owns a ServerCallPoint it is entitled to invoke a particular ClientServerOperation of a specific RPortPrototype of the corresponding AtomicSwComponentType" (no trailing period, single-line form); inline `__init__` comments + getter docstrings + setter docstrings = attribute Notes verbatim ("The operation that is called by this runnable." / "Time in seconds before the server call times out and returns with an error message. It depends on the call type (synchronous or asynchronous) how this is reported."); guarded setters append None-no-op sentence; checklist rewritten to 6-col with `# Spec: ... Table 7.35, p.580 (R23-11)`; GREEN: 5/5 pass
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — new parser/ test_server_call_point.py (SYNC+ASYNC points: OPERATION-IREF children DEST+values, TIMEOUT isinstance TimeValue + value 0.005, absent TIMEOUT → None) and writer/ test_server_call_point.py (field values: OPERATION-IREF children + TIMEOUT text + element order, empty → no SERVER-CALL-POINTS wrapper). RED confirmed: parser test FAILED isinstance(getTimeout(), TimeValue) — readSynchronousServerCallPoint/readAsynchronousServerCallPoint use getChildElementOptionalFloatValue (Float ARType) vs XSD TIME-VALUE (test-side fix during Red: getRunnables → getRunnableEntities); 2 writer tests passed (writer coverage already present)
-  - [x] Step 6 — Update parser & writer (Green) — parser readSynchronousServerCallPoint + readAsynchronousServerCallPoint: TIMEOUT via getChildElementOptionalTimeValue (was FloatValue — XSD TIME-VALUE; WaitPoint precedent), OPERATION-IREF via readROperationIRef → setOperationIRef (mutator ✓); writer writeServerCallPoint: TIMEOUT via setChildElementOptionalTimeValue(getTimeout()) (was direct field read `call_point.timeout` — Rule 0013 fix + TimeValue helper), OPERATION-IREF via getOperationIRef (getter ✓). Matched name pairs readROperationIRef↔setROperationInAtomicSwcInstanceRef preserved. GREEN: 156 passed (3 new reader/writer + 5 model + writer_swc_behavior + runnable_entity suites)
-  - [x] Step 7 — Update checklist comment — 6-col, 5 rows (init + get/set pairs ×2) with `# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 7.35, p.580 (R23-11)`; reader [x] on set* rows, writer [x] on get* rows, [—] on __init__; marker deferred to 9b
-  - [x] Step 8 — Deviations — none for the class itself (timeout type float→TimeValue fixed in-pass per spec Table 7.35/XSD TIME-VALUE, no tracker row needed — tracker holds only outstanding deviations; writer Rule 0013 direct field read fixed; docstrings verbatim ✓). Extra base VariationPointCapable not in spec Base — framework infra per Identifiable standing decision, raised at 9b as inherited open deviation (no tracker row). Rule 0001.10 reference report (non-blocking): iref member type ROperationInAtomicSwcInstanceRef (Components/InstanceRefs.py l.570) UNSTAMPED and not queued — future candidate (stale 3-col checklist, untyped `RefType = None` fields); sibling POperationInAtomicSwcInstanceRef same state. Tracker v2 has stale `AsynchronousServerCallPoint` block citing Table 7.38 (actually AsynchronousServerCallResultPoint's table) with a "missing" row — out of scope for this class, belongs to the queued subclass rows' passes
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8531 tests passed (unit + 2 integration round-trip), ruff/flake8/black-check clean (ruff --fix import-order + unused AbstractEvent import in new tests only); 9b (user-approved 2026-09-04 after VariationPointCapable discussion: XSD VARIATION-POINT per-concrete-class placement l.105080, ABSTRACT-ACCESS-POINT group l.67–81 has none, parent hosting ruled out per Identifiable standing decision): Rules 0001.1–0001.7/0011/0012/0013/0014 pass, Rule 0007 package-location pass (ServerCall.py leaf shape, current location correct); inherited open deviation raised (VariationPointCapable extra base — framework infra); reference report recorded (ROperationInAtomicSwcInstanceRef unstamped; stale tracker block for AsynchronousServerCallPoint); marker written
-- [x] `VariableDataPrototype` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.31 · member type of `SwcInternalBehavior.arTypedPerInstanceMemory`/`explicitInterRunnableVariable`/`implicitInterRunnableVariable`, `VariableInAtomicSwcInstanceRef.abstractTargetDataElement`, `ArVariableInImplementationDataInstanceRef.rootVariableDataPrototype`, `InvalidationPolicy.dataElement` · parent `DataPrototype` stamped ✓; dependency audit also lists `NvDataInterface.nvData` and `SenderReceiverInterface.dataElement` — **finished, stamped `# Spec verified: R23-11`** (commit: d3b5d680)
-  - [x] Step 1 — Sync members & description from spec — Table 5.31 caption md l.9069, body l.9071–9078; PDF p.310 via pdf_page.py. Class=concrete; Package=...SWComponentTemplate::Datatype::DataPrototypes (leaf → DataPrototypes.py ✓ current location); Base=ARObject, AtpFeature, AtpPrototype, AutosarDataPrototype, DataPrototype, Identifiable, MultilanguageReferrable, Referrable → most-derived **AutosarDataPrototype** ✓ current base correct; extra base `VariationPointCapable` NOT in spec Base — framework infra per Identifiable standing decision (same as stamped ParameterDataPrototype), raise at 9b; Aggregated by ApplicationInterface.indication, BswInternalBehavior.arTypedPerInstanceMemory, BswModuleDescription.providedData/requiredData, BulkNvDataDescriptor.bulkNvBlock, InternalBehavior.staticMemory, NvBlockDescriptor.ramBlock, NvDataInterface.nvData, SenderReceiverInterface.dataElement, InvalidationPolicy.dataElement, ServiceInterface.event, SwcInternalBehavior.arTypedPerInstanceMemory/explicitInterRunnableVariable/implicitInterRunnableVariable ✓ all wired; Note verbatim: "A VariableDataPrototype represents a formalized generic piece of information that is typically mutable by the application software layer. VariableDataPrototype is used in various contexts and the specific context gives the otherwise generic VariableDataPrototype a dedicated semantics."; Attribute `initValue` (ValueSpecification, 0..1, aggr) → field `initValue` ✓, Note verbatim "Specifies initial value(s) of the VariableDataPrototype". XML (XSD l.129621): group VARIABLE-DATA-PROTOTYPE = INIT-VALUE only own element (after base AUTOSAR-DATA-PROTOTYPE group TYPE-TREF); XSD doc adds variation-point sentence (constr_2638) — md Note row wins per Rule 0015. Current code issues: class docstring fabricated paraphrase (not verbatim); `initValue: ValueSpecification = None` missing Optional (Rule 0003); untyped accessor signatures; setter not None-guarded (ReferenceBase convention, ParameterDataPrototype precedent); paraphrase method docstrings (Rule 0001.4); stale 3-col checklist with no `# Spec:` line
-  - [x] Step 2 — Write model class unit test (Red) — test_DataPrototypes.py TestVariableDataPrototype rewritten to spec shape: test_initialization (defaults + isinstance chain incl. AutosarDataPrototype/DataPrototype/AtpPrototype/Identifiable/ARObject), test_class_docstring_verbatim (strip), test_init_value_round_trip (TextValueSpecification round-trip + chaining + None no-op). RED confirmed: 2 FAILED (docstring verbatim; setInitValue(None) overwrites), 1 passed (init)
-  - [x] Step 3 — Implement model class (Green) — `initValue: Optional[ValueSpecification] = None` (Rule 0003 fix); typed signatures getInitValue -> Optional[ValueSpecification], setInitValue(value: Optional[ValueSpecification]) -> "VariableDataPrototype"; None-guarded setter returning self (ReferenceBase convention). GREEN: 2/3 pass — remaining failure is test_class_docstring_verbatim, expected to stay Red until Step 4 (docstring artifact)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — old fabricated class docstring + paraphrase method docstrings wiped; class docstring = Note verbatim (two sentences); inline `__init__` comment + getter/setter docstrings = initValue Note verbatim; guarded setter appends None-no-op sentence; 6-col checklist with `# Spec: ... Table 5.31, p.310 (R23-11)` written in same edit (Step 7 artifact); GREEN: 15/15 pass (whole test_DataPrototypes.py)
-  - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — new parser/ test_variable_data_prototype.py (field values: SHORT-NAME + TYPE-TREF value/DEST + INIT-VALUE→NUMERICAL-VALUE-SPECIFICATION VALUE 42 isinstance NumericalValueSpecification; absent INIT-VALUE → None) + new writer/ test_variable_data_prototype.py (field values + XSD order TYPE-TREF < INIT-VALUE; empty → no INIT-VALUE). 4/4 passed immediately after test-side fix (NumericalValueSpecification.setValue takes ARNumerical, not raw int) — reader readVariableDataPrototype→setInitValue (parser l.4483) and writer writeVariableDataPrototype→getInitValue (writer l.5520) coverage already existed; no silent round-trip drop
-  - [x] Step 6 — Update parser & writer (Green) — no change needed: matched name pairs readVariableDataPrototype↔writeVariableDataPrototype and setInitValue↔getInitValue already satisfy Rule 0013 (reader via mutator, writer via getter); 19/19 pass (4 reader/writer + 15 model)
-  - [x] Step 7 — Update checklist comment — 6-col, 3 rows (init + get/set pair) with `# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.31, p.310 (R23-11)`; reader [x] on set row, writer [x] on get row, [—] on __init__; marker written at 9b
-  - [x] Step 8 — Deviations — none for the class itself (base AutosarDataPrototype most-derived ✓; Optional/typed signatures/guard ✓; member order matches Table 5.31 single row ✓; docstrings verbatim ✓; 6-col checklist w/ release column ✓). Extra base VariationPointCapable — framework infra per Identifiable standing decision (inherited open deviation, no tracker row). Rule 0001.10 reference report (non-blocking): member type ValueSpecification already stamped ✓; no unstamped references. Tracker v2 hits mentioning VariableDataPrototype all live in consumer classes' blocks (SenderReceiverInterface `dataelement` type-deviation incl. the known stale duplicate block, SwcInternalBehavior `arTypedPerInstanceMemory` naming, NvDataInterface `nvdata`, VariableInAtomicSwcInstanceRef `abstractTargetDataElement` missing) — belong to those classes' own queued passes
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8539 tests passed (unit + integration round-trip), ruff/flake8/black-check clean (827 files unchanged); 9b (user-confirmed 2026-09-04): Rules 0001.1–0001.7/0011/0012/0013/0014 pass, Rule 0007 package-location pass (DataPrototypes.py leaf shape, current location correct); no remaining deviations; marker written
- - [x] `PerInstanceMemory` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.49 · member type of `SwcInternalBehavior.perInstanceMemory`) — **finished, stamped `# Spec verified: R23-11`** — commit: f35aa0cd
-  - [x] Step 1 — Sync members & description from spec — Table 7.49, p.597; base AtpStructureElement (extra VariationPointCapable retained as framework infrastructure); fields initValue String, swDataDefProps SwDataDefProps, type CIdentifier, typeDefinition String, all 0..1.
-  - [x] Step 2 — Write model class unit test (Red) — expanded model tests for spec types, defaults, class Note, chaining, and None no-op guards; Red exposed stale class documentation and missing guards/types.
-  - [x] Step 3 — Implement model class (Green) — Optional annotations, typed accessors, None-guarded setters, and corrected String/CIdentifier member types; model tests green.
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and member documentation copied from Table 7.49 Notes; stale paraphrases removed.
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — parser field-value/type assertions, empty wrapper case, and writer field/order assertions added.
-  - [x] Step 6 — Update parser & writer (Green) — parser now creates String/CIdentifier values for INIT-VALUE, TYPE, and TYPE-DEFINITION; existing writer uses typed getters and full field coverage.
-  - [x] Step 7 — Update checklist comment — 6-column checklist with R23-11 release and reader/writer coverage.
-  - [x] Step 8 — Deviations — no class-specific deviations; inherited VariationPointCapable remains the standing framework-infrastructure deviation.
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: focused model/parser/writer tests, lint, Black, and diff checks passed; 9b user-confirmed 2026-09-04: Table 7.49 coverage, base, types, order, reader/writer coverage, verbatim documentation, and standing VariationPointCapable framework deviation accepted; marker written
-- [x] `PortInCompositionTypeInstanceRef` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table D.14 (abstract; appendix letter-numbered table, same as D.17/D.4 cases) · iref type of `DelegationSwConnector.innerPort` (XSD serializes as P/R-PORT-IN-COMPOSITION-INSTANCE-REF) · sync concrete subclasses `PPortInCompositionInstanceRef` Table D.15 / `RPortInCompositionInstanceRef` Table D.16 in the same pass · parent `AtpInstanceRef` stamped ✓) — **finished, stamped `# Spec verified: R23-11`** — commit: a6d84b26
-   - [x] Step 1 — Sync members & description from spec — Table D.14, R23-11 markdown l.28174–28186; PDF text confirms printed p.950 (appendix letter-numbered table is not indexed by pdf_page.py); class and attribute Notes are blank; XSD group `PORT-IN-COMPOSITION-TYPE-INSTANCE-REF` l.92255–92265 confirms all three attributes are derived and skipped from XML
-   - [x] Step 2 — Write model class unit test (Red) — added inherited member/default and None-guard tests; RED confirmed: `setAbstractContextComponentRef(None)`, `setBaseRef(None)`, and `setTargetPortRef(None)` overwrite existing values
-   - [x] Step 3 — Implement model class (Green) — typed `Optional[RefType]` members/accessors and None-guarded setters; focused model suite green (9 passed)
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — Table D.14 has a blank class Note and blank attribute Notes; removed the fabricated class docstring and marked documentation `[—]` in the six-column checklist
-   - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — extended assembly/delegation parser and writer tests to assert all context/target values, DEST attributes, and XML order; existing coverage passed immediately (6 focused tests)
-   - [x] Step 6 — Update parser & writer (Green) — no production change needed; existing `readPPortInCompositionInstanceRef`/`readRPortInCompositionInstanceRef` and assembly/delegation writer paths already use the concrete getters/setters and emit context before target
-   - [x] Step 7 — Update checklist comment — Table D.15 p.950 and Table D.16 p.951 six-column checklists added; blank Notes marked `[—]`; concrete XML methods mapped to reader/writer coverage
-   - [x] Step 8 — Deviations — none; concrete member names/types, XML order, DEST handling, and parser/writer coverage conform to Tables D.15/D.16 and XSD; base class Table D.14 uses p.950 and blank documentation cells
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 284 focused tests passed, ruff/flake8/black-check clean; 9b user-confirmed: D.14 base/members, blank Notes, derived-only XSD shape, concrete D.15/D.16 coverage, metadata documentation, member order, and no deviations accepted; marker written
-- [x] `AssemblySwConnector` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.13 · member subtype of `CompositionSwComponentType.connector` alongside `DelegationSwConnector` below · parent `SwConnector` Table 3.12 stamped ✓) — **finished, stamped `# Spec verified: R23-11`** — commit: 2a104a06
-  - [x] Step 1 — Sync members & description from spec — Table 3.13, p.80; concrete class derives from `SwConnector`; provider/requester optional irefs synchronized in displayed order
-  - [x] Step 2 — Write model class unit test (Red) — strengthened model coverage; RED confirmed missing class Note
-  - [x] Step 3 — Implement model class (Green) — Optional annotations, typed signatures, None-guarded setters, chainable return values
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and member Notes copied verbatim from Table 3.13; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — expanded existing parser/writer coverage for field values, DEST attributes, XML order, and empty irefs; existing paths passed immediately
-  - [x] Step 6 — Update parser & writer (Green) — no production change required; existing reader/writer paths use matching mutators/getters
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column and reader/writer mapping
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 306 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `2a104a06`
-- [x] `DataTypeMappingSet` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.4 · member type of `CompositionSwComponentType.dataTypeMapping`) — **finished, stamped `# Spec verified: R23-11`** — commit: 21ab486b
-  - [x] Step 1 — Sync members & description from spec — Table 5.4, p.234; concrete class derives from `AtpBlueprintable`; dataTypeMap/modeRequestTypeMap aggregations synchronized in displayed order
-  - [x] Step 2 — Write model class unit test (Red) — strengthened model coverage; RED confirmed stale class Note
-  - [x] Step 3 — Implement model class (Green) — typed aggregation lists, typed signatures, None-guarded adders, chainable return values
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and member Notes copied verbatim from Table 5.4; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — expanded existing parser/writer coverage for both wrappers, values, order, and empty set; existing paths passed immediately
-  - [x] Step 6 — Update parser & writer (Green) — no production change required; existing reader/writer paths use matching adders/getters
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column and reader/writer mapping
-  - [x] Step 8 — Deviations — no class deviation; unstamped referenced DataTypeMap reported for future dependency sync
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 277 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `21ab486b`
-- [x] `ApplicationDataType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.2 (abstract; base of the three concrete Application* data types below — **moved 2026-09-03 restructure ahead of its subclasses**)) — **finished, stamped `# Spec verified: R23-11`** — commit: b8d0878d
-  - [x] Step 1 — Sync members & description from spec — Table 5.2, p.232; abstract class derives from `AutosarDataType`; no own attributes
-  - [x] Step 2 — Write model class unit test (Red) — strengthened abstract/inheritance coverage; RED confirmed stale class Note
-  - [x] Step 3 — Implement model class (Green) — retained inherited `swDataDefProps` only; no fabricated members
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note copied verbatim from Table 5.2; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — tested inherited-only base path and concrete primitive subtype property path
-  - [x] Step 6 — Update parser & writer (Green) — no production change required; existing inherited reader/writer paths are conformant
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 344 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `b8d0878d`
-- [x] `ApplicationCompositeElementDataPrototype` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.30 · parent of `ApplicationRecordElement` below · after `ApplicationDataType` (its `type` tref) · parent `DataPrototype` stamped ✓) — **finished, stamped `# Spec verified: R23-11`** — commit: 031d5c78
-  - [x] Step 1 — Sync members & description from spec — Table 5.30, p.306; abstract class derives from `DataPrototype`; optional type tref synchronized
-  - [x] Step 2 — Write model class unit test (Red) — strengthened abstract/type/accessor coverage; RED confirmed setter overwrote with None
-  - [x] Step 3 — Implement model class (Green) — Optional[TRefType] field, typed accessors, None-guarded setter
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class/member Notes copied verbatim from Table 5.30; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — added TRef value/DEST and absent-element coverage
-  - [x] Step 6 — Update parser & writer (Green) — replaced direct field access with matching setTypeTRef/getTypeTRef calls
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column and reader/writer mapping
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 343 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `031d5c78`
-- [x] `InitEvent` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.22 · after `RTEEvent` (parent, Table 7.9)) — **already verified (`# Spec verified: R23-11`, SwcInternalBehavior/RTEEvents.py l.369)** — sub-checklist finalized 2026-09-05 per already-verified short-circuit: marker present in source + quick deviation check clean (concrete `RTEEvent` subclass ✓, zero own attributes per Table 7.22 ✓, class Note verbatim ✓, inherited parser/writer coverage ✓, six-column checklist with release column ✓) — commit: 64ab725d
-  - [x] Step 1 — Sync members & description from spec — Table 7.22, p.546; concrete class, most-derived base RTEEvent, zero own attributes
-  - [x] Step 2 — Write model class unit test (Red) — init defaults plus RTEEvent inheritance covered; marker present per the already-verified short-circuit
-  - [x] Step 3 — Implement model class (Green) — concrete RTEEvent subclass; no own fields
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note verbatim
-  - [x] Step 5 — Write reader/writer round-trip test (N/A) — no own XML members; inherited coverage through RTEEvent
-  - [x] Step 6 — Update parser & writer (N/A) — no own reader/writer; the EVENTS dispatch owns serialization
-  - [x] Step 7 — Update checklist comment — six-column R23-11 checklist with release column
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — marker already present in source (SWComponentTemplate/SwcInternalBehavior/RTEEvents.py, l.369); sub-checklist written retroactively 2026-09-11 per the already-verified short-circuit
-- [x] `BackgroundEvent` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.16 · after `RTEEvent` (parent, Table 7.9)) — **finished, stamped `# Spec verified: R23-11`** — commit: 27b88a94
-  - [x] Step 1 — Sync members & description from spec — Table 7.16, p.544; concrete class derives from `RTEEvent`; no own attributes
-  - [x] Step 2 — Write model class unit test (Red) — strengthened inheritance and exact Note coverage; RED confirmed stale/truncated class Note
-  - [x] Step 3 — Implement model class (Green) — no member/base implementation change required
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note copied verbatim; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (N/A with evidence) — inherited RTEEvent field and empty-event behavior tested
-  - [x] Step 6 — Update parser & writer (N/A with evidence) — existing readRTEEvent/setRTEEvent delegation is conformant
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 407 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `27b88a94`
-- [x] `SynchronousServerCallPoint` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.36 · after `ServerCallPoint` (parent, Table 7.35) · attr `calledFromWithinExclusiveArea` → `ExclusiveAreaNestingOrder` stamped ✓) — **finished, stamped `# Spec verified: R23-11`** — commit: 9182987d
-  - [x] Step 1 — Sync members & description from spec — Table 7.36, p.580; concrete class derives from `ServerCallPoint`; optional exclusive-area nesting-order reference synchronized
-  - [x] Step 2 — Write model class unit test (Red) — added own-member type/None-guard coverage; RED confirmed setter overwrote with None
-  - [x] Step 3 — Implement model class (Green) — Optional[RefType] field, typed accessors, None-guarded setter
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class/member Notes copied verbatim; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — added reference value/DEST coverage
-  - [x] Step 6 — Update parser & writer (Green) — added CALLED-FROM-WITHIN-EXCLUSIVE-AREA-REF reader/writer coverage
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column and reader/writer mapping
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 391 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `9182987d`
-- [x] `AsynchronousServerCallPoint` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.37 · after `ServerCallPoint` (parent, Table 7.35)) — **finished, stamped `# Spec verified: R23-11`** — commit: 3223dde4
-  - [x] Step 1 — Sync members & description from spec — Table 7.37, p.581; concrete class derives from `ServerCallPoint`; no own attributes
-  - [x] Step 2 — Write model class unit test (Red) — added inheritance and exact Note coverage; RED confirmed missing class documentation
-  - [x] Step 3 — Implement model class (Green) — no member/base implementation change required
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note copied verbatim; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (N/A with evidence) — inherited operation/timeout behavior already covered
-  - [x] Step 6 — Update parser & writer (N/A with evidence) — existing inherited server-call serialization is conformant
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 392 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `3223dde4`
-- [x] `AsynchronousServerCallResultPoint` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.38 · after `AsynchronousServerCallPoint` (its `asynchronousServerCallPoint` ref target) · NOTE: spec Base = AbstractAccessPoint chain, NOT ServerCallPoint) — **finished, stamped `# Spec verified: R23-11`** — commit: 724f490c
-  - [x] Step 1 — Sync members & description from spec — Table 7.38, p.581; concrete class derives directly from `AbstractAccessPoint`; optional asynchronous server call point ref synchronized
-  - [x] Step 2 — Write model class unit test (Red) — corrected fabricated returnValueProvision expectation; RED confirmed reference setter overwrote with None
-  - [x] Step 3 — Implement model class (Green) — Optional[RefType] field, typed accessors, None-guarded setter; direct AbstractAccessPoint heritage retained
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class/member Notes copied verbatim; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — added reference value/DEST coverage
-  - [x] Step 6 — Update parser & writer (Green) — existing matching accessor paths confirmed
-  - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release column and reader/writer mapping
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 401 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `724f490c`
-- [x] `VariableInAtomicSwcInstanceRef` (tracker input · **spec CORRECTED 2026-09-03 restructure: R23-11 markdown Table D.1 exists (CP_TPS_SoftwareComponentTemplate.md — appendix letter-numbered table missed by numeric-regex tooling, same as D.17/D.4 cases), NOT XSD-only** · after `VariableDataPrototype` (`abstractTargetDataElement` ref) · `base` AtomicSwComponentType stamped ✓ / `contextPort` PortPrototype stamped ✓) — **finished, stamped `# Spec verified: R23-11`** — commit: 03690054
-  - [x] Step 1 — Sync members & description from spec — Table D.1, p.941; abstract `AtpInstanceRef` base; three optional refs synchronized in spec order
-  - [x] Step 2 — Write model class unit test (Red) — added typed accessor/None-guard coverage; RED confirmed missing accessors
-  - [x] Step 3 — Implement model class (Green) — Optional[RefType] fields, typed accessors, None-guarded setters
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — blank class Note preserved; attribute Notes copied verbatim; six-column checklist added
-  - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — concrete subclass XML values and DEST handling asserted through DataReceivedEvent paths
-  - [x] Step 6 — Update parser & writer (Green) — existing subclass reader/writer accessor paths confirmed; base abstract/redefined relationships remain model-only
-  - [x] Step 7 — Update checklist comment — six-column checklist with corrected p.941 citation and R23-11 release column
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 425 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit `03690054`
-- [x] `VariableInAtomicSWCTypeInstanceRef` (tracker input · **spec CORRECTED 2026-09-03 restructure: R23-11 markdown Table D.18 exists (appendix letter-numbered table, same as D.17/D.4 cases), NOT XSD-only** · after `VariableDataPrototype`) — **finished, stamped `# Spec verified: R23-11`** — commit: c8ac9ef7
-  - [x] Step 1 — Sync members & description from spec — Table D.18, p.953; direct `AtpInstanceRef` heritage; complete member order base → contextDataPrototype → portPrototype → rootVariableDataPrototype → targetDataPrototype
-  - [x] Step 2 — Write model class unit test (Red) — corrected fabricated member expectations; RED confirmed extra fields conflicted with Table D.18
-  - [x] Step 3 — Implement model class (Green) — all five ordered Optional[RefType] members and typed guarded accessors
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — blank class Note preserved; all member Notes copied verbatim; six-column checklist updated
-  - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — existing AUTOSAR-VARIABLE-IREF parser/writer value and DEST coverage retained and strengthened
-  - [x] Step 6 — Update parser & writer (Green) — existing consumer paths preserved; no production parser/writer change required
-  - [x] Step 7 — Update checklist comment — corrected p.953 citation, five-member order, and R23-11 release column
-  - [x] Step 8 — Deviations — none
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 643 focused tests passed; lint, Black, and diff checks clean; user-confirmed 2026-09-05; commit pending
-- [x] `ArVariableInImplementationDataInstanceRef` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.37, p.322 · after `AbstractImplementationDataTypeElement` (`contextDataPrototype`/`targetDataPrototype` refs) + `VariableDataPrototype` (`rootVariableDataPrototype` ref) · `portPrototype` PortPrototype stamped ✓) — finished, stamped `# Spec verified: R23-11` (commit: 910009ee)
-  - [x] Step 1 — Sync members & description from spec — Base ARObject; four attributes in displayed order; XSD order PORT, ROOT, CONTEXT, TARGET confirmed
-  - [x] Step 2 — Write model class unit test (Red) — Table 5.37 docstring, ordered context list/add API, optional-ref None guards
-  - [x] Step 3 — Implement model class (Green) — typed Optional refs, ordered `contextDataPrototypeRefs`, `addContextDataPrototypeRef`, guarded setters
-  - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and four attribute Notes copied verbatim with Tags tails removed
-  - [x] Step 5 — Write reader/writer round-trip test (Red) — consumer wrapper field values, ordered context refs, and XML order
-  - [x] Step 6 — Update parser & writer (Green) — `AutosarVariableRef` consumer now reads/writes `AUTOSAR-VARIABLE-IN-IMPL-DATATYPE`
-  - [x] Step 7 — Update checklist comment — six-column parity checklist with R23-11 provenance
-  - [x] Step 8 — Deviations — none; all four attributes have typed model and reader/writer coverage
-  - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 9 focused tests passed, lint and Black clean; 9b user-confirmed: fields, base, naming, displayed member order, XSD XML order, docstrings, Rule 0007, and no deviations
- - [x] `DelegationSwConnector` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.14 · after `PortInCompositionTypeInstanceRef` (its `innerPort` iref type) · `outerPort` PortPrototype stamped ✓) — **finished, stamped `# Spec verified: R23-11`** — commit: 503344170
-   - [x] Step 1 — Sync members & description from spec — Table 3.14, p.81; class Note and two optional members (`innerPort` iref, `outerPort` ref) copied from R23-11 markdown; most-derived base `SwConnector` confirmed
-   - [x] Step 2 — Write model class unit test (Red) — added exact class Note, correctly named `IRef` accessors, round-trip, chaining, and None-no-op assertions; Red confirmed missing docstring/accessors and guards
-   - [x] Step 3 — Implement model class (Green) — renamed `innerPortIRref` to `innerPortIRef`, added Optional annotations and typed accessors, and guarded both setters; focused model tests green
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and member Notes copied verbatim; checklist expanded to six columns
-   - [x] Step 5 — Write reader/writer round-trip test (Red) — existing focused parser/writer coverage strengthened for P/R inner irefs, outer ref values, DEST attributes, and empty/invalid cases; coverage exercised the corrected accessor contract
-   - [x] Step 6 — Update parser & writer (Green) — parser and writer switched to `get/setInnerPortIRef`; parser now reads `OUTER-PORT-REF` before validation; focused reader/writer tests green
-   - [x] Step 7 — Update checklist comment — six-column checklist with R23-11 release, member order, and reader/writer mapping
-   - [x] Step 8 — Deviations — none for the class; base `SwConnector`, member types, naming, order, docstrings, and coverage conform to Table 3.14; referenced `PortInCompositionTypeInstanceRef` is stamped
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: focused tests/lint/diff checks passed; 9b user-confirmed 2026-09-10; no class-specific deviations; marker written
- - [x] `ApplicationPrimitiveDataType` (tracker input · R23-11 markdown · **spec ref CORRECTED 2026-09-03 restructure: AUTOSAR_CP_TPS_SoftwareComponentTemplate Table 5.5 (was: DiagnosticExtractTemplate Table 5.6)** · after `ApplicationDataType` (parent, Table 5.2)) — **finished, stamped `# Spec verified: R23-11`** — commit: 4a9ccae9b
-   - [x] Step 1 — Sync members & description from spec — Table 5.5, p.241; concrete `ApplicationDataType` subtype with no own attributes; class Note copied verbatim: "A primitive data type defines a set of allowed values."
-   - [x] Step 2 — Write model class unit test (Red) — added spec-contract test for inheritance, inherited defaults, and exact class Note; Red confirmed the existing fabricated docstring
-   - [x] Step 3 — Implement model class (Green) — no field/base implementation change required; existing `ApplicationDataType` heritage and inherited `swDataDefProps` are conformant
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — replaced fabricated class wording with the Table 5.5 Note
-   - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — existing parser and writer tests assert SHORT-NAME, inherited SW-DATA-DEF-PROPS values, and empty inherited shape; no standalone members or silent drop found
-   - [x] Step 6 — Update parser & writer (Green) — no production change needed; existing `readApplicationPrimitiveDataType`/`writeApplicationPrimitiveDataType` delegate to the inherited AutosarDataType paths
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist for the sole `__init__` row; no own XML members
-   - [x] Step 8 — Deviations — none; base chain, zero own attributes, inherited reader/writer coverage, and documentation conform to Table 5.5
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 11 focused tests, lint, and diff checks passed; 9b user-confirmed; no class-specific deviations; marker written
- - [x] `ApplicationCompositeDataType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.6 (multiple tables — resolve in per-class Phase 0) · after `ApplicationDataType` (parent, Table 5.2)) — **finished, stamped `# Spec verified: R23-11`** — commit: de9d3fe0a
-   - [x] Step 1 — Sync members & description from spec — Table 5.6, p.241; abstract `ApplicationDataType` subtype with no own attributes; class Note copied verbatim: "Abstract base class for all application data types composed of other data types."
-   - [x] Step 2 — Write model class unit test (Red) — added abstract-class spec-contract test; Red confirmed the existing fabricated docstring
-   - [x] Step 3 — Implement model class (Green) — no field/base implementation change required; abstract guard and inherited `AutosarDataType` behavior are conformant
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — replaced fabricated class wording with the Table 5.6 Note
-   - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — class has no own XML members; concrete array/record subclasses and inherited datatype paths cover serialization
-   - [x] Step 6 — Update parser & writer (Green) — no production change needed; abstract class is handled through inherited/concrete datatype serialization
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist for the sole `__init__` row; no own XML members
-   - [x] Step 8 — Deviations — none; abstract shape, base chain, zero own attributes, inherited coverage, and documentation conform to Table 5.6
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 14 focused tests, lint, and diff checks passed; 9b user-confirmed; no class-specific deviations; marker written
- - [x] `ApplicationRecordElement` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.13 *(existing member)* · after `ApplicationCompositeElementDataPrototype` (parent, Table 5.30)) — **finished, stamped `# Spec verified: R23-11`** — commit: ae4ed7506
-   - [x] Step 1 — Sync members & description from spec — Table 5.13, p.262; concrete `ApplicationCompositeElementDataPrototype` subtype; own optional `isOptional` Boolean attribute and verbatim Note captured
-   - [x] Step 2 — Write model class unit test (Red) — added spec-contract test for inherited base, exact blank class Note, Boolean type, chaining, and None no-op; Red confirmed fabricated class docstring
-   - [x] Step 3 — Implement model class (Green) — removed fabricated class docstring, typed `Optional[Boolean]` member/accessors, and retained guarded setter
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note "Describes the properties of one particular element of an application record data type." copied from the preceding class-table rows (markdown l.7623–7628); attribute Note copied verbatim into member comment/getter/setter; six-column checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (Red) — added parser and writer field-value tests for `IS-OPTIONAL` and Boolean value
-   - [x] Step 6 — Update parser & writer (Green) — parser now calls `setIsOptional`; writer emits `IS-OPTIONAL` through `getIsOptional`; focused tests green
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist with inherited members excluded and `isOptional` reader/writer mapping
-   - [x] Step 8 — Deviations — none; base, Boolean type, naming, guard, class/attribute documentation, and XML coverage conform to the Table 5.13 class rows and XSD
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 371 focused tests, lint, and diff checks passed; 9b user-confirmed after class Note correction; no class-specific deviations; marker written
- - [x] `RunnableEntityArgument` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.5 · member type of `RunnableEntity.argument` (RunnableEntity stamped ✓) · only attr `symbol` CIdentifier — no unsynced deps) — **finished, stamped `# Spec verified: R23-11`** — commit: 3857c2a43
-   - [x] Step 1 — Sync members & description from spec — Table 7.5, p.536; concrete ARObject with optional `symbol` CIdentifier attribute; class and attribute Notes copied verbatim
-   - [x] Step 2 — Write model class unit test (Red) — added exact class Note, CIdentifier API, chaining, and None-no-op assertions; Red confirmed setter overwrote None and class documentation was missing
-   - [x] Step 3 — Implement model class (Green) — typed `Optional[CIdentifier]` member/accessors and guarded setter
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class/attribute Notes copied verbatim; six-column checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — existing RunnableEntity argument parser/writer paths already cover `SYMBOL` values and empty argument lists; no production coverage gap found
-   - [x] Step 6 — Update parser & writer (Green) — no production change needed; existing `getRunnableEntityArgument` and `setRunnableEntityArgument` use matching mutator/getter paths
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist with inherited ARObject initialization and symbol reader/writer mapping
-   - [x] Step 8 — Deviations — none; base, CIdentifier type, naming, guard, documentation, and existing parser/writer coverage conform to Table 7.5
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 404 focused tests, lint, and diff checks passed; corrected citation verified against PDF p.536; 9b user-confirmed; no class-specific deviations; marker written
- - [x] `ExternalTriggeringPointIdent` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 14.6 · member type of `ExternalTriggeringPoint.ident` (Table 7.39) · no unsynced member deps) — **finished, stamped `# Spec verified: R23-11`** — commit: c04ca0f5b
-   - [x] Step 1 — Sync members & description from spec — Table 14.6, p.852; concrete zero-attribute `IdentCaption` subtype; class Note copied verbatim
-   - [x] Step 2 — Write model class unit test (Red) — added exact class Note and inheritance contract; Red confirmed fabricated documentation
-   - [x] Step 3 — Implement model class (Green) — no field/base implementation change required; existing `IdentCaption` heritage is conformant
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — replaced fabricated wording with the Table 14.6 Note; six-column checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — zero own XML members; concrete ExternalTriggeringPoint serialization covers the inherited identification path
-   - [x] Step 6 — Update parser & writer (Green) — no production change needed; concrete trigger-point reader/writer paths already handle the ident object
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist with no own XML members
-   - [x] Step 8 — Deviations — none; heritage, zero own attributes, documentation, and inherited coverage conform to Table 14.6
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 7 focused tests, lint, and diff checks passed; 9b user-confirmed; no class-specific deviations; marker written
- - [x] `PortDefinedArgumentValue` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.45 *(existing member)* · deps stamped: `value` ValueSpecification ✓ / `valueType` ImplementationDataType ✓) — **finished, stamped `# Spec verified: R23-11`** — commit: 7fc79e4b
-   - [x] Step 1 — Sync members & description from spec — Table 7.45, p.593; concrete ARObject with optional `value` ValueSpecification aggregation and `valueTypeTRef` ImplementationDataType tref; class and attribute Notes copied verbatim
-   - [x] Step 2 — Write model class unit test (Red) — added exact class/attribute contracts, typed values, chaining, and None-no-op assertions; Red confirmed fabricated class docs and unguarded setters
-   - [x] Step 3 — Implement model class (Green) — Optional annotations, typed accessors, and None-safe setters
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and attribute Notes copied verbatim; six-column checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — existing PortAPIOption parser/writer tests cover VALUE and VALUE-TYPE-TREF field values and empty argument lists
-   - [x] Step 6 — Update parser & writer (Green) — no production change needed; existing `readPortDefinedArgumentValue`/`writePortDefinedArgumentValues` use matching mutator/getter paths
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist with field reader/writer mapping
-   - [x] Step 8 — Deviations — none; base, member types, naming, guards, documentation, and parser/writer coverage conform to Table 7.45
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 4 focused tests, lint, and diff checks passed; 9b user-confirmed; no class-specific deviations; marker written
- - [x] `CompositionSwComponentType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.10 (multiple tables — resolve in per-class Phase 0) · after `AssemblySwConnector`/`DelegationSwConnector` (aggr `connector`) + `DataTypeMappingSet` (ref `dataTypeMapping`) · deps stamped: `component` SwComponentPrototype ✓ / `constantValueMapping` ConstantSpecificationMappingSet ✓ / `instantiationRTEEventProps` InstantiationRTEEventProps ✓ · ref target `PhysicalDimensionMappingSet` NOT in src — pending 16.4 below) — **finished, stamped `# Spec verified: R23-11`** — commit: 6b46fb26a
-   - [x] Step 1 — Sync members & description from spec — Table 3.10, p.77; concrete `SwComponentType` subtype with six own attributes in displayed order: component, connector, constantValueMapping, dataTypeMapping, instantiationRTEEventProps, physicalDimensionMapping
-   - [x] Step 2 — Write model class unit test (Red) — added inheritance, exact class Note, six-field default contract; Red initially exposed test fixture import/placement issues, then passed after correction
-   - [x] Step 3 — Implement model class (Green) — existing fields/types/order and guarded APIs are conformant; no model field change required
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note verified verbatim; six-column checklist updated to R23-11 p.77
-   - [x] Step 5 — Write reader/writer round-trip test (Red) — added physical-dimension reference field-value tests; existing five-attribute coverage retained; Red exposed missing parser/writer handling
-   - [x] Step 6 — Update parser & writer (Green) — added `PHYSICAL-DIMENSION-MAPPING-REF` reader/writer coverage through matching setter/getter paths
-   - [x] Step 7 — Update checklist comment — release column and physical-dimension reader/writer rows updated
-   - [x] Step 8 — Deviations — `PhysicalDimensionMappingSet` target class is absent from `src`; retained generic `RefType` and recorded the missing referenced dependency; no other class-specific deviations
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 43 focused tests, lint, and diff checks passed; 9b user-confirmed; missing `PhysicalDimensionMappingSet` dependency recorded; marker written
- - [x] `ApplicationRecordDataType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.12 (multiple tables — resolve in per-class Phase 0) · after `ApplicationRecordElement` (aggr `element`) + `ApplicationDataType` (parent)) — **skipped by user confirmation; unresolved naming/registry deviation retained; no `# Spec verified:` stamp** — commit: 0a06e0fae
-   - [x] Step 1 — Sync members & description from spec — Table 5.12, p.261; concrete `ApplicationCompositeDataType` subtype with ordered `ApplicationRecordElement` aggregation; class Note copied verbatim
-   - [x] Step 2 — Write model class unit test (Red) — added class Note, inheritance, ordered multiple elements, and duplicate creation assertions; Red confirmed fabricated documentation
-   - [x] Step 3 — Implement model class (Green) — existing typed list, parent registration, duplicate guard, and ordering conform; corrected `ARPackage.createApplicationRecordDataType` return annotation
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — replaced fabricated class wording with Table 5.12 Note; six-column checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (Red→N/A with evidence) — existing parser/writer tests cover ordered record elements, inherited properties, element TYPE-TREF, and IS-OPTIONAL; no new production gap found
-   - [x] Step 6 — Update parser & writer (Green) — no production change needed; existing record datatype paths use matching element creation/getter flows
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist with aggregation reader/writer mapping
-   - [x] Step 8 — Deviations — user elected to skip this class rather than redesign inherited `Referrable.elements`; the class remains unstamped. Existing factory annotation correction and tests are retained.
-   - [x] Step 9 — Verify (9a) + confirm (9b) — N/A: class skipped by explicit user direction; no stamp written
- - [x] `DataTransformationErrorHandlingEnum` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.43 · member type of `PortAPIOption.errorHandling`) — **already verified (`# Spec verified: R23-11`, PortAPIOptions.py l.13/l.20; commit 7fc79e4b)** — row flipped 2026-09-11 per already-verified short-circuit: marker present in source + quick deviation check clean (AREnum kind + both literals match Table 7.43 p.590 ✓; class Note verbatim ✓; literal names/values/`atp.EnumerationLiteralIndex` tags verbatim ✓; value-form serialization on `PortAPIOption.errorHandling` — reader arxml_parser.py:4696/4698, writer arxml_writer.py:4245 ✓; six-column checklist with release column + `# Spec:` line p.590 ✓; focused test `test_PortAPIOptionDependencies.py::TestDataTransformationErrorHandlingEnum` green)
-    - [x] Step 1 — Sync members & description from spec — R23-11 Table 7.43, p.590; enum kind, package, Note, and both literal rows captured
-    - [x] Step 2 — Write model class unit test (Red) — added literal presence/order and instantiation test; Red observed ImportError before implementation because the dependency class was absent
-    - [x] Step 3 — Implement model class (Green) — added AREnum with `noTransformerErrorHandling` and `transformerErrorHandling`; focused test passed
-    - [x] Step 4 — Sync docstrings (wipe + rewrite) — enum Note copied verbatim; literal comments copied verbatim with EnumerationLiteralIndex tags; no stale member/method docs
-    - [x] Step 5 — Write reader/writer round-trip test (N/A) — standalone AREnum has no own XML element; value-form serialization is exercised through the consuming PortAPIOption field
-    - [x] Step 6 — Update parser & writer (N/A) — no standalone reader/writer is permitted; existing PortAPIOption parser/writer paths cover the enum value form
-    - [x] Step 7 — Update checklist comment — six-column release provenance and explicit no-method/value-form serialization evidence added
-    - [x] Step 8 — Deviations — none; dependency now exists in source and no unresolved class-specific deviation remains
-    - [x] Step 9 — Verify (9a) + confirm (9b) — corrective pass: focused tests/lint/diff checks passed; prior 9b user confirmation retained; source marker already present; no duplicate step remains
-  - [x] `DataTransformationStatusForwardingEnum` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.44 · member type of `PortAPIOption.transformerStatusForwarding`) — **finished, stamped `# Spec verified: R23-11`** — commit: 7c676281
-   - [x] Step 1 — Sync members & description from spec — Table 7.44, p.591; enum Note and two literals captured
-   - [x] Step 2 — Write model class unit test (Red) — added literal presence/order and instantiation test; Red confirmed missing dependency class
-   - [x] Step 3 — Implement model class (Green) — added AREnum with exact camelCase literal values
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — enum Note and literal descriptions/tags copied verbatim; no-method checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (N/A) — standalone enum has no own XML element; value form belongs to PortAPIOption.transformerStatusForwarding
-   - [x] Step 6 — Update parser & writer (N/A) — existing consumer paths serialize enum value form
-   - [x] Step 7 — Update checklist comment — six-column release provenance and no-method serialization evidence added
-   - [x] Step 8 — Deviations — none; dependency now exists in source
-    - [x] Step 9 — Verify (9a) + confirm (9b) — 9a focused enum/consumer tests, lint, and diff checks passed; 9b user-confirmed; marker written
-  - [x] `SwcSupportedFeature` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.46 · member type of `PortAPIOption.supportedFeature`) — **finished, stamped `# Spec verified: R23-11`** — commit: 7c676281
-   - [x] Step 1 — Sync members & description from spec — Table 7.46, p.594; abstract ARObject with no own attributes; Note and abstract shape captured
-   - [x] Step 2 — Write model class unit test (Red) — added abstract guard and exact Note test; Red confirmed missing dependency class
-   - [x] Step 3 — Implement model class (Green) — added abstract `SwcSupportedFeature` with direct-instantiation TypeError guard and subclass-safe `super().__init__()` behavior
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — Table 7.46 Note copied verbatim; six-column no-own-member checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (N/A) — abstract class has no own XML members; concrete subclasses own serialization
-   - [x] Step 6 — Update parser & writer (N/A) — no standalone abstract reader/writer; consumer paths remain responsible for concrete supported features
-   - [x] Step 7 — Update checklist comment — release provenance and no-own-member mapping added
-   - [x] Step 8 — Deviations — no own class deviation; concrete `CommunicationBufferLocking` remains outside this dependency pass
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a focused tests/lint/diff checks passed; 9b user-confirmed; subclass-safe abstract guard verified; marker written
-  - [x] `CommunicationBufferLocking` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.47 · member type of `PortAPIOption.supportedFeature`) — **finished, stamped `# Spec verified: R23-11`** (commit 7c676281)
-   - [x] Step 1 — Sync members & description from spec — Table 7.47, p.595; one attribute `supportBufferLocking` (SupportBufferLockingEnum 0..1) captured
-   - [x] Step 2 — Write model class unit test (Red) — added field/accessor contract + None-no-op test; Red confirmed missing class
-   - [x] Step 3 — Implement model class (Green) — `CommunicationBufferLocking(SwcSupportedFeature)` with guarded `setSupportBufferLocking` returning self
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — Table 7.47 Note + attribute Note copied verbatim
-   - [x] Step 5 — Write reader/writer round-trip test (Red) — parser `readCommunicationBufferLocking` + writer `writeCommunicationBufferLockings` cover SUPPORTED-FEATURES/COMMUNICATION-BUFFER-LOCKING
-   - [x] Step 6 — Update parser & writer (Green) — `readCommunicationBufferLocking` reads SUPPORT-BUFFER-LOCKING literal; `writeCommunicationBufferLockings` writes SUPPORTED-FEATURES block
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist added for all methods
-   - [x] Step 8 — Deviations — none; dependency `SupportBufferLockingEnum` implemented and stamped
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a focused tests/lint/round-trip passed; 9b user-confirmed; marker written
-  - [x] `SupportBufferLockingEnum` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.48 · member type of `CommunicationBufferLocking.supportBufferLocking`) — **finished, stamped `# Spec verified: R23-11`** (commit 7c676281)
-   - [x] Step 1 — Sync members & description from spec — Table 7.48, p.595; two literals captured
-   - [x] Step 2 — Write model class unit test (Red) — added literal-presence + instantiability test; Red confirmed missing class
-   - [x] Step 3 — Implement model class (Green) — `AREnum` with exact camelCase literal values
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — enum Note and literal descriptions/tags copied verbatim; no-method checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (N/A) — standalone enum has no own XML element; value form serialized through `CommunicationBufferLocking.supportBufferLocking`
-   - [x] Step 6 — Update parser & writer (N/A) — consumer paths serialize enum value form
-   - [x] Step 7 — Update checklist comment — six-column release provenance and no-method serialization evidence added
-   - [x] Step 8 — Deviations — none; dependency now exists in source
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a focused enum/consumer tests passed; 9b user-confirmed; marker written
- - [x] `PortAPIOption` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.42 · after `PortDefinedArgumentValue` (aggr `portArgValue`) · `port` PortPrototype stamped ✓ · aggr target `SwcSupportedFeature` queued above) — **finished, stamped `# Spec verified: R23-11`** (commit 7c676281)
-   - [x] Step 1 — Sync members & description from spec — Table 7.42, p.590; seven attributes captured in order: enableTakeAddress, errorHandling, indirectAPI, port, portArgValue, supportedFeature, transformerStatusForwarding
-   - [x] Step 2 — Write model class unit test (Red) — added class/field contract and None-no-op test; Red confirmed fabricated class documentation and unguarded setter
-   - [x] Step 3 — Implement model class (Green) — typed optional members/lists, guarded None-no-op setters/adders returning self, verbatim Notes; `VariationPointCapable` base retained
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class Note and all seven attribute Notes copied verbatim; six-column R23-11 checklist added
-   - [x] Step 5 — Write reader/writer round-trip test (Red) — full-port-api-options parser test + writer test assert field values, enum value forms, and empty-wrapper case
-   - [x] Step 6 — Update parser & writer (Green) — `readSwcInternalBehaviorPortAPIOptions`/`readCommunicationBufferLocking` populate via mutators; `writeSwcInternalBehaviorPortAPIOptions`/`writeCommunicationBufferLockings` serialize all seven elements in XSD sequence order
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist added for all methods
-   - [x] Step 8 — Deviations — none; all seven attributes modeled with reader+writer coverage; `CommunicationBufferLocking`/`SupportBufferLockingEnum` dependencies implemented and stamped; `VARIATION-POINT` follows the codebase convention (serialized only for Identifiable classes; `PortAPIOption` is a non-identifiable `ARObject`)
-   - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: pytest (1089+ passing), ruff clean, flake8 clean, black-check clean, full-document save→reload round-trip lossless for all 7 attrs; 9b user-confirmed
- - [x] `IncludedModeDeclarationGroupSet` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.51 · member type of `SwcInternalBehavior.includedModeDeclarationGroupSet` below · deps stamped: `modeDeclarationGroup` ModeDeclarationGroup ✓ · only other attr `prefix` Identifier) — **finished, stamped `# Spec verified: R23-11`** — commit: b9ac782d
-   - [x] Step 1 — Sync members & description from spec — Table 7.51, p.601; base ARObject; attributes modeDeclarationGroup (unbounded ref) and prefix (Identifier 0..1 attr) in displayed order
-   - [x] Step 2 — Write model class unit test (Red) — spec-shaped field names, typed values, None no-op setters/adders, and verbatim class Note; Red confirmed missing camelCase field and stale docstring
-   - [x] Step 3 — Implement model class (Green) — typed `modeDeclarationGroupRefs`/`Optional[Identifier]`, guarded mutators, typed accessors, and chaining
-   - [x] Step 4 — Sync docstrings (wipe + rewrite) — class and member Notes copied verbatim; stale paraphrases removed
-   - [x] Step 5 — Write reader/writer round-trip test (Red) — field values, Identifier PREFIX type, reference value, and empty-wrapper coverage added
-   - [x] Step 6 — Update parser & writer (Green) — PREFIX now uses Identifier reader/writer helpers; existing reference list paths retained
-   - [x] Step 7 — Update checklist comment — six-column R23-11 checklist added for init/add/get/set/get rows; marker deferred to Step 9b
-   - [x] Step 8 — Deviations — none identified; base, member types, naming, order, mutator/getter coverage, and XML order conform to Table 7.51/XSD
-    - [x] Step 9 — Verify (9a) + confirm (9b) — 9a: 8787 unit tests passed, focused tests passed, lint passed, touched-file Black checks passed; 9b user-confirmed. Re-verified 2026-09-11: the integration round-trip suite passes **29/29** ARXML files, so the earlier `AUTOSAR_Datatypes.arxml` GBK decoding failure no longer reproduces (that note was stale)
-- [ ] `SwcInternalBehavior` (tracker input · R26-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.1, p.544; same-class renders BSWMD Template Table D.66 — the audit's CITATION hit — and SystemTemplate Table F.139 · base `InternalBehavior` · prior R23-11 sync (commit 4043dc01) finished 2026-09-03 below, kept as audit trail) — **drift re-sync R26-11, in progress 2027-01-02** (previous stamp `# Spec verified: R23-11` cleared at session start per Rule 0012.3; entry audit 2027-01-02 FAIL: CITATION + 6× VERSION-ALL `EXCLUSIVE-AREA-POLICYS` emitted by the R4.0.3–R4.2.2 writers absent from those releases' SWC-INTERNAL-BEHAVIOR groups + VERSION-DOC missing release docstrings; SPAN derived `R4.0.3 - R26-11`; XSD-REMOVED `HANDLE-TERMINATION-AND-RESTART` → Rule 0044 skip-silently policy)
+  - Versions drift pass 2026-12-27 (commit `153522316`, `feature/sync-group2`): canonical `# Spec:` citation (dropped bare `(R23-11)` suffix), added `# Releases: R4.0.3 - R26-11` (all 18 schema declarations); `readARObject`/`writeARObject` now called directly on the keyed iref instance in `getApplicationCompositeElementInPortInterfaceInstanceRef` / `setApplicationCompositeElementInPortInterfaceInstanceRef` (previously S/T dropped); added `R4.0.3 - R26-11` release docstring on the keyed writer; `audit_class.py` ACTIVATION/ADDITIVE fixed to resolve keyed `set<Cls>` helpers via `_writer_activation_method` (Rules 44/45 updated, regression test added); S/T assertions in parser/writer tests. `# Spec verified: R23-11` unchanged. 9a: `audit_class.py --strict --refresh` PASS (0 failures, 0 warnings), 28070 tests passed + 1 skipped, lint (flake8/ruff/ty) + black clean; 9b user-confirmed
+- [ ] `SymbolProps` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.21) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 2d21a910) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 2d21a910): Table 5.21, p.288; zero-attribute ImplementationProps subtype; prior session ran the full 9-step pass; row flipped 2026-09-04 per already-verified short-circuit (marker in source, base ImplementationProps most-derived ✓, zero own attributes per Table 5.21 ✓, class Note verbatim ✓, inherited symbol reader/writer coverage ✓, six-column checklist with release column ✓).
+- [ ] `PPortPrototype` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.6) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 09273330) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 09273330): Table 3.6; bare 9-step sub-checklist (no per-step evidence recorded in the queue); details retained in commit 09273330.
+- [ ] `RPortPrototype` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.5) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 2cd6f3c4) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 2cd6f3c4): Table 3.5; Note 'Component port requiring a certain port interface.'; mayBeUnconnected (Boolean 0..1 attr) + requiredInterface (PortInterface 0..1 tref) synced; MAY-BE-UNCONNECTED reader/writer added (was silently dropped); Optional annotations + None guards + verbatim docstrings; deviations: requiredInterfaceTRef typed TRefType vs PDF PortInterface, mayBeUnconnected resolved via AR*→standard-primitive rename; 9a 8293 tests + ruff/black green, Rule 0007 pass.
+- [ ] `PRPortPrototype` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.7) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 043de7436) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 043de7436): Table 3.7, p.68; providedRequiredInterfaceTRef tref synced (Note verbatim); reader/writer TRef-suffix name mismatch fixed (was a silent round-trip drop); row flipped 2026-09-04 per already-verified short-circuit (9b user-confirmed; stale type deviation removed from method_deviation_by_class_v2.md); 2026-09-26 stamp audit found the claimed l.778 marker ABSENT from src → user 9b re-confirmed, `# Spec verified: R23-11` written (043de7436); XSD-BASE re-sync 2026-12-15 (commit f752eafee): base order settled to `class PRPortPrototype(AbstractRequiredPortPrototype, AbstractProvidedPortPrototype)` + new heritage test (Red→Green), 26851 unit + 50 integration green, SPEC-BASE + XSD-BASE both ok, 9b user-confirmed, marker re-written.
+- [ ] `PortGroup` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 4.94) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit d6512dbbe) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit d6512dbbe): Table 4.94, p.203; most-derived base AtpStructureElement (extra VariationPointCapable = standing framework-infra decision); innerGroup→innerGroupIRefs / outerPort→outerPortRefs per Rule 0001.5; class/attribute Notes verbatim (Stereotypes/Tags dropped per Rule 0012.2.5.2); member type InnerPortGroupInCompositionInstanceRef stamped; prior session completed the full 9-step pass (d6512dbbe); sub-checklist written retroactively 2026-09-11 per already-verified short-circuit.
+- [ ] `InnerPortGroupInCompositionInstanceRef` (tracker input · **spec CORRECTED per-class Phase 0: R23-11 markdown Table D.4 (CP_TPS_SoftwareComponentTemplate.md l.27985, PDF p.943 — appendix letter-numbered table missed by numeric-regex tooling, same as D.17 case), NOT XSD-only** · — member type of `PortGroup.innerGroup`) — Package=...Components::InstanceRefs (leaf → InstanceRefs.py ✓); Base=ARObject, AtpInstanceRef → most-derived AtpInstanceRef ✓ current; Note empty → no class docstring; Aggregated by PortGroup.innerGroup ✓. Attrs: base (CompositionSwComponentType, 0..1, ref, atpDerived → no XML) / context (ordered) (SwComponentPrototype, `*`, ref, CONTEXT-REF, DEST SW-COMPONENT-PROTOTYPE--SUBTYPES-ENUM, seqOffset 20) / target (PortGroup, 0..1, ref, TARGET-REF, DEST PORT-GROUP--SUBTYPES-ENUM, seqOffset 30); current code drops CONTEXT-REF in both reader (parser L5655 commented) and writer (writer L1770 commented) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 919fbc0d1) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 919fbc0d1): Table D.4, p.943 (spec CORRECTED per-class Phase 0 from XSD-only; appendix letter-numbered table); iref type of PortGroup.innerGroup; base (atpDerived → no XML) / ordered context `*` (seqOffset 20) / target (seqOffset 30) refs; prior-pass context: CONTEXT-REF was dropped in both reader (parser L5655 commented) and writer (writer L1770 commented) — fixed in that pass; Step 9 of the prior pass recorded commit fa935d8f.
+- [ ] `RTEEvent` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.9 (abstract) · parent of `InitEvent`/`BackgroundEvent` below and member type of `SwcInternalBehavior.event` · direct parent `AbstractEvent` Table 7.8 stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit f0483d57) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit f0483d57): Table 7.9, p.541 (abstract); bases AtpStructureElement + AbstractEvent (extra VariationPointCapable = standing framework-infra decision, raised at 9b); disabledModeIRefs (iref, Note verbatim) + startOnEventRef (ref); docstring trailing-period fixed to verbatim; Optional/typed-signature/None-guard fixes; readRTEEvent/setRTEEvent Rule 0013 direct-field-access fixes (behavior-preserving); DISABLED-MODE-IREFS/START-ON-EVENT-REF coverage already existed (Red→N/A with evidence); reference report: RModeInAtomicSwcInstanceRef unstamped + writer BASE vs parser BASE-REF cross-layer mismatch flagged; 9a 8525 tests + integration round-trip, 9b user-approved 2026-09-04.
+- [ ] `ServerCallPoint` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.35 (abstract) · parent of `SynchronousServerCallPoint`/`AsynchronousServerCallPoint` below · attr `timeout` TimeValue · direct parent `AbstractAccessPoint` Table 7.31 stamped ✓ · NOTE: no `ServerCall` meta-class exists in R23-11 — the point classes reference each other) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 774620a3) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 774620a3): Table 7.35, p.580 (abstract); most-derived AbstractAccessPoint (extra VariationPointCapable standing); operationIRef (iref, Note verbatim) + timeout float→TimeValue (XSD TIME-VALUE; WaitPoint precedent); TIMEOUT reader switched to getChildElementOptionalTimeValue, writer to setChildElementOptionalTimeValue(getTimeout()) (Rule 0013 fix); OPERATION-IREF via readROperationIRef; reference report: ROperationInAtomicSwcInstanceRef unstamped + stale tracker-v2 block for AsynchronousServerCallPoint; 9a 8531 tests + 2 integration round-trip, 9b user-approved 2026-09-04 after VariationPointCapable discussion.
+- [ ] `VariableDataPrototype` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.31 · member type of `SwcInternalBehavior.arTypedPerInstanceMemory`/`explicitInterRunnableVariable`/`implicitInterRunnableVariable`, `VariableInAtomicSwcInstanceRef.abstractTargetDataElement`, `ArVariableInImplementationDataInstanceRef.rootVariableDataPrototype`, `InvalidationPolicy.dataElement` · parent `DataPrototype` stamped ✓; dependency audit also lists `NvDataInterface.nvData` and `SenderReceiverInterface.dataElement` — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit d3b5d680) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit d3b5d680): Table 5.31, p.310; most-derived AutosarDataPrototype (extra VariationPointCapable standing); initValue (ValueSpecification 0..1 aggr, Note verbatim); fabricated class docstring → verbatim; Optional/typed/guard fixes; reader/writer coverage already existed (Red→N/A with evidence; matched pairs readVariableDataPrototype↔writeVariableDataPrototype, setInitValue↔getInitValue); 9a 8539 tests + integration round-trip, 9b user-confirmed 2026-09-04.
+ - [ ] `PerInstanceMemory` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.49 · member type of `SwcInternalBehavior.perInstanceMemory`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit f35aa0cd) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit f35aa0cd): Table 7.49, p.597; base AtpStructureElement (extra VariationPointCapable retained as framework infrastructure); fields initValue String / swDataDefProps SwDataDefProps / type CIdentifier / typeDefinition String, all 0..1; parser now creates String/CIdentifier values for INIT-VALUE/TYPE/TYPE-DEFINITION; writer typed getters with full field coverage; 9b user-confirmed 2026-09-04 (standing VariationPointCapable framework deviation accepted).
+- [ ] `PortInCompositionTypeInstanceRef` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table D.14 (abstract; appendix letter-numbered table, same as D.17/D.4 cases) · iref type of `DelegationSwConnector.innerPort` (XSD serializes as P/R-PORT-IN-COMPOSITION-INSTANCE-REF) · sync concrete subclasses `PPortInCompositionInstanceRef` Table D.15 / `RPortInCompositionInstanceRef` Table D.16 in the same pass · parent `AtpInstanceRef` stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit a6d84b26) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit a6d84b26): Table D.14, p.950 (abstract; appendix letter-numbered); concrete subclasses PPortInCompositionInstanceRef D.15 / RPortInCompositionInstanceRef D.16 synced in the same pass; blank class/attribute Notes → no docstrings, [—] rows; all three attributes derived and skipped from XML (XSD l.92255–92265); typed Optional[RefType] + None-guarded setters; existing concrete reader/writer paths confirmed (Red→N/A; context before target); 9a 284 focused tests, 9b user-confirmed.
+- [ ] `AssemblySwConnector` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.13 · member subtype of `CompositionSwComponentType.connector` alongside `DelegationSwConnector` below · parent `SwConnector` Table 3.12 stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 2a104a06) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 2a104a06): Table 3.13, p.80; concrete SwConnector subtype; provider/requester optional irefs synchronized in displayed order; strengthened model coverage (RED missing class Note); existing parser/writer paths passed immediately (Red→N/A); 306 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `DataTypeMappingSet` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.4 · member type of `CompositionSwComponentType.dataTypeMapping`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 21ab486b) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 21ab486b): Table 5.4, p.234; AtpBlueprintable base; dataTypeMap/modeRequestTypeMap aggregations synchronized in displayed order; unstamped referenced DataTypeMap reported for future dependency sync; existing parser/writer paths passed immediately (Red→N/A); 277 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `ApplicationDataType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.2 (abstract; base of the three concrete Application* data types below — **moved 2026-09-03 restructure ahead of its subclasses**)) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit b8d0878d) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit b8d0878d): Table 5.2, p.232 (abstract); AutosarDataType base; no own attributes (inherited swDataDefProps only); inherited-only reader/writer path tested; 344 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `ApplicationCompositeElementDataPrototype` (dependency · **added 2026-09-03 restructure** · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.30 · parent of `ApplicationRecordElement` below · after `ApplicationDataType` (its `type` tref) · parent `DataPrototype` stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 031d5c78) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 031d5c78): Table 5.30, p.306 (abstract DataPrototype subtype); optional type tref; RED setter overwrote with None → Optional[TRefType] + None-guarded setter; parser/writer direct field access replaced with setTypeTRef/getTypeTRef; 343 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `InitEvent` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.22 · after `RTEEvent` (parent, Table 7.9)) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 64ab725d) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 64ab725d): Table 7.22, p.546; concrete RTEEvent subclass, zero own attributes, class Note verbatim; no own reader/writer (the EVENTS dispatch owns serialization); row finalized 2026-09-05 (retroactive 2026-09-11) per already-verified short-circuit (marker present in source + quick deviation check clean).
+- [ ] `BackgroundEvent` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.16 · after `RTEEvent` (parent, Table 7.9)) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 27b88a94) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 27b88a94): Table 7.16, p.544; concrete RTEEvent subclass, no own attributes; stale/truncated class Note fixed verbatim; inherited RTEEvent field + empty-event coverage (N/A with evidence); 407 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `SynchronousServerCallPoint` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.36 · after `ServerCallPoint` (parent, Table 7.35) · attr `calledFromWithinExclusiveArea` → `ExclusiveAreaNestingOrder` stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 9182987d) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 9182987d): Table 7.36, p.580; concrete ServerCallPoint subtype; calledFromWithinExclusiveArea (ExclusiveAreaNestingOrder ref) synchronized; CALLED-FROM-WITHIN-EXCLUSIVE-AREA-REF reader/writer coverage added; 391 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `AsynchronousServerCallPoint` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.37 · after `ServerCallPoint` (parent, Table 7.35)) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 3223dde4) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 3223dde4): Table 7.37, p.581; concrete ServerCallPoint subtype, no own attributes; missing class documentation fixed; inherited operation/timeout serialization confirmed conformant; 392 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `AsynchronousServerCallResultPoint` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.38 · after `AsynchronousServerCallPoint` (its `asynchronousServerCallPoint` ref target) · NOTE: spec Base = AbstractAccessPoint chain, NOT ServerCallPoint) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 724f490c) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 724f490c): Table 7.38, p.581; direct AbstractAccessPoint heritage (spec Base = AbstractAccessPoint chain, NOT ServerCallPoint); asynchronousServerCallPoint ref synced; fabricated returnValueProvision expectation corrected; 401 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `VariableInAtomicSwcInstanceRef` (tracker input · **spec CORRECTED 2026-09-03 restructure: R23-11 markdown Table D.1 exists (CP_TPS_SoftwareComponentTemplate.md — appendix letter-numbered table missed by numeric-regex tooling, same as D.17/D.4 cases), NOT XSD-only** · after `VariableDataPrototype` (`abstractTargetDataElement` ref) · `base` AtomicSwComponentType stamped ✓ / `contextPort` PortPrototype stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 03690054) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 03690054): Table D.1, p.941 (spec CORRECTED 2026-09-03 restructure from XSD-only); abstract AtpInstanceRef base; three optional refs in spec order; typed accessors/None guards added (RED missing accessors); base abstract/redefined relationships model-only; concrete subclass XML asserted through DataReceivedEvent paths; 425 focused tests, 9b user-confirmed 2026-09-05.
+- [ ] `VariableInAtomicSWCTypeInstanceRef` (tracker input · **spec CORRECTED 2026-09-03 restructure: R23-11 markdown Table D.18 exists (appendix letter-numbered table, same as D.17/D.4 cases), NOT XSD-only** · after `VariableDataPrototype`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit c8ac9ef7) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit c8ac9ef7): Table D.18, p.953 (spec CORRECTED 2026-09-03 restructure from XSD-only); direct AtpInstanceRef heritage; five ordered Optional[RefType] members (base → contextDataPrototype → portPrototype → rootVariableDataPrototype → targetDataPrototype); fabricated extra fields removed; AUTOSAR-VARIABLE-IREF parser/writer value/DEST coverage retained + strengthened; 643 focused tests, 9b user-confirmed (prior Step 9 line said 'commit pending'; header records c8ac9ef7).
+- [ ] `ArVariableInImplementationDataInstanceRef` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.37, p.322 · after `AbstractImplementationDataTypeElement` (`contextDataPrototype`/`targetDataPrototype` refs) + `VariableDataPrototype` (`rootVariableDataPrototype` ref) · `portPrototype` PortPrototype stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 910009ee) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 910009ee): Table 5.37, p.322; four attributes in displayed order, XSD order PORT → ROOT → CONTEXT → TARGET; typed Optional refs + ordered contextDataPrototypeRefs + addContextDataPrototypeRef + guarded setters; class + 4 attribute Notes verbatim (Tags tails removed); AutosarVariableRef consumer now reads/writes AUTOSAR-VARIABLE-IN-IMPL-DATATYPE; 9 focused tests, 9b user-confirmed.
+ - [ ] `DelegationSwConnector` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.14 · after `PortInCompositionTypeInstanceRef` (its `innerPort` iref type) · `outerPort` PortPrototype stamped ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 503344170) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 503344170): Table 3.14, p.81; SwConnector base; innerPort iref (field renamed innerPortIRref→innerPortIRef per Rule 0001.5) + outerPort ref; parser/writer switched to get/setInnerPortIRef; OUTER-PORT-REF now read before validation; 9b user-confirmed 2026-09-10; marker written.
+ - [ ] `ApplicationPrimitiveDataType` (tracker input · R23-11 markdown · **spec ref CORRECTED 2026-09-03 restructure: AUTOSAR_CP_TPS_SoftwareComponentTemplate Table 5.5 (was: DiagnosticExtractTemplate Table 5.6)** · after `ApplicationDataType` (parent, Table 5.2)) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 4a9ccae9b) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 4a9ccae9b): Table 5.5, p.241 (spec ref CORRECTED 2026-09-03 restructure from DiagnosticExtractTemplate Table 5.6); concrete ApplicationDataType subtype, no own attributes; fabricated docstring → Note verbatim ('A primitive data type defines a set of allowed values.'); inherited AutosarDataType paths conformant; 11 focused tests, 9b user-confirmed; marker written.
+ - [ ] `ApplicationCompositeDataType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.6 (multiple tables — resolve in per-class Phase 0) · after `ApplicationDataType` (parent, Table 5.2)) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit de9d3fe0a) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit de9d3fe0a): Table 5.6, p.241; abstract ApplicationDataType subtype, no own attributes; abstract guard + fabricated docstring fixed (Note verbatim); concrete array/record subclasses cover serialization; 14 focused tests, 9b user-confirmed; marker written.
+ - [ ] `ApplicationRecordElement` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.13 *(existing member)* · after `ApplicationCompositeElementDataPrototype` (parent, Table 5.30)) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit ae4ed7506) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit ae4ed7506): Table 5.13, p.262; concrete ApplicationCompositeElementDataPrototype subtype; own optional isOptional Boolean + verbatim Notes (class Note from markdown l.7623–7628); parser setIsOptional / writer getIsOptional; 371 focused tests, 9b user-confirmed after class Note correction; marker written.
+ - [ ] `RunnableEntityArgument` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.5 · member type of `RunnableEntity.argument` (RunnableEntity stamped ✓) · only attr `symbol` CIdentifier — no unsynced deps) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 3857c2a43) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 3857c2a43): Table 7.5, p.536; ARObject with optional symbol CIdentifier; typed Optional[CIdentifier] + guarded setter; citation verified against PDF p.536; 404 focused tests, 9b user-confirmed; marker written.
+ - [ ] `ExternalTriggeringPointIdent` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 14.6 · member type of `ExternalTriggeringPoint.ident` (Table 7.39) · no unsynced member deps) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit c04ca0f5b) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit c04ca0f5b): Table 14.6, p.852; concrete zero-attribute IdentCaption subtype; fabricated documentation replaced with the Table 14.6 Note; concrete ExternalTriggeringPoint serialization covers the inherited identification path; 7 focused tests, 9b user-confirmed; marker written.
+ - [ ] `PortDefinedArgumentValue` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.45 *(existing member)* · deps stamped: `value` ValueSpecification ✓ / `valueType` ImplementationDataType ✓) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 7fc79e4b) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 7fc79e4b): Table 7.45, p.593; ARObject with optional value (ValueSpecification aggr) + valueTypeTRef (ImplementationDataType tref); fabricated class docs + unguarded setters fixed; VALUE/VALUE-TYPE-TREF coverage via PortAPIOption parser/writer tests; 4 focused tests, 9b user-confirmed; marker written.
+ - [ ] `CompositionSwComponentType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 3.10 (multiple tables — resolve in per-class Phase 0) · after `AssemblySwConnector`/`DelegationSwConnector` (aggr `connector`) + `DataTypeMappingSet` (ref `dataTypeMapping`) · deps stamped: `component` SwComponentPrototype ✓ / `constantValueMapping` ConstantSpecificationMappingSet ✓ / `instantiationRTEEventProps` InstantiationRTEEventProps ✓ · ref target `PhysicalDimensionMappingSet` NOT in src — pending 16.4 below) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 6b46fb26a) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 6b46fb26a): Table 3.10, p.77; concrete SwComponentType subtype with six own attributes in displayed order (component, connector, constantValueMapping, dataTypeMapping, instantiationRTEEventProps, physicalDimensionMapping); PHYSICAL-DIMENSION-MAPPING-REF reader/writer added; deviation: PhysicalDimensionMappingSet absent from src → generic RefType retained + recorded as pending 16.4 below; 43 focused tests, 9b user-confirmed; marker written.
+ - [ ] `ApplicationRecordDataType` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 5.12 (multiple tables — resolve in per-class Phase 0) · after `ApplicationRecordElement` (aggr `element`) + `ApplicationDataType` (parent)) — **versions drift re-sync queued per issue #1182** (prior pass user-skipped, UNSTAMPED — unresolved naming/registry deviation retained; prior R23-11 pass (commit 0a06e0fae) kept as audit trail)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 0a06e0fae): Table 5.12, p.261; concrete ApplicationCompositeDataType subtype with ordered ApplicationRecordElement aggregation; prior pass corrected the ARPackage.createApplicationRecordDataType return annotation and retained tests, but the user elected to SKIP rather than redesign inherited Referrable.elements — class left UNSTAMPED, deviation retained (prior Step 9 N/A by explicit user direction).
+ - [ ] `DataTransformationErrorHandlingEnum` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.43 · member type of `PortAPIOption.errorHandling`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 7fc79e4b) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 7fc79e4b): Table 7.43, p.590; AREnum with noTransformerErrorHandling / transformerErrorHandling; value-form serialization on PortAPIOption.errorHandling (reader arxml_parser.py l.4696/4698, writer arxml_writer.py l.4245); row flipped 2026-09-11 per already-verified short-circuit + corrective pass (no duplicate step); no-method checklist with release provenance.
+  - [ ] `DataTransformationStatusForwardingEnum` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.44 · member type of `PortAPIOption.transformerStatusForwarding`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 7c676281) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 7c676281): Table 7.44, p.591; AREnum with two literals (exact camelCase); enum Note + literal descriptions/tags copied verbatim; value form belongs to PortAPIOption.transformerStatusForwarding; 9b user-confirmed; marker written.
+  - [ ] `SwcSupportedFeature` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.46 · member type of `PortAPIOption.supportedFeature`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 7c676281) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 7c676281): Table 7.46, p.594; abstract ARObject, no own attributes; direct-instantiation TypeError guard + subclass-safe super().__init__(); concrete subclasses own serialization; note: concrete CommunicationBufferLocking was outside that dependency pass (stamped separately); 9b user-confirmed; marker written.
+  - [ ] `CommunicationBufferLocking` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.47 · member type of `PortAPIOption.supportedFeature`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 7c676281) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 7c676281): Table 7.47, p.595; SwcSupportedFeature subtype; supportBufferLocking (SupportBufferLockingEnum 0..1); readCommunicationBufferLocking reads the SUPPORT-BUFFER-LOCKING literal, writeCommunicationBufferLockings writes the SUPPORTED-FEATURES/COMMUNICATION-BUFFER-LOCKING block; dependency SupportBufferLockingEnum implemented + stamped; 9b user-confirmed; marker written.
+  - [ ] `SupportBufferLockingEnum` (dependency · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.48 · member type of `CommunicationBufferLocking.supportBufferLocking`) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 7c676281) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 7c676281): Table 7.48, p.595; AREnum with two literals (exact camelCase); value form serialized through CommunicationBufferLocking.supportBufferLocking; no-method checklist; 9b user-confirmed; marker written.
+ - [ ] `PortAPIOption` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.42 · after `PortDefinedArgumentValue` (aggr `portArgValue`) · `port` PortPrototype stamped ✓ · aggr target `SwcSupportedFeature` queued above) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit 7c676281) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit 7c676281): Table 7.42, p.590; seven attributes in order (enableTakeAddress, errorHandling, indirectAPI, port, portArgValue, supportedFeature, transformerStatusForwarding); VariationPointCapable base retained (standing); VARIATION-POINT follows the codebase convention (serialized only for Identifiable classes; PortAPIOption is a non-identifiable ARObject); full-document save→reload round-trip lossless for all 7 attrs; 9a 1089+ tests, 9b user-confirmed.
+ - [ ] `IncludedModeDeclarationGroupSet` (tracker input · R23-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.51 · member type of `SwcInternalBehavior.includedModeDeclarationGroupSet` below · deps stamped: `modeDeclarationGroup` ModeDeclarationGroup ✓ · only other attr `prefix` Identifier) — **versions drift re-sync queued per issue #1182** (prior R23-11 sync (commit b9ac782d) kept as audit trail; previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3)
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write model class unit test (Red)
+  - [ ] Step 3 — Implement model class (Green)
+  - [ ] Step 4 — Sync docstrings (wipe + rewrite)
+  - [ ] Step 5 — Write reader/writer round-trip test (Red)
+  - [ ] Step 6 — Update parser & writer (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b)
+  - Prior sync audit trail (R23-11, commit b9ac782d): Table 7.51, p.601; ARObject; modeDeclarationGroupRefs (unbounded ref) + prefix (Identifier 0..1 attr) in displayed order; PREFIX switched to Identifier reader/writer helpers; 9a 8787 unit tests + focused tests, integration re-verified 29/29 (2026-09-11); 9b user-confirmed.
+- [ ] `SwcInternalBehavior` (tracker input · R26-11 markdown · AUTOSAR_CP_TPS_SoftwareComponentTemplate · Table 7.1, p.544; same-class renders BSWMD Template Table D.66 — the audit's CITATION hit — and SystemTemplate Table F.139 · base `InternalBehavior` · prior R23-11 sync (commit 4043dc01) finished 2026-09-03 below, kept as audit trail) — **drift re-sync R26-11 queued per issue #1182** (previous stamp `# Spec verified: R23-11` cleared at resync session start per Rule 0012.3; entry audit 2027-01-02 FAIL: CITATION + 6× VERSION-ALL `EXCLUSIVE-AREA-POLICYS` emitted by the R4.0.3–R4.2.2 writers absent from those releases' SWC-INTERNAL-BEHAVIOR groups + VERSION-DOC missing release docstrings; SPAN derived `R4.0.3 - R26-11`; XSD-REMOVED `HANDLE-TERMINATION-AND-RESTART` → Rule 0044 skip-silently policy)
   - Deferral note (Rule 0016.8, user instruction 2027-01-02): unmarked member deps are NOT queued — `IncludedDataTypeSet`, `VariationPointProxy`, `TimingEvent`, `SwcModeSwitchEvent`, `SwcModeManagerErrorEvent`, `ModeSwitchedAckEvent`, `OsTaskExecutionEvent`, `ExternalTriggerOccurredEvent`, `TransformerHardErrorEvent`, `HandleTerminationAndRestartEnum` — explicit user deferral to confirm at 9b
   - [ ] Step 1 — Sync members & description from spec
   - [ ] Step 2 — Write model class unit test (Red)
@@ -478,7 +520,6 @@ Input: `Group 2 — PortInterface sets, components, SWC behavior, datatypes` of 
   - [ ] Step 8 — Deviations
   - [ ] Step 9 — Verify (9a) + confirm (9b)
   - Prior sync audit trail (2026-09-03, R23-11, commit 4043dc01): 16 attributes captured in displayed order (arTypedPerInstanceMemory, event, exclusiveAreaPolicy, explicitInterRunnableVariable, implicitInterRunnableVariable, includedDataTypeSet, includedModeDeclarationGroupSet, instantiationDataDefProps, perInstanceMemory, perInstanceParameter, portAPIOption, runnable, serviceDependency, sharedParameter, supportsMultipleInstantiation, variationPointProxy); `staticMemory` correctly left on `InternalBehavior` (Table 7.1); 54/54 method docstrings + 17/17 member comments replaced with Table 7.2 Notes verbatim; implicitInterRunnableVariable reader/writer added; six-column checklist for all 55 methods; accepted deviation `legacy handleTerminationAndRestart (R4.3.1 Table 7.3, p.536; removed in R23-11)`; 9a 8805 unit tests + 29/29 integration round-trip, 9b user-confirmed
-
 ## Pending 16.4 resolution (NEW — not in src)
 
 - `PhysicalDimensionMappingSet` — ref target of `CompositionSwComponentType.physicalDimensionMapping` (Table 3.10); implement before or during the CompositionSwComponentType sync, or record a stub deviation
