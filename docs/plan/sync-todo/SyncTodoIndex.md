@@ -63,7 +63,7 @@ Status: **90/90** completed
 | `SenderReceiverInterface`               | R26-11         | [x] Done  | fd82412a2a |
 | `Trigger`                               | R26-11         | [x] Done  | 2a98505b87 |
 | `TriggerInterface`                      | R26-11         | [x] Done  | 402cb4d350 |
-| `TriggerMapping`                        | R23-11         | [x] Done* | 905c48d323 |
+| `TriggerMapping`                        | R26-11         | [x] Done  | f5d67e6d9a |
 | `TriggerInterfaceMapping`               | R23-11         | [x] Done* | 49f19e8feb |
 | `IdentCaption`                          | R23-11         | [x] Done* | 2dd2f91845 |
 | `ModeAccessPointIdent`                  | R23-11         | [x] Done* | 918013a6ce |

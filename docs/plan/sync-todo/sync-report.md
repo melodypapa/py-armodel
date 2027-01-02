@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 931 | 47.1% |
-| [x] Deferred | 46 | 2.3% |
+| [x] Done | 932 | 47.1% |
+| [x] Deferred | 45 | 2.3% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 910 | 46.0% |
 | [ ] Implemented | 71 | 3.6% |
@@ -1923,7 +1923,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `TriggerInAtomicSwcInstanceRef`                         | R23-11               | [x] Done    | 839264b3a6                               | Group11          |
 | `TriggerInterface`                                      | R26-11               | [x] Done    | 402cb4d350                               | Group1           |
 | `TriggerInterfaceMapping`                               | R23-11               | [x] Deferred| 49f19e8feb                               | Group1           |
-| `TriggerMapping`                                        | R23-11               | [x] Deferred| 905c48d323                               | Group1           |
+| `TriggerMapping`                                        | R26-11               | [x] Done    | f5d67e6d9a                               | Group1           |
 | `TriggerMode`                                           | R23-11               | [x] Done    | 2c2e102933                               | Group15          |
 | `TriggerPortAnnotation`                                 | R26-11               | [x] Done    | 9f4edba2c6                               | Group27          |
 | `TriggerToSignalMapping`                                | R23-11               | [ ] Deferred| N/A                                      | Group31          |
