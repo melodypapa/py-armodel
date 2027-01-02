@@ -2298,6 +2298,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, prefix)
 
     def writeTrigger(self, element: ET.Element, trigger: Trigger):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         child_element = ET.SubElement(element, "TRIGGER")
         self.writeIdentifiable(child_element, trigger)
         policy = trigger.getSwImplPolicy()
