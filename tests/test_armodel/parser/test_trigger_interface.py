@@ -24,7 +24,8 @@ class TestReadTriggerInterface:
     def test_read_triggers(self, parser):
         """Test that TRIGGERS/TRIGGER children populate the triggers list."""
         trigger_if = TriggerInterface(AUTOSAR.getInstance(), "MyTriggerInterface")
-        element = ET.fromstring(f"""<TRIGGER-INTERFACE xmlns='{NS}'>
+        element = ET.fromstring(
+            f"""<TRIGGER-INTERFACE xmlns='{NS}'>
                 <SHORT-NAME>MyTriggerInterface</SHORT-NAME>
                 <TRIGGERS>
                     <TRIGGER>
@@ -35,7 +36,8 @@ class TestReadTriggerInterface:
                         <SHORT-NAME>Trig2</SHORT-NAME>
                     </TRIGGER>
                 </TRIGGERS>
-            </TRIGGER-INTERFACE>""")
+            </TRIGGER-INTERFACE>"""
+        )
 
         parser.readTriggerInterface(element, trigger_if)
 
@@ -51,9 +53,11 @@ class TestReadTriggerInterface:
     def test_read_absent_triggers(self, parser):
         """Test that an absent TRIGGERS wrapper leaves the triggers list empty."""
         trigger_if = TriggerInterface(AUTOSAR.getInstance(), "MyTriggerInterface")
-        element = ET.fromstring(f"""<TRIGGER-INTERFACE xmlns='{NS}'>
+        element = ET.fromstring(
+            f"""<TRIGGER-INTERFACE xmlns='{NS}'>
                 <SHORT-NAME>MyTriggerInterface</SHORT-NAME>
-            </TRIGGER-INTERFACE>""")
+            </TRIGGER-INTERFACE>"""
+        )
 
         parser.readTriggerInterface(element, trigger_if)
 
@@ -100,7 +104,8 @@ class TestReadTriggerInterface:
         import inspect
 
         trigger_if = TriggerInterface(AUTOSAR.getInstance(), "MyTriggerInterface")
-        element = ET.fromstring(f"""<TRIGGER-INTERFACE xmlns='{NS}' S="ABC" T="2009-07-23T13:38:00Z" UUID="11111111-2222-3333-4444-555555555555">
+        element = ET.fromstring(
+            f"""<TRIGGER-INTERFACE xmlns='{NS}' S="ABC" T="2009-07-23T13:38:00Z" UUID="11111111-2222-3333-4444-555555555555">
                 <SHORT-NAME>MyTriggerInterface</SHORT-NAME>
                 <IS-SERVICE>true</IS-SERVICE>
                 <TRIGGERS>
@@ -108,7 +113,8 @@ class TestReadTriggerInterface:
                         <SHORT-NAME>Trig1</SHORT-NAME>
                     </TRIGGER>
                 </TRIGGERS>
-            </TRIGGER-INTERFACE>""")
+            </TRIGGER-INTERFACE>"""
+        )
 
         parser.readTriggerInterface(element, trigger_if)
 
