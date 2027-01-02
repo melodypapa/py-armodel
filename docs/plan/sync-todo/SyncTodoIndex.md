@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **22/75** completed
+Status: **23/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1385,7 +1385,7 @@ Status: **22/75** completed
 | `PassThroughSwConnector`                    | R23-11         | [ ] Pending*    | 1c0ee7d639 |
 | `InstantiationTimingEventProps`             | R23-11         | [ ] Pending*    | 38df536d98 |
 | `InstantiationRTEEventProps`                | R23-11         | [ ] Pending*    | aaffe85cbf |
-| `PortInterface`                             | R23-11         | [ ] Pending*    | ea81891ead |
+| `PortInterface`                             | R26-11         | [x] Done        | 2f0201bc66 |
 | `ServiceProviderEnum`                       | R26-11         | [x] Done        | c1b47e4f27 |
 | `ClientServerInterface`                     | R23-11         | [ ] Pending*    | d1b24784a9 |
 | `ClientServerOperation`                     | R23-11         | [x] Done        | 15345a61f7 |

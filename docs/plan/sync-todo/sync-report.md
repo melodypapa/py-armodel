@@ -12,10 +12,10 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 929 | 47.0% |
+| [x] Done | 930 | 47.0% |
 | [x] Deferred | 46 | 2.3% |
 | [x] Retired | 0 | 0.0% |
-| [ ] Deferred | 912 | 46.1% |
+| [ ] Deferred | 911 | 46.1% |
 | [ ] Implemented | 71 | 3.6% |
 | [ ] Created | 0 | 0.0% |
 | [ ] Pending | 20 | 1.0% |
@@ -1465,7 +1465,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `PortGroup`                                             | R23-11               | [x] Done    | d6512dbbec                               | Group2           |
 | `PortGroupInSystemInstanceRef`                          | R23-11               | [x] Done    | 19c327cca6                               | Group5           |
 | `PortInCompositionTypeInstanceRef`                      | R23-11               | [x] Done    | a6d84b2601                               | Group2           |
-| `PortInterface`                                         | R23-11               | [ ] Deferred| ea81891ead                               | Group27          |
+| `PortInterface`                                         | R26-11               | [x] Done    | 2f0201bc66                               | Group27          |
 | `PortInterfaceBlueprintMapping`                         | R4.1.3               | [x] Done    | aec046b9cc                               | Group1           |
 | `PortInterfaceMapping`                                  | R26-11               | [x] Done    | 13b3f79811                               | Group1           |
 | `PortInterfaceMappingSet`                               | R23-11               | [x] Done    | 5aa1b7460c                               | Group2           |
