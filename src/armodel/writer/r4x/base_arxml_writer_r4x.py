@@ -2422,6 +2422,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, data_type)
 
     def writeTriggerInterface(self, element: ET.Element, trigger_if: TriggerInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         self.logger.debug("writeTriggerInterface %s", trigger_if.getShortName())
         child_element = ET.SubElement(element, "TRIGGER-INTERFACE")
         self.writePortInterface(child_element, trigger_if)

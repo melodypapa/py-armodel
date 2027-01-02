@@ -94,3 +94,29 @@ class TestReadTriggerInterface:
             assert triggers[1].getShortName() == "Trig2"
         finally:
             os.remove(file_path)
+
+    def test_read_trigger_interface_applies_port_interface_to_this_instance(self, parser):
+        """readTriggerInterface levels through readPortInterface on THIS instance (BASE Rule 0025)."""
+        import inspect
+
+        trigger_if = TriggerInterface(AUTOSAR.getInstance(), "MyTriggerInterface")
+        element = ET.fromstring(f"""<TRIGGER-INTERFACE xmlns='{NS}' S="ABC" T="2009-07-23T13:38:00Z" UUID="11111111-2222-3333-4444-555555555555">
+                <SHORT-NAME>MyTriggerInterface</SHORT-NAME>
+                <IS-SERVICE>true</IS-SERVICE>
+                <TRIGGERS>
+                    <TRIGGER>
+                        <SHORT-NAME>Trig1</SHORT-NAME>
+                    </TRIGGER>
+                </TRIGGERS>
+            </TRIGGER-INTERFACE>""")
+
+        parser.readTriggerInterface(element, trigger_if)
+
+        assert trigger_if.getChecksum().getValue() == "ABC"
+        assert trigger_if.getTimestamp().getValue() == "2009-07-23T13:38:00Z"
+        assert trigger_if.getUuid().getValue() == "11111111-2222-3333-4444-555555555555"
+        assert trigger_if.getIsService().getValue() is True
+        assert [t.getShortName() for t in trigger_if.getTriggers()] == ["Trig1"]
+        src = inspect.getsource(type(parser).readTriggerInterface)
+        assert "readPortInterface" in src
+        assert "readDataInterface" not in src

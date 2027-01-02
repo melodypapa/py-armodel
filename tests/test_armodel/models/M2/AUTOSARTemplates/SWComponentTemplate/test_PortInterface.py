@@ -506,6 +506,27 @@ class TestTriggerInterface:
         assert trigger_interface.serviceKind is None
         assert trigger_interface.getTriggers() == []
 
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        class_note = "A trigger interface declares a number of triggers that can be sent by an trigger source. Tags: atp.recommendedPackage=PortInterfaces"
+        trigger_note = "The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName"
+        src = inspect.getsource(TriggerInterface)
+
+        assert inspect.cleandoc(TriggerInterface.__doc__ or "") == class_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.15, p.109" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# " + trigger_note in src
+        for accessor in (TriggerInterface.createTrigger, TriggerInterface.getTriggers):
+            assert inspect.cleandoc(accessor.__doc__ or "") == trigger_note
+
+        document = AUTOSAR.getInstance()
+        ar_root = document.createARPackage("AUTOSAR")
+        trigger_interface = TriggerInterface(ar_root, "TestTriggerInterface")
+        trigger = trigger_interface.createTrigger("T1")
+        assert trigger_interface.getTriggers() == [trigger]
+        assert trigger_interface.createTrigger("T1") is trigger
+
 
 class TestModeSwitchInterface:
     """Test class for ModeSwitchInterface class."""

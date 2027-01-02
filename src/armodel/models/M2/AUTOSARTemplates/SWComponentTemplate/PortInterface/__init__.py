@@ -645,23 +645,24 @@ class ClientServerInterface(PortInterface):
 
 
 class TriggerInterface(PortInterface):
-    """A trigger interface declares a number of triggers that can be sent by an trigger source."""
+    """A trigger interface declares a number of triggers that can be sent by an trigger source. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # TriggerInterface method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.12, p.109 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.15, p.109
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createTrigger  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTriggers    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] createTrigger  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTriggers    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # The Trigger of this trigger interface.
+        # The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName
         self.triggers: List[Trigger] = []
 
     def createTrigger(self, short_name: str) -> Trigger:
-        """The Trigger of this trigger interface."""
+        """The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName"""
         if not self.IsReferrableElementExists(short_name, Trigger):
             trigger = Trigger(self, short_name)
             self.addReferrableElement(trigger)
@@ -669,7 +670,7 @@ class TriggerInterface(PortInterface):
         return cast(Trigger, self.getReferrableElement(short_name, Trigger))
 
     def getTriggers(self) -> List[Trigger]:
-        """The Trigger of this trigger interface."""
+        """The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName"""
         return self.triggers
 
 

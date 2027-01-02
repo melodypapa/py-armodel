@@ -10463,7 +10463,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readTriggerInterface(self, element: ET.Element, trigger_if: TriggerInterface):
         self.logger.debug("Read TriggerInterface <%s>" % trigger_if.getShortName())
-        self.readDataInterface(element, cast(DataInterface, trigger_if))
+        self.readPortInterface(element, trigger_if)
         self.readTriggerInterfaceTriggers(element, trigger_if)
 
     def readModeDeclarationGroupModeDeclaration(self, element: ET.Element, parent: ModeDeclarationGroup):
