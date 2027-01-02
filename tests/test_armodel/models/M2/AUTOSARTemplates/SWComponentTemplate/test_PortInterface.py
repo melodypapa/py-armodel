@@ -120,6 +120,23 @@ class TestParameterInterface:
         assert param_data is not None
         assert param_data.shortName == "TestParamData"
         assert param_data in param_interface.getParameters()
+        assert param_interface.createParameterDataPrototype("TestParamData") is param_data
+        assert len(param_interface.getParameters()) == 1
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        spec_note = "A parameter interface declares a number of parameter and characteristic values to be exchanged between parameter components and software components. Tags: atp.recommendedPackage=PortInterfaces"
+        parameter_note = "The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName"
+        src = inspect.getsource(ParameterInterface)
+
+        assert inspect.cleandoc(ParameterInterface.__doc__ or "") == spec_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 2.2, p.44" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# [x] __init__" in src and "R26-11" in src
+        assert "# " + parameter_note in src
+        assert inspect.cleandoc(ParameterInterface.getParameters.__doc__ or "") == parameter_note
+        assert inspect.cleandoc(ParameterInterface.createParameterDataPrototype.__doc__ or "") == parameter_note
 
 
 class TestInvalidationPolicy:

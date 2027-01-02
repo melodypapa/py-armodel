@@ -143,27 +143,29 @@ class NvDataInterface(DataInterface):
 
 
 class ParameterInterface(DataInterface):
-    """A parameter interface declares a number of parameter and characteristic values to be exchanged between parameter components and software components."""
+    """A parameter interface declares a number of parameter and characteristic values to be exchanged between parameter components and software components. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # ParameterInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 2.2, p.41 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 2.2, p.44
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getParameters                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createParameterDataPrototype [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getParameters                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createParameterDataPrototype [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # The ParameterDataPrototype of this ParameterInterface.
+        # The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName
         self.parameters: List[ParameterDataPrototype] = []
 
     def getParameters(self) -> List[ParameterDataPrototype]:
-        """The ParameterDataPrototype of this ParameterInterface."""
+        """The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName"""
         return self.parameters
 
     def createParameterDataPrototype(self, short_name: str) -> ParameterDataPrototype:
-        """The ParameterDataPrototype of this ParameterInterface."""
+        """The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName"""
         if self.IsReferrableElementExists(short_name, ParameterDataPrototype):
             return cast(ParameterDataPrototype, self.getReferrableElement(short_name, ParameterDataPrototype))
         prototype = ParameterDataPrototype(self, short_name)

@@ -2387,6 +2387,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writePortInterface(element, interface)
 
     def writeParameterInterface(self, element: ET.Element, interface: ParameterInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("Write ParameterInterface %s", interface.getShortName())
         child_element = ET.SubElement(element, "PARAMETER-INTERFACE")
         self.writeDataInterface(child_element, interface)
