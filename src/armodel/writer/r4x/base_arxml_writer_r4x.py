@@ -3450,7 +3450,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeVariationPointCapable(child_element, mapping)
 
     def writeTriggerMapping(self, element: ET.Element, trigger_mapping: TriggerMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "TRIGGER-MAPPING")
+        self.writeARObject(child_element, trigger_mapping)
         self.setChildElementOptionalRefType(child_element, "FIRST-TRIGGER-REF", trigger_mapping.getFirstTriggerRef())
         self.setChildElementOptionalRefType(child_element, "SECOND-TRIGGER-REF", trigger_mapping.getSecondTriggerRef())
 

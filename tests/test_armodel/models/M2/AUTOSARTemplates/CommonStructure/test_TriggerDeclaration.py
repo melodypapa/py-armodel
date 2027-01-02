@@ -173,3 +173,23 @@ class TestTriggerMapping:
         result = mapping.setSecondTriggerRef(None)
         assert result is mapping
         assert mapping.getSecondTriggerRef() == value
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        """R26-11 Table 4.34 provenance and verbatim Notes incl. Tags tails"""
+        import inspect
+
+        src = inspect.getsource(TriggerMapping)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.34, p.137" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "(R23-11)" not in src
+        assert "R26-11" in src
+        mapping = TriggerMapping()
+        assert mapping.__doc__ == SPEC_NOTE_TRIGGER_MAPPING
+        first_note = "A Trigger to be mapped. Tags: atp.Splitkey=firstTrigger"
+        second_note = "A Trigger to be mapped. Tags: atp.Splitkey=secondTrigger"
+        assert first_note in src
+        assert second_note in src
+        assert mapping.getFirstTriggerRef.__doc__ == first_note
+        assert mapping.setFirstTriggerRef.__doc__ == first_note + " A None value is a no-op and is not set."
+        assert mapping.getSecondTriggerRef.__doc__ == second_note
+        assert mapping.setSecondTriggerRef.__doc__ == second_note + " A None value is a no-op and is not set."

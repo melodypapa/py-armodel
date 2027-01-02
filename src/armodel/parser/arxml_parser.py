@@ -20739,6 +20739,7 @@ class ARXMLParser(AbstractARXMLParser):
         field.setHasSetter(self.getChildElementOptionalBooleanValue(element, "HAS-SETTER"))
 
     def readTriggerMapping(self, element: ET.Element, trigger_mapping: TriggerMapping):
+        self.readARObject(element, trigger_mapping)
         trigger_mapping.setFirstTriggerRef(self.getChildElementOptionalRefType(element, "FIRST-TRIGGER-REF"))
         trigger_mapping.setSecondTriggerRef(self.getChildElementOptionalRefType(element, "SECOND-TRIGGER-REF"))
 
