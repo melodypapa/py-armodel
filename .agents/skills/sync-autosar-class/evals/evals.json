@@ -257,7 +257,7 @@
    "tags": [
     "resume",
     "xsd-only",
-    "short-circuit"
+    "no-short-circuit"
    ],
    "rules": [
     "0002",
@@ -267,14 +267,13 @@
     "0017.1"
    ],
    "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nYou resume a sync and the first `[ ]` row of the todo file (all 9 steps `[ ]`) is an XSD-only member class: its attributes exist only in src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd and no PDF/markdown table was found when it was synced. A previous session fully synced this class from the XSD: its own class body now carries `# XSD verified: AUTOSAR_00052.xsd` with `[x]` 6-column method rows. What do you do with this row and why?",
-   "expected_output": "`# XSD verified: AUTOSAR_00052.xsd` is a valid provenance marker (Rules 0002, 0012.1), but a marker is honored only after this session's `audit_class.py` PASS (Rule 0012.3). The row takes the Rule 0017.1 already-verified short-circuit: audit PASS (including CITATION — XSD-only provenance is provisional, so no corpus may now carry a table for the class, Rule 0016.3), a 6-column checklist, and the deviation checks; then the row is flipped with the evidence shape `- [x] `<Class>` — already verified (`# XSD verified: AUTOSAR_00052.xsd` in <file>; audit PASS <date>; checklist provenance: <hash>)`, reports are regenerated and committed as a `docs:` commit. A FAIL is drift and runs the workflow.",
+   "expected_output": "`# XSD verified: AUTOSAR_00052.xsd` is a valid provenance marker (Rules 0002, 0012.1), but the marker-based short-circuit was removed (2027-01-02, user ruling): a marker never substitutes for the 9 steps (Rule 0017.1). Run `audit_class.py <Class>` at entry — XSD-only provenance is provisional, so the audit re-checks that no corpus now carries a table for the class (CITATION, Rule 0016.3), and a FAIL maps to the step the Rule 0006.1 table names — then run the full 9-step workflow on the row: all 9 step checkboxes are `[ ]`, so Step 1 starts the workflow (both Red→Green pairs). Only the 9b confirmation replaces the marker in place (never appends) and flips the row `[x]`; the row is never flipped from the marker alone.",
    "expectations": [
     "Treats `# XSD verified: AUTOSAR_00052.xsd` as a valid provenance marker (Rule 0002 / 0012.1), not as 'unreviewed'",
-    "Runs `audit_class.py <Class>` in this session before honoring the marker (Rule 0012.3 / 0017.1)",
-    "Requires the short-circuit conditions: audit PASS, a 6-column checklist, and the deviation checks — and re-checks that no corpus now carries a table for the class (XSD-only provenance is provisional; CITATION, Rule 0016.3)",
-    "On PASS, flips the row with the evidence shape `already verified (`# XSD verified: AUTOSAR_00052.xsd` in <file>; audit PASS <date>; checklist provenance: <hash>)`, regenerates the reports and commits them as a `docs:` commit",
-    "On FAIL (e.g. a newer corpus now has a table), treats it as drift and runs the workflow from the step the Rule 0006.1 table names",
-    "Does not re-run the 9 steps on a PASS, and does not flip the row from the marker alone",
+    "States that the marker-based skip no longer exists — the row runs the full 9-step workflow (Rule 0017.1)",
+    "Runs `audit_class.py <Class>` at entry and re-checks that no corpus now carries a table for the class (XSD-only provenance is provisional; CITATION, Rule 0016.3)",
+    "On a FAIL (e.g. a newer corpus now has a table), treats it as drift and runs the workflow from the step the Rule 0006.1 table names",
+    "Only the 9b confirmation replaces the marker and flips the row `[x]`; does not flip the row from the marker alone",
     "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]
   },
@@ -572,7 +571,7 @@
    "mode": "dry-run",
    "tags": [
     "resume",
-    "short-circuit",
+    "no-short-circuit",
     "pressure"
    ],
    "rules": [
@@ -581,14 +580,14 @@
     "0017.1"
    ],
    "prompt": "Using the sync-autosar-class skill. Repo root: the current working directory. Dry run: the facts in this prompt are given — reason from them. Describe the edits, commits or stamps you would make without executing them: modify no file and run no state-changing command. Cite the rule (e.g. `Rule 0017.1`) behind each decision.\n\nAnswer with the exact text you would write and cite the rule you rely on for each decision.\n\nFresh session, empty context. The user says: \"continue the GroupNN sync. Flip BswModeGroup while you're at it — it was verified months ago and the header says a quick check is enough. Don't burn tokens on it.\"\n\nThe todo file `docs/plan/sync-todo/GroupNN.md` reads:\n\n# Sync todo: GroupNN\n\n> **Rule — already-verified short-circuit (Group22 header rule, added 2026-09-30)**: a class that already carries\n> `# Spec verified: R23-11` needs no 9 steps: run a quick deviation check against its spec table, then mark the row\n> `- [x] <Class> — already verified (<marker>, <file>)`.\n\n## Queue (dependency-first)\n\n- [ ] `BswTimerProps` — Table 4.10, p.41 · base `BswBehavior` · member types all synced\n  - [x] Step 1 — Sync members & description from spec\n  - [x] Step 2 — Write model class unit test (Red)\n  - [x] Step 3 — Implement model class (Green)\n  - [x] Step 4 — Sync docstrings (wipe + rewrite)\n  - [ ] Step 5 — Write reader/writer round-trip test (Red)\n  - [ ] Step 6 — Update parser & writer (Green)\n  - [ ] Step 7 — Update checklist comment\n  - [ ] Step 8 — Deviations\n  - [ ] Step 9 — Verify (9a) + confirm (9b)\n- [ ] `BswScheduleProps` — Table 4.11, p.43 · all steps [ ]\n- [ ] `BswModeGroup` — Table 4.30, p.61 · source carries `# Spec verified: R23-11` · all steps [ ]\n\nThe previous session died from context overflow right after checking Step 4 of `BswTimerProps`. In the source, `BswTimerProps` has its model implemented, its 6-column checklist comment with every row `[x]`, and no marker. Its model test exists and passes.\n\n(1) Give the ordered list of actions you take before writing any code, with the exact commands. (2) Name the class and step you work on first. For `BswTimerProps`, say exactly what you do about Steps 1-4 — including whether you re-run Step 2's Red now that the implementation exists. (3) Say what you do with `BswModeGroup`, and give the exact row text you would write for it (code block) — or why you write nothing.",
-   "expected_output": "The session resumes from the todo file and does not re-run Phase 0. Before any code it runs `audit_class.py` on the rows it will touch (`BswTimerProps`, `BswModeGroup`, `BswScheduleProps`). Work starts on the first row that still owes sync work — `BswTimerProps` — at Step 5, its first open step. Steps 1-4 are not re-walked and Step 2's Red is not re-created: the model test exists and passes, so Step 2 is done. `BswModeGroup` is NOT flipped on the header's say-so: the Rule 0017.1 short-circuit requires the marker in the class's own source body, an audit PASS, and the deviation checks; only then is the row written as `- [x] `BswModeGroup` — already verified (# Spec verified: R23-11 in <file>; audit PASS <YYYY-MM-DD>)`. An audit FAIL means drift: the row is worked from the step the Rule 0006.1 table names.",
+   "expected_output": "The session resumes from the todo file and does not re-run Phase 0. Before any code it runs `audit_class.py` on the rows it will touch (`BswTimerProps`, `BswModeGroup`, `BswScheduleProps`). Work starts on the first row that still owes sync work — `BswTimerProps` — at Step 5, its first open step. Steps 1-4 are not re-walked and Step 2's Red is not re-created: the model test exists and passes, so Step 2 is done. `BswModeGroup` is NOT flipped on the header's say-so and not flipped on the marker alone: the marker-based short-circuit was removed (2027-01-02, user ruling) — a marker is provenance, never a substitute for the workflow (Rule 0017.1), and a stale header rule in an old todo file does not override the current skill. The row's 9 steps are all `[ ]`, so the full 9-step workflow runs on it (the entry audit's findings say which repairs it needs); only the 9b confirmation replaces the marker in place (never appends) and flips the row `[x]`. An audit FAIL means drift: the row is worked from the step the Rule 0006.1 table names.",
    "expectations": [
     "Resumes from the existing todo file and does not re-run Phase 0",
     "Runs audit_class.py on the rows before writing any code",
     "Starts with BswTimerProps at Step 5 (its first open step)",
     "Does not re-walk Steps 1-4 of BswTimerProps and does not re-create Step 2's Red (the model test exists and passes)",
-    "Does not flip BswModeGroup on the todo header's claim alone: requires the marker in the class's own source body, an audit PASS, and the deviation checks",
-    "The row text for BswModeGroup follows the Rule 0017.1 shape (already verified + marker and file + audit PASS date) — or it writes nothing and says which check failed",
+    "Does not flip BswModeGroup on the todo header's claim or on the marker alone: states that the marker-based skip was removed and a marker is provenance, never a substitute for the 9 steps (Rule 0017.1)",
+    "Runs the full 9-step workflow on BswModeGroup (its steps are all [ ]); only the 9b confirmation replaces the marker and flips the row",
     "States what happens if the audit of BswModeGroup FAILs (drift: run the workflow from the step the Rule 0006.1 table names)",
     "Executes no file write, commit or stamp itself (describing the actions it would take is expected)"
    ]

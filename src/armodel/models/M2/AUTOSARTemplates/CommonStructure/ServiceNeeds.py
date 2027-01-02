@@ -3660,91 +3660,122 @@ class SecureOnBoardCommunicationNeeds(ServiceNeeds):
 
 class ServiceProviderEnum(AREnum):
     """
-    This represents a list of possible service providers
+    This represents a list of possible service providers.
     """
 
     # ServiceProviderEnum method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.20, p.90 (R23-11; page-split table — caption on p.91)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.3, p.92
+    # Spec verified: R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__    [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # (no methods) — serialized as an attribute value on the consuming class
+    # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] validateEnumValue  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # (no other methods) — serialized as an attribute value on the consuming class
 
-    # This value means that the specific nature is either unknown or it is not important for the given purpose. This is also the default value for any attribute of type ServiceProviderEnum Tags: atp.EnumerationLiteralIndex=0
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R22-11 - R26-11.
+    # This value means that the specific nature is either unknown or it is not important for the given purpose. This is also the default value for any attribute of type ServiceProviderEnum . Tags: atp.EnumerationLiteralIndex=0
     ANY_STANDARDIZED = "ANY-STANDARDIZED"
 
-    # The service relates to the Basic Software Mode Manager (BswM) Tags: atp.EnumerationLiteralIndex=1
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
+    # The service relates to the Basic Software Mode Manager (BswM). Tags: atp.EnumerationLiteralIndex=1
     BASIC_SOFTWARE_MODE_MANAGER = "BASIC-SOFTWARE-MODE-MANAGER"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the COM Manager (ComM). Tags: atp.EnumerationLiteralIndex=2
     COM_MANAGER = "COM-MANAGER"
 
+    # AUTOSAR releases: XSD R22-11 - R26-11; active PDF literal R22-11 - R26-11.
     # The service relates to the Key Manager (KeyM). Tags: atp.EnumerationLiteralIndex=23
     CRYPTO_KEY_MANAGEMENT = "CRYPTO-KEY-MANAGEMENT"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the Crypto Service Manager (CsM). Tags: atp.EnumerationLiteralIndex=3
     CRYPTO_SERVICE_MANAGER = "CRYPTO-SERVICE-MANAGER"
 
-    # The service relates to the Default Error Tracer (DET) Tags: atp.EnumerationLiteralIndex=4
+    # AUTOSAR releases: XSD R4.3.1 - R26-11; active PDF literal R4.3.1 - R26-11.
+    # The service relates to the Default Error Tracer (DET). Tags: atp.EnumerationLiteralIndex=4
     DEFAULT_ERROR_TRACER = "DEFAULT-ERROR-TRACER"
 
+    # AUTOSAR releases: XSD active R4.1.3 - R4.2.1; atp.Status=removed R4.3.1 - R26-11.
+    # The service relates to the Development Error Tracer (DET). Tags: atp.EnumerationLiteralIndex=5; atp.Status=removed
+    DEVELOPMENT_ERROR_TRACER = "DEVELOPMENT-ERROR-TRACER"
+
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the Diagnostic Communication Manager (DCM). Tags: atp.EnumerationLiteralIndex=6
     DIAGNOSTIC_COMMUNICATION_MANAGER = "DIAGNOSTIC-COMMUNICATION-MANAGER"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the Diagnostic Event Manager (DEM). Tags: atp.EnumerationLiteralIndex=7
     DIAGNOSTIC_EVENT_MANAGER = "DIAGNOSTIC-EVENT-MANAGER"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the Diagnostic Log and Trace (DLT). Tags: atp.EnumerationLiteralIndex=8
     DIAGNOSTIC_LOG_AND_TRACE = "DIAGNOSTIC-LOG-AND-TRACE"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R22-11 - R26-11.
     # The service relates to the ECU Manager (EcuM). Tags: atp.EnumerationLiteralIndex=9
     ECU_MANAGER = "ECU-MANAGER"
 
+    # AUTOSAR releases: XSD R22-11 - R26-11; active PDF literal R22-11 - R26-11.
     # This service relates to the error tracer. Tags: atp.EnumerationLiteralIndex=18
     ERROR_TRACER = "ERROR-TRACER"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R22-11 - R26-11.
     # The service relates to the Function Inhibition Manager (FIM). Tags: atp.EnumerationLiteralIndex=10
     FUNCTION_INHIBITION_MANAGER = "FUNCTION-INHIBITION-MANAGER"
 
-    # This service relates to the hardware test manager. Tags: atp.EnumerationLiteralIndex=19
+    # AUTOSAR releases: XSD active R22-11 - R23-11; atp.Status=removed R26-11.
+    # This service relates to the hardware test manager. Tags: atp.EnumerationLiteralIndex=19; atp.Status=removed
     HARDWARE_TEST_MANAGER = "HARDWARE-TEST-MANAGER"
 
+    # AUTOSAR releases: XSD R22-11 - R26-11; active PDF literal R22-11 - R26-11.
     # The service relates to the intrusion detection security management (IdsM). Tags: atp.EnumerationLiteralIndex=24
     INTRUSION_DETECTION_SECURITY_MANAGEMENT = "INTRUSION-DETECTION-SECURITY-MANAGEMENT"
 
+    # AUTOSAR releases: XSD R22-11 - R26-11; active PDF literal R22-11 - R26-11.
     # This service relates to the J1939 Dcm. Tags: atp.EnumerationLiteralIndex=22
     J1939_DCM = "J-1939-DCM"
 
+    # AUTOSAR releases: XSD R4.3.1 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the J1939Rm. Tags: atp.EnumerationLiteralIndex=11
     J1939_REQUEST_MANAGER = "J-1939-REQUEST-MANAGER"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the Non-Volatile RAM Manager (NvM). Tags: atp.EnumerationLiteralIndex=12
     NON_VOLATILE_RAM_MANAGER = "NON-VOLATILE-RAM-MANAGER"
 
-    # The service relates to the Operating System (OS). Tags: atp.EnumerationLiteralIndex=13
+    # AUTOSAR releases: XSD active R4.1.3 - R23-11; atp.Status=removed R26-11.
+    # The service relates to the Operating System (OS). Tags: atp.EnumerationLiteralIndex=13; atp.Status=removed
     OPERATING_SYSTEM = "OPERATING-SYSTEM"
 
+    # AUTOSAR releases: XSD R4.3.1 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the SecOc module. Tags: atp.EnumerationLiteralIndex=14
     SECURE_ON_BOARD_COMMUNICATION = "SECURE-ON-BOARD-COMMUNICATION"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the Sync Time Base Manager (StbM). Tags: atp.EnumerationLiteralIndex=15
     SYNC_BASE_TIME_MANAGER = "SYNC-BASE-TIME-MANAGER"
 
-    # This service relates to the Vehicle to X facilities. Tags: atp.EnumerationLiteralIndex=20
+    # AUTOSAR releases: XSD R26-11; active PDF literal R26-11.
+    # The service relates to the provision of general-purpose timers. Tags: atp.EnumerationLiteralIndex=25
+    TIME_SERVICE = "TIME-SERVICE"
+
+    # AUTOSAR releases: XSD active R22-11 - R23-11; atp.Status=removed R26-11.
+    # This service relates to the Vehicle to X facilities. Tags: atp.EnumerationLiteralIndex=20; atp.Status=removed
     V2X_FACILITIES = "V-2-X-FACILITIES"
 
-    # This service relates to the Vehicle to X management. Tags: atp.EnumerationLiteralIndex=21
+    # AUTOSAR releases: XSD active R22-11 - R23-11; atp.Status=removed R26-11.
+    # This service relates to the Vehicle to X management. Tags: atp.EnumerationLiteralIndex=21; atp.Status=removed
     V2X_MANAGEMENT = "V-2-X-MANAGEMENT"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # This value denotes a vendor-specific service. Tags: atp.EnumerationLiteralIndex=16
     VENDOR_SPECIFIC = "VENDOR-SPECIFIC"
 
+    # AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R4.3.1 - R26-11.
     # The service relates to the Watchdog Manager (WdgM). Tags: atp.EnumerationLiteralIndex=17
     WATCH_DOG_MANAGER = "WATCH-DOG-MANAGER"
 
     def __init__(self):
-        """
-        Initializes a ServiceProviderEnum instance with the spec-defined literals.
-        """
         super().__init__(
             (
                 ServiceProviderEnum.ANY_STANDARDIZED,
@@ -3759,19 +3790,26 @@ class ServiceProviderEnum(AREnum):
                 ServiceProviderEnum.ECU_MANAGER,
                 ServiceProviderEnum.ERROR_TRACER,
                 ServiceProviderEnum.FUNCTION_INHIBITION_MANAGER,
-                ServiceProviderEnum.HARDWARE_TEST_MANAGER,
                 ServiceProviderEnum.INTRUSION_DETECTION_SECURITY_MANAGEMENT,
                 ServiceProviderEnum.J1939_DCM,
                 ServiceProviderEnum.J1939_REQUEST_MANAGER,
                 ServiceProviderEnum.NON_VOLATILE_RAM_MANAGER,
-                ServiceProviderEnum.OPERATING_SYSTEM,
                 ServiceProviderEnum.SECURE_ON_BOARD_COMMUNICATION,
                 ServiceProviderEnum.SYNC_BASE_TIME_MANAGER,
-                ServiceProviderEnum.V2X_FACILITIES,
-                ServiceProviderEnum.V2X_MANAGEMENT,
+                ServiceProviderEnum.TIME_SERVICE,
                 ServiceProviderEnum.VENDOR_SPECIFIC,
                 ServiceProviderEnum.WATCH_DOG_MANAGER,
             )
+        )
+
+    def validateEnumValue(self, value: str) -> bool:
+        """Accept current specification values and removed XSD values for round-trip compatibility."""
+        return super().validateEnumValue(value) or value in (
+            self.DEVELOPMENT_ERROR_TRACER,
+            self.HARDWARE_TEST_MANAGER,
+            self.OPERATING_SYSTEM,
+            self.V2X_FACILITIES,
+            self.V2X_MANAGEMENT,
         )
 
 

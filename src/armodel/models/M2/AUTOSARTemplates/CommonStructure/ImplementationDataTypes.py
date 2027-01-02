@@ -17,9 +17,11 @@ class AbstractImplementationDataTypeElement(AtpStructureElement, ABC):
     """
 
     # AbstractImplementationDataTypeElement method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.16, p.269
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.16, p.273
+    # Spec verified: R26-11
+    # Releases: R4.4.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         if type(self) is AbstractImplementationDataTypeElement:
@@ -181,9 +183,15 @@ class AbstractImplementationDataType(AutosarDataType, ABC):
     """This meta-class represents an abstract base class for different flavors of ImplementationDataType."""
 
     # AbstractImplementationDataType method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.14, p.267
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.14, p.272
+    # Spec verified: R26-11
+    # Releases: R4.4.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    #
+    # R26-11 Table 5.14 Base closure drops AtpBlueprintable; the abstract shell has no
+    # own Attribute rows and no own XML element, so the inherited AutosarDataType
+    # swDataDefProps serialization (readAutosarDataType/writeAutosarDataType) covers it.
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is AbstractImplementationDataType:

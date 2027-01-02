@@ -39,31 +39,31 @@ Status: **90/90** completed
 | `Collection`                            | R26-11         | [x] Done  | 75f4005552 |
 | `AtpType`                               | R26-11         | [x] Done  | 451ad38330 |
 | `AtpPrototype`                          | R26-11         | [x] Done  | eb4c4bf308 |
-| `PortPrototype`                         | R23-11         | [x] Done* | 74e4c8242f |
-| `DataPrototype`                         | R23-11         | [x] Done* | 9175595d88 |
-| `ModeDeclarationGroupPrototype`         | R23-11         | [x] Done* | 51f2e1155f |
-| `RootSwCompositionPrototype`            | R23-11         | [x] Done* | 671dfc3835 |
-| `SwComponentPrototype`                  | R23-11         | [x] Done* | ff993a74c8 |
-| `AtpStructureElement`                   | R23-11         | [x] Done* | 5eff088fa5 |
-| `AtpDefinition`                         | R23-11         | [x] Done* | 38eb1e817c |
-| `BlueprintPolicy`                       | R23-11         | [x] Done* | f5f5084e36 |
-| `AtpBlueprint`                          | R23-11         | [x] Done* | 043de7436d |
-| `AtpBlueprintable`                      | R23-11         | [x] Done* | b7cf03094f |
-| `AtpBlueprintMapping`                   | R26-11         | [x] Done* | 493e272da6 |
-| `ApplicationDeferredDataType`           | R23-11         | [x] Done* | abdfbf1d96 |
-| `PortInterfaceMapping`                  | R23-11         | [x] Done* | ca6a372382 |
-| `AutosarDataType`                       | R23-11         | [x] Done* | a5f99df464 |
-| `AbstractImplementationDataType`        | R23-11         | [x] Done* | 9b5379d3e3 |
-| `AbstractImplementationDataTypeElement` | R23-11         | [x] Done* | cabd5469e9 |
-| `DataInterface`                         | R23-11         | [x] Done* | d838fd43f4 |
-| `ParameterInterface`                    | R23-11         | [x] Done* | 6bf99879eb |
-| `NvDataInterface`                       | R23-11         | [x] Done* | 1d666bc11b |
-| `HandleInvalidEnum`                     | R23-11         | [x] Done* | 18271ddd84 |
-| `InvalidationPolicy`                    | R23-11         | [x] Done* | 1000053d88 |
-| `SenderReceiverInterface`               | R23-11         | [x] Done* | e4e4770fb7 |
-| `Trigger`                               | R23-11         | [x] Done* | 131473204c |
-| `TriggerInterface`                      | R23-11         | [x] Done* | cf9c6ac4cc |
-| `TriggerMapping`                        | R23-11         | [x] Done* | 905c48d323 |
+| `PortPrototype`                         | R26-11         | [x] Done  | ab70b21ad4 |
+| `DataPrototype`                         | R26-11         | [x] Done  | ab70b21ad4 |
+| `ModeDeclarationGroupPrototype`         | R26-11         | [x] Done  | ab70b21ad4 |
+| `RootSwCompositionPrototype`            | R26-11         | [x] Done  | ab70b21ad4 |
+| `SwComponentPrototype`                  | R26-11         | [x] Done  | ab70b21ad4 |
+| `AtpStructureElement`                   | R26-11         | [x] Done  | 3e1f21da8c |
+| `AtpDefinition`                         | R26-11         | [x] Done  | 3e1f21da8c |
+| `BlueprintPolicy`                       | R26-11         | [x] Done  | 3e1f21da8c |
+| `AtpBlueprint`                          | R26-11         | [x] Done  | 043de7436d |
+| `AtpBlueprintable`                      | R23-11         | [x] Done  | 3e1f21da8c |
+| `AtpBlueprintMapping`                   | R26-11         | [x] Done  | 13b3f79811 |
+| `ApplicationDeferredDataType`           | R26-11         | [x] Done  | 13b3f79811 |
+| `PortInterfaceMapping`                  | R26-11         | [x] Done  | 13b3f79811 |
+| `AutosarDataType`                       | R26-11         | [x] Done  | 13b3f79811 |
+| `AbstractImplementationDataType`        | R26-11         | [x] Done  | 13b3f79811 |
+| `AbstractImplementationDataTypeElement` | R26-11         | [x] Done  | 8310074bc4 |
+| `DataInterface`                         | R26-11         | [x] Done  | 7f2b891c05 |
+| `ParameterInterface`                    | R26-11         | [x] Done  | f7009f9272 |
+| `NvDataInterface`                       | R26-11         | [x] Done  | f967f35ef5 |
+| `HandleInvalidEnum`                     | R26-11         | [x] Done  | 232468e017 |
+| `InvalidationPolicy`                    | R26-11         | [x] Done  | 389cb1026f |
+| `SenderReceiverInterface`               | R26-11         | [x] Done  | fd82412a2a |
+| `Trigger`                               | R26-11         | [x] Done  | 2a98505b87 |
+| `TriggerInterface`                      | R26-11         | [x] Done  | 402cb4d350 |
+| `TriggerMapping`                        | R26-11         | [x] Done  | f5d67e6d9a |
 | `TriggerInterfaceMapping`               | R23-11         | [x] Done* | 49f19e8feb |
 | `IdentCaption`                          | R23-11         | [x] Done* | 2dd2f91845 |
 | `ModeAccessPointIdent`                  | R23-11         | [x] Done* | 918013a6ce |
@@ -1355,7 +1355,7 @@ Status: **21/78** completed
 
 ## Group27
 
-Status: **21/75** completed
+Status: **23/75** completed
 
 | Class Name                                  | Standard / XSD | Status          | Commit ID  |
 | ------------------------------------------- | -------------- | --------------- | ---------- |
@@ -1385,8 +1385,8 @@ Status: **21/75** completed
 | `PassThroughSwConnector`                    | R23-11         | [ ] Pending*    | 1c0ee7d639 |
 | `InstantiationTimingEventProps`             | R23-11         | [ ] Pending*    | 38df536d98 |
 | `InstantiationRTEEventProps`                | R23-11         | [ ] Pending*    | aaffe85cbf |
-| `PortInterface`                             | R23-11         | [ ] Pending*    | ea81891ead |
-| `ServiceProviderEnum`                       | R23-11         | [ ] Pending*    | 5935adb517 |
+| `PortInterface`                             | R26-11         | [x] Done        | 2f0201bc66 |
+| `ServiceProviderEnum`                       | R26-11         | [x] Done        | c1b47e4f27 |
 | `ClientServerInterface`                     | R23-11         | [ ] Pending*    | d1b24784a9 |
 | `ClientServerOperation`                     | R23-11         | [x] Done        | 15345a61f7 |
 | `ArgumentDataPrototype`                     | R23-11         | [ ] Implemented | 6f30a16016 |
@@ -1437,7 +1437,7 @@ Status: **21/75** completed
 
 ## Group28
 
-Status: **1/75** completed
+Status: **2/75** completed
 
 | Class Name                                   | Standard / XSD | Status       | Commit ID  |
 | -------------------------------------------- | -------------- | ------------ | ---------- |
@@ -1464,7 +1464,7 @@ Status: **1/75** completed
 | `AutosarDataPrototype`                       | R23-11         | [ ] Pending* | N/A        |
 | `ParameterInAtomicSWCTypeInstanceRef`        | R23-11         | [ ] Pending* | N/A        |
 | `ArParameterInImplementationDataInstanceRef` | R23-11         | [ ] Pending* | N/A        |
-| `SwDataDefProps`                             | R23-11         | [ ] Pending* | N/A        |
+| `SwDataDefProps`                             | R26-11         | [x] Done     | 7f216f982f |
 | `SwBitRepresentation`                        | R23-11         | [ ] Pending* | N/A        |
 | `SwCalibrationAccessEnum`                    | R23-11         | [ ] Pending* | N/A        |
 | `SwCalprmAxis`                               | R23-11         | [ ] Pending* | N/A        |

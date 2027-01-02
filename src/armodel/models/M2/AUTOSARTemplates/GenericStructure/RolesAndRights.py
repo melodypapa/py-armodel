@@ -29,9 +29,11 @@ class AtpDefinition(Referrable, ABC):
     """This abstract meta class represents "definition"-elements which identify the respective values. For example the value of a particular system constant is identified by the definition of this system constant."""
 
     # AtpDefinition method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.3, p.383 (R23-11)
+    # Spec: AUTOSAR_FO_TPS_GenericStructureTemplate.pdf, Table 11.3, p.403
+    # Spec verified: R26-11
+    # Releases: R4.1.1 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent, short_name: str):
         if type(self) is AtpDefinition:

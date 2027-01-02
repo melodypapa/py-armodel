@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 from typing import Optional
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintDedicated.PortPrototypeBlueprint import (
     PortPrototypeBlueprintMapping,
 )
@@ -22,13 +23,73 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttribute
     SenderAnnotation,
     SenderReceiverAnnotation,
 )
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import InvalidationPolicy, NvDataInterface, PortInterface, PortInterfaceMapping, SenderReceiverInterface
 from armodel.models.M2.AUTOSARTemplates.SystemTemplate.DataMapping import ApplicationErrorMapping
+from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.models.M2.MSR.Documentation.BlockElements.RequirementsTracing import StructuredReq, TraceableText
 from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
 
 
 class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
     """Writer for AUTOSAR R4.0.3."""
+
+    def setSwDataDefProps(self, element: ET.Element, key: str, props: Optional[SwDataDefProps]):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        if props is not None:
+            child_element = ET.SubElement(element, key)
+            self.writeARObject(child_element, props)
+            sw_data_def_props_variants_tag = ET.SubElement(child_element, "SW-DATA-DEF-PROPS-VARIANTS")
+            conditional_tag = ET.SubElement(sw_data_def_props_variants_tag, "SW-DATA-DEF-PROPS-CONDITIONAL")
+            self.setChildElementOptionalEnumValue(conditional_tag, "DISPLAY-PRESENTATION", props.getDisplayPresentation())
+            self.setChildElementOptionalFloatValue(conditional_tag, "STEP-SIZE", props.getStepSize())
+            self.setSwValueBlockSizeMults(conditional_tag, "SW-VALUE-BLOCK-SIZE-MULTS", props.getSwValueBlockSizeMults())
+            self.setAnnotations(conditional_tag, "ANNOTATIONS", props.getAnnotations())
+            self.setChildElementOptionalRefType(conditional_tag, "SW-ADDR-METHOD-REF", props.getSwAddrMethodRef())
+            self.setChildElementOptionalLiteral(conditional_tag, "SW-ALIGNMENT", props.getSwAlignment())
+            self.setChildElementOptionalRefType(conditional_tag, "BASE-TYPE-REF", props.getBaseTypeRef())
+            self.writeSwBitRepresentation(conditional_tag, props.getSwBitRepresentation())
+            self.setChildElementOptionalEnumValue(conditional_tag, "SW-CALIBRATION-ACCESS", props.getSwCalibrationAccess())
+            self.setChildElementOptionalNumericalValue(conditional_tag, "SW-VALUE-BLOCK-SIZE", props.getSwValueBlockSize())
+            self.writeSwCalprmAxisSet(conditional_tag, props.getSwCalprmAxisSet())
+            self.writeSwTextProps(conditional_tag, props.getSwTextProps())
+            self.writeSwComparisonVariables(conditional_tag, props.getSwComparisonVariables())
+            self.setChildElementOptionalRefType(conditional_tag, "COMPU-METHOD-REF", props.getCompuMethodRef())
+            self.setChildElementOptionalRefType(conditional_tag, "DATA-CONSTR-REF", props.getDataConstrRef())
+            self.writeSwDataDependency(conditional_tag, props.getSwDataDependency())
+            self.setChildElementOptionalLiteral(conditional_tag, "DISPLAY-FORMAT", props.getDisplayFormat())
+            self.setChildElementOptionalRefType(conditional_tag, "IMPLEMENTATION-DATA-TYPE-REF", props.getImplementationDataTypeRef())
+            self.writeSwHostVariable(conditional_tag, props.getSwHostVariable())
+            self.setChildElementOptionalEnumValue(conditional_tag, "SW-IMPL-POLICY", props.getSwImplPolicy())
+            self.setChildElementOptionalLiteral(conditional_tag, "ADDITIONAL-NATIVE-TYPE-QUALIFIER", props.getAdditionalNativeTypeQualifier())
+            self.setChildElementOptionalNumericalValue(conditional_tag, "SW-INTENDED-RESOLUTION", props.getSwIntendedResolution())
+            self.setChildElementOptionalLiteral(conditional_tag, "SW-INTERPOLATION-METHOD", props.getSwInterpolationMethod())
+            self.setChildValueSpecification(conditional_tag, "INVALID-VALUE", props.getInvalidValue())
+            self.setChildElementOptionalBooleanValue(conditional_tag, "SW-IS-VIRTUAL", props.getSwIsVirtual())
+            self.writeSwPointerTargetProps(conditional_tag, props.getSwPointerTargetProps())
+            self.setChildElementOptionalRefType(conditional_tag, "SW-RECORD-LAYOUT-REF", props.getSwRecordLayoutRef())
+            self.setMultidimensionalTime(conditional_tag, "SW-REFRESH-TIMING", props.getSwRefreshTiming())
+            self.setChildElementOptionalRefType(conditional_tag, "UNIT-REF", props.getUnitRef())
+            self.setChildElementOptionalRefType(conditional_tag, "VALUE-AXIS-DATA-TYPE-REF", props.getValueAxisDataTypeRef())
+
+    def writePortInterfaceMapping(self, element: ET.Element, mapping: PortInterfaceMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3
+        """
+        self.writeIdentifiable(element, mapping)
+
+    def writeAtpBlueprint(self, element: ET.Element, blueprint: AtpBlueprint):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.1.3
+        """
+        self.writeIdentifiable(element, blueprint)
+        if blueprint.getShortNamePattern() is not None:
+            self._warn_obsolete_member("AtpBlueprint", "SHORT-NAME-PATTERN")
+            self.setChildElementOptionalString(element, "SHORT-NAME-PATTERN", blueprint.getShortNamePattern())
 
     def writeDelegatedPortAnnotation(self, element: ET.Element, annotation: DelegatedPortAnnotation):
         """
@@ -39,6 +100,46 @@ class ARXMLWriterR4_0_3(BaseARXMLWriterR4x):
         self.writeARObject(child_element, annotation)
         self.writeGeneralAnnotation(child_element, annotation)
         self.setChildElementOptionalLiteral(child_element, "SIGNAL-FAN", annotation.getSignalFan())
+
+    def writePortInterface(self, element: ET.Element, port_interface: PortInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R4.3.0
+        """
+        self.writeIdentifiable(element, port_interface)
+        self.setChildElementOptionalBooleanValue(element, "IS-SERVICE", port_interface.getIsService())
+        self.setChildElementOptionalLiteral(element, "SERVICE-KIND", port_interface.getServiceKind())
+
+    def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R19-03
+        """
+        self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())
+        child_element = ET.SubElement(element, "SENDER-RECEIVER-INTERFACE")
+        self.writePortInterface(child_element, sr_interface)
+        self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
+        self.writeSenderReceiverInterfaceInvalidationPolicies(child_element, sr_interface)
+
+    def writeInvalidationPolicy(self, element: ET.Element, policy: InvalidationPolicy):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        child_element = ET.SubElement(element, "INVALIDATION-POLICY")
+        self.writeARObject(child_element, policy)
+        self.setChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF", policy.getDataElementRef())
+        self.setChildElementOptionalLiteral(child_element, "HANDLE-INVALID", policy.getHandleInvalid())
+
+    def writeNvDataInterface(self, element: ET.Element, interface: NvDataInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        self.logger.debug("Write NvDataInterface %s", interface.getShortName())
+        child_element = ET.SubElement(element, "NV-DATA-INTERFACE")
+        self.writeDataInterface(child_element, interface)
+        self.writeNvDataInterfaceNvDatas(child_element, interface)
 
     def writeNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
         """

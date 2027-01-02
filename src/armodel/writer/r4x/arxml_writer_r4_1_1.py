@@ -7,12 +7,21 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ElementCollection import Collection
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.ViewMapSet import ViewMap
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.ApplicationAttributes import IoHwAbstractionServerAnnotation
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import PortInterfaceMapping
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.RPTScenario import RptContainer, RptHook
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
 
 
 class ARXMLWriterR4_1_1(ARXMLWriterR4_0_3):
     """Writer for AUTOSAR 4.1.1."""
+
+    def writePortInterfaceMapping(self, element: ET.Element, mapping: PortInterfaceMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.1.1 - R26-11
+        """
+        self.writeIdentifiable(element, mapping)
+        self.writeVariationPointCapable(element, mapping)
 
     def writeIoHwAbstractionServerAnnotation(self, element: ET.Element, annotation: IoHwAbstractionServerAnnotation):
         """

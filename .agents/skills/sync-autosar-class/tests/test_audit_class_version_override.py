@@ -215,6 +215,18 @@ class TestReleaseWriterGroups:
         helper = ["    def writeGeneralParameter(self, parent, param):", '        child = ET.SubElement(parent, "PRM")']
         assert MODULE._child_object_tags(body, "child_element", lambda _name: helper) == ["PRM"]
 
+    def test_emitted_tags_single_direct_tag_skips_unscoped_retry(self, monkeypatch):
+        body = [
+            "    def setFoo(self, element, key, foo):",
+            "        child_element = ET.SubElement(element, key)",
+            "        self.writeARObject(child_element, foo)",
+            '        wrapper = ET.SubElement(child_element, "WRAPPER")',
+            '        conditional = ET.SubElement(wrapper, "CONDITIONAL")',
+            '        self.setChildElementOptionalString(conditional, "INNER", foo.getX())',
+        ]
+        monkeypatch.setattr(MODULE, "_writer_method_body", lambda method: body)
+        assert MODULE._emitted_tags("setFoo", "Foo") == ["WRAPPER"]
+
     def test_group_absent_in_release_is_skipped(self, monkeypatch):
         monkeypatch.setattr(MODULE, "_release_sort_key", lambda name: name)
         rows = self._run(

@@ -11,9 +11,11 @@ class ApplicationDeferredDataType(ApplicationDataType):
     """A placeholder data type in which the precise application data type is deferred to a later stage."""
 
     # ApplicationDeferredDataType method parity checklist:
-    # Spec: R23-11/AUTOSAR_FO_TPS_AbstractPlatformSpecification.pdf, Table 3.17, p.37 (R23-11)
+    # Spec: AUTOSAR_FO_TPS_AbstractPlatformSpecification.pdf, Table 3.17, p.39
+    # Spec verified: R26-11
+    # Releases: R20-11 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R23-11
+    # [x] __init__     [x] impl  [x] docstring  [x] test  [x] reader  [x] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)

@@ -82,6 +82,27 @@ class TestTrigger:
         assert result is trigger
         assert trigger.getTriggerPeriod() is value
 
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        sw_impl_policy_note = "This attribute, when set to value queued, allows for a queued processing of Triggers. This Attribute is only used by the AUTOSAR Classic Platform."
+        trigger_period_note = "Optional definition of a period in case of a periodically (time or angle) driven external trigger. Tags: atp.Splitkey=triggerPeriod This Attribute is only used by the AUTOSAR Classic Platform."
+        src = inspect.getsource(Trigger)
+
+        assert inspect.cleandoc(Trigger.__doc__ or "") == SPEC_NOTE
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.16, p.110" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# " + sw_impl_policy_note in src
+        assert "# " + trigger_period_note in src
+        for accessor, note in (
+            (Trigger.getSwImplPolicy, sw_impl_policy_note),
+            (Trigger.setSwImplPolicy, sw_impl_policy_note),
+            (Trigger.getTriggerPeriod, trigger_period_note),
+            (Trigger.setTriggerPeriod, trigger_period_note),
+        ):
+            doc = inspect.cleandoc(accessor.__doc__ or "")
+            assert doc == note or doc.startswith(note + " A None value is a no-op")
+
 
 SPEC_NOTE_TRIGGER_MAPPING = "Defines the mapping of two particular unequally named Triggers in the given context."
 
@@ -152,3 +173,23 @@ class TestTriggerMapping:
         result = mapping.setSecondTriggerRef(None)
         assert result is mapping
         assert mapping.getSecondTriggerRef() == value
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        """R26-11 Table 4.34 provenance and verbatim Notes incl. Tags tails"""
+        import inspect
+
+        src = inspect.getsource(TriggerMapping)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.34, p.137" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "(R23-11)" not in src
+        assert "R26-11" in src
+        mapping = TriggerMapping()
+        assert mapping.__doc__ == SPEC_NOTE_TRIGGER_MAPPING
+        first_note = "A Trigger to be mapped. Tags: atp.Splitkey=firstTrigger"
+        second_note = "A Trigger to be mapped. Tags: atp.Splitkey=secondTrigger"
+        assert first_note in src
+        assert second_note in src
+        assert mapping.getFirstTriggerRef.__doc__ == first_note
+        assert mapping.setFirstTriggerRef.__doc__ == first_note + " A None value is a no-op and is not set."
+        assert mapping.getSecondTriggerRef.__doc__ == second_note
+        assert mapping.setSecondTriggerRef.__doc__ == second_note + " A None value is a no-op and is not set."

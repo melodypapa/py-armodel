@@ -569,6 +569,20 @@ class TestModeDeclarationGroupPrototype:
         assert result is mode_group_proto  # Method chaining
         assert mode_group_proto.getTypeTRef() == test_value
 
+    def test_member_docstrings_are_verbatim_r26_11_notes(self):
+        """Inline comments and accessor docstrings carry the R26-11 Table 4.9 Notes with their tails."""
+        calibration_note = (
+            "This allows for specifying whether or not the enclosing ModeDeclarationGroupPrototype can be measured at run-time. This Attribute is only used by the AUTOSAR Classic Platform."
+        )
+        type_note = 'The "collection of ModeDeclarations" ( = ModeDeclaration Group) supported by a component Stereotypes: isOfType Tags: atp.Splitkey=type'
+        init_source = inspect.getsource(ModeDeclarationGroupPrototype.__init__)
+        assert "# " + calibration_note in init_source
+        assert "# " + type_note in init_source
+        assert " ".join(ModeDeclarationGroupPrototype.getSwCalibrationAccess.__doc__.split()) == calibration_note
+        assert " ".join(ModeDeclarationGroupPrototype.setSwCalibrationAccess.__doc__.split()).startswith(calibration_note)
+        assert " ".join(ModeDeclarationGroupPrototype.getTypeTRef.__doc__.split()) == type_note
+        assert " ".join(ModeDeclarationGroupPrototype.setTypeTRef.__doc__.split()).startswith(type_note)
+
 
 class TestModeDeclarationGroupPrototypeHeritage:
     def test_direct_base_is_atp_prototype(self):

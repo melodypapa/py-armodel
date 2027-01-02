@@ -1,4 +1,4 @@
-"""Reader round-trip tests for ApplicationDeferredDataType (R23-11 Table 3.17)."""
+"""Reader round-trip tests for ApplicationDeferredDataType (R26-11 Table 3.17)."""
 
 import xml.etree.ElementTree as ET
 

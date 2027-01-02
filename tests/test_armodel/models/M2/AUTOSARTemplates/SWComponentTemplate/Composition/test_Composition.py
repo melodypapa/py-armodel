@@ -2,6 +2,8 @@
 This module contains tests for the Composition subdirectory in SWComponentTemplate.
 """
 
+import inspect
+
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpPrototype
@@ -492,8 +494,9 @@ class TestSwComponentPrototypeHeritage:
         assert SwComponentPrototype.__doc__.strip() == "Role of a software component within a composition."
 
     def test_type_tref_docstrings_are_verbatim_spec_note(self):
-        note = "Type of the instance."
+        note = "Type of the instance. Stereotypes: isOfType Tags: atp.Splitkey=type"
+        init_source = inspect.getsource(SwComponentPrototype.__init__)
+        assert "# " + note in init_source
         for accessor in (SwComponentPrototype.getTypeTRef, SwComponentPrototype.setTypeTRef):
             normalized = " ".join(accessor.__doc__.split())
             assert normalized.startswith(note), "%s: %s" % (accessor.__name__, normalized)
-            assert "Stereotypes:" not in normalized, "%s: %s" % (accessor.__name__, normalized)

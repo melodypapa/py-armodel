@@ -129,7 +129,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import (
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Composition import CompositionSwComponentType
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import ApplicationRecordElement
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent import ModeSwitchEventTriggeredActivity, NvBlockDataMapping, NvBlockDescriptor
-from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ClientServerOperation, DataPrototypeMapping, SenderReceiverInterface
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import ClientServerOperation, DataPrototypeMapping, PortInterface
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.AccessCount import AbstractAccessPoint
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.InstantiationDataDefProps import InstantiationDataDefProps
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.RTEEvents import TimingEvent, TransformerHardErrorEvent
@@ -1686,13 +1686,6 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
         self.writeTransmissionAcknowledgementRequest(element, com_spec.getTransmissionAcknowledge())
         self.setChildElementOptionalBooleanValue(element, "USES-END-TO-END-PROTECTION", com_spec.getUsesEndToEndProtection())
 
-    def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
-        self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())
-        child_element = ET.SubElement(element, "SENDER-RECEIVER-INTERFACE")
-        self.writePortInterface(child_element, sr_interface)
-        self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
-        self.writeSenderReceiverInterfaceInvalidationPolicies(child_element, sr_interface)
-
     def writeServiceDependency(self, element: ET.Element, dependency: ServiceDependency):
         self.writeIdentifiable(element, cast(Identifiable, dependency))
         self.writeServiceDependencyAssignedDataType(element, dependency)
@@ -1759,6 +1752,16 @@ class ARXMLWriterR4_3_1(ARXMLWriterR4_3_0):
             self.writeARObject(child_element, connection)
             self.setChildElementOptionalRefType(child_element, "TP-SDU-REF", connection.getTpSduRef())
             self.setChildElementOptionalRefType(child_element, "TRANSPORT-PDU-REF", connection.getTransportPduRef())
+
+    def writePortInterface(self, element: ET.Element, port_interface: PortInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.3.1 - R26-11
+        """
+        self.writeIdentifiable(element, port_interface)
+        self.setChildElementOptionalBooleanValue(element, "IS-SERVICE", port_interface.getIsService())
+        self.writePortInterfaceNamespaces(element, port_interface)
+        self.setChildElementOptionalLiteral(element, "SERVICE-KIND", port_interface.getServiceKind())
 
     def writeSwComponentType(self, element: ET.Element, sw_component: SwComponentType):
         self.writeIdentifiable(element, sw_component)

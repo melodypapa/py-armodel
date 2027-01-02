@@ -97,10 +97,16 @@ class TestAutosarDataTypeHeritage:
         assert primitive.setSwDataDefProps(props) is primitive
 
     def test_get_sw_data_def_props_docstring_verbatim(self):
-        assert AutosarDataType.getSwDataDefProps.__doc__ == "The properties of this AutosarDataType."
+        assert AutosarDataType.getSwDataDefProps.__doc__ == "The properties of this AutosarDataType. Tags: atp.Splitkey=swDataDefProps"
 
     def test_set_sw_data_def_props_docstring_verbatim(self):
-        assert AutosarDataType.setSwDataDefProps.__doc__ == ("The properties of this AutosarDataType. A None value is a no-op and is not set.")
+        assert AutosarDataType.setSwDataDefProps.__doc__ == ("The properties of this AutosarDataType. Tags: atp.Splitkey=swDataDefProps A None value is a no-op and is not set.")
+
+    def test_sw_data_def_props_inline_comment_verbatim(self):
+        import inspect
+
+        init_src = inspect.getsource(AutosarDataType.__init__)
+        assert "# The properties of this AutosarDataType. Tags: atp.Splitkey=swDataDefProps" in init_src
 
 
 class TestApplicationDataType:

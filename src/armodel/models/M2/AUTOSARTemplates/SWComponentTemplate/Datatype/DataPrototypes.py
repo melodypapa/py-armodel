@@ -29,11 +29,13 @@ class DataPrototype(AtpPrototype, ABC):
     """
 
     # DataPrototype method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.28, p.306 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.28, p.306
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSwDataDefProps  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwDataDefProps  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__           [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getSwDataDefProps  [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwDataDefProps  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
     #
     # Heritage drift (2026-09-02, AtpPrototype re-parent AtpBlueprintable -> AtpFeature):
     # DataPrototype's spec Base closure (SWCT Table 5.28) is ARObject, AtpFeature, AtpPrototype,
@@ -47,24 +49,19 @@ class DataPrototype(AtpPrototype, ABC):
 
         super().__init__(parent, short_name)
 
-        # This property allows to specify data definition properties which apply on data prototype level. Stereotypes: atpSplitable Tags: atp.Splitkey=swDataDefProps
+        # This property allows to specify data definition properties which apply on data prototype level. Tags: atp.Splitkey=swDataDefProps
         self.swDataDefProps: Optional[SwDataDefProps] = None
 
     def getSwDataDefProps(self) -> Optional[SwDataDefProps]:
         """
-        This property allows to specify data definition properties which apply on data prototype level.
-
-        Returns:
-            Optional[SwDataDefProps]: The swDataDefProps
+        This property allows to specify data definition properties which apply on data prototype level. Tags: atp.Splitkey=swDataDefProps
         """
         return self.swDataDefProps
 
     def setSwDataDefProps(self, value: Optional[SwDataDefProps]) -> DataPrototype:
         """
-        This property allows to specify data definition properties which apply on data prototype level. A None value is a no-op and does not overwrite an existing swDataDefProps.
-
-        Args:
-            value: The swDataDefProps to set
+        This property allows to specify data definition properties which apply on data prototype level. Tags: atp.Splitkey=swDataDefProps
+        A None value is a no-op and does not overwrite an existing swDataDefProps.
 
         Returns:
             self for method chaining

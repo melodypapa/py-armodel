@@ -7,7 +7,7 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.Constants import TextValueSpecification
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ModeDeclaration import ModeDeclarationGroupPrototypeMapping
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import ServiceProviderEnum
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.TriggerDeclaration import Trigger
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpClassifier, AtpFeature, AtpStructureElement, AtpType
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
@@ -46,35 +46,43 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     VariableAndParameterInterfaceMapping,
 )
 
-SPEC_NOTE_TRIGGER_INTERFACE = "A trigger interface declares a number of triggers that can be sent by an trigger source."
+SPEC_NOTE_TRIGGER_INTERFACE = "A trigger interface declares a number of triggers that can be sent by an trigger source. Tags: atp.recommendedPackage=PortInterfaces"
 
 
 class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
 
     def test_PortInterfaceMapping_abstract(self):
         """
-        PortInterfaceMapping is abstract (Table 4.20) — direct instantiation fails.
+        PortInterfaceMapping is abstract (R26-11 Table 4.23) — direct instantiation fails.
 
-        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.20, p.119 (R23-11)
+        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.23, p.120 (R26-11)
         """
         with pytest.raises(TypeError) as err:
             PortInterfaceMapping(AUTOSAR.getInstance(), "PortInterfaceMapping")
         assert str(err.value) == "PortInterfaceMapping is an abstract class."
 
+    def test_PortInterfaceMapping_class_docstring_verbatim_r26_11(self):
+        """Rule 0012.2.4: class docstring == R26-11 Table 4.23 Note verbatim."""
+        assert PortInterfaceMapping.__doc__.strip() == (
+            "Specifies one PortInterfaceMapping to support the connection of Ports typed by two different PortInterfaces "
+            "with PortInterface elements having unequal names and/or unequal semantic (resolution or range)."
+        )
+
     def test_PortInterfaceMapping_concrete_subclass_inheritance(self):
         """
-        Concrete subclasses derive from PortInterfaceMapping (Base chain:
-        ARObject, AtpBlueprint, AtpBlueprintable, Identifiable, MultilanguageReferrable,
-        Referrable — Python base = AtpBlueprintable role branch).
+        Concrete subclasses derive from PortInterfaceMapping (R26-11 Table 4.23 Base
+        chain: ARObject, AtpBlueprint, Identifiable, MultilanguageReferrable, Referrable —
+        Python base = AtpBlueprint role branch; AtpBlueprintable dropped in R26-11).
 
-        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.20, p.119 (R23-11)
+        Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.23, p.120 (R26-11)
         """
         document = AUTOSAR.getInstance()
         ar_root = document.createARPackage("AUTOSAR")
         mapping = ClientServerInterfaceMapping(ar_root, "cs_mapping")
 
         assert isinstance(mapping, ARObject)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
+        assert not isinstance(mapping, AtpBlueprintable)
         assert isinstance(mapping, Identifiable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Referrable)
@@ -99,7 +107,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         data_if = NvDataInterface(ar_root, "NvDataInterface")
 
         assert isinstance(data_if, ARObject)
-        assert isinstance(data_if, AtpType)
+        assert isinstance(data_if, ARElement)
         assert isinstance(data_if, DataInterface)
         assert isinstance(data_if, Identifiable)
         assert isinstance(data_if, MultilanguageReferrable)
@@ -134,7 +142,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         data_if = ParameterInterface(ar_root, "ParameterInterface")
 
         assert isinstance(data_if, ARObject)
-        assert isinstance(data_if, AtpType)
+        assert isinstance(data_if, ARElement)
         assert isinstance(data_if, DataInterface)
         assert isinstance(data_if, Identifiable)
         assert isinstance(data_if, MultilanguageReferrable)
@@ -167,7 +175,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         sr_if = SenderReceiverInterface(ar_root, "sr_if")
 
         assert isinstance(sr_if, ARObject)
-        assert isinstance(sr_if, AtpType)
+        assert isinstance(sr_if, ARElement)
         assert isinstance(sr_if, DataInterface)
         assert isinstance(sr_if, Identifiable)
         assert isinstance(sr_if, MultilanguageReferrable)
@@ -282,7 +290,7 @@ class Test_M2_AUTOSARTemplates_SWComponentTemplate_PortInterface:
         ar_root = document.createARPackage("AUTOSAR")
         cs_if = ClientServerInterface(ar_root, "client_server_interface")
         assert isinstance(cs_if, ARObject)
-        assert isinstance(cs_if, AtpType)
+        assert isinstance(cs_if, ARElement)
         assert isinstance(cs_if, Identifiable)
         assert isinstance(cs_if, MultilanguageReferrable)
         assert isinstance(cs_if, PortInterface)
@@ -796,7 +804,7 @@ class TestClientServerInterfaceMappingSpecContract:
         assert isinstance(mapping, Referrable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Identifiable)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
         assert isinstance(mapping, ARObject)
 
     def test_add_get_error_mappings(self):
@@ -874,7 +882,7 @@ class TestModeInterfaceMappingSpecContract:
         assert isinstance(mapping, Referrable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Identifiable)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
         assert isinstance(mapping, ARObject)
 
     def test_get_set_mode_mapping(self):
@@ -929,7 +937,7 @@ class TestVariableAndParameterInterfaceMappingSpecContract:
         assert isinstance(mapping, Referrable)
         assert isinstance(mapping, MultilanguageReferrable)
         assert isinstance(mapping, Identifiable)
-        assert isinstance(mapping, AtpBlueprintable)
+        assert isinstance(mapping, AtpBlueprint)
         assert isinstance(mapping, ARObject)
 
     def test_add_get_data_mappings(self):
@@ -970,16 +978,19 @@ class TestPortInterfaceSpecSync:
         "This flag is set if the PortInterface is to be used for communication between an "
         "• ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or "
         "• ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a "
-        "ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set."
+        "ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. "
+        "Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime "
+        "This Attribute is only used by the AUTOSAR Classic Platform."
     )
-    SERVICE_KIND_NOTE = "This attribute provides further details about the nature of the applied service."
+    SERVICE_KIND_NOTE = "This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform."
     CLASS_NOTE = "Abstract base class for an interface that is either provided or required by a port of a software component."
 
     def test_class_docstring_matches_spec_note(self):
         assert PortInterface.__doc__.strip() == self.CLASS_NOTE
 
-    def test_base_is_most_derived_atp_type_branch(self):
-        assert issubclass(PortInterface, AtpType)
+    def test_base_is_most_derived_arelement_branch(self):
+        assert issubclass(PortInterface, ARElement)
+        assert AtpType not in PortInterface.__mro__
 
     def test_field_annotations_match_spec_multiplicity(self):
         document = AUTOSAR.getInstance()

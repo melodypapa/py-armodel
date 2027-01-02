@@ -10,6 +10,7 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure impor
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable, Referrable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import ARLiteral, Integer, RefType
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import SymbolProps
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
     ApplicationError,
     ArgumentDataPrototype,
@@ -51,6 +52,70 @@ class TestPortInterface:
         with pytest.raises(TypeError):
             PortInterface(ar_root, "TestPortInterface")
 
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        class_note = "Abstract base class for an interface that is either provided or required by a port of a software component."
+        is_service_note = (
+            "This flag is set if the PortInterface is to be used for communication between an "
+            "• ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or "
+            "• ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a "
+            "ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. "
+            "Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime "
+            "This Attribute is only used by the AUTOSAR Classic Platform."
+        )
+        service_kind_note = "This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform."
+        namespace_note = (
+            "This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the "
+            "generation of code artifacts out of the definition of a ServiceInterface. "
+            "This Attribute is only used by the AUTOSAR Adaptive Platform."
+        )
+        src = inspect.getsource(PortInterface)
+
+        assert inspect.cleandoc(PortInterface.__doc__ or "") == class_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.88" in src
+        assert "# Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 4.7, p.164" in src
+        assert "# Releases: R2.0 - R26-11" in src
+        for note in (is_service_note, service_kind_note, namespace_note):
+            assert "# " + note in src
+        assert inspect.cleandoc(PortInterface.getIsService.__doc__ or "") == is_service_note
+        assert inspect.cleandoc(PortInterface.getServiceKind.__doc__ or "") == service_kind_note
+        assert inspect.cleandoc(PortInterface.getNamespaces.__doc__ or "") == namespace_note
+        assert inspect.cleandoc(PortInterface.createNamespace.__doc__ or "") == namespace_note
+        assert inspect.cleandoc(PortInterface.getNamespace.__doc__ or "") == namespace_note
+        assert inspect.cleandoc(PortInterface.setIsService.__doc__ or "") == is_service_note + " A None value is a no-op and does not overwrite an existing isService."
+        assert inspect.cleandoc(PortInterface.setServiceKind.__doc__ or "") == service_kind_note + " A None value is a no-op and does not overwrite an existing serviceKind."
+
+    def test_namespace_accessors(self):
+        document = AUTOSAR.getInstance()
+        ar_root = document.createARPackage("AUTOSAR")
+        interface = NvDataInterface(ar_root, "NsIf")
+        assert interface.getNamespaces() == []
+        first = interface.createNamespace("ns1")
+        assert isinstance(first, SymbolProps)
+        assert first.parent is interface
+        assert interface.getNamespaces() == [first]
+        assert interface.getNamespace("ns1") is first
+        assert interface.createNamespace("ns1") is first
+        assert len(interface.getNamespaces()) == 1
+        second = interface.createNamespace("ns2")
+        assert interface.getNamespaces() == [first, second]
+
+    def test_namespace_field_is_annotated_list(self):
+        import typing
+
+        assert typing.get_type_hints(PortInterface.getNamespaces)["return"] == typing.List[SymbolProps]
+        assert typing.get_type_hints(PortInterface.createNamespace)["short_name"] is str
+        assert typing.get_type_hints(PortInterface.createNamespace)["return"] is SymbolProps
+        assert typing.get_type_hints(PortInterface.getNamespace)["return"] is SymbolProps
+
+    def test_heritage_direct_base_is_arelement(self):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
+
+        assert PortInterface.__mro__[1] is ARElement
+        assert issubclass(PortInterface, ARElement)
+        assert AtpType not in PortInterface.__mro__
+
 
 class TestDataInterface:
     """Test class for DataInterface abstract class."""
@@ -69,6 +134,14 @@ class TestDataInterface:
             "The purpose of this meta-class is to act as an abstract base class for subclasses " "that share the semantics of being concerned about data (as opposed to e.g. operations)."
         )
         assert {name for name in DataInterface.__dict__ if not name.startswith("_")} == set()
+
+    def test_r26_11_spec_provenance(self):
+        import inspect
+
+        src = inspect.getsource(DataInterface)
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.2, p.88" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# [x] __init__ [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11" in src
 
 
 class TestNvDataInterface:
@@ -90,6 +163,23 @@ class TestNvDataInterface:
         var_data = nv_interface.createNvData("TestVarData")
         assert var_data in nv_interface.getNvDatas()
         assert nv_interface.getNvData("TestVarData") == var_data
+        assert nv_interface.createNvData("TestVarData") is var_data
+        assert len(nv_interface.getNvDatas()) == 1
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        spec_note = "A non volatile data interface declares a number of VariableDataPrototype s to be exchanged between non volatile block components and atomic software components. Tags: atp.recommendedPackage=PortInterfaces"
+        nv_data_note = "The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"
+        src = inspect.getsource(NvDataInterface)
+
+        assert inspect.cleandoc(NvDataInterface.__doc__ or "") == spec_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 11.5, p.696" in src
+        assert "# Releases: R3.2.2 - R26-11" in src
+        assert "# [x] __init__" in src and "R26-11" in src
+        assert "# " + nv_data_note in src
+        for accessor in (NvDataInterface.getNvDatas, NvDataInterface.createNvData, NvDataInterface.getNvData):
+            assert inspect.cleandoc(accessor.__doc__ or "") == nv_data_note
 
 
 class TestParameterInterface:
@@ -112,6 +202,23 @@ class TestParameterInterface:
         assert param_data is not None
         assert param_data.shortName == "TestParamData"
         assert param_data in param_interface.getParameters()
+        assert param_interface.createParameterDataPrototype("TestParamData") is param_data
+        assert len(param_interface.getParameters()) == 1
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        spec_note = "A parameter interface declares a number of parameter and characteristic values to be exchanged between parameter components and software components. Tags: atp.recommendedPackage=PortInterfaces"
+        parameter_note = "The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName"
+        src = inspect.getsource(ParameterInterface)
+
+        assert inspect.cleandoc(ParameterInterface.__doc__ or "") == spec_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 2.2, p.44" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# [x] __init__" in src and "R26-11" in src
+        assert "# " + parameter_note in src
+        assert inspect.cleandoc(ParameterInterface.getParameters.__doc__ or "") == parameter_note
+        assert inspect.cleandoc(ParameterInterface.createParameterDataPrototype.__doc__ or "") == parameter_note
 
 
 class TestInvalidationPolicy:
@@ -172,6 +279,36 @@ class TestInvalidationPolicy:
             "result as if the handleInvalid attribute was set to dontInvalidate."
         )
         assert InvalidationPolicy.__doc__ == expected
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import HandleInvalidEnum
+
+        data_element_note = "Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement"
+        handle_invalid_note = "This attribute controls how invalidation is applied to the dataElement."
+        src = inspect.getsource(InvalidationPolicy)
+
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.5, p.97" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# " + data_element_note in src
+        assert "# " + handle_invalid_note in src
+        for accessor, note in (
+            (InvalidationPolicy.getDataElementRef, data_element_note),
+            (InvalidationPolicy.setDataElementRef, data_element_note),
+            (InvalidationPolicy.getHandleInvalid, handle_invalid_note),
+            (InvalidationPolicy.setHandleInvalid, handle_invalid_note),
+        ):
+            assert inspect.cleandoc(accessor.__doc__ or "") == note or inspect.cleandoc(accessor.__doc__ or "").startswith(note + " A None value is a no-op")
+
+        policy = InvalidationPolicy()
+        ref = RefType()
+        ref.setValue("/Data/Element/Ref")
+        handle = HandleInvalidEnum()
+        handle.setValue(HandleInvalidEnum.DONT_INVALIDATE)
+        assert policy.setDataElementRef(ref).setHandleInvalid(handle) is policy
+        assert policy.getDataElementRef() is ref
+        assert policy.getHandleInvalid() is handle
 
 
 class TestMetaDataItem:
@@ -260,6 +397,32 @@ class TestSenderReceiverInterface:
         policy_created = sr_interface.createInvalidationPolicy()
         assert policy_created is not None
         assert policy_created in sr_interface.getInvalidationPolicies()
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        class_note = "A sender/receiver interface declares a number of data elements to be sent and received. Tags: atp.recommendedPackage=PortInterfaces"
+        data_element_note = "The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"
+        invalidation_note = "InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy"
+        metadata_note = "This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet"
+        src = inspect.getsource(SenderReceiverInterface)
+
+        assert inspect.cleandoc(SenderReceiverInterface.__doc__ or "") == class_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.4, p.94" in src
+        assert "# Releases: R2.0 - R26-11" in src
+        for note in (data_element_note, invalidation_note, metadata_note):
+            assert "# " + note in src
+        for accessor, note in (
+            (SenderReceiverInterface.createDataElement, data_element_note),
+            (SenderReceiverInterface.getDataElements, data_element_note),
+            (SenderReceiverInterface.getDataElement, data_element_note),
+            (SenderReceiverInterface.addInvalidationPolicy, invalidation_note),
+            (SenderReceiverInterface.createInvalidationPolicy, invalidation_note),
+            (SenderReceiverInterface.getInvalidationPolicies, invalidation_note),
+            (SenderReceiverInterface.getMetaDataItemSets, metadata_note),
+        ):
+            assert inspect.cleandoc(accessor.__doc__ or "") == note or inspect.cleandoc(accessor.__doc__ or "").startswith(note + " A None value is a no-op")
+        assert inspect.cleandoc(SenderReceiverInterface.addMetaDataItemSet.__doc__ or "").startswith(metadata_note + " A None value is a no-op")
 
 
 class TestServerArgumentImplPolicyEnum:
@@ -407,6 +570,27 @@ class TestTriggerInterface:
         assert trigger_interface.isService is None
         assert trigger_interface.serviceKind is None
         assert trigger_interface.getTriggers() == []
+
+    def test_r26_11_spec_provenance_and_verbatim_docstrings(self):
+        import inspect
+
+        class_note = "A trigger interface declares a number of triggers that can be sent by an trigger source. Tags: atp.recommendedPackage=PortInterfaces"
+        trigger_note = "The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName"
+        src = inspect.getsource(TriggerInterface)
+
+        assert inspect.cleandoc(TriggerInterface.__doc__ or "") == class_note
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.15, p.109" in src
+        assert "# Releases: R4.0.3 - R26-11" in src
+        assert "# " + trigger_note in src
+        for accessor in (TriggerInterface.createTrigger, TriggerInterface.getTriggers):
+            assert inspect.cleandoc(accessor.__doc__ or "") == trigger_note
+
+        document = AUTOSAR.getInstance()
+        ar_root = document.createARPackage("AUTOSAR")
+        trigger_interface = TriggerInterface(ar_root, "TestTriggerInterface")
+        trigger = trigger_interface.createTrigger("T1")
+        assert trigger_interface.getTriggers() == [trigger]
+        assert trigger_interface.createTrigger("T1") is trigger
 
 
 class TestModeSwitchInterface:

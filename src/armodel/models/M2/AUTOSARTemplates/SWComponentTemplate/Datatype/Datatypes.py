@@ -20,11 +20,13 @@ class AutosarDataType(ARElement, ABC):
     """Abstract base class for user defined AUTOSAR data types for software."""
 
     # AutosarDataType method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.1, p.232
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 5.1, p.233
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getSwDataDefProps            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setSwDataDefProps            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getSwDataDefProps            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setSwDataDefProps            [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is AutosarDataType:
@@ -32,15 +34,15 @@ class AutosarDataType(ARElement, ABC):
 
         super().__init__(parent, short_name)
 
-        # The properties of this AutosarDataType.
+        # The properties of this AutosarDataType. Tags: atp.Splitkey=swDataDefProps
         self.swDataDefProps: Optional[SwDataDefProps] = None
 
     def getSwDataDefProps(self) -> Optional[SwDataDefProps]:
-        """The properties of this AutosarDataType."""
+        """The properties of this AutosarDataType. Tags: atp.Splitkey=swDataDefProps"""
         return self.swDataDefProps
 
     def setSwDataDefProps(self, value: Optional[SwDataDefProps]) -> "AutosarDataType":
-        """The properties of this AutosarDataType. A None value is a no-op and is not set."""
+        """The properties of this AutosarDataType. Tags: atp.Splitkey=swDataDefProps A None value is a no-op and is not set."""
         if value is not None:
             self.swDataDefProps = value
         return self

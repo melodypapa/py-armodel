@@ -3,6 +3,8 @@ This module contains comprehensive tests for the DataPrototypes module in SWComp
 Tests cover all classes and methods in the DataPrototypes.py file to achieve 100% test coverage.
 """
 
+import inspect
+
 import pytest
 
 from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
@@ -61,6 +63,17 @@ class TestDataPrototype:
 
         prototype.setSwDataDefProps(None)
         assert prototype.getSwDataDefProps() == props
+
+    def test_sw_data_def_props_docstrings_are_verbatim_r26_11_note(self):
+        """Inline comment, getter and setter docstrings carry the R26-11 Table 5.28 Note with its Tags tail."""
+        note = "This property allows to specify data definition properties which apply on data prototype level. Tags: atp.Splitkey=swDataDefProps"
+        init_source = inspect.getsource(DataPrototype.__init__)
+        assert "# " + note in init_source
+        assert "Stereotypes: atpSplitable" not in init_source
+        assert " ".join(DataPrototype.getSwDataDefProps.__doc__.split()) == note
+        setter_doc = " ".join(DataPrototype.setSwDataDefProps.__doc__.split())
+        assert setter_doc.startswith(note)
+        assert "A None value is a no-op and does not overwrite an existing swDataDefProps." in setter_doc
 
 
 class TestDataPrototypeHeritage:

@@ -23,7 +23,8 @@ class TestReadTriggerMapping:
     def test_read_field_values(self, parser):
         """Test that FIRST-TRIGGER-REF/SECOND-TRIGGER-REF populate both refs with DEST."""
         tim = TriggerInterfaceMapping(AUTOSAR.getInstance(), "tim")
-        element = ET.fromstring(f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(
+            f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
                 <SHORT-NAME>tim</SHORT-NAME>
                 <TRIGGER-MAPPINGS>
                     <TRIGGER-MAPPING>
@@ -34,7 +35,8 @@ class TestReadTriggerMapping:
                         <FIRST-TRIGGER-REF DEST='TRIGGER'>/pkg/trigger3</FIRST-TRIGGER-REF>
                     </TRIGGER-MAPPING>
                 </TRIGGER-MAPPINGS>
-            </TRIGGER-INTERFACE-MAPPING>""")
+            </TRIGGER-INTERFACE-MAPPING>"""
+        )
 
         parser.readTriggerInterfaceMapping(element, tim)
 
@@ -54,18 +56,41 @@ class TestReadTriggerMapping:
     def test_read_absent_refs(self, parser):
         """Test that a TRIGGER-MAPPING without ref elements leaves both refs None."""
         tim = TriggerInterfaceMapping(AUTOSAR.getInstance(), "tim")
-        element = ET.fromstring(f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
+        element = ET.fromstring(
+            f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
                 <SHORT-NAME>tim</SHORT-NAME>
                 <TRIGGER-MAPPINGS>
                     <TRIGGER-MAPPING/>
                 </TRIGGER-MAPPINGS>
-            </TRIGGER-INTERFACE-MAPPING>""")
+            </TRIGGER-INTERFACE-MAPPING>"""
+        )
 
         parser.readTriggerInterfaceMapping(element, tim)
 
         trigger_mapping = tim.getTriggerMappings()[0]
         assert trigger_mapping.getFirstTriggerRef() is None
         assert trigger_mapping.getSecondTriggerRef() is None
+
+    def test_read_ar_object_base_attributes(self, parser):
+        """readTriggerMapping applies readARObject (S/T) to this instance (BASE Rule 0025)."""
+        tim = TriggerInterfaceMapping(AUTOSAR.getInstance(), "tim")
+        element = ET.fromstring(
+            f"""<TRIGGER-INTERFACE-MAPPING xmlns='{NS}'>
+                <SHORT-NAME>tim</SHORT-NAME>
+                <TRIGGER-MAPPINGS>
+                    <TRIGGER-MAPPING S="ABC" T="2009-07-23T13:38:00Z">
+                        <FIRST-TRIGGER-REF DEST='TRIGGER'>/pkg/trigger1</FIRST-TRIGGER-REF>
+                    </TRIGGER-MAPPING>
+                </TRIGGER-MAPPINGS>
+            </TRIGGER-INTERFACE-MAPPING>"""
+        )
+
+        parser.readTriggerInterfaceMapping(element, tim)
+
+        trigger_mapping = tim.getTriggerMappings()[0]
+        assert trigger_mapping.getChecksum().getValue() == "ABC"
+        assert trigger_mapping.getTimestamp().getValue() == "2009-07-23T13:38:00Z"
+        assert trigger_mapping.getFirstTriggerRef().getValue() == "/pkg/trigger1"
 
     def test_round_trip(self):
         """Write a package with a TriggerInterfaceMapping, reparse, assert both TriggerMapping refs survive."""

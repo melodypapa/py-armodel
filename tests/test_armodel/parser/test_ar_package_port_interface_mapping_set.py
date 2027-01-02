@@ -46,12 +46,10 @@ def _mapping_set(short_name: str = "pims") -> PortInterfaceMappingSet:
 
 
 def _parse(parser: ARXMLParser, mapping_set: PortInterfaceMappingSet, inner: str):
-    element = ET.fromstring(
-        f"""<PORT-INTERFACE-MAPPING-SET xmlns='{NS}'>
+    element = ET.fromstring(f"""<PORT-INTERFACE-MAPPING-SET xmlns='{NS}'>
             <SHORT-NAME>pims</SHORT-NAME>
             {inner}
-        </PORT-INTERFACE-MAPPING-SET>"""
-    )
+        </PORT-INTERFACE-MAPPING-SET>""")
     parser.readPortInterfaceMappingSet(element, mapping_set)
 
 
@@ -469,8 +467,7 @@ class TestReadClientServerInterfaceMapping:
     """Class-level orchestrator (Table 4.23): both wrappers in XSD order, SHORT-NAME, omission when empty."""
 
     def test_read_full_field_values(self, parser):
-        element = ET.fromstring(
-            f"""<PORT-INTERFACE-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<PORT-INTERFACE-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>pims</SHORT-NAME>
                 <PORT-INTERFACE-MAPPINGS>
                     <CLIENT-SERVER-INTERFACE-MAPPING>
@@ -489,8 +486,7 @@ class TestReadClientServerInterfaceMapping:
                         </OPERATION-MAPPINGS>
                     </CLIENT-SERVER-INTERFACE-MAPPING>
                 </PORT-INTERFACE-MAPPINGS>
-            </PORT-INTERFACE-MAPPING-SET>"""
-        )
+            </PORT-INTERFACE-MAPPING-SET>""")
         mapping_set = _mapping_set()
         parser.readPortInterfaceMappingSet(element, mapping_set)
 
@@ -505,16 +501,14 @@ class TestReadClientServerInterfaceMapping:
         assert csim.getOperationMappings()[0].getSecondOperationRef().getValue() == "/Ifc2/Op2"
 
     def test_read_wrappers_omitted_when_empty(self, parser):
-        element = ET.fromstring(
-            f"""<PORT-INTERFACE-MAPPING-SET xmlns='{NS}'>
+        element = ET.fromstring(f"""<PORT-INTERFACE-MAPPING-SET xmlns='{NS}'>
                 <SHORT-NAME>pims</SHORT-NAME>
                 <PORT-INTERFACE-MAPPINGS>
                     <CLIENT-SERVER-INTERFACE-MAPPING>
                         <SHORT-NAME>csim</SHORT-NAME>
                     </CLIENT-SERVER-INTERFACE-MAPPING>
                 </PORT-INTERFACE-MAPPINGS>
-            </PORT-INTERFACE-MAPPING-SET>"""
-        )
+            </PORT-INTERFACE-MAPPING-SET>""")
         mapping_set = _mapping_set()
         parser.readPortInterfaceMappingSet(element, mapping_set)
 
@@ -618,3 +612,28 @@ class TestReadVariableAndParameterInterfaceMapping:
         )
         vpm = mapping_set.getPortInterfaceMappings()[0]
         assert vpm.getDataMappings() == []
+
+
+class TestReadPortInterfaceMappingContentHelper:
+    """R26-11 Table 4.23: readPortInterfaceMapping reads the shared content (Identifiable + VARIATION-POINT)."""
+
+    def test_read_port_interface_mapping_reads_variation_point(self):
+        mapping_set = _mapping_set()
+        mapping = mapping_set.createClientServerInterfaceMapping("CSIM")
+        element = ET.fromstring(f"""<CLIENT-SERVER-INTERFACE-MAPPING xmlns='{NS}'>
+                <SHORT-NAME>CSIM</SHORT-NAME>
+                <VARIATION-POINT>
+                    <SHORT-LABEL>vpLabel</SHORT-LABEL>
+                </VARIATION-POINT>
+            </CLIENT-SERVER-INTERFACE-MAPPING>""")
+        ARXMLParser().readPortInterfaceMapping(element, mapping)
+        assert mapping.getShortName() == "CSIM"
+        assert mapping.getVariationPoint() is not None
+
+    def test_read_port_interface_mapping_without_variation_point(self):
+        mapping_set = _mapping_set()
+        mapping = mapping_set.createClientServerInterfaceMapping("CSIM")
+        element = ET.fromstring(f"<CLIENT-SERVER-INTERFACE-MAPPING xmlns='{NS}'><SHORT-NAME>CSIM</SHORT-NAME></CLIENT-SERVER-INTERFACE-MAPPING>")
+        ARXMLParser().readPortInterfaceMapping(element, mapping)
+        assert mapping.getShortName() == "CSIM"
+        assert mapping.getVariationPoint() is None

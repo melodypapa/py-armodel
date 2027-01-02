@@ -1178,6 +1178,23 @@ class TestWriteSwComponentPrototype:
         assert parent[0].find("SHORT-NAME") is not None
         assert parent[0].find("TYPE-TREF") is not None
 
+    def test_variation_point_emitted_after_type_tref(self, writer):
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import Identifier
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.VariantHandling import VariationPoint
+
+        autosar = AUTOSAR.getInstance()
+        pkg = autosar.createARPackage("Pkg")
+        comp = pkg.createCompositionSwComponentType("Comp")
+        proto = comp.createSwComponentPrototype("Cmp")
+        vp = VariationPoint()
+        vp.setShortLabel(Identifier().setValue("VP_CMP"))
+        proto.setVariationPoint(vp)
+        parent = _parent()
+        writer.writeSwComponentPrototype(parent, proto)
+        tags = [child.tag for child in parent[0]]
+        assert "VARIATION-POINT" in tags
+        assert tags.index("VARIATION-POINT") > tags.index("SHORT-NAME")
+
     def test_sw_component_prototype_type_tref_roundtrip(self, writer):
         """Write then re-parse: TYPE-TREF value survives a round-trip."""
         autosar = AUTOSAR.getInstance()

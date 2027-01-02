@@ -1,10 +1,11 @@
-"""Reader/writer round-trip tests for AutosarDataType (Table 5.1, p.232).
+"""Reader/writer round-trip tests for AutosarDataType (R26-11 Table 5.1, p.233).
 
 AutosarDataType is abstract, so its swDataDefProps aggregation is exercised through
 the concrete subclass ApplicationPrimitiveDataType. readAutosarDataType (parser) and
 writeAutosarDataType (writer) own the SW-DATA-DEF-PROPS serialization.
 """
 
+import inspect
 import os
 import tempfile
 
@@ -12,6 +13,12 @@ from armodel.models.M2.AUTOSARTemplates.AutosarTopLevelStructure import AUTOSAR
 from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwDataDefProps
 from armodel.parser.arxml_parser import ARXMLParser
 from armodel.writer.r4x.arxml_writer_r4_0_3 import ARXMLWriterR4_0_3
+
+
+def test_write_autosar_data_type_release_docstring():
+    """Rule 0030.2: the shared R4x writer carries the full R4.0.3 - R26-11 release list."""
+    expected = "Writer for AUTOSAR versions:\n  - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11"
+    assert inspect.cleandoc(ARXMLWriterR4_0_3.writeAutosarDataType.__doc__ or "") == expected
 
 
 class TestAutosarDataTypeSwDataDefPropsRoundTrip:

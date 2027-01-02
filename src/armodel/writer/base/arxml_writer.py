@@ -144,6 +144,7 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.SignalServiceTranslation
     SignalServiceTranslationProps,
     SignalServiceTranslationPropsSet,
 )
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, BlueprintPolicy
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.BlueprintFormula import BlueprintFormula
 from armodel.models.M2.AUTOSARTemplates.FeatureModelTemplate import (
     FMConditionByFeaturesAndAttributes,
@@ -580,6 +581,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.NvBlockComponent imp
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import (
     ClientServerApplicationErrorMapping,
     ClientServerInterfaceMapping,
+    InvalidationPolicy,
     MetaDataItem,
     MetaDataItemSet,
     ModeDeclarationMapping,
@@ -944,6 +946,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     ModeInterfaceMapping,
     ModeSwitchInterface,
     NvDataInterface,
+    PortInterfaceMapping,
     PortInterfaceMappingSet,
     TriggerInterface,
     TriggerInterfaceMapping,
@@ -1536,6 +1539,12 @@ class ARXMLWriter(AbstractARXMLWriter):
             self.writeMultiLanguageVerbatim(child_element, formula.getVerbatim())
             if isinstance(formula, SwSystemconstDependentFormula):
                 self.writeSwSystemconstDependentFormula(child_element, formula)
+
+    def writeBlueprintPolicy(self, element: ET.Element, policy: BlueprintPolicy):
+        self.notImplemented("Unsupported BlueprintPolicy in release <%s>" % self._release_label())
+
+    def writeAtpBlueprint(self, element: ET.Element, blueprint: AtpBlueprint):
+        self.notImplemented("Unsupported AtpBlueprint in release <%s>" % self._release_label())
 
     def writeFMFormulaByFeaturesAndAttributes(self, element: ET.Element, formula: FMFormulaByFeaturesAndAttributes):
         self.setChildElementOptionalRefType(element, "ATTRIBUTE-REF", formula.getAttributeRef())
@@ -2339,6 +2348,10 @@ class ARXMLWriter(AbstractARXMLWriter):
                     value_element.text = mult.getText()
 
     def writeApplicationDeferredDataType(self, element: ET.Element, data_type: ApplicationDeferredDataType):
+        """
+        Writer for AUTOSAR versions:
+          - R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("writeApplicationDeferredDataType %s", data_type.getShortName())
         data_type_tag = ET.SubElement(element, "APPLICATION-DEFERRED-DATA-TYPE")
         self.writeApplicationDataType(data_type_tag, data_type)
@@ -11816,14 +11829,15 @@ class ARXMLWriter(AbstractARXMLWriter):
                 else:
                     self.notImplemented("Unsupported Data Element <%s>" % type(data_element))
 
+    def writeInvalidationPolicy(self, element: ET.Element, policy: InvalidationPolicy):
+        self.notImplemented("Unsupported InvalidationPolicy in releases before R4.0.3")
+
     def writeSenderReceiverInterfaceInvalidationPolicies(self, element: ET.Element, sr_interface: SenderReceiverInterface):
         policies = sr_interface.getInvalidationPolicies()
         if len(policies) > 0:
             policies_tag = ET.SubElement(element, "INVALIDATION-POLICYS")
             for policy in policies:
-                child_element = ET.SubElement(policies_tag, "INVALIDATION-POLICY")
-                self.setChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF", policy.getDataElementRef())
-                self.setChildElementOptionalLiteral(child_element, "HANDLE-INVALID", policy.getHandleInvalid())
+                self.writeInvalidationPolicy(policies_tag, policy)
 
     def writeBswModuleDescriptionImplementedEntryRefs(self, element: ET.Element, desc: BswModuleDescription):
         refs = desc.getImplementedEntryRefs()
@@ -12169,7 +12183,12 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalRefTypeList(element, "RECOMMENDED-CONFIGURATION-REF", parent.getRecommendedConfigurationRefs())
 
     def writeAbstractImplementationDataTypeElement(self, element: ET.Element, impl_data_type_element: AbstractImplementationDataTypeElement):
-        self.writeARElement(element, cast(ARElement, impl_data_type_element))
+        """
+        Writer for AUTOSAR versions:
+          - R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
+        self.writeIdentifiable(element, cast(Identifiable, impl_data_type_element))
+        self.writeVariationPointCapable(element, impl_data_type_element)
 
     def writeImplementationDataTypeElementSubElements(self, element: ET.Element, parent: ImplementationDataTypeElement):
         sub_elements = parent.getSubElements()
@@ -13297,6 +13316,9 @@ class ARXMLWriter(AbstractARXMLWriter):
             child_element = ET.SubElement(element, "TRIGGER-MAPPINGS")
             for trigger_mapping in trigger_mappings:
                 self.writeTriggerMapping(child_element, trigger_mapping)
+
+    def writePortInterfaceMapping(self, element: ET.Element, mapping: PortInterfaceMapping):
+        self.notImplemented("Unsupported PortInterfaceMapping in release <%s>" % self._release_label())
 
     def writePortInterfaceMappings(self, element: ET.Element, mapping_set: PortInterfaceMappingSet):
         mappings = mapping_set.getPortInterfaceMappings()
@@ -14948,41 +14970,7 @@ class ARXMLWriter(AbstractARXMLWriter):
                     self.writeSwCalprmAxis(child_element, axis)
 
     def setSwDataDefProps(self, element: ET.Element, key: str, props: Optional[SwDataDefProps]):
-        if props is not None:
-            child_element = ET.SubElement(element, key)
-            self.writeARObject(child_element, props)
-            sw_data_def_props_variants_tag = ET.SubElement(child_element, "SW-DATA-DEF-PROPS-VARIANTS")
-            conditional_tag = ET.SubElement(sw_data_def_props_variants_tag, "SW-DATA-DEF-PROPS-CONDITIONAL")
-            self.setChildElementOptionalEnumValue(conditional_tag, "DISPLAY-PRESENTATION", props.getDisplayPresentation())
-            self.setChildElementOptionalFloatValue(conditional_tag, "STEP-SIZE", props.getStepSize())
-            self.setSwValueBlockSizeMults(conditional_tag, "SW-VALUE-BLOCK-SIZE-MULTS", props.getSwValueBlockSizeMults())
-            self.setAnnotations(conditional_tag, "ANNOTATIONS", props.getAnnotations())
-            self.setChildElementOptionalRefType(conditional_tag, "SW-ADDR-METHOD-REF", props.getSwAddrMethodRef())
-            self.setChildElementOptionalLiteral(conditional_tag, "SW-ALIGNMENT", props.getSwAlignment())
-            self.setChildElementOptionalRefType(conditional_tag, "BASE-TYPE-REF", props.getBaseTypeRef())
-            self.writeSwBitRepresentation(conditional_tag, props.getSwBitRepresentation())
-            self.setChildElementOptionalEnumValue(conditional_tag, "SW-CALIBRATION-ACCESS", props.getSwCalibrationAccess())
-            self.setChildElementOptionalNumericalValue(conditional_tag, "SW-VALUE-BLOCK-SIZE", props.getSwValueBlockSize())
-            self.writeSwCalprmAxisSet(conditional_tag, props.getSwCalprmAxisSet())
-            self.writeSwTextProps(conditional_tag, props.getSwTextProps())
-            self.writeSwComparisonVariables(conditional_tag, props.getSwComparisonVariables())
-            self.setChildElementOptionalRefType(conditional_tag, "COMPU-METHOD-REF", props.getCompuMethodRef())
-            self.setChildElementOptionalRefType(conditional_tag, "DATA-CONSTR-REF", props.getDataConstrRef())
-            self.writeSwDataDependency(conditional_tag, props.getSwDataDependency())
-            self.setChildElementOptionalLiteral(conditional_tag, "DISPLAY-FORMAT", props.getDisplayFormat())
-            self.setChildElementOptionalRefType(conditional_tag, "IMPLEMENTATION-DATA-TYPE-REF", props.getImplementationDataTypeRef())
-            self.writeSwHostVariable(conditional_tag, props.getSwHostVariable())
-            self.setChildElementOptionalEnumValue(conditional_tag, "SW-IMPL-POLICY", props.getSwImplPolicy())
-            self.setChildElementOptionalLiteral(conditional_tag, "ADDITIONAL-NATIVE-TYPE-QUALIFIER", props.getAdditionalNativeTypeQualifier())
-            self.setChildElementOptionalNumericalValue(conditional_tag, "SW-INTENDED-RESOLUTION", props.getSwIntendedResolution())
-            self.setChildElementOptionalLiteral(conditional_tag, "SW-INTERPOLATION-METHOD", props.getSwInterpolationMethod())
-            self.setChildValueSpecification(conditional_tag, "INVALID-VALUE", props.getInvalidValue())
-            self.setChildElementOptionalBooleanValue(conditional_tag, "SW-IS-VIRTUAL", props.getSwIsVirtual())
-            self.writeSwPointerTargetProps(conditional_tag, props.getSwPointerTargetProps())
-            self.setChildElementOptionalRefType(conditional_tag, "SW-RECORD-LAYOUT-REF", props.getSwRecordLayoutRef())
-            self.setMultidimensionalTime(conditional_tag, "SW-REFRESH-TIMING", props.getSwRefreshTiming())
-            self.setChildElementOptionalRefType(conditional_tag, "UNIT-REF", props.getUnitRef())
-            self.setChildElementOptionalRefType(conditional_tag, "VALUE-AXIS-DATA-TYPE-REF", props.getValueAxisDataTypeRef())
+        self.notImplemented("Unsupported SwDataDefProps in release <%s>" % self._release_label())
 
     def writeSwDataDependency(self, element: ET.Element, dependency: Optional[SwDataDependency]):
         if dependency is not None:
@@ -15652,6 +15640,10 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPoint(element, mapping.getVariationPoint())
 
     def writeDataPrototype(self, element: ET.Element, prototype: DataPrototype):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.writeIdentifiable(element, prototype)
         self.setSwDataDefProps(element, "SW-DATA-DEF-PROPS", prototype.getSwDataDefProps())
 
@@ -16448,7 +16440,7 @@ class ARXMLWriter(AbstractARXMLWriter):
     def writeModeDeclarationGroupPrototype(self, element: ET.Element, prototype: ModeDeclarationGroupPrototype):
         """
         Writer for AUTOSAR versions:
-          - R2.0, R2.1.18, R2.1.20, R3.0.1, R3.0.2, R3.0.3, R3.0.4, R3.0.5, R3.0.6, R3.0.7, R3.1.1, R3.1.2, R3.1.3, R3.1.4, R3.1.5, R3.2.1, R3.2.2, R3.2.3, R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
         """
         child_element = ET.SubElement(element, "MODE-DECLARATION-GROUP-PROTOTYPE")
         self.writeIdentifiable(child_element, prototype)
@@ -16635,10 +16627,7 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPointCapable(child_element, sw_component)
 
     def writeNvDataInterface(self, element: ET.Element, interface: NvDataInterface):
-        self.logger.debug("Write NvDataInterface %s", interface.getShortName())
-        child_element = ET.SubElement(element, "NV-DATA-INTERFACE")
-        self.writeDataInterface(child_element, interface)
-        self.writeNvDataInterfaceNvDatas(child_element, interface)
+        self.notImplemented("Unsupported NvDataInterface in releases before R3.2.2")
 
     def writeNvDataPortAnnotation(self, element: ET.Element, annotation: NvDataPortAnnotation):
         self.notImplemented("Unsupported NvDataPortAnnotation in releases before R3.2.2")
@@ -16829,9 +16818,19 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.writeVariationPointCapable(child_element, port_group)
 
     def writePortInterface(self, element: ET.Element, port_interface: PortInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0 - R3.2.3
+        """
         self.writeIdentifiable(element, port_interface)
         self.setChildElementOptionalBooleanValue(element, "IS-SERVICE", port_interface.getIsService())
-        self.setChildElementOptionalLiteral(element, "SERVICE-KIND", port_interface.getServiceKind())
+
+    def writePortInterfaceNamespaces(self, element: ET.Element, port_interface: PortInterface):
+        namespaces = port_interface.getNamespaces()
+        if len(namespaces) > 0:
+            namespaces_tag = ET.SubElement(element, "NAMESPACES")
+            for namespace in namespaces:
+                self.writeSymbolProps(namespaces_tag, namespace)
 
     def writeQueuedReceiverComSpec(self, element: ET.Element, com_spec: QueuedReceiverComSpec):
         child_element = ET.SubElement(element, "QUEUED-RECEIVER-COM-SPEC")
@@ -17048,12 +17047,14 @@ class ARXMLWriter(AbstractARXMLWriter):
         self.setChildElementOptionalBooleanValue(element, "COMPUTED", annotation.getComputed())
 
     def writeSenderReceiverInterface(self, element: ET.Element, sr_interface: SenderReceiverInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R2.0 - R3.2.3
+        """
         self.logger.debug("writeSenderReceiverInterface %s", sr_interface.getShortName())
         child_element = ET.SubElement(element, "SENDER-RECEIVER-INTERFACE")
         self.writePortInterface(child_element, sr_interface)
         self.writeSenderReceiverInterfaceDataElements(child_element, sr_interface)
-        self.writeSenderReceiverInterfaceInvalidationPolicies(child_element, sr_interface)
-        self.writeSenderReceiverInterfaceMetaDataItemSets(child_element, sr_interface)
 
     def writeSenderReceiverToSignalGroupMapping(self, element: ET.Element, mapping: SenderReceiverToSignalGroupMapping):
         child_element = ET.SubElement(element, "SENDER-RECEIVER-TO-SIGNAL-GROUP-MAPPING")

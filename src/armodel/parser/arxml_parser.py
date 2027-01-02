@@ -46,6 +46,7 @@ from armodel.models.M2.AUTOSARTemplates.AdaptivePlatform.PlatformModuleDeploymen
 )
 from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import (
     AtpBlueprintMapping,
+    BlueprintPolicy,
 )
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.LifeCycles import LifeCycleState
 from armodel.models.M2.AUTOSARTemplates.StandardizationTemplate.BlueprintDedicated.PortInterfaceBlueprint import (
@@ -1169,6 +1170,7 @@ from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface import
     NvDataInterface,
     ParameterInterface,
     PortInterface,
+    PortInterfaceMapping,
     PortInterfaceMappingSet,
     SenderReceiverInterface,
     ServerArgumentImplPolicyEnum,
@@ -8257,9 +8259,7 @@ class ARXMLParser(AbstractARXMLParser):
         if child_element is not None:
             conditional_tag = self.find(child_element, "SW-DATA-DEF-PROPS-VARIANTS/SW-DATA-DEF-PROPS-CONDITIONAL")
             if conditional_tag is None:
-                sw_data_def_props = SwDataDefProps()
-                self.readARObject(child_element, sw_data_def_props)
-                return sw_data_def_props
+                conditional_tag = child_element
             if conditional_tag is not None:
                 sw_data_def_props = SwDataDefProps()
                 self.readARObject(child_element, sw_data_def_props)
@@ -9646,11 +9646,15 @@ class ARXMLParser(AbstractARXMLParser):
             else:
                 self.notImplemented("Unsupported Data Element <%s>" % tag_name)
 
+    def readInvalidationPolicy(self, element: ET.Element, policy: InvalidationPolicy):
+        self.readARObject(element, policy)
+        policy.setDataElementRef(self.getChildElementOptionalRefType(element, "DATA-ELEMENT-REF"))
+        policy.setHandleInvalid(cast(Optional[HandleInvalidEnum], self.getChildElementOptionalLiteral(element, "HANDLE-INVALID")))
+
     def readSenderReceiverInterfaceInvalidationPolicies(self, element: ET.Element, sr_interface: SenderReceiverInterface):
         for child_element in self.findall(element, "INVALIDATION-POLICYS/INVALIDATION-POLICY"):
             policy = InvalidationPolicy()
-            policy.setDataElementRef(self.getChildElementOptionalRefType(child_element, "DATA-ELEMENT-REF"))
-            policy.setHandleInvalid(cast(Optional[HandleInvalidEnum], self.getChildElementOptionalLiteral(child_element, "HANDLE-INVALID")))
+            self.readInvalidationPolicy(child_element, policy)
             sr_interface.addInvalidationPolicy(policy)
 
     def readSenderReceiverInterfaceMetaDataItemSets(self, element: ET.Element, sr_interface: SenderReceiverInterface):
@@ -9727,7 +9731,25 @@ class ARXMLParser(AbstractARXMLParser):
     def readPortInterface(self, element: ET.Element, port_interface: PortInterface):
         self.readIdentifiable(element, port_interface)
         port_interface.setIsService(self.getChildElementOptionalBooleanValue(element, "IS-SERVICE"))
-        port_interface.setServiceKind(cast(Optional[ServiceProviderEnum], self.getChildElementOptionalLiteral(element, "SERVICE-KIND")))
+        self.readPortInterfaceNamespaces(element, port_interface)
+        literal = self.getChildElementOptionalLiteral(element, "SERVICE-KIND")
+        if literal is not None:
+            service_kind = ServiceProviderEnum()
+            try:
+                service_kind.setValue(literal.getText())
+            except ValueError:
+                self.notImplemented("Unsupported SERVICE-KIND <%s>" % literal.getText())
+            else:
+                port_interface.setServiceKind(service_kind)
+
+    def readPortInterfaceNamespaces(self, element: ET.Element, port_interface: PortInterface):
+        for child_element in self.findall(element, "NAMESPACES/*"):
+            tag_name = self.getTagName(child_element)
+            if tag_name == "SYMBOL-PROPS":
+                namespace = port_interface.createNamespace(self.getShortName(child_element))
+                self.readSymbolProps(child_element, namespace)
+            else:
+                self.notImplemented("Unsupported Namespace <%s>" % tag_name)
 
     def readParameterInterfaceParameters(self, element: ET.Element, param_interface: ParameterInterface):
         for child_element in self.findall(element, "PARAMETERS/*"):
@@ -9749,7 +9771,7 @@ class ARXMLParser(AbstractARXMLParser):
     def readNvDataInterfaceNvDatas(self, element: ET.Element, nv_interface: NvDataInterface):
         for child_element in self.findall(element, "NV-DATAS/*"):
             tag_name = self.getTagName(child_element)
-            if tag_name == "VARIABLE-DATA-PROTOTYPE":
+            if tag_name in ("VARIABLE-DATA-PROTOTYPE", "DATA-ELEMENT-PROTOTYPE"):
                 prototype = nv_interface.createNvData(self.getShortName(child_element))
                 self.readVariableDataPrototype(child_element, prototype)
             else:
@@ -10462,7 +10484,7 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readTriggerInterface(self, element: ET.Element, trigger_if: TriggerInterface):
         self.logger.debug("Read TriggerInterface <%s>" % trigger_if.getShortName())
-        self.readDataInterface(element, cast(DataInterface, trigger_if))
+        self.readPortInterface(element, trigger_if)
         self.readTriggerInterfaceTriggers(element, trigger_if)
 
     def readModeDeclarationGroupModeDeclaration(self, element: ET.Element, parent: ModeDeclarationGroup):
@@ -20720,6 +20742,7 @@ class ARXMLParser(AbstractARXMLParser):
         field.setHasSetter(self.getChildElementOptionalBooleanValue(element, "HAS-SETTER"))
 
     def readTriggerMapping(self, element: ET.Element, trigger_mapping: TriggerMapping):
+        self.readARObject(element, trigger_mapping)
         trigger_mapping.setFirstTriggerRef(self.getChildElementOptionalRefType(element, "FIRST-TRIGGER-REF"))
         trigger_mapping.setSecondTriggerRef(self.getChildElementOptionalRefType(element, "SECOND-TRIGGER-REF"))
 
@@ -20733,6 +20756,9 @@ class ARXMLParser(AbstractARXMLParser):
         # self.logger.debug("Read TriggerInterfaceMapping %s" % mapping.getShortName())
         self.readIdentifiable(element, mapping)
         self.readTriggerInterfaceMappingTriggerMappings(element, mapping)
+
+    def readPortInterfaceMapping(self, element: ET.Element, mapping: PortInterfaceMapping):
+        self.readIdentifiable(element, mapping)
 
     def readPortInterfaceMappings(self, element: ET.Element, mapping_set: PortInterfaceMappingSet):
         for child_element in self.findall(element, "PORT-INTERFACE-MAPPINGS/*"):
@@ -22220,6 +22246,10 @@ class ARXMLParser(AbstractARXMLParser):
 
     def readAtpBlueprintMapping(self, element: ET.Element, blueprint_map: AtpBlueprintMapping):
         self.readARObject(element, blueprint_map)
+
+    def readBlueprintPolicy(self, element: ET.Element, policy: BlueprintPolicy):
+        self.readARObject(element, policy)
+        policy.setAttributeName(self.getChildElementOptionalString(element, "ATTRIBUTE-NAME"))
 
     def readBlueprintMapping(self, element: ET.Element, blueprint_map: BlueprintMapping):
         self.readAtpBlueprintMapping(element, blueprint_map)

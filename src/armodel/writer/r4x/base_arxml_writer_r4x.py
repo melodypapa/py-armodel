@@ -571,6 +571,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.setChildElementOptionalRefType(element, "TYPE-TREF", prototype.getTypeTRef())
 
     def writeAutosarDataType(self, element: ET.Element, data_type: AutosarDataType):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.writeARElement(element, data_type)
         self.setSwDataDefProps(element, "SW-DATA-DEF-PROPS", data_type.getSwDataDefProps())
 
@@ -1286,7 +1290,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
     def writeSwComponentPrototype(self, element: ET.Element, prototype: SwComponentPrototype):
         """
         Writer for AUTOSAR versions:
-          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
         """
         prototype_tag = ET.SubElement(element, "SW-COMPONENT-PROTOTYPE")
         self.writeIdentifiable(prototype_tag, prototype)
@@ -2299,6 +2303,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, prefix)
 
     def writeTrigger(self, element: ET.Element, trigger: Trigger):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         child_element = ET.SubElement(element, "TRIGGER")
         self.writeIdentifiable(child_element, trigger)
         policy = trigger.getSwImplPolicy()
@@ -2381,9 +2389,17 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, operation)
 
     def writeDataInterface(self, element: ET.Element, interface: DataInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.writePortInterface(element, interface)
 
     def writeParameterInterface(self, element: ET.Element, interface: ParameterInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.logger.debug("Write ParameterInterface %s", interface.getShortName())
         child_element = ET.SubElement(element, "PARAMETER-INTERFACE")
         self.writeDataInterface(child_element, interface)
@@ -2411,6 +2427,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(child_element, data_type)
 
     def writeTriggerInterface(self, element: ET.Element, trigger_if: TriggerInterface):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3 - R26-11
+        """
         self.logger.debug("writeTriggerInterface %s", trigger_if.getShortName())
         child_element = ET.SubElement(element, "TRIGGER-INTERFACE")
         self.writePortInterface(child_element, trigger_if)
@@ -3304,7 +3324,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
     def writeRootSwCompositionPrototype(self, element: ET.Element, system: System):
         """
         Writer for AUTOSAR versions:
-          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
         """
         prototype = system.getRootSoftwareComposition()
         if prototype is not None:
@@ -3315,6 +3335,7 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.setChildElementOptionalRefTypeList(child_element, "CALIBRATION-PARAMETER-VALUE-SET-REF", prototype.getCalibrationParameterValueSetRefs())
             self.setChildElementOptionalRefType(child_element, "FLAT-MAP-REF", prototype.getFlatMapRef())
             self.setChildElementOptionalRefType(child_element, "SOFTWARE-COMPOSITION-TREF", prototype.getSoftwareCompositionTRef())
+            self.writeVariationPointCapable(child_element, prototype)
 
     def writeInterpolationRoutine(self, element: ET.Element, interpolation_routine: InterpolationRoutine):
         self.logger.debug("Write InterpolationRoutine")
@@ -3434,7 +3455,12 @@ class BaseARXMLWriterR4x(ARXMLWriter):
             self.writeVariationPointCapable(child_element, mapping)
 
     def writeTriggerMapping(self, element: ET.Element, trigger_mapping: TriggerMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         child_element = ET.SubElement(element, "TRIGGER-MAPPING")
+        self.writeARObject(child_element, trigger_mapping)
         self.setChildElementOptionalRefType(child_element, "FIRST-TRIGGER-REF", trigger_mapping.getFirstTriggerRef())
         self.setChildElementOptionalRefType(child_element, "SECOND-TRIGGER-REF", trigger_mapping.getSecondTriggerRef())
 
@@ -3812,6 +3838,10 @@ class BaseARXMLWriterR4x(ARXMLWriter):
         self.writeVariationPointCapable(constant_specification_mapping_set_tag, constant_specification_mapping_set)
 
     def writeAtpBlueprintMapping(self, element: ET.Element, blueprint_map: AtpBlueprintMapping):
+        """
+        Writer for AUTOSAR versions:
+          - R4.0.3, R4.1.1, R4.1.2, R4.1.3, R4.2.1, R4.2.2, R4.3.0, R4.3.1, R4.4.0, R19-03, R19-11, R20-11, R21-11, R22-11, R23-11, R24-11, R25-11, R26-11
+        """
         self.writeARObject(element, blueprint_map)
 
     def writeBlueprintMapping(self, element: ET.Element, blueprint_map: BlueprintMapping):

@@ -95,3 +95,32 @@ class TestWriteTriggerMapping:
         tim_tag = element.find("TRIGGER-INTERFACE-MAPPING")
         assert tim_tag is not None
         assert tim_tag.find("TRIGGER-MAPPINGS") is None
+
+    def test_write_release_docstring(self):
+        """writeTriggerMapping carries the canonical 18-release VERSION-DOC (Rule 0030.6)."""
+        import inspect
+
+        from armodel.writer.r4x.base_arxml_writer_r4x import BaseARXMLWriterR4x
+
+        doc = inspect.getdoc(BaseARXMLWriterR4x.writeTriggerMapping)
+        assert doc is not None
+        assert "Writer for AUTOSAR versions:" in doc
+        for release in ("R4.0.3", "R23-11", "R26-11"):
+            assert release in doc
+
+    def test_write_ar_object_base_attributes(self):
+        """writeTriggerMapping emits readARObject's S/T attributes (BASE Rule 0025)."""
+        writer = ARXMLWriterR4_0_3()
+        tim = self._mapping_with_refs()
+        trigger_mapping = tim.getTriggerMappings()[0]
+        from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import DateTime, String
+
+        trigger_mapping.setChecksum(String().setValue("ABC"))
+        trigger_mapping.setTimestamp(DateTime().setValue("2009-07-23T13:38:00Z"))
+
+        element = ET.Element("PARENT")
+        writer.writeTriggerInterfaceMapping(element, tim)
+
+        mapping_tag = element.find("TRIGGER-INTERFACE-MAPPING/TRIGGER-MAPPINGS/TRIGGER-MAPPING")
+        assert mapping_tag.attrib["S"] == "ABC"
+        assert mapping_tag.attrib["T"].startswith("2009-07-23T13:38:00Z")

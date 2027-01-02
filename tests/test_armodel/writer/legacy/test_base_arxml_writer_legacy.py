@@ -111,6 +111,29 @@ def test_legacy_writer_rejects_multilanguage_referrable():
         writer.writeMultilanguageReferrable(ET.Element("PARENT"), package)
 
 
+def test_r2_0_write_mode_declaration_group_prototype_omits_sw_calibration_access():
+    import xml.etree.ElementTree as ET
+
+    from armodel.models import AUTOSAR
+    from armodel.models.M2.AUTOSARTemplates.CommonStructure.ModeDeclaration import ModeDeclarationGroupPrototype
+    from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import TRefType
+    from armodel.models.M2.MSR.DataDictionary.DataDefProperties import SwCalibrationAccessEnum
+
+    document = AUTOSAR.getInstance()
+    document.clear()
+    document.setARRelease("3.2.3")
+    package = document.createARPackage("LegacyPkg")
+    prototype = ModeDeclarationGroupPrototype(package, "Mode")
+    prototype.setTypeTRef(TRefType().setValue("/Mode"))
+    prototype.setSwCalibrationAccess(SwCalibrationAccessEnum().setValue(SwCalibrationAccessEnum.READ_ONLY))
+
+    parent = ET.Element("PARENT")
+    ARXMLWriterR2_0(options={"validate": False}).writeModeDeclarationGroupPrototype(parent, prototype)
+    assert parent.find("MODE-DECLARATION-GROUP-PROTOTYPE/SHORT-NAME").text == "Mode"
+    assert parent.find("MODE-DECLARATION-GROUP-PROTOTYPE/TYPE-TREF").text == "/Mode"
+    assert parent.find("MODE-DECLARATION-GROUP-PROTOTYPE/SW-CALIBRATION-ACCESS") is None
+
+
 def test_no_method_is_defined_in_both_writer_classes():
     repo_root = Path(__file__).resolve().parents[4]
 

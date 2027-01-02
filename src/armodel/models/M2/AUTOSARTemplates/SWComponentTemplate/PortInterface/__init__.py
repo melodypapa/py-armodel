@@ -21,8 +21,9 @@ from armodel.models.M2.AUTOSARTemplates.CommonStructure.ServiceNeeds import Serv
 if TYPE_CHECKING:
     from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Communication import HandleInvalidEnum
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.AbstractStructure import AtpStructureElement, AtpType
-from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprintable
+from armodel.models.M2.AUTOSARTemplates.CommonStructure.StandardizationTemplate.AbstractBlueprintStructure import AtpBlueprint, AtpBlueprintable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ArObject import ARObject
+from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.ARPackage import ARElement
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.SwcInternalBehavior.DataElements import ArParameterInImplementationDataInstanceRef
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.Identifiable import Identifiable
 from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.PrimitiveTypes import (
@@ -35,70 +36,89 @@ from armodel.models.M2.AUTOSARTemplates.GenericStructure.GeneralTemplateClasses.
     RefType,
 )
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Datatype.DataPrototypes import AutosarDataPrototype, ParameterDataPrototype, VariableDataPrototype
+from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.Components import SymbolProps
 from armodel.models.M2.AUTOSARTemplates.SWComponentTemplate.PortInterface.InstanceRefs import ApplicationCompositeElementInPortInterfaceInstanceRef
 
 
-class PortInterface(AtpType, ABC):
+class PortInterface(ARElement, ABC):
     """Abstract base class for an interface that is either provided or required by a port of a software component."""
 
     # PortInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.18, p.87 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.88
+    # Spec: AUTOSAR_AP_TPS_ManifestSpecification.pdf, Table 4.7, p.164
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getIsService   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setIsService   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getServiceKind [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setServiceKind [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__          [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getIsService      [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setIsService      [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getServiceKind    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setServiceKind    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNamespaces     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createNamespace   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNamespace      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is PortInterface:
             raise TypeError("PortInterface is an abstract class.")
         super().__init__(parent, short_name)
 
-        # This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set.
+        # This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime This Attribute is only used by the AUTOSAR Classic Platform.
         self.isService: Optional[Boolean] = None
 
-        # This attribute provides further details about the nature of the applied service.
+        # This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform.
         self.serviceKind: Optional[ServiceProviderEnum] = None
 
+        # This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform.
+        self.namespaces: List[SymbolProps] = []
+
     def getIsService(self) -> Optional[Boolean]:
-        """
-        This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set.
-        """
+        """This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime This Attribute is only used by the AUTOSAR Classic Platform."""
         return self.isService
 
     def setIsService(self, value: Optional[Boolean]) -> PortInterface:
-        """
-        This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set.
-        A None value is a no-op and does not overwrite an existing isService.
-        """
+        """This flag is set if the PortInterface is to be used for communication between an • ApplicationSwComponentType or • ServiceProxySwComponentType or • SensorActuatorSwComponentType or • ComplexDeviceDriverSwComponentType • ServiceSwComponentType • EcuAbstractionSwComponentType and a ServiceSwComponentType (namely an AUTOSAR Service) located on the same ECU. Otherwise the flag is not set. Stereotypes: atpVariation Tags: vh.latestBindingTime=blueprintDerivationTime This Attribute is only used by the AUTOSAR Classic Platform. A None value is a no-op and does not overwrite an existing isService."""
         if value is not None:
             self.isService = value
         return self
 
     def getServiceKind(self) -> Optional[ServiceProviderEnum]:
-        """
-        This attribute provides further details about the nature of the applied service.
-        """
+        """This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform."""
         return self.serviceKind
 
     def setServiceKind(self, value: Optional[ServiceProviderEnum]) -> PortInterface:
-        """
-        This attribute provides further details about the nature of the applied service.
-        A None value is a no-op and does not overwrite an existing serviceKind.
-        """
+        """This attribute provides further details about the nature of the applied service. This Attribute is only used by the AUTOSAR Classic Platform. A None value is a no-op and does not overwrite an existing serviceKind."""
         if value is not None:
             self.serviceKind = value
         return self
+
+    def getNamespaces(self) -> List[SymbolProps]:
+        """This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform."""
+        return self.namespaces
+
+    def createNamespace(self, short_name: str) -> SymbolProps:
+        """This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform."""
+        if self.IsReferrableElementExists(short_name, SymbolProps):
+            return cast(SymbolProps, self.getReferrableElement(short_name, SymbolProps))
+        namespace = SymbolProps(self, short_name)
+        self.addReferrableElement(namespace)
+        self.namespaces.append(namespace)
+        return namespace
+
+    def getNamespace(self, short_name: str) -> SymbolProps:
+        """This represents the SymbolProps used for the definition of a hierarchical namespace applicable for the generation of code artifacts out of the definition of a ServiceInterface. This Attribute is only used by the AUTOSAR Adaptive Platform."""
+        return cast(SymbolProps, self.getReferrableElement(short_name, SymbolProps))
 
 
 class DataInterface(PortInterface, ABC):
     """The purpose of this meta-class is to act as an abstract base class for subclasses that share the semantics of being concerned about data (as opposed to e.g. operations)."""
 
     # DataInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 3.19, p.87 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.2, p.88
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__ [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__ [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is DataInterface:
@@ -107,27 +127,30 @@ class DataInterface(PortInterface, ABC):
 
 
 class NvDataInterface(DataInterface):
-    """A non volatile data interface declares a number of VariableDataPrototypes to be exchanged between non volatile block components and atomic software components."""
+    """A non volatile data interface declares a number of VariableDataPrototype s to be exchanged between non volatile block components and atomic software components. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # NvDataInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 11.5, p.664 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 11.5, p.696
+    # Spec verified: R26-11
+    # Releases: R3.2.2 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getNvDatas     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createNvData   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getNvData      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getNvDatas     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createNvData   [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getNvData      [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
-        # The VariableDataPrototype of this nv data interface.
+
+        # The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName
         self.nvDatas: List[VariableDataPrototype] = []
 
     def getNvDatas(self) -> List[VariableDataPrototype]:
-        """The VariableDataPrototype of this nv data interface."""
+        """The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"""
         return self.nvDatas
 
     def createNvData(self, short_name: str) -> VariableDataPrototype:
-        """The VariableDataPrototype of this nv data interface."""
+        """The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"""
         if self.IsReferrableElementExists(short_name, VariableDataPrototype):
             return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
         prototype = VariableDataPrototype(self, short_name)
@@ -136,32 +159,34 @@ class NvDataInterface(DataInterface):
         return prototype
 
     def getNvData(self, short_name: str) -> VariableDataPrototype:
-        """The VariableDataPrototype of this nv data interface."""
+        """The VariableDataPrototype of this nv data interface. Tags: atp.Splitkey=nvData, nvData.shortName"""
         return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
 
 
 class ParameterInterface(DataInterface):
-    """A parameter interface declares a number of parameter and characteristic values to be exchanged between parameter components and software components."""
+    """A parameter interface declares a number of parameter and characteristic values to be exchanged between parameter components and software components. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # ParameterInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 2.2, p.41 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 2.2, p.44
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getParameters                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] createParameterDataPrototype [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__                     [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getParameters                [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] createParameterDataPrototype [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # The ParameterDataPrototype of this ParameterInterface.
+        # The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName
         self.parameters: List[ParameterDataPrototype] = []
 
     def getParameters(self) -> List[ParameterDataPrototype]:
-        """The ParameterDataPrototype of this ParameterInterface."""
+        """The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName"""
         return self.parameters
 
     def createParameterDataPrototype(self, short_name: str) -> ParameterDataPrototype:
-        """The ParameterDataPrototype of this ParameterInterface."""
+        """The ParameterDataPrototype of this ParameterInterface. Tags: atp.Splitkey=parameter, parameter.shortName"""
         if self.IsReferrableElementExists(short_name, ParameterDataPrototype):
             return cast(ParameterDataPrototype, self.getReferrableElement(short_name, ParameterDataPrototype))
         prototype = ParameterDataPrototype(self, short_name)
@@ -174,47 +199,41 @@ class InvalidationPolicy(ARObject):
     """Specifies whether the component can actively invalidate a particular dataElement. If no invalidationPolicy points to a dataElement this is considered to yield the identical result as if the handleInvalid attribute was set to dontInvalidate."""
 
     # InvalidationPolicy method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.2, p.97 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.5, p.97
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getHandleInvalid     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] setHandleInvalid     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
+    # [x] __init__             [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] getDataElementRef    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setDataElementRef    [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getHandleInvalid     [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] setHandleInvalid     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
 
     def __init__(self):
         super().__init__()
 
-        # Reference to the dataElement for which the InvalidationPolicy applies.
+        # Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement
         self.dataElementRef: Optional[RefType] = None
 
         # This attribute controls how invalidation is applied to the dataElement.
         self.handleInvalid: Optional[HandleInvalidEnum] = None
 
     def getDataElementRef(self) -> Optional[RefType]:
-        """
-        Reference to the dataElement for which the InvalidationPolicy applies.
-        """
+        """Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement"""
         return self.dataElementRef
 
     def setDataElementRef(self, value: Optional[RefType]) -> InvalidationPolicy:
-        """
-        Reference to the dataElement for which the InvalidationPolicy applies. A None value is a no-op and is not set.
-        """
+        """Reference to the dataElement for which the InvalidationPolicy applies. Tags: atp.Splitkey=dataElement A None value is a no-op and does not overwrite an existing dataElementRef."""
         if value is not None:
             self.dataElementRef = value
         return self
 
     def getHandleInvalid(self) -> Optional[HandleInvalidEnum]:
-        """
-        This attribute controls how invalidation is applied to the dataElement.
-        """
+        """This attribute controls how invalidation is applied to the dataElement."""
         return self.handleInvalid
 
     def setHandleInvalid(self, value: Optional[HandleInvalidEnum]) -> InvalidationPolicy:
-        """
-        This attribute controls how invalidation is applied to the dataElement. A None value is a no-op and is not set.
-        """
+        """This attribute controls how invalidation is applied to the dataElement. A None value is a no-op and does not overwrite an existing handleInvalid."""
         if value is not None:
             self.handleInvalid = value
         return self
@@ -327,37 +346,37 @@ class MetaDataItemSet(ARObject):
 
 
 class SenderReceiverInterface(DataInterface):
-    """A sender/receiver interface declares a number of data elements to be sent and received."""
+    """A sender/receiver interface declares a number of data elements to be sent and received. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # SenderReceiverInterface method parity checklist:
-    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.1, p.94 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.4, p.94
+    # Spec verified: R26-11
+    # Releases: R2.0 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createDataElement         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getDataElements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] getDataElement            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addInvalidationPolicy     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] createInvalidationPolicy  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getInvalidationPolicies   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
-    # [x] addMetaDataItemSet        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getMetaDataItemSets       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__                  [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] createDataElement         [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getDataElements           [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] getDataElement            [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addInvalidationPolicy     [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] createInvalidationPolicy  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getInvalidationPolicies   [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
+    # [x] addMetaDataItemSet        [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getMetaDataItemSets       [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # The data elements of this SenderReceiverInterface.
+        # The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName
         self.dataElements: List[VariableDataPrototype] = []
 
-        # InvalidationPolicy for a particular dataElement
+        # InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy
         self.invalidationPolicies: List[InvalidationPolicy] = []
 
-        # This aggregation defines fixed sets of meta-data items associated with dataElements of the enclosing Sender ReceiverInterface
+        # This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet
         self.metaDataItemSets: List[MetaDataItemSet] = []
 
     def createDataElement(self, short_name: str) -> VariableDataPrototype:
-        """
-        The data elements of this SenderReceiverInterface.
-        """
+        """The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"""
         if not self.IsReferrableElementExists(short_name, VariableDataPrototype):
             data_element = VariableDataPrototype(self, short_name)
             self.addReferrableElement(data_element)
@@ -365,51 +384,37 @@ class SenderReceiverInterface(DataInterface):
         return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
 
     def getDataElements(self) -> List[VariableDataPrototype]:
-        """
-        The data elements of this SenderReceiverInterface.
-        """
+        """The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"""
         return self.dataElements
 
     def getDataElement(self, short_name: str) -> VariableDataPrototype:
-        """
-        The data elements of this SenderReceiverInterface.
-        """
+        """The data elements of this SenderReceiverInterface. Tags: atp.Splitkey=dataElement, dataElement.shortName"""
         return cast(VariableDataPrototype, self.getReferrableElement(short_name, VariableDataPrototype))
 
     def addInvalidationPolicy(self, value: InvalidationPolicy) -> SenderReceiverInterface:
-        """
-        InvalidationPolicy for a particular dataElement
-        """
+        """InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy A None value is a no-op and does not append to invalidationPolicies."""
         if value is not None:
             self.invalidationPolicies.append(value)
         return self
 
     def createInvalidationPolicy(self) -> InvalidationPolicy:
-        """
-        InvalidationPolicy for a particular dataElement
-        """
+        """InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy"""
         policy = InvalidationPolicy()
         self.invalidationPolicies.append(policy)
         return policy
 
     def getInvalidationPolicies(self) -> List[InvalidationPolicy]:
-        """
-        InvalidationPolicy for a particular dataElement
-        """
+        """InvalidationPolicy for a particular dataElement Tags: atp.Splitkey=invalidationPolicy"""
         return self.invalidationPolicies
 
     def addMetaDataItemSet(self, value: MetaDataItemSet) -> SenderReceiverInterface:
-        """
-        This aggregation defines fixed sets of meta-data items associated with dataElements of the enclosing Sender ReceiverInterface
-        """
+        """This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet A None value is a no-op and does not append to metaDataItemSets."""
         if value is not None:
             self.metaDataItemSets.append(value)
         return self
 
     def getMetaDataItemSets(self) -> List[MetaDataItemSet]:
-        """
-        This aggregation defines fixed sets of meta-data items associated with dataElements of the enclosing Sender ReceiverInterface
-        """
+        """This aggregation defines fixed sets of meta-data items associated with dataElement s of the enclosing SenderReceiverInterface Tags: atp.Splitkey=metaDataItemSet"""
         return self.metaDataItemSets
 
 
@@ -660,23 +665,25 @@ class ClientServerInterface(PortInterface):
 
 
 class TriggerInterface(PortInterface):
-    """A trigger interface declares a number of triggers that can be sent by an trigger source."""
+    """A trigger interface declares a number of triggers that can be sent by an trigger source. Tags: atp.recommendedPackage=PortInterfaces"""
 
     # TriggerInterface method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.12, p.109 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.15, p.109
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
-    # [x] createTrigger  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R23-11
-    # [x] getTriggers    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R23-11
+    # [x] __init__       [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    # [x] createTrigger  [x] impl  [x] docstring  [x] test  [x] reader  [—] writer  R26-11
+    # [x] getTriggers    [x] impl  [x] docstring  [x] test  [—] reader  [x] writer  R26-11
 
     def __init__(self, parent: ARObject, short_name: str):
         super().__init__(parent, short_name)
 
-        # The Trigger of this trigger interface.
+        # The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName
         self.triggers: List[Trigger] = []
 
     def createTrigger(self, short_name: str) -> Trigger:
-        """The Trigger of this trigger interface."""
+        """The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName"""
         if not self.IsReferrableElementExists(short_name, Trigger):
             trigger = Trigger(self, short_name)
             self.addReferrableElement(trigger)
@@ -684,7 +691,7 @@ class TriggerInterface(PortInterface):
         return cast(Trigger, self.getReferrableElement(short_name, Trigger))
 
     def getTriggers(self) -> List[Trigger]:
-        """The Trigger of this trigger interface."""
+        """The Trigger of this trigger interface. Tags: atp.Splitkey=trigger, trigger.shortName"""
         return self.triggers
 
 
@@ -718,15 +725,24 @@ class ModeSwitchInterface(PortInterface):
         return self.modeGroup
 
 
-class PortInterfaceMapping(AtpBlueprintable, VariationPointCapable, ABC):
+class PortInterfaceMapping(AtpBlueprint, VariationPointCapable, ABC):
     """
-    Specifies one PortInterfaceMapping to support the connection of Ports typed by two different Port Interfaces with PortInterface elements having unequal names and/or unequal semantic (resolution or range).
+    Specifies one PortInterfaceMapping to support the connection of Ports typed by two different PortInterfaces with PortInterface elements having unequal names and/or unequal semantic (resolution or range).
     """
 
     # PortInterfaceMapping method parity checklist:
-    # Spec: R23-11/AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.20, p.119 (R23-11)
+    # Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.23, p.120
+    # Spec verified: R26-11
+    # Releases: R4.0.3 - R26-11
     # Columns: impl / docstring / test / reader / writer / release   ([—] = no XML element)
-    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R23-11
+    # [x] __init__   [x] impl  [x] docstring  [x] test  [—] reader  [—] writer  R26-11
+    #
+    # R26-11 Table 4.23 Base closure drops AtpBlueprintable and lists AtpBlueprint
+    # (XSD concrete complexTypes ref AR:IDENTIFIABLE + AR:ATP-BLUEPRINT + AR:PORT-INTERFACE-MAPPING).
+    # The abstract class owns no attribute rows; its only own XML element is VARIATION-POINT
+    # (atpVariation on PortInterfaceMappingSet.portInterfaceMapping, XSD group PORT-INTERFACE-MAPPING,
+    # empty in R4.0.3 and VARIATION-POINT from R4.1.1 onward) — inherited via VariationPointCapable
+    # and serialized by the content helpers readPortInterfaceMapping/writePortInterfaceMapping.
 
     def __init__(self, parent: ARObject, short_name: str):
         if type(self) is PortInterfaceMapping:

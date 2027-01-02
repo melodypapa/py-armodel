@@ -548,6 +548,20 @@ class TestWriterRootSwCompositionPrototype:
         assert proto is not None
         assert proto.find("CALIBRATION-PARAMETER-VALUE-SET-REFS") is None
 
+    def test_variation_point_emitted_last(self, writer):
+        system = _make_system()
+        root = system.createRootSoftwareComposition("Root")
+        vp = VariationPoint()
+        vp.setShortLabel(Identifier().setValue("VP_ROOT"))
+        root.setVariationPoint(vp)
+        parent = _parent()
+        writer.writeRootSwCompositionPrototype(parent, system)
+        proto = parent[0].find("ROOT-SW-COMPOSITION-PROTOTYPE")
+        assert proto is not None
+        tags = [child.tag for child in proto]
+        assert "VARIATION-POINT" in tags
+        assert tags.index("VARIATION-POINT") > tags.index("SHORT-NAME")
+
 
 class TestWriterSystemFibexElementRefs:
     def test_empty(self, writer):
