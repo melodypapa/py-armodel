@@ -54,7 +54,7 @@ Status: **90/90** completed
 | `PortInterfaceMapping`                  | R26-11         | [x] Done  | 13b3f79811 |
 | `AutosarDataType`                       | R26-11         | [x] Done  | 13b3f79811 |
 | `AbstractImplementationDataType`        | R26-11         | [x] Done  | 13b3f79811 |
-| `AbstractImplementationDataTypeElement` | R23-11         | [x] Done* | cabd5469e9 |
+| `AbstractImplementationDataTypeElement` | R26-11         | [x] Done  | 8310074bc4 |
 | `DataInterface`                         | R23-11         | [x] Done* | d838fd43f4 |
 | `ParameterInterface`                    | R23-11         | [x] Done* | 6bf99879eb |
 | `NvDataInterface`                       | R23-11         | [x] Done* | 1d666bc11b |

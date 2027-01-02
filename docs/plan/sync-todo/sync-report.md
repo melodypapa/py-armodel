@@ -12,8 +12,8 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 
 | Status | Classes | Percent |
 | --- | --- | --- |
-| [x] Done | 921 | 46.6% |
-| [x] Deferred | 55 | 2.8% |
+| [x] Done | 922 | 46.6% |
+| [x] Deferred | 54 | 2.7% |
 | [x] Retired | 0 | 0.0% |
 | [ ] Deferred | 912 | 46.1% |
 | [ ] Implemented | 70 | 3.5% |
@@ -41,7 +41,7 @@ Generated from all Group files in `docs/plan/sync-todo/` — Classes ordered by 
 | `AbstractEvent`                                         | R23-11               | [ ] Deferred| 7d8fb2e207                               | Group28          |
 | `AbstractGlobalTimeDomainProps`                         | R23-11               | [ ] Deferred| N/A                                      | Group34          |
 | `AbstractImplementationDataType`                        | R26-11               | [x] Done    | 13b3f79811                               | Group1           |
-| `AbstractImplementationDataTypeElement`                 | R23-11               | [x] Deferred| cabd5469e9                               | Group1           |
+| `AbstractImplementationDataTypeElement`                 | R26-11               | [x] Done    | 8310074bc4                               | Group1           |
 | `AbstractMultiplicityRestriction`                       | R23-11               | [ ] Deferred| N/A                                      | Group36          |
 | `AbstractNumericalVariationPoint`                       | R23-11               | [x] Done    | d5c96fd954                               | Group8           |
 | `AbstractProvidedPortPrototype`                         | R23-11               | [x] Done    | 510d31dd57                               | Group11          |
