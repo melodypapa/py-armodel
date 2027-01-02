@@ -389,18 +389,17 @@ Input: R23-11 rows of `all_classes.md` (issue #846 / PR #847) minus every class 
   - [x] Step 8 — Deviations — none to-fix: Base re-parented to ARElement (SPEC-BASE ok; Rule 0001.2 parallel-chain collapse); AP-only `namespace` now modeled (`List[SymbolProps]`, AP Table 4.7 p.164) — tracker row replaced with `No deviations`; `ServiceProviderEnum` dependency unstamped (`DOC` failure in its own Group27 row) — explicit user deferral requested at 9b (Rule 0016.8, one-class-per-session)
   - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a re-passed 2027-01-02 after AP-only namespace addition (model 281 passed / same 2 pre-existing baseline failures confirmed on stashed HEAD: legacy TriggerInterface + SenderReceiverInterface class-docstring tests; writer tests 16 passed; parser+writer 12653 passed; 0022 gate 3 passed; coverage snippet ok for 8 methods; `audit_class.py --strict PortInterface` PASS with 1 warning — DEP-STAMP ServiceProviderEnum only, XSD-MEMBERS now ok; `npm run lint` incl. ty clean; touched-file Black clean; integration 55 passed)
 
-- [ ] `ServiceProviderEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 3.20, p.91 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.3, p.92)
+- [ ] `ServiceProviderEnum` — AREnum — R23-11 CP_TPS_SoftwareComponentTemplate Table 3.20, p.91 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.3, p.92) — R26-11 drift re-sync (prior batch-9b deferral commit 5935adb51, no marker; entry audit FAIL on DOC; PortInterface dependency-first sync per user ruling 2027-01-02; R26-11 XSD adds TIME-SERVICE active literal and marks DEVELOPMENT-ERROR-TRACER/HARDWARE-TEST-MANAGER/OPERATING-SYSTEM/V-2-X-FACILITIES/V-2-X-MANAGEMENT atp.Status="removed")
   - module: M2/AUTOSARTemplates/CommonStructure/ServiceNeeds.py
-  - [x] Step 1 — Sync members & description from spec
-  - [x] Step 2 — Write model class unit test (Red)
-  - [x] Step 3 — Implement model class (Green)
-  - [x] Step 4 — Sync docstrings (wipe + rewrite)
-  - [x] Step 5 — Write reader/writer round-trip test (Red)
-  - [x] Step 6 — Update parser & writer (Green)
-  - [x] Step 7 — Update checklist comment
-  - [x] Step 8 — Deviations
-  - [x] Step 9 — Verify (9a) + confirm (9b)
-  - [ ] Step 9 — Verify (9a) + confirm (9b) — same batch gates green (unit tree 17,751/0); 9b deferred to batch confirmation (user instruction); sync commit `5935adb51`
+  - [ ] Step 1 — Sync members & description from spec
+  - [ ] Step 2 — Write enum unit test (Red)
+  - [ ] Step 3 — Implement enum (Green)
+  - [ ] Step 4 — Sync docstrings & provenance (wipe + rewrite)
+  - [ ] Step 5 — Write round-trip test (Red)
+  - [ ] Step 6 — Parser & writer verification (Green)
+  - [ ] Step 7 — Update checklist comment
+  - [ ] Step 8 — Deviations
+  - [ ] Step 9 — Verify (9a) + confirm (9b) — 9a passed 2027-01-02 (focused suites 305 passed: ServiceNeeds model + Rule 0031 gate + PortInterface parser/writer; full parser+writer+models 28396 passed / same 2 pre-existing baseline failures; integration 55 passed; `npm run lint` incl. ty clean; 4 touched files Black clean; `audit_class.py --strict ServiceProviderEnum` PASS with 0 warnings)
   - note (Step 1): Enumeration, 24 literals in displayed order; REAL DRIFT fixed: WATCH_DOG_MANAGER existed as member but was missing from the __init__ registration tuple — registered, stale test re-pinned to 24; page-split table (header p.90, caption p.91 — checklist cites p.90 per Rule 0002); Steps 5/6 N/A (serialized as SERVICE-KIND on PortInterface); no stamp (batch 9b)
 
 - [ ] `ClientServerInterface` — PortInterface — R23-11 CP_TPS_SoftwareComponentTemplate Table 4.6, p.101; also CP_TPS_DiagnosticExtractTemplate Table 5.13, p.236 (latest: R26-11 CP_TPS_SoftwareComponentTemplate Table 4.9, p.102)

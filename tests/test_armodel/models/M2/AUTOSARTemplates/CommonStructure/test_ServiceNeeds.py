@@ -294,8 +294,10 @@ class TestRamBlockStatusControlEnum:
 
 
 class TestServiceProviderEnum:
+    R26_11_NOTE = "This represents a list of possible service providers."
+
     def test_initialization(self):
-        """Test ServiceProviderEnum initialization matches the spec Literal rows in order"""
+        """Test ServiceProviderEnum active tuple matches the R26-11 Table 4.3 Literal rows in XSD facet order"""
         enum = ServiceProviderEnum()
         assert enum.enumValues == (
             ServiceProviderEnum.ANY_STANDARDIZED,
@@ -310,23 +312,33 @@ class TestServiceProviderEnum:
             ServiceProviderEnum.ECU_MANAGER,
             ServiceProviderEnum.ERROR_TRACER,
             ServiceProviderEnum.FUNCTION_INHIBITION_MANAGER,
-            ServiceProviderEnum.HARDWARE_TEST_MANAGER,
             ServiceProviderEnum.INTRUSION_DETECTION_SECURITY_MANAGEMENT,
             ServiceProviderEnum.J1939_DCM,
             ServiceProviderEnum.J1939_REQUEST_MANAGER,
             ServiceProviderEnum.NON_VOLATILE_RAM_MANAGER,
-            ServiceProviderEnum.OPERATING_SYSTEM,
             ServiceProviderEnum.SECURE_ON_BOARD_COMMUNICATION,
             ServiceProviderEnum.SYNC_BASE_TIME_MANAGER,
-            ServiceProviderEnum.V2X_FACILITIES,
-            ServiceProviderEnum.V2X_MANAGEMENT,
+            ServiceProviderEnum.TIME_SERVICE,
             ServiceProviderEnum.VENDOR_SPECIFIC,
             ServiceProviderEnum.WATCH_DOG_MANAGER,
         )
 
+    def test_removed_literals_stay_out_of_the_active_tuple(self):
+        """Rule 0011: atp.Status="removed" literals keep the wire token but leave getEnumValues()"""
+        enum = ServiceProviderEnum()
+        for token in (
+            ServiceProviderEnum.DEVELOPMENT_ERROR_TRACER,
+            ServiceProviderEnum.HARDWARE_TEST_MANAGER,
+            ServiceProviderEnum.OPERATING_SYSTEM,
+            ServiceProviderEnum.V2X_FACILITIES,
+            ServiceProviderEnum.V2X_MANAGEMENT,
+        ):
+            assert token not in enum.enumValues
+            assert enum.validateEnumValue(token)
+
     def test_spec_note(self):
-        """Test the Table 3.20 class note (verbatim from the markdown)"""
-        assert ServiceProviderEnum.__doc__.strip() == "This represents a list of possible service providers"
+        """Test the R26-11 Table 4.3 class note (verbatim from the markdown)"""
+        assert ServiceProviderEnum.__doc__.strip() == self.R26_11_NOTE
 
     def test_values(self):
         """Test enum member values match the spec literals"""
@@ -336,6 +348,7 @@ class TestServiceProviderEnum:
         assert ServiceProviderEnum.CRYPTO_KEY_MANAGEMENT == "CRYPTO-KEY-MANAGEMENT"
         assert ServiceProviderEnum.CRYPTO_SERVICE_MANAGER == "CRYPTO-SERVICE-MANAGER"
         assert ServiceProviderEnum.DEFAULT_ERROR_TRACER == "DEFAULT-ERROR-TRACER"
+        assert ServiceProviderEnum.DEVELOPMENT_ERROR_TRACER == "DEVELOPMENT-ERROR-TRACER"
         assert ServiceProviderEnum.DIAGNOSTIC_COMMUNICATION_MANAGER == "DIAGNOSTIC-COMMUNICATION-MANAGER"
         assert ServiceProviderEnum.DIAGNOSTIC_EVENT_MANAGER == "DIAGNOSTIC-EVENT-MANAGER"
         assert ServiceProviderEnum.DIAGNOSTIC_LOG_AND_TRACE == "DIAGNOSTIC-LOG-AND-TRACE"
@@ -350,14 +363,36 @@ class TestServiceProviderEnum:
         assert ServiceProviderEnum.OPERATING_SYSTEM == "OPERATING-SYSTEM"
         assert ServiceProviderEnum.SECURE_ON_BOARD_COMMUNICATION == "SECURE-ON-BOARD-COMMUNICATION"
         assert ServiceProviderEnum.SYNC_BASE_TIME_MANAGER == "SYNC-BASE-TIME-MANAGER"
+        assert ServiceProviderEnum.TIME_SERVICE == "TIME-SERVICE"
         assert ServiceProviderEnum.V2X_FACILITIES == "V-2-X-FACILITIES"
         assert ServiceProviderEnum.V2X_MANAGEMENT == "V-2-X-MANAGEMENT"
         assert ServiceProviderEnum.VENDOR_SPECIFIC == "VENDOR-SPECIFIC"
+        assert ServiceProviderEnum.WATCH_DOG_MANAGER == "WATCH-DOG-MANAGER"
+
+    def test_verbatim_literal_notes(self):
+        """Test R26-11 Table 4.3 literal descriptions are kept verbatim (incl. provenance lines, Rule 0011)"""
+        source = inspect.getsource(ServiceProviderEnum)
+        # a sampling of verbatim rows, including the markdown " ." spacing artifact and the CP-only tail
+        assert "This is also the default value for any attribute of type ServiceProviderEnum ." in source
+        assert "The service relates to the Basic Software Mode Manager (BswM)." in source
+        assert "The service relates to the provision of general-purpose timers." in source
+        assert "This value denotes a vendor-specific service." in source
+        # removed literals' descriptions come from the declaring XSD's own documentation
+        assert "The service relates to the Development Error Tracer (DET)." in source
+        assert "The service relates to the Operating System (OS)." in source
+        # Rule 0011 provenance lines: full-corpus runs, newest first
+        assert "# AUTOSAR releases: XSD R4.1.3 - R26-11; active PDF literal R22-11 - R26-11." in source
+        assert "# AUTOSAR releases: XSD R26-11; active PDF literal R26-11." in source
+        assert "# AUTOSAR releases: XSD active R22-11 - R23-11; atp.Status=removed R26-11." in source
+        assert "# AUTOSAR releases: XSD active R4.1.3 - R4.2.1; atp.Status=removed R4.3.1 - R26-11." in source
+        assert "# Spec: AUTOSAR_CP_TPS_SoftwareComponentTemplate.pdf, Table 4.3, p.92" in source
 
     def test_instantiation(self):
         """Test ServiceProviderEnum is instantiable and settable"""
         enum = ServiceProviderEnum().setValue(ServiceProviderEnum.COM_MANAGER)
         assert enum.getValue() == ServiceProviderEnum.COM_MANAGER
+        enum = ServiceProviderEnum().setValue(ServiceProviderEnum.TIME_SERVICE)
+        assert enum.getValue() == ServiceProviderEnum.TIME_SERVICE
 
 
 class TestNvBlockNeedsReliabilityEnum:

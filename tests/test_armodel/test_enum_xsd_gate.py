@@ -30,7 +30,26 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 RELEASE_XSDS = {
     "R4.3.1": REPO_ROOT / "src/armodel/validation/schemas/R4.3.1/AUTOSAR_00044.xsd",
     "R23-11": REPO_ROOT / "src/armodel/validation/schemas/R23-11/AUTOSAR_00052.xsd",
+    "R26-11": REPO_ROOT / "src/armodel/validation/schemas/R26-11/AUTOSAR_00055.xsd",
 }
+
+#: Enum classes whose R26-11 XSD carries active literals the model does not yet
+#: cover — R26-11 drift, resolved one class per re-sync session (Rule 0011 full
+#: corpus rebuild); remove a class from this allowlist when its sync adds the
+#: literal to the active tuple or the compatibility path.
+R26_11_DRIFT_ENUMS = frozenset(
+    {
+        "CanAddressingModeType",
+        "DiagnosticEventCombinationReportingBehaviorEnum",
+        "DiagnosticOperationCycleTypeEnum",
+        "EthernetCouplingPortSchedulerEnum",
+        "EthernetPhysicalLayerTypeEnum",
+        "EventGroupControlTypeEnum",
+        "ProgramminglanguageEnum",
+        "SwitchStreamFilterActionPortModificationEnum",
+        "TransmissionModeDefinitionEnum",
+    }
+)
 
 #: Enum classes excluded from the R4.3.1/R23-11 XSD gate. ConfigurationVariant is
 #: an R3.2.3-only type (XSD simpleType CONFIGURATION-VARIANT); neither gated
@@ -184,6 +203,8 @@ def test_enum_literals_match_each_release(release_types, enum_classes):
                 continue
             active = {value for value, removed in literals.items() if not removed}
             active_union |= active
+            if release == "R26-11" and name in R26_11_DRIFT_ENUMS:
+                continue  # R26-11 drift tracked in the allowlist — resolved at the class's re-sync
             missing = active - representable
             assert not missing, (release, name, "missing from the model", sorted(missing))
         not_active = model - active_union
